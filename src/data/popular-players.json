@@ -1,43 +1,7 @@
 {
- "asOf": "2026-11-16",
+ "asOf": "2026-11-23",
  "days": 14,
  "players": [
-  {
-   "id": "52060",
-   "name": "박영현",
-   "team": "KT",
-   "visitors": 3
-  },
-  {
-   "id": "52591",
-   "name": "윤동희",
-   "team": "롯데",
-   "visitors": 3
-  },
-  {
-   "id": "64021",
-   "name": "박세웅",
-   "team": "롯데",
-   "visitors": 3
-  },
-  {
-   "id": "76715",
-   "name": "류현진",
-   "team": "한화",
-   "visitors": 3
-  },
-  {
-   "id": "50030",
-   "name": "소형준",
-   "team": "KT",
-   "visitors": 2
-  },
-  {
-   "id": "52568",
-   "name": "한태양",
-   "team": "롯데",
-   "visitors": 2
-  },
   {
    "id": "52605",
    "name": "김도영",
@@ -45,9 +9,39 @@
    "visitors": 2
   },
   {
-   "id": "53375",
-   "name": "후라도",
-   "team": "삼성",
+   "id": "53919",
+   "name": "신영우",
+   "team": "NC",
+   "visitors": 2
+  },
+  {
+   "id": "55903",
+   "name": "라일리",
+   "team": "NC",
+   "visitors": 2
+  },
+  {
+   "id": "56318",
+   "name": "박준현",
+   "team": "키움",
+   "visitors": 2
+  },
+  {
+   "id": "60263",
+   "name": "이재학",
+   "team": "NC",
+   "visitors": 2
+  },
+  {
+   "id": "64995",
+   "name": "배재환",
+   "team": "NC",
+   "visitors": 2
+  },
+  {
+   "id": "65933",
+   "name": "구창모",
+   "team": "NC",
    "visitors": 2
   }
  ]
