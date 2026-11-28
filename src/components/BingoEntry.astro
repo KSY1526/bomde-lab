@@ -1,0 +1,41 @@
+---
+// 홈 선수빙고 입구(2026-11-29 사용자: 통합 검색 바로 아래, 오늘의 선수 위). 제목 한 줄 + 오늘의 팀 3개·조건 3개 미리보기 + 도전하기.
+// 오늘 문제(/bingo/<한국시간 날짜>.json)는 브라우저가 받는다(빌드는 push 때만이라 날짜를 미리 못 정함). 오늘 이미 했으면 내 결과를 보인다(localStorage, lib/bingo.ts).
+// JS가 꺼져 있거나 문제가 없으면 제목과 링크만.
+import { url } from '../lib/site';
+---
+<section class="bingo-entry" aria-labelledby="bingo-entry-h" data-bingo-entry data-base={url()}>
+  <div class="sec-head">
+    <h2 id="bingo-entry-h" class="sec-title"><a href={url('bingo')}>오늘의 봄데연구소 선수빙고</a></h2>
+    <a class="go" href={url('bingo')} data-go>도전하기</a>
+  </div>
+  <p class="pv" data-pv><span class="muted">팀 3개 × 기록 3개, 칸마다 맞는 선수를 고르는 하루 한 판</span></p>
+</section>
+
+<script>
+  import { kstDate, loadDay, loadState, isOver, summary } from '../lib/bingo';
+  const el = document.querySelector<HTMLElement>('[data-bingo-entry]');
+  if (el) {
+    const date = kstDate(), base = el.dataset.base ?? '/';
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    loadDay(base, date).then((d) => {
+      if (!d) return;
+      const st = loadState(date), done = isOver(st);
+      const pv = el.querySelector<HTMLElement>('[data-pv]')!;
+      pv.innerHTML = `<span class="row"><span class="k">팀</span>${d.teams.map(esc).join(', ')}</span>`
+        + `<span class="row"><span class="k">기록</span>${d.conds.map((c) => esc(c.label)).join(', ')}</span>`
+        + (done ? `<span class="row mine"><span class="k">내 결과</span><b>${summary(st)}</b></span>` : st.g.length ? `<span class="row mine"><span class="k">진행 중</span>${Object.keys(st.f).length}칸 맞힘 · 남은 기회 ${9 - st.g.length}번</span>` : '');
+      const go = el.querySelector<HTMLAnchorElement>('[data-go]')!;
+      go.textContent = done ? '결과 보기' : st.g.length ? '이어 하기' : '도전하기';
+    });
+  }
+</script>
+
+<style>
+  .bingo-entry { margin-bottom: 40px; }
+  .go { font-size: 14.5px; font-weight: 600; white-space: nowrap; padding: 4px 0; }
+  .pv { display: grid; gap: 3px; margin: 10px 0 0; font-size: 14.5px; min-height: 3.4em; }
+  .pv :global(.row) { display: flex; gap: 10px; align-items: baseline; }
+  .pv :global(.k) { flex: none; min-width: 4.2em; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pv :global(.mine b) { font-variant-numeric: tabular-nums; }
+</style>

@@ -1,0 +1,273 @@
+---
+// 오늘의 봄데연구소 선수빙고 /bingo/ (2026-11-29 사용자 결정). 가로 = 팀 3개, 세로 = 시즌 기록 조건 3개, 칸마다 "그 팀에서 뛴 시즌에
+// 그 조건을 달성한 선수"를 고른다(2010~2026 정규시즌, 시즌 중 이적한 해는 두 팀 모두 인정). 기회 9번, 한 선수는 한 번만.
+// 하루 1판(한국시간). 문제 = /bingo/<날짜>.json(정답은 해시로만, scripts/make_bingo.py), 진행·결과·연속 참여일 = localStorage(lib/bingo.ts).
+// 선수 고르기는 선수 검색과 같은 /player-index.json 색인. 로그(Visit.astro): bingo_start, bingo_guess(칸|맞음/틀림), bingo_done(맞힌수|줄수), bingo_share
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/site';
+const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선수를 고르는 하루 한 판 퀴즈. 2010~2026 정규시즌 기록과 투구 단위 데이터로 판정합니다.';
+---
+<Base title="오늘의 봄데연구소 선수빙고" description={DESC}>
+  <div class="bingo" data-bingo data-base={url()}>
+    <h1>오늘의 봄데연구소 선수빙고</h1>
+    <p class="meta" data-meta>오늘 문제를 불러오는 중이에요.</p>
+    <p class="how">가로 팀과 세로 기록이 만나는 칸을 누르고, 그 팀에서 뛴 시즌에 그 기록을 낸 선수를 고르세요. 기회는 9번, 한 선수는 한 번만 쓸 수 있어요.</p>
+
+    <div class="grid" data-grid>
+      <div class="corner"></div>
+      {[0, 1, 2].map((c) => <div class="ch" data-ch={c}><b>&nbsp;</b><small>&nbsp;</small></div>)}
+      {[0, 1, 2].map((r) => (
+        <>
+          <div class="rh" data-rh={r}>&nbsp;</div>
+          {[1, 2, 3].map((c) => <div class="cell" data-cell={r * 3 + c}><button type="button" disabled></button></div>)}
+        </>
+      ))}
+    </div>
+
+    <div class="pick" data-pick hidden>
+      <label for="bingo-q" data-pick-label>선수 이름</label>
+      <div class="qwrap">
+        <input id="bingo-q" type="search" maxlength="40" autocomplete="off" placeholder="선수 이름" data-q />
+        <ol class="cands" data-cands hidden></ol>
+      </div>
+    </div>
+    <p class="msg" data-msg aria-live="polite"></p>
+    <p class="stop" data-stop hidden><button type="button" class="link" data-giveup>여기까지 하고 결과 보기</button></p>
+
+    <section class="result" data-result aria-labelledby="bingo-result-h" hidden>
+      <div class="sec-head"><h2 id="bingo-result-h" class="sec-title" tabindex="-1">오늘 결과</h2></div>
+      <p class="score" data-score></p>
+      <p class="share"><button type="button" class="btn" data-share>결과 문구 복사</button><span class="muted" data-copied aria-live="polite"></span></p>
+      <h3 class="ex-h">칸별 정답 예시</h3>
+      <ol class="answers" data-answers></ol>
+      <p class="muted small">내일 새 문제가 나와요(한국시간 자정).</p>
+    </section>
+
+    <p class="rules muted small">판정: 2010~2026 정규시즌, 기록을 낸 시즌의 소속팀 기준. 시즌 중 팀을 옮긴 해는 그 시즌 합계 기록으로 두 팀 모두 인정합니다. 팀은 지금 이름으로 셉니다(SK는 SSG, 넥센은 키움). WAR은 선수 페이지의 WAR, 구속·상대 기록은 선수 페이지 상황별 기록과 같은 값입니다.</p>
+  </div>
+</Base>
+
+<script>
+  import { kstDate, loadDay, loadState, saveState, streak, left, hits, lines, isOver, hash, summary, shareText, ev, CHANCES, type Day, type State } from '../../lib/bingo';
+  type Row = [string, string, 'b' | 'p', string, string, number, number, string[], string, number];
+  const root = document.querySelector<HTMLElement>('[data-bingo]')!;
+  const base = root.dataset.base ?? '/';
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const meta = $('[data-meta]'), msg = $('[data-msg]'), pick = $('[data-pick]'), pickLabel = $('[data-pick-label]');
+  const input = $<HTMLInputElement>('[data-q]'), cands = $<HTMLOListElement>('[data-cands]');
+  const result = $('[data-result]'), stop = $('[data-stop]');
+  const cells = [...root.querySelectorAll<HTMLElement>('[data-cell]')];
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const date = kstDate();
+  let day: Day | null = null, st: State = loadState(date), sel = 0, rows: Row[] | null = null, hitsList: Row[] = [], busy = false;
+  let loading: Promise<void> | null = null;
+  const loadIndex = () => (loading ??= fetch(`${base}player-index.json`).then((r) => r.json()).then((j) => { rows = j; }));
+  const cellName = (n: number) => `${day!.teams[Math.floor((n - 1) / 3)]} × ${day!.conds[(n - 1) % 3].label}`;
+
+  function renderMeta() {
+    const md = `${Number(date.slice(5, 7))}월 ${Number(date.slice(8, 10))}일`;
+    const s = streak();
+    meta.textContent = `#${day!.no} · ${md} · ${isOver(st) ? '끝' : `남은 기회 ${left(st)}번`}${s > 0 ? ` · 연속 ${s}일 참여` : ''}`;
+  }
+
+  function render() {
+    if (!day) return;
+    const over = isOver(st);
+    day.conds.forEach((c, i) => {
+      const h = root.querySelector(`[data-ch="${i}"]`)!;
+      h.innerHTML = `<b>${esc(c.label)}</b><small>${esc(c.note)}</small>`;
+    });
+    day.teams.forEach((t, i) => { root.querySelector(`[data-rh="${i}"]`)!.textContent = t; });
+    for (const b of cells) {
+      const n = Number(b.dataset.cell), f = st.f[n], tried = st.g.filter((g) => g[0] === n && !g[2]).length;
+      b.classList.toggle('ok', !!f);
+      b.classList.toggle('sel', !over && sel === n);
+      // 맞힌 칸은 선수 페이지 링크, 빈 칸은 누르는 버튼(끝나면 가능 정답 수만)
+      if (f) b.innerHTML = `<a href="${base}players/${f[0]}/" aria-label="${esc(`${cellName(n)}: ${f[1]} 정답`)}">${esc(f[1])}</a>`;
+      else if (over) b.innerHTML = `<span class="pn">가능 ${day.cells[n - 1].n}명</span>`;
+      else b.innerHTML = `<button type="button" aria-pressed="${sel === n}" aria-label="${esc(`${cellName(n)}, 빈 칸${tried ? `, 틀린 시도 ${tried}번` : ''}`)}">${tried ? `<span class="pn">틀림 ${tried}</span>` : ''}</button>`;
+    }
+    pick.hidden = over || !sel;
+    if (sel && !over) pickLabel.textContent = `${cellName(sel)}에 맞는 선수`;
+    stop.hidden = over || st.g.length === 0;
+    renderMeta();
+    if (over) renderResult();
+  }
+
+  function renderResult() {
+    result.hidden = false;
+    $('[data-score]').innerHTML = `<b class="digits">${hits(st)}/9</b> 맞힘 · 빙고 <b class="digits">${lines(st)}</b>줄 <span class="muted">(기회 ${CHANCES - left(st)}번 씀)</span>`;
+    $('[data-answers]').innerHTML = day!.cells.map((c, i) => {
+      const n = i + 1, f = st.f[n];
+      const ex = c.ex.map(([id, name, y]) => `<a href="${base}players/${id}/">${esc(name)}</a><span class="muted">(${y})</span>`).join(', ');
+      return `<li><span class="an">${esc(cellName(n))}</span><span class="ar">${f ? `내 답 <a href="${base}players/${f[0]}/">${esc(f[1])}</a> · ` : ''}가능 ${c.n}명 · 예: ${ex}</span></li>`;
+    }).join('');
+  }
+
+  function select(n: number) {
+    if (!day || isOver(st) || st.f[n]) return;
+    if (st.g.length === 0) ev('bingo_start', day.date);
+    sel = n;
+    msg.textContent = '';
+    render();
+    input.value = '';
+    cands.hidden = true;
+    loadIndex();
+    input.focus();
+  }
+
+  function search() {
+    const q = input.value.trim(), words = q.split(/\s+/).filter(Boolean);
+    if (!words.length || !rows) { cands.hidden = true; hitsList = []; return; }
+    hitsList = rows.filter((r) => words.every((w) => r[1].includes(w) || r[7].some((t) => t.toLowerCase() === w.toLowerCase())));
+    hitsList.sort((a, b) => Number(words.includes(b[1])) - Number(words.includes(a[1])) || (b[9] ?? 0) - (a[9] ?? 0));
+    hitsList = hitsList.slice(0, 8);
+    cands.innerHTML = hitsList.length
+      ? hitsList.map((r, i) => `<li><button type="button" data-i="${i}"><b>${esc(r[1])}</b><span>${esc(r[7].join('·'))} · ${esc(r[4])} · ${r[5] === r[6] ? r[5] : `${r[5]}–${r[6]}`}</span></button></li>`).join('')
+      : '<li class="none">2010년 이후 1군에서 뛴 선수 중에 없어요.</li>';
+    cands.hidden = false;
+  }
+
+  async function guess(r: Row) {
+    if (!day || !sel || busy || isOver(st)) return;
+    const [id, name] = r, n = sel;
+    if (Object.values(st.f).some((f) => f[0] === id)) { msg.textContent = `${name} 선수는 이미 다른 칸에 썼어요. 기회는 그대로예요.`; return; }
+    if (st.g.some((g) => g[0] === n && g[1] === id)) { msg.textContent = `이 칸에서 이미 골랐던 선수예요. 기회는 그대로예요.`; return; }
+    busy = true;
+    const ok = day.cells[n - 1].h.includes(await hash(day.date, n, id));
+    busy = false;
+    st.g.push([n, id, ok ? 1 : 0]);
+    if (ok) { st.f[n] = [id, name]; sel = 0; }
+    ev('bingo_guess', `${n}|${ok ? '맞음' : '틀림'}`);
+    input.value = '';
+    cands.hidden = true;
+    const over = isOver(st);
+    if (over && !st.done) { st.done = true; ev('bingo_done', `${hits(st)}|${lines(st)}`); }
+    saveState(date, st);
+    msg.textContent = ok ? `정답, ${name}.${over ? '' : ` 남은 기회 ${left(st)}번.`}` : `${name} 선수는 이 칸 조건에 맞지 않아요.${over ? '' : ` 남은 기회 ${left(st)}번.`}`;
+    if (over) msg.textContent += ' 오늘 판이 끝났어요.';
+    render();
+    if (over) $('#bingo-result-h').focus();
+    else if (ok) cells[n - 1].querySelector('a')?.focus();
+    else input.focus();
+  }
+
+
+  for (const b of cells) b.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('button')) select(Number(b.dataset.cell));
+  });
+  input.addEventListener('focus', () => { loadIndex(); });
+  input.addEventListener('input', () => { loadIndex().then(search); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); cands.querySelector<HTMLButtonElement>('button')?.focus(); }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      // 엔터는 후보가 하나뿐일 때만 바로 고른다(동명이인 실수로 기회를 쓰지 않게)
+      if (hitsList.length === 1) guess(hitsList[0]);
+      else cands.querySelector<HTMLButtonElement>('button')?.focus();
+    }
+    if (e.key === 'Escape') { cands.hidden = true; }
+  });
+  cands.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-i]');
+    if (b) guess(hitsList[Number(b.dataset.i)]);
+  });
+  cands.addEventListener('keydown', (e) => {
+    const bs = [...cands.querySelectorAll<HTMLButtonElement>('button')], i = bs.indexOf(document.activeElement as HTMLButtonElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); bs[Math.min(i + 1, bs.length - 1)]?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); if (i <= 0) input.focus(); else bs[i - 1].focus(); }
+    if (e.key === 'Escape') { input.focus(); cands.hidden = true; }
+  });
+  $('[data-giveup]').addEventListener('click', () => {
+    if (!day || isOver(st)) return;
+    st.done = true;
+    sel = 0;
+    ev('bingo_done', `${hits(st)}|${lines(st)}`);
+    saveState(date, st);
+    msg.textContent = '오늘 판을 마쳤어요.';
+    render();
+  });
+  $('[data-share]').addEventListener('click', async () => {
+    if (!day) return;
+    const t = shareText(day, st), out = $('[data-copied]');
+    try { await navigator.clipboard.writeText(t); out.textContent = ' 복사했어요.'; }
+    catch { out.querySelector('pre')?.remove(); out.textContent = ' 복사하지 못했어요. 아래 문구를 직접 복사해 주세요.'; out.insertAdjacentHTML('beforeend', `<pre class="sharetext">${esc(t)}</pre>`); }
+    ev('bingo_share', `${hits(st)}|${lines(st)}`);
+  });
+
+  loadDay(base, date).then((d) => {
+    if (!d) { meta.textContent = '오늘 문제가 아직 준비되지 않았어요. 곧 채워 둘게요.'; return; }
+    day = d;
+    render();
+  });
+</script>
+
+<style>
+  .bingo h1 { font-size: 24px; margin: 0 0 6px; text-wrap: balance; }
+  .meta { margin: 0 0 8px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .how { margin: 0 0 18px; font-size: 16px; }
+  .grid {
+    display: grid; grid-template-columns: minmax(56px, 0.62fr) repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--text); max-width: 560px;
+  }
+  .grid > * { border-bottom: 1px solid var(--line); }
+  .grid > :not(:nth-child(4n + 1)) { border-left: 1px solid var(--line); }
+  .ch { padding: 8px 6px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 64px; text-align: center; border-bottom-color: var(--text) !important; }
+  .corner { border-bottom-color: var(--text) !important; }
+  .ch b { font-size: 14.5px; line-height: 1.3; font-weight: 700; word-break: keep-all; text-wrap: balance; }
+  .ch small { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
+  .rh { display: flex; align-items: center; padding: 0 8px 0 2px; font-weight: 700; font-size: 15.5px; }
+  .cell { min-height: 84px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; }
+  .cell:has(button) { padding: 0; }
+  .cell :global(button) {
+    width: 100%; height: 100%; min-height: 84px; font: inherit; color: var(--text); background: none; border: 0; border-radius: 0; cursor: pointer;
+  }
+  .cell :global(button:hover:not(:disabled)) { background: var(--chip-bg); }
+  .cell :global(button:disabled) { cursor: default; }
+  .cell :global(button:focus-visible), .cell :global(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .cell.sel :global(button) { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--chip-bg); }
+  .cell.ok { background: var(--chip-bg); }
+  .cell :global(a) { font-weight: 700; font-size: 16px; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; padding: 4px 2px; }
+  .cell :global(a:hover) { color: var(--accent); }
+  .cell :global(.pn) { font-size: 13px; color: var(--muted); }
+  .pick { margin: 16px 0 0; max-width: 560px; }
+  .pick label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .qwrap { position: relative; }
+  input {
+    width: 100%; font: inherit; font-size: 17px; padding: 11px 12px;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text);
+  }
+  input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .cands { margin: 4px 0 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .cands :global(li + li) { border-top: 1px solid var(--line); }
+  .cands :global(button) { display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 10px 12px; font: inherit; text-align: left; color: var(--text); background: none; border: 0; cursor: pointer; }
+  .cands :global(button:hover), .cands :global(button:focus) { background: var(--chip-bg); outline: none; }
+  .cands :global(button:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .cands :global(b) { font-weight: 600; white-space: nowrap; }
+  .cands :global(span) { font-size: 13px; color: var(--muted); }
+  .cands :global(.none) { padding: 10px 12px; font-size: 14px; color: var(--muted); }
+  .msg { min-height: 1.6em; margin: 10px 0 0; font-size: 16px; }
+  .stop { margin: 4px 0 0; }
+  .link { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .link:hover { color: var(--accent); }
+  .link:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .result { margin-top: 28px; max-width: 560px; }
+  .score { font-size: 17px; margin: 12px 0; }
+  .score .digits { font-size: 24px; }
+  .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; }
+  .btn { font: inherit; font-size: 15px; font-weight: 600; padding: 9px 16px; color: var(--text); background: var(--surface); border: 1px solid var(--text); border-radius: var(--radius); cursor: pointer; white-space: nowrap; }
+  .btn:hover { color: var(--accent); border-color: var(--accent); }
+  .share :global(.sharetext) { width: 100%; margin: 6px 0 0; font-family: var(--font); font-size: 14px; white-space: pre-wrap; user-select: all; }
+  .ex-h { font-size: 15.5px; margin: 0 0 4px; }
+  .answers { margin: 0 0 12px; padding: 0; list-style: none; }
+  .answers :global(li) { padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; font-size: 15px; }
+  .answers :global(.an) { font-weight: 600; }
+  .answers :global(.ar) { color: var(--text); }
+  .small { font-size: 13.5px; }
+  .rules { margin-top: 24px; line-height: 1.6; }
+  @media (max-width: 420px) {
+    .cell, .cell :global(button) { min-height: 74px; }
+    .ch b { font-size: 13.5px; }
+    .rh { font-size: 14.5px; }
+  }
+</style>
