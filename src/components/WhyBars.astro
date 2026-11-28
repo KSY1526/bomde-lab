@@ -1,0 +1,41 @@
+---
+// '데이터로 본 질문' 답 위 작은 비교 막대(2026-11-29 사용자: "줄글만 있으면 걸린다").
+// viz = { label, items: [{ name, value, text }], ref } — items 2~3개, 값은 답에 쓴 숫자 그대로(text). 막대는 0부터, 가장 큰 값이 폭 100%.
+// 비교 대상(리그 평균, 이전 시즌)은 --muted로 약하게, 주인공(선수·마지막 시즌)은 --accent.
+interface Item { name: string; value: number; text: string }
+interface Props { viz: { label: string; items: Item[] } }
+const { viz } = Astro.props;
+const items = viz.items.filter((x) => Number.isFinite(x.value) && x.value >= 0).slice(0, 3);
+const max = Math.max(...items.map((x) => x.value)) || 1;
+const isYear = (n: string) => /^\d{4}$/.test(n);
+const lastYear = Math.max(...items.filter((x) => isYear(x.name)).map((x) => Number(x.name)));
+const weak = (x: Item) => x.name === '리그 평균' || (isYear(x.name) && Number(x.name) !== lastYear);
+const aria = `${viz.label} ${items.map((x) => `${x.name} ${x.text}`).join(', ')}`;
+---
+{items.length >= 2 && (
+  <div class="wbars" role="img" aria-label={aria}>
+    <div class="wl" aria-hidden="true">{viz.label}</div>
+    <div class="wg" aria-hidden="true">
+      {items.map((x) => (
+        <div class:list={['wr', { weak: weak(x) }]}>
+          <span class="wn">{x.name}</span>
+          <span class="wt"><span class="wb" style={`width:${((x.value / max) * 100).toFixed(1)}%`} /></span>
+          <span class="wv">{x.text}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+
+<style>
+  .wbars { padding: 2px 0 10px 14px; }
+  .wl { margin: 0 0 4px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .wg { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 5px 10px; align-items: center; }
+  .wr { display: contents; }
+  .wn { font-size: 14px; color: var(--text); white-space: nowrap; }
+  .wt { display: block; height: 10px; }
+  .wb { display: block; height: 100%; min-width: 2px; background: var(--accent); border-radius: 0 2px 2px 0; }
+  .wv { font-size: 14px; font-weight: 600; color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+  .weak .wn, .weak .wv { color: var(--muted); font-weight: 400; }
+  .weak .wb { background: var(--muted); }
+</style>
