@@ -5,6 +5,7 @@ import Comments from '../../components/Comments.astro';
 import Like from '../../components/Like.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
 import YouTube from '../../components/YouTube.astro';
+import PlayerLinks from '../../components/PlayerLinks.astro';
 import { publishedPosts } from '../../lib/posts';
 import { playersOfPost } from '../../lib/post-players';
 import { CATEGORIES, url, formatDate, imgVersion } from '../../lib/site';
@@ -36,7 +37,7 @@ const crumbs = [
       <p class="muted small"><time datetime={date.toISOString()}>{formatDate(date)}</time><span hidden data-views data-slug={post.id}></span></p>
     </header>
     <div class="prose">
-      <Content />
+      <PlayerLinks players={postPlayers}><Content /></PlayerLinks>
     </div>
     <YouTube videos={youtube} />
     {postPlayers.length > 0 && (

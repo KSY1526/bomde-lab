@@ -1,0 +1,14 @@
+---
+// 글 본문을 감싸 선수 이름 첫 등장에 선수 페이지 링크를 건다(2026-11-29). 규칙은 src/lib/link-players.ts.
+// slot은 Astro가 미리 렌더해 두므로(본문 컴포넌트 스타일 전파 유지) 여기서는 완성된 HTML 문자열만 고친다.
+// 클릭 계측(post_player)은 Visit.astro가 [data-plink]를 보고 보낸다.
+import { linkPlayers } from '../lib/link-players';
+import { url } from '../lib/site';
+import type { PostPlayer } from '../lib/post-players';
+
+interface Props { players: PostPlayer[] }
+const { players } = Astro.props;
+const html = await Astro.slots.render('default');
+const out = linkPlayers(html, players.map((q) => ({ id: q.id, name: q.name, href: url(`players/${q.id}`) })));
+---
+<Fragment set:html={out} />

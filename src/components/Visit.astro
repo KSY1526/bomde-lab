@@ -8,6 +8,7 @@
 // 화면 이벤트(2026-10-24): POST {API}/event { name, path, post?, detail?, me } — 글 50%·끝까지 읽음, 댓글 칸·좋아요 보임, 다음에 읽을 글 클릭.
 //   다른 컴포넌트는 window.bomdeEvent(name, detail?)로 보낸다(크봇 열기 등). 같은 페이지에서 같은 이름은 한 번만.
 //   검색 이벤트(search·search_click·search_kbot)는 이름 + 내용이 같을 때만 한 번(검색어마다 남게, 2026-10-25).
+//   글 본문 선수 링크 클릭(post_player, detail=선수 id, 2026-11-29)도 선수마다 한 번.
 //   선수검색 이벤트(psearch·psearch_click·player_tab·player_year·player_situ_year·player_pitch_side·player_compare·cmp_add, 2026-10-28)도 같은 방식.
 const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 ---
@@ -62,7 +63,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 
   const sent = new Set<string>();
   function send(name: string, detail?: string) {
-    const key = /^(search|psearch|player_|cmp_|why_)/.test(name) ? `${name}|${detail}` : name;
+    const key = /^(search|psearch|player_|cmp_|why_|post_player)/.test(name) ? `${name}|${detail}` : name;
     if (!api || sent.has(key)) return;
     sent.add(key);
     fetch(`${api}/event`, {
@@ -94,6 +95,11 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     }
   });
   for (const [sel] of seen) { const el = document.querySelector(sel); if (el) io.observe(el); }
+  // 글 본문 선수 링크(2026-11-29, PlayerLinks.astro): 선수 id별로 한 번씩
+  prose?.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-plink]');
+    if (a?.dataset.plink) send('post_player', a.dataset.plink);
+  });
   document.querySelector('.related')?.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
     if (a) send('related_click', new URL(a.href).pathname);
