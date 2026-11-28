@@ -77,6 +77,10 @@ const ai: Record<string, { text: string }> = existsSync(aiPath) ? JSON.parse(rea
 // 상황별 AI 요약(scripts/situ_summary.py, Sonnet, 2026 시즌 일부 선수만). 시즌 버튼을 누르면 그 시즌 것만 보인다
 const sumPath = join(process.cwd(), 'src/data/situ-summary', `${p.id}.json`);
 const situAi: Record<string, { text: string }> = existsSync(sumPath) ? JSON.parse(readFileSync(sumPath, 'utf8')) : {};
+// '왜?' 질문 카드(인기 선수 일부만, Release 묶음으로 배포). base 시즌 AI 요약 아래에 q·a만 보인다. 답은 접혀 있어도 HTML에 글자로 남긴다
+const whyPath = join(process.cwd(), 'src/data/why-cards', `${p.id}.json`);
+const why: { base: string; qa: { q: string; a: string }[] } | null = existsSync(whyPath) ? JSON.parse(readFileSync(whyPath, 'utf8')) : null;
+const whyQa = (why?.qa ?? []).filter((x) => x?.q && x?.a).slice(0, 3);
 // 표본이 모자란 시즌(타자 50타석·투수 20이닝 미만)은 일괄 문구로(사용자 2026-11-07)
 const THIN_MSG = 'AI 요약 제공을 위한 충분한 표본을 쌓지 못했습니다.';
 const outsOf = (ip: string) => { const [a, b = '0'] = String(ip).split('.'); return Number(a) * 3 + Number(b); };
@@ -132,6 +136,17 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
               <p class="who">AI 요약 · {k}년 기록으로 생성</p>
             </>
           ) : <p class="muted">{k !== 'career' && thin(k) ? THIN_MSG : 'AI 요약은 추후 제공합니다.'}</p>}
+          {why && k === String(why.base) && whyQa.length > 0 && (
+            <div class="why">
+              <p class="whyhead">데이터로 본 질문</p>
+              {whyQa.map((x, i) => (
+                <details open={i === 0} data-why={i}>
+                  <summary>{x.q}</summary>
+                  <p set:html={aiHtml(x.a)} />
+                </details>
+              ))}
+            </div>
+          )}
         </div>
       ))}
     </div>
@@ -274,6 +289,10 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     grp.querySelectorAll<HTMLElement>('[data-side-body]').forEach((y) => { y.hidden = y.dataset.sideBody !== b.dataset.side; });
   });
   root.querySelector('[data-cmplink]')!.addEventListener('click', () => ev('player_compare'));
+  // '왜?' 질문: 사용자가 닫힌 질문을 열 때만 기록(summary 클릭은 Enter·Space로도 뜬다). 첫 질문은 처음부터 열려 있다
+  root.querySelectorAll<HTMLDetailsElement>('details[data-why]').forEach((d) => {
+    d.querySelector('summary')!.addEventListener('click', () => { if (!d.open) ev('why_open', d.dataset.why); });
+  });
   root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((t) => t.addEventListener('click', () => {
     ev('player_tab', t.textContent ?? '');
     root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
@@ -327,6 +346,16 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
   .ai .aitext { font-family: var(--font-body); font-size: 16px; line-height: 1.75; }
   .ai .aitext :global(b) { color: var(--navy); }
   .ai .who { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .why { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .ai .whyhead { font-size: 13px; color: var(--muted); margin-bottom: 2px; }
+  .why details + details { border-top: 1px solid var(--line); }
+  .why summary { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 0; cursor: pointer; list-style: none; font-size: 16px; font-weight: 600; line-height: 1.45; text-wrap: balance; }
+  .why summary::-webkit-details-marker { display: none; }
+  .why summary::before { content: ''; flex: none; width: 0; height: 0; border-left: 6px solid var(--muted); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; transition: transform .15s; }
+  .why details[open] > summary::before { transform: rotate(90deg); }
+  .why summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .ai .why details p { font-family: var(--font-body); font-size: 16px; line-height: 1.75; padding: 0 0 12px 14px; }
+  @media (prefers-reduced-motion: reduce) { .why summary::before { transition: none; } }
   .situai { margin: 14px 0 0; }
 
   h2 { font-size: 17px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); line-height: 1.4; }
