@@ -9,7 +9,7 @@ export type Day = { date: string; no: number; teams: string[]; conds: Cond[]; ce
 export type State = { g: [number, string, 0 | 1][]; f: Record<string, [string, string]>; done: boolean };
 
 export const CHANCES = 9;
-const KEY = 'bomde-bingo26:';
+const KEY = 'bomde-bingo26b:';
 const DAYS_KEY = 'bomde-bingo:days';
 
 export function kstDate(offset = 0): string {
