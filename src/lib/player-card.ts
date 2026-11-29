@@ -4,8 +4,7 @@ import { silhouette } from './silhouette';
 import { teamColor, darken } from './teams';
 
 /** 카드 아래 오른쪽 문구(2026-11-29 사용자 확정). '올해'는 아래 시즌 카드에만, 지난 시즌 카드는 연도로 */
-const THIS_YEAR = '2026';
-export const cardCta = (season: string) => `${season === THIS_YEAR ? '올해' : `${season}년`} 이 선수, 이 정도였어`;
+export const cardCta = (season: string) => `${season}년 이 선수, 이 정도였어`; // '올해' 대신 연도(2026-11-29 사용자)
 
 export type CardData = {
   id: string; name: string; kind: 'b' | 'p'; team: string; no: string | null; pos: string;
