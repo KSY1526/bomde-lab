@@ -1,4 +1,4 @@
-// 선수 공유 카드(1080×1350) SVG. DOM 없이 문자열만 만든다. 선수 페이지의 "카드 저장·공유"를 누를 때만 불러온다(player-card-make.ts).
+// 선수 공유 카드(1080×1350) SVG. DOM 없이 문자열만 만든다. 선수 페이지의 "카드 공유"를 누를 때만 불러온다(player-card-make.ts).
 // 2026-11-29 사용자 채택안(_workspace/handoff/community-ideation/share 안 A). 공유 이미지라 design.md의 색·글꼴 밖 예외.
 import { silhouette } from './silhouette';
 import { teamColor, darken } from './teams';
