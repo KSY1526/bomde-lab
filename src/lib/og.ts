@@ -1,11 +1,14 @@
 // 공유 썸네일(og:image, 1200×630) — 빌드 때 satori(SVG) → resvg(PNG)로 만든다 (2026-10-16).
 // 카톡·인스타·페북에 링크를 붙이면 이 그림이 미리보기로 나온다.
 // 2026-10-19 새 단장: 블로그 화면과 같은 미색 바탕 + 연한 남색 숫자판(.claude/rules/design.md)
-import { readFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { SITE } from './site';
+import { cardSVG, type CardData } from './player-card';
+import { teamColor } from './teams';
 
 // 빌드 때는 번들 위치가 바뀌어 import.meta.url 기준 경로가 깨진다 → 프로젝트 루트(빌드 실행 위치) 기준
 const font = (f: string) => readFileSync(join(process.cwd(), 'src/assets/fonts', f));
@@ -107,76 +110,69 @@ export async function ogPng(opts: { title: string; label?: string; stat?: Stat }
   return new Resvg(svg).render().asPng();
 }
 
-// ── 선수 페이지 공유 썸네일(요청 M, 2026-11-03) ──────────────────────────────
-// 이름·팀·포지션 + 최근 표본 충족 시즌 육각형(선수 페이지 Hexagon과 같은 모양) + 유형 + 등급(S+·S만, 목록 규칙과 같게).
-// 표본 충족 시즌이 없으면 육각형 없이 이름·팀·유형만. 육각형 축 글자는 satori가 SVG 안 text에 글꼴을 못 넣어 div로 얹는다
-const GRID = '#d9d6cc'; // --line
-export type PlayerOg = {
-  name: string; team: string; pos: string; type: string; grade: string | null;
-  hex?: { head: string; vals: [string, number, string][] };
-};
+// ── 선수 페이지 공유 썸네일(2026-11-29 사용자 채택안 B) ──────────────────────
+// 세로 공유 카드(lib/player-card.ts) 실물이 기울어 놓이고 옆에 짧은 글. 카드가 SVG 글자라 satori 없이 resvg로 바로 그린다.
+// 시스템 글꼴을 끄므로(GitHub 빌드에서도 같게) 카드가 쓰는 글꼴·굵기를 여기에 모두 적는다. 새 글꼴은 OFL만
+const CARD_FONTS = [
+  'IBMPlexSansKR-SemiBold.ttf', 'IBMPlexSansKR-Bold.ttf', 'BarlowCondensed-Bold.ttf',
+  'BarlowCondensed-ExtraBoldItalic.ttf', 'BlackHanSans-Regular.ttf',
+];
+// resvg는 장마다 글꼴 파일을 다시 읽는다. 느린 디스크(/mnt/f)면 장당 2초라 임시 폴더에 한 번 복사해 쓴다(0.2초)
+let cardFontFiles: string[] | null = null;
+function cardFonts(): string[] {
+  if (!cardFontFiles) {
+    const dir = join(tmpdir(), 'bomde-og-fonts');
+    mkdirSync(dir, { recursive: true });
+    cardFontFiles = CARD_FONTS.map((f) => {
+      copyFileSync(join(process.cwd(), 'src/assets/fonts', f), join(dir, f));
+      return join(dir, f);
+    });
+  }
+  return cardFontFiles;
+}
+const CARD_ASK = ['내 선수는', '몇 등급?']; // 왼쪽 큰 글
+const GOLD = ['#8a6420', '#f8e19a', '#b98a2e', '#fff4c4', '#a87a22', '#f3d681'];
 
-function hexNode(vals: [string, number, string][], size: number): Node {
-  const R = size * 0.30, cx = size / 2, cy = size / 2;
-  const ang = [0, 1, 2, 3, 4, 5].map((i) => -Math.PI / 2 + (i * Math.PI) / 3);
-  const P = (r: number, a: number): [number, number] => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-  const pts = (r: (i: number) => number) => ang.map((a, i) => P(r(i), a).map((v) => v.toFixed(1)).join(',')).join(' ');
-  const at = (i: number) => R * Math.max(0.04, vals[i][1] / 100);
-  const svg: Node = {
-    type: 'svg',
-    props: {
-      width: size, height: size, viewBox: `0 0 ${size} ${size}`, style: { position: 'absolute', left: 0, top: 0 },
-      children: [
-        ...[0.25, 0.5, 0.75, 1].map((k) => ({ type: 'polygon', props: { points: pts(() => R * k), fill: 'none', stroke: k === 0.5 ? MUTED : GRID, 'stroke-width': k === 0.5 ? 1.5 : 1.5, ...(k === 0.5 ? { 'stroke-dasharray': '6 4' } : {}) } })),
-        ...ang.map((a) => { const [x, y] = P(R, a); return { type: 'line', props: { x1: cx, y1: cy, x2: x.toFixed(1), y2: y.toFixed(1), stroke: GRID, 'stroke-width': 1.5 } }; }),
-        { type: 'polygon', props: { points: pts(at), fill: NAVY, 'fill-opacity': 0.28, stroke: NAVY, 'stroke-width': 4, 'stroke-linejoin': 'round' } },
-        ...ang.map((a, i) => { const [x, y] = P(at(i), a); return { type: 'circle', props: { cx: x.toFixed(1), cy: y.toFixed(1), r: 5.5, fill: NAVY } }; }),
-      ],
-    },
-  };
-  // 축 글자: 이름(작게) + 실제 값(크게, Barlow). 위치 기준점에서 좌/우/가운데 정렬
-  const W = 160;
-  const labels = vals.map(([lab, , raw], i) => {
-    const a = ang[i];
-    const anc = Math.abs(Math.cos(a)) < 0.2 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end';
-    let [x, y] = P(R + 40, a);
-    x += anc === 'start' ? -16 : anc === 'end' ? 16 : 0;
-    const left = anc === 'start' ? x : anc === 'end' ? x - W : x - W / 2;
-    const align = anc === 'start' ? 'flex-start' : anc === 'end' ? 'flex-end' : 'center';
-    return h('div', {
-      position: 'absolute', left, top: y - 36, width: W, height: 72,
-      display: 'flex', flexDirection: 'column', alignItems: align, justifyContent: 'center',
-    }, [
-      h('div', { fontSize: 22, fontWeight: 600, color: TEXT, lineHeight: 1.1 }, lab),
-      h('div', { fontFamily: 'Barlow', fontWeight: 700, fontSize: 32, color: NAVY, lineHeight: 1.05 }, raw),
-    ]);
-  });
-  return h('div', { position: 'relative', display: 'flex', width: size, height: size }, [svg, ...labels]);
+export function ogCardSvg(d: CardData): string {
+  const { c, c2 } = teamColor(d.team);
+  const cut = (x: number, y: number, w: number, hh: number, k: number) => `M${x + k} ${y}H${x + w - k}L${x + w} ${y + k}V${y + hh - k}L${x + w - k} ${y + hh}H${x + k}L${x} ${y + hh - k}V${y + k}Z`;
+  const H = 1264; // 세로 카드 아래 문구 띠는 잘라 낸다(승인 시안, 왼쪽에 이미 이름이 있다)
+  const shape = cut(0, 0, 1080, H, 60);
+  const place = (x: number, y: number, deg: number) => `translate(${x} ${y}) rotate(${deg}) scale(.46) translate(-540 ${-H / 2})`;
+  const card = cardSVG(d).replace('width="1080" height="1350" ', 'width="1080" height="1350" overflow="hidden" ');
+  const BIG = `'Black Han Sans'`, KR = `'IBM Plex Sans KR'`;
+  const star = (x: number, y: number, r: number, o: number) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#ffe9a6" opacity="${o}"/>`;
+  // 그림자: 흐림 필터는 장당 렌더가 느려 옅은 면 몇 겹으로
+  const shadow = [50, 34, 18].map((k) => `<path d="${cut(-k, -k, 1080 + k * 2, H + k * 2, 60 + k)}" transform="translate(-24 30)" fill="#000" opacity=".16"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="og-gold" x1="0" y1="0" x2="1" y2="1">${GOLD.map((s, i) => `<stop offset="${i / (GOLD.length - 1)}" stop-color="${s}"/>`).join('')}</linearGradient>
+ <radialGradient id="og-glow" cx="870" cy="310" r="620" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${c2}" stop-opacity=".75"/><stop offset=".45" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>
+ <clipPath id="og-card"><path d="${shape}"/></clipPath>
+</defs>
+<rect width="1200" height="630" fill="#070a12"/>
+<rect width="1200" height="630" fill="url(#og-glow)"/>
+<g transform="${place(772, 336, -15)}">
+ ${shadow}
+ <path d="${shape}" fill="url(#og-gold)"/>
+ <path d="${cut(32, 32, 1016, H - 64, 42)}" fill="#10162a"/>
+ <path d="${cut(66, 66, 948, H - 132, 28)}" fill="none" stroke="url(#og-gold)" stroke-width="5" opacity=".55"/>
+ <text x="170" y="800" font-family="${BIG}" font-size="300" text-anchor="middle" fill="url(#og-gold)">?</text>
+</g>
+<g transform="${place(888, 315, -4)}">
+ ${shadow}
+ <g clip-path="url(#og-card)">${card}</g>
+ <path d="${shape}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="4"/>
+</g>
+${star(1162, 120, 22, 0.95)}${star(1156, 545, 13, 0.7)}${star(524, 92, 16, 0.85)}${star(560, 138, 8, 0.6)}
+<text x="76" y="158" font-family="${KR}" font-weight="700" font-size="46" fill="#fff">${d.season} 선수 카드</text>
+<text x="72" y="300" font-family="${BIG}" font-size="112" fill="#fff">${CARD_ASK[0]}</text>
+<text x="72" y="430" font-family="${BIG}" font-size="112" fill="url(#og-gold)">${CARD_ASK[1]}</text>
+<rect x="76" y="478" width="72" height="6" fill="url(#og-gold)"/>
+<text x="74" y="550" font-family="${BIG}" font-size="54" fill="#fff">${SITE.title.replace(/ /g, '')}</text>
+</svg>`;
 }
 
-export async function ogPlayerPng(o: PlayerOg): Promise<Uint8Array> {
-  const showGrade = o.grade === 'S+' || o.grade === 'S';
-  const nameSize = [...o.name].length <= 4 ? 96 : [...o.name].length <= 7 ? 80 : 64;
-  const left = h('div', { display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: 1, gap: 18 }, [
-    h('div', { fontSize: 32, fontWeight: 700, color: RED }, `${o.team} · ${o.pos}`),
-    h('div', { fontSize: nameSize, fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em' }, o.name),
-    h('div', { display: 'flex', alignItems: 'baseline', gap: 24, marginTop: 6 }, [
-      ...(showGrade ? [h('div', { fontFamily: 'Barlow', fontWeight: 700, fontSize: 96, color: NAVY, lineHeight: 1 }, o.grade)] : []),
-      h('div', { fontSize: 44, fontWeight: 700, color: NAVY }, o.type),
-    ]),
-    ...(o.hex ? [h('div', { fontSize: 26, fontWeight: 600, color: MUTED }, o.hex.head)] : []),
-  ]);
-  const tree = h('div', {
-    width: 1200, height: 630, display: 'flex', flexDirection: 'column',
-    background: BG, color: TEXT, fontFamily: 'Plex', padding: '40px 72px 40px', boxSizing: 'border-box',
-  }, [
-    h('div', { display: 'flex', flex: 1, alignItems: 'center', gap: 24 }, [left, ...(o.hex ? [hexNode(o.hex.vals, 470)] : [])]),
-    h('div', { display: 'flex', alignItems: 'center', gap: 16, borderTop: `3px solid ${NAVY}`, paddingTop: 22 }, [
-      logo(52),
-      h('div', { fontSize: 30, fontWeight: 700 }, SITE.title),
-      h('div', { fontSize: 22, fontWeight: 600, color: MUTED, marginLeft: 6 }, SITE.tagline),
-    ]),
-  ]);
-  const svg = await satori(tree as never, { width: 1200, height: 630, fonts: FONTS });
-  return new Resvg(svg).render().asPng();
+export function ogCardPng(d: CardData): Uint8Array {
+  return new Resvg(ogCardSvg(d), { font: { fontFiles: cardFonts(), loadSystemFonts: false, defaultFontFamily: 'IBM Plex Sans KR' } }).render().asPng();
 }

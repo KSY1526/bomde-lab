@@ -14,6 +14,7 @@ import faSeeds from '../../data/fa-seeds.json';
 import { renderBatter, renderPitcher } from '../../lib/situ';
 import { RECORD_DATE } from '../../lib/team-records';
 import { gradeOf } from '../../lib/grade';
+import { cardDataOf, OG_CARD_SEASON } from '../../lib/card-data';
 import '../../styles/situ.css';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -63,18 +64,8 @@ const wpaTotal = wpaVals.length ? wpaVals.reduce((a, b) => a + b, 0) : null; // 
 const head = (k: string) => (k === 'career' ? `통산 ${word} 육각형` : `${k} ${word} 육각형`);
 // 등급(2026-10-28 사용자: 7단계, 기준은 화면에 안 씀). 표본 적음은 데이터(export_players.py)의 판정을 따른다
 const grade = (h: Hex) => gradeOf(h); // 구원투수는 WAR 기반 + WPA 보너스(lib/grade.ts)
-// 공유 카드(lib/player-card.ts): 화면의 연도 버튼과 상관없이 등급이 있는 가장 최근 시즌. 없으면(표본 적음뿐) 버튼을 두지 않는다
-const cardSeason = keys.filter((k) => k !== 'career' && ![null, '표본 적음'].includes(gradeOf(p.hex[k]))).at(-1);
-const cardData = (() => {
-  if (!cardSeason) return null;
-  const h = p.hex[cardSeason];
-  const team: string = p.rows.find((x) => String(x.season) === cardSeason)?.team || p.team;
-  return {
-    id: p.id, name: p.name, kind: p.kind, pos: p.pos, height: p.height, weight: p.weight, left: p.left,
-    team, no: team === p.team ? p.no : null, // 지금과 다른 팀 시절이면 지금 등번호는 쓰지 않는다
-    season: cardSeason, grade: gradeOf(h)!, type: h.type, war: h.war, vals: h.vals,
-  };
-})();
+// 공유 카드(lib/player-card.ts)에 쓸 값. 없으면(표본 적음뿐) 버튼을 두지 않는다
+const cardData = cardDataOf(p);
 // 표본 충족: 규정 충족(q) 또는 구원투수 30이닝 이상(rq, scripts/export_patch.py). 구원은 '미달' 대신 중간·마무리로 표시
 const ok = (h: Hex) => h.q || !!h.rq;
 const missingNote = p.missing.length ? `${p.missing.join('·')}년은 1군 기록 없음.` : '';
@@ -121,7 +112,7 @@ const chat = {
 };
 const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO 연도별 스탯${situYears.length ? `, 좌우·득점권 상황별 기록과 ${bat ? '구종별 대응' : '구종·구속'}` : ''}. 통산 ${tiles.map(([v, l]) => `${l} ${v}`).slice(1).join(', ')}.`;
 ---
-<Base title={title} description={desc} chat={chat} image={p.hex['2026']?.q ? `og/players/${p.id}.png` : undefined} breadcrumbs={[{ name: '홈', path: '/' }, { name: '선수검색', path: '/players/' }, { name: p.name, path: `/players/${p.id}/` }]}>
+<Base title={title} description={desc} chat={chat} image={cardData?.season === OG_CARD_SEASON ? `og/players/${p.id}.png?v=card` : undefined} breadcrumbs={[{ name: '홈', path: '/' }, { name: '선수검색', path: '/players/' }, { name: p.name, path: `/players/${p.id}/` }]}>
   <PlayerSearch />
   <section class="player" data-player>
     <div class="top">

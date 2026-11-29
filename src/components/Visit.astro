@@ -9,7 +9,7 @@
 //   다른 컴포넌트는 window.bomdeEvent(name, detail?)로 보낸다(크봇 열기 등). 같은 페이지에서 같은 이름은 한 번만.
 //   검색 이벤트(search·search_click·search_kbot)는 이름 + 내용이 같을 때만 한 번(검색어마다 남게, 2026-10-25).
 //   선수 페이지 의견 칸(talk_post·talk_vote·talk_like·talk_open, PlayerTalk.astro)도 내용마다 한 번.
-//   선수 공유 카드(card_make=만듦, detail 시즌 / card_share=detail share·save, 2026-11-29)도 내용마다 한 번.
+//   선수 공유 카드(card_make=만듦, detail 시즌 / card_share=detail link·share·save, 2026-11-29)도 내용마다 한 번.
 //   글 본문 선수 링크 클릭(post_player, detail=선수 id, 2026-11-29)도 선수마다 한 번.
 //   선수검색 이벤트(psearch·psearch_click·player_tab·player_year·player_situ_year·player_pitch_side·player_compare·cmp_add, 2026-10-28)도 같은 방식.
 const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');

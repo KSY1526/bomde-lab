@@ -1,4 +1,4 @@
-// "카드 공유": SVG → 1080×1350 PNG → 미리보기 창(공유·저장). 버튼을 누를 때만 불러온다.
+// "카드 공유": 미리보기 창(링크 보내기 · 이미지 공유 · 이미지 저장). 그림은 SVG → 1080×1350 PNG. 버튼을 누를 때만 불러온다.
 // 만드는 데 시간이 걸리면 iOS Safari가 share를 거부하므로, 다 만든 뒤 '공유' 버튼을 새로 누르게 한다.
 import { cardSVG, type CardData } from './player-card';
 
@@ -54,11 +54,14 @@ export async function cardPng(d: CardData): Promise<Blob> {
 const CSS = `
 .cardbox{width:min(92vw,420px);max-height:92vh;max-height:92dvh;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);text-align:center}
 .cardbox::backdrop{background:rgb(0 0 0/.7)}
-.cardbox img{display:block;width:auto;max-width:100%;max-height:calc(92vh - 90px);max-height:calc(92dvh - 90px);margin:0 auto}
+.cardbox img{display:block;width:auto;max-width:100%;max-height:calc(92vh - 170px);max-height:calc(92dvh - 170px);margin:0 auto}
 .cardbox p{margin:28px 0;font-size:15px}
-.cardbox div{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.cardbox div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
 .cardbox button{font:600 15px/1.4 var(--font);min-width:76px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:var(--radius);background:transparent;color:var(--text);cursor:pointer}
 .cardbox button:hover{border-color:var(--accent)}
+.cardbox button[data-link]{flex-basis:100%;min-height:50px;font-size:17px;font-weight:700;border-color:var(--accent);background:var(--accent);color:var(--surface)}
+.cardbox [data-msg]{margin:10px 0 0;font-size:14px;overflow-wrap:anywhere;user-select:all}
+.cardbox [data-msg]:empty{margin:0}
 .cardbox [hidden]{display:none}
 `;
 
@@ -74,7 +77,7 @@ export async function openCard(d: CardData, log: (name: string, detail?: string)
   const box = document.createElement('dialog');
   box.className = 'cardbox';
   box.setAttribute('aria-label', `${d.name} 선수 카드`);
-  box.innerHTML = '<p role="status">카드 만드는 중…</p><div><button type="button" data-share hidden>공유</button><button type="button" data-save hidden>저장</button><button type="button" data-close>닫기</button></div>';
+  box.innerHTML = '<p role="status" data-wait>카드 만드는 중…</p><div><button type="button" data-link>링크 보내기</button><button type="button" data-share hidden>이미지 공유</button><button type="button" data-save hidden>이미지 저장</button><button type="button" data-close>닫기</button></div><p data-msg role="status"></p>';
   document.body.append(box);
   const q = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
   let url = '';
@@ -83,6 +86,29 @@ export async function openCard(d: CardData, log: (name: string, detail?: string)
   box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
   box.showModal();
 
+  // 링크는 그림을 기다리지 않고 바로 보낼 수 있다. 받은 사람에게는 카드 미리보기 그림이 뜬다
+  const link = `https://bomdelab.com/players/${d.id}/?from=card`;
+  q('[data-link]').addEventListener('click', async () => {
+    const msg = q('[data-msg]');
+    msg.textContent = '';
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `${d.name} ${d.season} 선수 카드`, url: link });
+        log('card_share', 'link');
+        return;
+      } catch (e) {
+        if ((e as Error).name === 'AbortError') return; // 손님이 공유 창을 닫음
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      msg.textContent = '링크를 복사했어요.';
+      log('card_share', 'link');
+    } catch {
+      msg.textContent = link; // 복사도 막힌 환경: 주소를 보여 주고 직접 복사
+    }
+  });
+
   const key = `${d.id}-${d.season}`;
   let blob = made.get(key);
   if (!blob) {
@@ -90,7 +116,7 @@ export async function openCard(d: CardData, log: (name: string, detail?: string)
       blob = await cardPng(d);
     } catch (e) {
       console.error(e);
-      q('p').textContent = '카드를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+      q('[data-wait]').textContent = '카드를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.';
       return;
     }
     made.set(key, blob);
@@ -104,7 +130,7 @@ export async function openCard(d: CardData, log: (name: string, detail?: string)
   img.height = 1350;
   img.alt = `${d.name} ${d.season} 선수 카드, 등급 ${d.grade}`;
   img.style.height = 'auto';
-  q('p').replaceWith(img);
+  q('[data-wait]').replaceWith(img);
 
   const name = `bomdelab-${d.name.replace(/[\\/:*?"<>|\s]+/g, '-')}-${d.season}.png`;
   const save = () => {
