@@ -2,6 +2,8 @@
 // 오늘의 봄데연구소 선수빙고 /bingo/ (2026-11-29 사용자 결정). 가로 = 팀 3개, 세로 = 시즌 기록 조건 3개, 칸마다 "그 팀에서 뛴 시즌에
 // 그 조건을 달성한 선수"를 고른다(2026 정규시즌만, 시즌 중 이적한 선수는 두 팀 모두 인정). 기회 9번, 한 선수는 한 번만.
 // 하루 1판(한국시간). 문제 = /bingo/<날짜>.json(정답은 해시로만, scripts/make_bingo.py), 진행·결과·연속 참여일 = localStorage(lib/bingo.ts).
+// 끝나면 문제 격자를 감추고 결과(점수·칭호, 3×3 결과판, 가장 어려웠던 칸, 칸별 예시 접기, 공유·남은 시간)를 보인다.
+// 결과판의 작은 실루엣 값은 /bingo/players.json, 팀 색은 그 칸의 가로 팀(lib/teams.ts).
 // 선수 고르기는 선수 검색과 같은 /player-index.json 색인. 로그(Visit.astro): bingo_start, bingo_guess(칸|맞음/틀림), bingo_done(맞힌수|줄수), bingo_share
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/site';
@@ -35,12 +37,29 @@ const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선�
     <p class="stop" data-stop hidden><button type="button" class="link" data-giveup>여기까지 하고 결과 보기</button></p>
 
     <section class="result" data-result aria-labelledby="bingo-result-h" hidden>
-      <div class="sec-head"><h2 id="bingo-result-h" class="sec-title" tabindex="-1">오늘 결과</h2></div>
-      <p class="score" data-score></p>
-      <p class="share"><button type="button" class="btn" data-share>결과 문구 복사</button><span class="muted" data-copied aria-live="polite"></span></p>
-      <h3 class="ex-h">칸별 정답 예시</h3>
-      <ol class="answers" data-answers></ol>
-      <p class="muted small">내일 새 문제가 나와요(한국시간 자정).</p>
+      <h2 id="bingo-result-h" class="res-h" tabindex="-1">오늘 결과</h2>
+      <div class="top">
+        <p class="big digits" data-big></p>
+        <div>
+          <p class="title" data-title></p>
+          <p class="tally" data-tally></p>
+        </div>
+      </div>
+
+      <div class="rgrid" data-rgrid></div>
+
+      <h3 class="sub-h">가장 어려웠던 칸</h3>
+      <div class="hard" data-hard></div>
+
+      <details class="more">
+        <summary>오늘 문제의 선수 더 보기</summary>
+        <ol class="answers" data-answers></ol>
+      </details>
+
+      <button type="button" class="btn" data-share>결과 문구 복사</button>
+      <p class="copied muted" data-copied aria-live="polite"></p>
+      <p class="next" data-next></p>
+      <p class="links"><a href={url('players')}>선수 기록 찾아보기</a><a href={url('rankings')}>2026 선수 순위</a></p>
     </section>
 
     <p class="rules muted small">판정: 2026 정규시즌 기록 기준. 시즌 중 팀을 옮긴 선수는 시즌 합계 기록으로 두 팀 모두 인정합니다. WAR은 선수 페이지의 WAR, 구속·상대 기록은 선수 페이지 상황별 기록과 같은 값입니다.</p>
@@ -48,8 +67,11 @@ const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선�
 </Base>
 
 <script>
-  import { kstDate, loadDay, loadState, saveState, streak, left, hits, lines, isOver, hash, summary, shareText, ev, CHANCES, type Day, type State } from '../../lib/bingo';
+  import { kstDate, loadDay, loadState, saveState, streak, left, hits, lines, isOver, hash, shareText, ev, CHANCES, type Day, type State } from '../../lib/bingo';
+  import { silhouette } from '../../lib/silhouette';
+  import { teamColor } from '../../lib/teams';
   type Row = [string, string, 'b' | 'p', string, string, number, number, string[], string, number];
+  type Sil = Record<string, [0 | 1, number, number, string, 0 | 1]>;
   const root = document.querySelector<HTMLElement>('[data-bingo]')!;
   const base = root.dataset.base ?? '/';
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
@@ -73,6 +95,7 @@ const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선�
   function render() {
     if (!day) return;
     const over = isOver(st);
+    root.classList.toggle('over', over);
     day.conds.forEach((c, i) => {
       const h = root.querySelector(`[data-ch="${i}"]`)!;
       h.innerHTML = `<b>${esc(c.label)}</b><small>${esc(c.note)}</small>`;
@@ -82,9 +105,9 @@ const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선�
       const n = Number(b.dataset.cell), f = st.f[n], tried = st.g.filter((g) => g[0] === n && !g[2]).length;
       b.classList.toggle('ok', !!f);
       b.classList.toggle('sel', !over && sel === n);
-      // 맞힌 칸은 선수 페이지 링크, 빈 칸은 누르는 버튼(끝나면 가능 정답 수만)
+      // 맞힌 칸은 선수 페이지 링크, 빈 칸은 누르는 버튼(끝나면 격자는 감추고 결과판이 대신한다)
       if (f) b.innerHTML = `<a href="${base}players/${f[0]}/" aria-label="${esc(`${cellName(n)}: ${f[1]} 정답`)}">${esc(f[1])}</a>`;
-      else if (over) b.innerHTML = `<span class="pn">가능 ${day.cells[n - 1].n}명</span>`;
+      else if (over) b.innerHTML = '';
       else b.innerHTML = `<button type="button" aria-pressed="${sel === n}" aria-label="${esc(`${cellName(n)}, 빈 칸${tried ? `, 틀린 시도 ${tried}번` : ''}`)}">${tried ? `<span class="pn">틀림 ${tried}</span>` : ''}</button>`;
     }
     pick.hidden = over || !sel;
@@ -94,14 +117,66 @@ const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선�
     if (over) renderResult();
   }
 
+  const plink = (id: string, name: string) => `<a href="${base}players/${id}/">${esc(name)}</a>`;
+  // 점수대별 칭호(맞힌 수)
+  const title = (n: number) => (n === 9 ? '봄데 연구원' : n >= 6 ? '팀 덕후급' : n >= 3 ? '야구 좀 보는 분' : '이제 시작');
+  let sil: Sil = {}, silLoading: Promise<void> | null = null;
+  const loadSil = () => (silLoading ??= fetch(`${base}bingo/players.json`).then((r) => r.json()).then((j) => { sil = j; renderBoard(); }).catch(() => { silLoading = null; }));
+
+  // 3×3 결과판: 맞힌 칸은 내 선수, 못 맞힌 칸은 대표 정답 1명(되도록 다른 칸과 겹치지 않게)
+  function renderBoard() {
+    const used = new Set(Object.values(st.f).map((f) => f[0]));
+    const head = day!.conds.map((c) => `<div class="ch"><b>${esc(c.label)}</b><small>${esc(c.note)}</small></div>`).join('');
+    const body = day!.teams.map((team, r) => {
+      const color = teamColor(team).c;
+      const tds = [0, 1, 2].map((c) => {
+        const n = r * 3 + c + 1, mine = st.f[n], ex = day!.cells[n - 1].ex;
+        const one = mine ?? ex.find((e) => !used.has(e[0])) ?? ex[0];
+        const id = one[0], name = one[1];
+        used.add(id);
+        const v = sil[id];
+        const art = v ? silhouette({ pitcher: !!v[0], height: v[1] || undefined, weight: v[2] || undefined, no: v[3], flip: !!v[4], numColor: color, fill: '#fff' }) : '';
+        const tag = mine ? '내 답' : '정답 예';
+        return `<a class="rc${mine ? ' mine' : ''}" href="${base}players/${id}/" aria-label="${esc(`${cellName(n)}: ${tag} ${name}`)}"><span class="tsil" style="--tc:${color}">${art}</span><b>${esc(name)}</b><small>${tag}</small></a>`;
+      }).join('');
+      return `<div class="rh">${esc(team)}</div>${tds}`;
+    }).join('');
+    $('[data-rgrid]').innerHTML = `<div></div>${head}${body}`;
+  }
+
+  function renderNext() {
+    const out = $('[data-next]');
+    if (kstDate() !== date) { out.innerHTML = '새 문제가 나왔어요. <a href="">새 문제 풀기</a>'; return; }
+    const m = Math.ceil((86400e3 - ((Date.now() + 9 * 3600e3) % 86400e3)) / 60e3), h = Math.floor(m / 60);
+    out.textContent = `다음 문제까지 ${h ? `${h}시간 ` : ''}${m % 60}분 (한국시간 자정)`;
+  }
+
+  let ticking = false;
   function renderResult() {
     result.hidden = false;
-    $('[data-score]').innerHTML = `<b class="digits">${hits(st)}/9</b> 맞힘 · 빙고 <b class="digits">${lines(st)}</b>줄 <span class="muted">(기회 ${CHANCES - left(st)}번 씀)</span>`;
-    $('[data-answers]').innerHTML = day!.cells.map((c, i) => {
-      const n = i + 1, f = st.f[n];
-      const ex = c.ex.map(([id, name, y]) => `<a href="${base}players/${id}/">${esc(name)}</a><span class="muted">(${y})</span>`).join(', ');
-      return `<li><span class="an">${esc(cellName(n))}</span><span class="ar">${f ? `내 답 <a href="${base}players/${f[0]}/">${esc(f[1])}</a> · ` : ''}가능 ${c.n}명 · 예: ${ex}</span></li>`;
-    }).join('');
+    const n = hits(st);
+    $('[data-big]').innerHTML = `${n}<span>/9</span>`;
+    $('[data-title]').textContent = title(n);
+    $('[data-tally]').textContent = `빙고 ${lines(st)}줄, 기회 ${CHANCES - left(st)}번 씀`;
+    renderBoard();
+    loadSil();
+
+    // 가능한 정답이 가장 적은 칸(같으면 못 맞힌 칸 먼저)
+    const min = Math.min(...day!.cells.map((c) => c.n));
+    const lows = day!.cells.map((c, i) => i + 1).filter((i) => day!.cells[i - 1].n === min);
+    const k = lows.find((i) => !st.f[i]) ?? lows[0];
+    $('[data-hard]').innerHTML = `<p><b>${esc(cellName(k))}</b> 칸은 가능한 선수가 ${min}명${min < 10 ? '뿐' : ''}이었어요.${st.f[k] ? ' 그 칸을 맞혔어요.' : ''}</p>`
+      + `<p class="who">예: ${day!.cells[k - 1].ex.map(([id, name]) => plink(id, name)).join(', ')}</p>`;
+
+    $('[data-answers]').innerHTML = day!.cells.map((c, i) =>
+      `<li><span class="an">${esc(cellName(i + 1))}</span><span>가능 ${c.n}명 · 예: ${c.ex.map(([id, name]) => plink(id, name)).join(', ')}</span></li>`).join('');
+
+    renderNext();
+    if (!ticking) {
+      ticking = true;
+      setInterval(renderNext, 10e3);
+      document.addEventListener('visibilitychange', renderNext);
+    }
   }
 
   function select(n: number) {
@@ -190,8 +265,8 @@ const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선�
   $('[data-share]').addEventListener('click', async () => {
     if (!day) return;
     const t = shareText(day, st), out = $('[data-copied]');
-    try { await navigator.clipboard.writeText(t); out.textContent = ' 복사했어요.'; }
-    catch { out.querySelector('pre')?.remove(); out.textContent = ' 복사하지 못했어요. 아래 문구를 직접 복사해 주세요.'; out.insertAdjacentHTML('beforeend', `<pre class="sharetext">${esc(t)}</pre>`); }
+    try { await navigator.clipboard.writeText(t); out.textContent = '복사했어요.'; }
+    catch { out.querySelector('pre')?.remove(); out.textContent = '복사하지 못했어요. 아래 문구를 직접 복사해 주세요.'; out.insertAdjacentHTML('beforeend', `<pre class="sharetext">${esc(t)}</pre>`); }
     ev('bingo_share', `${hits(st)}|${lines(st)}`);
   });
 
@@ -251,23 +326,65 @@ const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선�
   .link { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .link:hover { color: var(--accent); }
   .link:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .result { margin-top: 28px; max-width: 560px; }
-  .score { font-size: 17px; margin: 12px 0; }
-  .score .digits { font-size: 24px; }
-  .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; }
-  .btn { font: inherit; font-size: 15px; font-weight: 600; padding: 9px 16px; color: var(--text); background: var(--surface); border: 1px solid var(--text); border-radius: var(--radius); cursor: pointer; white-space: nowrap; }
-  .btn:hover { color: var(--accent); border-color: var(--accent); }
-  .share :global(.sharetext) { width: 100%; margin: 6px 0 0; font-family: var(--font); font-size: 14px; white-space: pre-wrap; user-select: all; }
-  .ex-h { font-size: 15.5px; margin: 0 0 4px; }
-  .answers { margin: 0 0 12px; padding: 0; list-style: none; }
-  .answers :global(li) { padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; font-size: 15px; }
+  /* 끝난 판: 문제 격자·설명은 감추고 결과판이 대신한다 */
+  .bingo.over :is(.how, .grid, .stop), .bingo.over .msg:empty { display: none; }
+  .result { margin-top: 18px; max-width: 560px; }
+  .res-h { font-size: 18px; margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--text); }
+  .res-h:focus { outline: none; }
+  .res-h:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .top { display: flex; align-items: center; gap: 18px; margin: 14px 0 18px; }
+  .top p { margin: 0; }
+  .big { font-size: 84px; line-height: .95; color: var(--navy); white-space: nowrap; }
+  .big :global(span) { font-size: 40px; color: var(--muted); }
+  .title { font-size: 22px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  .tally { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .rgrid { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--text); }
+  .rgrid > :global(*) { border-bottom: 1px solid var(--line); }
+  .rgrid > :global(:not(:nth-child(4n + 1))) { border-left: 1px solid var(--line); }
+  .rgrid > :global(:nth-child(-n + 4)) { border-bottom-color: var(--text); }
+  .rgrid :global(.ch) { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 8px 4px; text-align: center; line-height: 1.3; }
+  .rgrid :global(.ch b) { font-size: 13.5px; text-wrap: balance; }
+  .rgrid :global(.ch small) { font-size: 12px; color: var(--muted); }
+  .rgrid :global(.rh) { display: flex; align-items: center; font-weight: 700; font-size: 14.5px; }
+  .rgrid :global(.rc) { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 10px 4px 8px; text-align: center; color: var(--text); line-height: 1.35; }
+  .rgrid :global(.rc:hover) { background: var(--chip-bg); text-decoration: none; }
+  .rgrid :global(.rc:focus-visible) { outline: 2px solid var(--accent); outline-offset: -4px; }
+  .rgrid :global(.rc.mine) { background: var(--chip-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+  .rgrid :global(.tsil) { width: 56px; height: 68px; padding: 4px 5px; margin-bottom: 4px; border: 1px solid var(--thumb-edge); border-radius: var(--radius); background: var(--tc); }
+  .rgrid :global(.sil) { display: block; width: 100%; height: 100%; overflow: visible; }
+  .rgrid :global(.rc b) { font-size: 14.5px; }
+  .rgrid :global(.rc small) { font-size: 12.5px; color: var(--muted); }
+  .rgrid :global(.rc.mine small) { color: var(--text); font-weight: 700; }
+
+  .sub-h { font-size: 15.5px; margin: 22px 0 4px; }
+  .hard :global(p) { margin: 0; font-size: 16px; }
+  .hard :global(.who) { font-size: 15px; }
+  .more { margin: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .more summary { padding: 11px 0; font-size: 15.5px; font-weight: 600; cursor: pointer; }
+  .more summary:focus-visible, .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .answers { margin: 0; padding: 0; list-style: none; }
+  .answers :global(li) { padding: 8px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; font-size: 15px; }
   .answers :global(.an) { font-weight: 600; }
-  .answers :global(.ar) { color: var(--text); }
+  .btn { display: block; width: 100%; min-height: 50px; font: inherit; font-size: 16.5px; font-weight: 700; padding: 11px 16px; color: var(--text); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); border: 1px solid var(--accent); border-radius: 6px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: color-mix(in srgb, var(--accent) 26%, var(--surface)); }
+  .copied { margin: 6px 0 0; font-size: 14px; }
+  .copied:empty { display: none; }
+  .copied :global(.sharetext) { margin: 6px 0 0; font-family: var(--font); font-size: 14px; color: var(--text); white-space: pre-wrap; user-select: all; }
+  .next { margin: 10px 0 0; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+  .links a { padding: 4px 0; }
   .small { font-size: 13.5px; }
   .rules { margin-top: 24px; line-height: 1.6; }
   @media (max-width: 420px) {
     .cell, .cell :global(button) { min-height: 74px; }
     .ch b { font-size: 13.5px; }
     .rh { font-size: 14.5px; }
+    .rgrid { grid-template-columns: 38px repeat(3, minmax(0, 1fr)); }
+    .rgrid :global(.ch b) { font-size: 13px; }
+    .rgrid :global(.rh) { font-size: 13.5px; }
+    .big { font-size: 72px; }
+    .big :global(span) { font-size: 34px; }
+    .title { font-size: 20px; }
   }
 </style>
