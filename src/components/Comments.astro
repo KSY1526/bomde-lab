@@ -1,8 +1,9 @@
 ---
 // 자체 닉네임 댓글(사용자 결정 2026-10-10). 서버는 챗봇과 같은 곳(2단계에서 구현).
 //   GET    {API}/comments?post=<slug>          → { comments: [{ id, nickname, body, created_at }] }
-//   POST   {API}/comments { post, nickname, password, body } → { comment } | 4xx { error }
-//   DELETE {API}/comments/<id> { password }   → { ok }
+//   POST   {API}/comments { post, nickname, body } → { comment(+token) } | 4xx { error }
+//   DELETE {API}/comments/<id> { password: token 또는 관리자 비밀번호 } → { ok }
+// 비밀번호 칸 없음(사용자 결정 2026-11-29). 삭제 버튼은 쓴 기기에만 보이고, 관리자는 주소 끝에 #admin.
 interface Props { slug: string }
 const { slug } = Astro.props;
 const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
@@ -15,8 +16,6 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     <div class="row">
       <label class="sr-only" for="c-nick">닉네임</label>
       <input id="c-nick" name="nickname" maxlength="20" placeholder="닉네임" required />
-      <label class="sr-only" for="c-pw">비밀번호</label>
-      <input id="c-pw" name="password" type="password" minlength="4" maxlength="30" placeholder="비밀번호(삭제용)" autocomplete="new-password" required />
     </div>
     <label class="sr-only" for="c-body">댓글</label>
     <textarea id="c-body" name="body" rows="3" maxlength="1000" placeholder="야구 이야기는 언제나 환영이에요. 욕설·비방은 삭제될 수 있어요." required></textarea>
@@ -39,6 +38,12 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     const submit = root.querySelector<HTMLButtonElement>('[data-submit]')!;
     const nick = form.querySelector<HTMLInputElement>('input[name=nickname]')!;
     try { nick.value = localStorage.getItem('kbot.nickname') ?? ''; } catch { /* 무시 */ }
+
+    // 이 기기에서 쓴 댓글의 삭제 열쇠 { 댓글 id: 열쇠 }
+    const mine = (): Record<string, string> => {
+      try { return JSON.parse(localStorage.getItem('kbot.mycomments') ?? '{}') ?? {}; } catch { return {}; }
+    };
+    const admin = location.hash === '#admin';
 
     const empty = (text: string) => {
       list.replaceChildren();
@@ -64,7 +69,8 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
         const del = document.createElement('button');
         del.type = 'button'; del.className = 'del'; del.textContent = '삭제';
         del.addEventListener('click', () => remove(c.id));
-        head.append(who, when, del);
+        head.append(who, when);
+        if (admin || mine()[c.id]) head.append(del);
         const body = document.createElement('p');
         body.textContent = c.body;
         li.append(head, body);
@@ -83,12 +89,14 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     }
 
     async function remove(id: string) {
-      const password = prompt('댓글 비밀번호를 입력하세요');
+      let password: string | null = mine()[id] ?? null;
+      if (password) { if (!confirm('이 댓글을 지울까요?')) return; }
+      else password = prompt('관리자 비밀번호를 입력하세요');
       if (!password) return;
       const r = await fetch(`${api}/comments/${encodeURIComponent(id)}`, {
         method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }),
       }).catch(() => null);
-      if (r?.ok) load(); else alert('비밀번호가 맞지 않거나 삭제할 수 없어요.');
+      if (r?.ok) load(); else alert('삭제할 수 없어요.');
     }
 
     form.addEventListener('submit', async (e) => {
@@ -102,6 +110,9 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) { msg.textContent = j.error ?? '댓글을 남기지 못했어요.'; return; }
+        if (j.comment?.token) {
+          try { localStorage.setItem('kbot.mycomments', JSON.stringify({ ...mine(), [j.comment.id]: j.comment.token })); } catch { /* 무시 */ }
+        }
         try { localStorage.setItem('kbot.nickname', data.nickname); } catch { /* 무시 */ }
         (form.elements.namedItem('body') as HTMLTextAreaElement).value = '';
         load();
@@ -126,7 +137,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   .list :global(.del) { margin-left: auto; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; }
   .list :global(p) { margin: 4px 0 0; white-space: pre-wrap; }
   .form { display: grid; gap: 8px; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row { display: grid; grid-template-columns: minmax(0, 240px); }
   input, textarea {
     width: 100%; font: inherit; font-size: 15px; padding: 8px 10px;
     border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text);
