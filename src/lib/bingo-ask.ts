@@ -110,3 +110,14 @@ export function askText(team: string, id: string, label: string): string {
   const t = ASK[id] ?? `에서 '${label}' 기록을 낸 선수`;
   return `2026년 ${team}${t.startsWith('에서') ? '' : ' '}${t}, 누가 있을까요?`;
 }
+
+// 칸을 눌렀을 때 입력창 위에 뜨는 짧은 질문(2026-11-29). 괄호 속 기준은 둘째 줄에 따로 보이므로 뺀다.
+// "포수 중에 안타 20개를 채운 선수" → "안타 20개를 채운 삼성 포수는?", "에서 …한 투수" → "…한 삼성 투수는?"
+export function cellAsk(team: string, id: string, label: string): string {
+  const t = (ASK[id] ?? '').replace(/\([^)]*\)/g, '');
+  const among = t.match(/^(.+?) 중에 (.+) 선수$/);
+  if (among) return `${among[2]} ${team} ${among[1]}는?`;
+  const at = t.match(/^에서 (.+) (타자|투수)$/);
+  if (at) return `${at[1]} ${team} ${at[2]}는?`;
+  return `${team} × ${label}에 맞는 선수는?`;
+}

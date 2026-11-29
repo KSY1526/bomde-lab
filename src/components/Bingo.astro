@@ -64,7 +64,7 @@ import { url } from '../lib/site';
 
 <script>
   import { kstDate, loadDay, loadState, saveState, streak, left, hits, lines, isOver, hash, shareText, ev, CHANCES, type Day, type State } from '../lib/bingo';
-  import { askText } from '../lib/bingo-ask';
+  import { askText, cellAsk } from '../lib/bingo-ask';
   import { silhouette } from '../lib/silhouette';
   import { teamColor } from '../lib/teams';
   type Row = [string, string, 'b' | 'p', string, string, number, number, string[], string, number];
@@ -113,7 +113,10 @@ import { url } from '../lib/site';
     const ei = day.cells.reduce((best, c, i) => (c.n > day!.cells[best].n ? i : best), 0), ec = day.conds[ei % 3];
     root.querySelector('[data-ask]')!.textContent = askText(day.teams[Math.floor(ei / 3)], ec.id, ec.label);
     pick.hidden = over || !sel;
-    if (sel && !over) pickLabel.textContent = `${cellName(sel)}에 맞는 선수`;
+    if (sel && !over) {
+      const team = day.teams[Math.floor((sel - 1) / 3)], c = day.conds[(sel - 1) % 3];
+      pickLabel.innerHTML = `<b>${esc(cellAsk(team, c.id, c.label))}</b><small>${esc(c.label)} · ${esc(c.note)} · 정답 ${day.cells[sel - 1].n}명</small>`;
+    }
     stop.hidden = over || st.g.length === 0;
     renderMeta();
     if (over) renderResult();
@@ -317,6 +320,8 @@ import { url } from '../lib/site';
   .inner { max-width: 560px; margin: 0 auto; }
   .meta { margin: 10px 0 4px; font-size: 14.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .ask { margin: 0 0 6px; font-size: 19px; font-weight: 700; line-height: 1.45; word-break: keep-all; min-height: 2.9em; }
+  .pick label :global(b) { display: block; font-size: 17px; line-height: 1.45; word-break: keep-all; }
+  .pick label :global(small) { display: block; margin: 2px 0 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
   .how { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
   .grid { display: grid; grid-template-columns: minmax(48px, 0.55fr) repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--text); }
   .grid > * { border-bottom: 1px solid var(--line); }
