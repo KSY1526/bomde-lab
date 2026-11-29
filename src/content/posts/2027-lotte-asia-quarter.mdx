@@ -1,0 +1,133 @@
+---
+title: "불펜이냐 중견수냐, 롯데의 아시아쿼터 한 자리"
+description: "2026년 롯데 중견수의 타격 WAR*은 −0.07로 10개 구단 중 10위였다."
+date: 2026-11-29T12:52:00+09:00
+category: player
+tags: ["롯데", "아시아쿼터", "2027", "이이무라", "아이토", "중견수", "불펜"]
+related: ["2026-war-owar", "2026-lotte-foreign-sp", "2026-war-pwar"]
+stat: { value: "−0.07", label: "2026 롯데 중견수 타격 WAR*, 10개 구단 중 10위", short: "중견수 WAR*" }
+thumb: { team: "롯데" }
+dataUntil: "2026 정규시즌(크봇 DB), 아이토는 NPB 2026시즌까지"
+---
+import { url as siteUrl } from '../../lib/site';
+import d from '../../data/posts/2027-lotte-asia-quarter.json';
+
+export const f1 = (v) => v.toFixed(1).replace('-', '−');
+export const f2 = (v) => v.toFixed(2).replace('-', '−');
+export const f3 = (v) => v.toFixed(3).replace(/^(-?)0(?=\.)/, '$1').replace('-', '−');
+export const b = d.iimura.basic;
+export const pc = d.iimura.compare.percentile;
+export const us = d.iimura.usage;
+export const fb = d.iimura.fastball;
+export const s9 = d.iimura.periods['9~10월'];
+export const cf = d.cf.lotte;
+export const band = d.claim.band;
+export const rel = d.claim.reliever_pooled;
+export const ft = d.cf.full_time;
+export const low = d.claim.cf_by_wrc['~85'];
+export const ROWS = [
+  ['평균자책점', f2, pc.era],
+  ['FIP', f2, pc.fip],
+  ['볼넷 비율', (v) => `${f1(v)}%`, pc.bb_pct],
+  ['삼진 비율', (v) => `${f1(v)}%`, pc.k_pct],
+  ['피안타율', f3, pc.opp_avg],
+  ['BABIP', f3, pc.babip],
+];
+// 아이토 NPB 공식 선수 페이지(1군)·이스턴리그 기록(2군). 크봇 DB에 없어 여기에 둔다
+// https://npb.jp/bis/players/31535132.html , https://npb.jp/bis/2026/stats/idb2_m.html
+// 1군 수비 위치별 출전(2017-2026, 교체 포함): 우익 278 · 중견 125 · 좌익 57, nf3 연도별 '守備起用一覧' 합산
+// https://nf3.sakura.ne.jp/2021/Pacific/L/f/53_stat.htm (2017-2023), https://nf3.sakura.ne.jp/Pacific/M/f/50_stat.htm (2024-2026은 연도 경로)
+// 삼진 비율 = 삼진/타석(통산 244/1242, 2026 1군 20/90, 2026 2군 24/133), 1군 최다 타석은 2022년 393: 위 NPB 페이지
+// 11/21 두산 연습경기 3타수 1안타 1볼넷 1도루: https://news.jkn.co.kr/post/1115099
+// 2026 1군 수비 위치(중견)는 NPB 경기 박스스코어 https://npb.jp/scores/2026/0705/h-m-11/box.html 등
+export const AITO = [
+  { k: '1군 통산', g: 461, pa: 1242, line: '.217/.247/.331', hr: 22, bb: '2.7%' },
+  { k: '2026 1군', g: 41, pa: 90, line: '.209/.227/.291', hr: 1, bb: '1.1%' },
+  { k: '2026 2군', g: 35, pa: 133, line: '.355/.391/.532', hr: 5, bb: '6.0%' },
+];
+
+롯데가 2027년 아시아쿼터를 두고 불펜 이이무라의 재계약과 일본인 외야수 아이토의 영입 사이에서 고민 중이다. 아시아쿼터는 <a href="https://www.koreabaseball.com/MediaNews/Notice/View.aspx?bdSe=11353">구단당 한 명</a>이고 투수든 타자든 뽑을 수 있다.
+
+## 이이무라는 평균자책점이 나빠도 볼넷이 적었다
+
+이이무라는 6월 27일 처음 등판해 {b.g}경기 {b.ip}이닝을 던졌다. 성적은 {b.w}승 {b.l}패 {b.sv}세이브 {b.hld}홀드, 평균자책점 {f2(b.era)}이다. 평균자책점은 나쁘지만 상대한 타자가 {b.tbf}명뿐이라 표본이 작다.
+
+<table>
+  <thead><tr><th>지표</th><th>이이무라</th><th>{pc.era.of}명 중 순위</th><th>{pc.era.of}명 중앙값</th></tr></thead>
+  <tbody>
+    {ROWS.map(([name, f, r]) => (
+      <tr><td>{name}</td><td>{f(r.value)}</td><td>{r.rank}위</td><td>{f(r.pool_median)}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+<p class="table-note">비교 대상은 2026년 30이닝 이상 던진 구원 투수 {pc.era.of}명. 순위는 좋은 쪽이 1위다. FIP는 삼진·볼넷·몸에 맞는 공·홈런만으로 계산한 평균자책점 형식의 지표, BABIP는 홈런을 뺀 인플레이 타구가 안타가 된 비율이다.</p>
+
+<a href={siteUrl('posts/2026-war-pwar')}>FIP</a>는 {f2(b.fip)}로 평균자책점보다 2점 이상 낮고 순위는 {pc.fip.rank}위다. 볼넷은 {b.bb}개만 내줬다. 타자 {Math.round(b.tbf / b.bb)}명당 하나꼴이고, 볼넷 비율은 {pc.bb_pct.of}명 가운데 가장 낮다. 승계 주자 {us.inherited_runners}명 중 홈을 밟은 주자는 {us.inherited_scored}명이었다. 포심 평균 구속 {f1(fb.fb_velo)}km도 {fb.of}명 중 {fb.rank}위로 중앙값 {f1(fb.pool_median_fb_velo)}km를 웃돈다.
+
+약점은 안타다. 피안타율 {f3(b.opp_avg)}은 {pc.opp_avg.of}명 중 {pc.opp_avg.rank}위였다. 하지만 BABIP이 {f3(b.babip)}으로 중앙값보다 한참 높았던 만큼 인플레이 타구 운이 없었다고 볼 여지가 있다. 인플레이 타구를 빼고 계산하는 FIP가 낮게 나온 것과도 이어진다.
+
+마무리 경험은 긍정적이다. 9월 3일부터 9회를 맡아 {us.sv_from.sv_since_sep}세이브를 올렸다. 같은 9\~10월 {s9.ip.replace('.0', '')}이닝의 평균자책점은 {f2(s9.era)}였다. 본인 설명으로는 KBO에 오기 전 대만 실업 무대에서도 마무리를 맡았다.
+
+## 롯데 중견수의 타격은 10개 구단 꼴찌였다
+
+2026년 롯데 중견수 자리에서 나온 약 {Math.round(cf.pa / 10) * 10}타석의 성적은 OPS {f3(cf.ops)}, 홈런 {cf.hr.toFixed(0)}개였다. <a href={siteUrl('posts/2026-wrc-basics')}>우르크(wRC+)</a> {f1(cf.wrc_plus)}과 <a href={siteUrl('posts/2026-war-owar')}>타격 WAR*</a> {f2(cf.owar)}은 모두 {cf.owar_rank}위다.
+
+<table>
+  <thead><tr><th>중견수 타격 WAR* 순위</th><th>팀</th><th>타율/출루율/장타율</th><th>우르크</th><th>타격 WAR*</th></tr></thead>
+  <tbody>
+    {d.cf.teams.map((t) => (
+      <tr class={t.team === '롯데' ? 'cur' : undefined}><td>{t.owar_rank}</td><td>{t.team}</td><td>{f3(t.avg)}/{f3(t.obp)}/{f3(t.slg)}</td><td>{f1(t.wrc_plus)}</td><td>{f2(t.owar)}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+<p class="table-note">그 팀에서 중견수로 나선 선수들의 타격을 합친 값. 한 경기의 타석은 중견수 수비 이닝 비율로 나눴다.</p>
+
+수비에서도 주전 중견수 황성빈이 좋지 못했다. 올해 롯데의 중견수 자리는 공격과 수비 모두 큰 약점이었다.
+
+## 아이토의 수비는 호평, 타격은 미지수다
+
+아이토는 1997년생 우타 외야수다. 일본 세이부를 거쳐 지바 롯데에서 뛰다가 올해 10월 방출됐다. 통산 1군에서는 우익수로 278경기, 중견수로 125경기에 나섰고, 올해 지바 롯데 1군에서 수비한 38경기는 모두 중견수였다. 주 포지션은 우익수였으나 올해 일본 1군에서도 중견수를 본 만큼 수비력은 검증됐다.
+
+첫발 스타트가 빠르고 수비 범위가 넓으며 어깨가 강해 수비가 훌륭하다는 평가를 받는다.
+
+관건은 타격이 한국 1군 투수에게 통하느냐다.
+
+<table>
+  <thead><tr><th>아이토 타격(<a href="https://npb.jp/bis/players/31535132.html">NPB 기록</a>)</th><th>경기</th><th>타석</th><th>타율/출루율/장타율</th><th>홈런</th><th>볼넷 비율</th></tr></thead>
+  <tbody>
+    {AITO.map((r) => (
+      <tr><td>{r.k}</td><td>{r.g}</td><td>{r.pa}</td><td>{r.line}</td><td>{r.hr}</td><td>{r.bb}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+<p class="table-note">2군은 이스턴리그 기록. 볼넷 비율 = 볼넷 / 타석.</p>
+
+일본 1군에서는 통산 타율이 2할 1푼대였고 볼넷이 아주 적었다. 삼진 비율은 통산 19.6%, 올해 22.2%였다. 1군에서 400타석을 넘긴 시즌은 없고 가장 많이 나선 2022년이 393타석에 타율 .243, OPS .635였다.
+
+올해 2군 타율 {AITO[2].line.split('/')[0]}는 뛰어났고 볼넷 비율 {AITO[2].bb}, 삼진 비율 18.0%였지만 {AITO[2].pa}타석짜리 기록이다. 11월 21일 두산과의 연습경기에서는 3타수 1안타에 볼넷과 도루를 하나씩 남겼으나 한 경기뿐이다. KBO에서 어느 정도 칠지는 미지수다.
+
+## S급 불펜이 아니라면 우르크 90 중견수가 낫다
+
+수비는 어느 정도 견적이 나온다. 봄데 연구소는 아이토가 풀타임으로 뛰며 타격에서 우르크 90 이상만 해 준다면, S급 불펜이 아닌 이상 불펜 투수보다 팀에 기여하는 바가 더 클 것이라고 본다. 우르크 90은 올해 리그 중견수 평균 {f1(d.cf.league_cf.wrc_plus)}에도 조금 못 미친다.
+
+<table>
+  <thead><tr><th>2022\~2026 비교 대상</th><th>표본</th><th>WAR* 중앙값</th></tr></thead>
+  <tbody>
+    <tr class="cur"><td>우르크 85\~95 중견수(타격 WAR*)</td><td>{band.n}시즌</td><td>{f2(band.war.median)}</td></tr>
+    <tr><td>팀 최다 세이브 투수(투수 WAR*)</td><td>{rel.closers.war_ra9.n}시즌</td><td>{f2(rel.closers.war_ra9.median)}</td></tr>
+    <tr><td>30이닝 이상 구원 투수(투수 WAR*)</td><td>{rel.all_30ip.war_ra9.n}시즌</td><td>{f2(rel.all_30ip.war_ra9.median)}</td></tr>
+  </tbody>
+</table>
+
+우르크 90 안팎 중견수의 타격 WAR* 중앙값은 30이닝 이상 구원 투수의 두 배가 넘었다. 팀에서 세이브를 가장 많이 올린 투수와 견줘도 높았다.
+
+결국 포인트는 아이토가 1군 풀타임으로 뛰며 우르크 90을 칠 수 있느냐다. 올해 {ft.min_pa}타석 이상 들어선 중견수 {ft.n}명 가운데 우르크 90을 넘긴 선수는 {ft.players[0].name}과 {ft.players[1].name} {ft.n_wrc90}명이었다. {ft.players[2].name}({f1(ft.players[2].wrc_plus)})과 {ft.players[3].name}({f1(ft.players[3].wrc_plus)})이 바로 아래였다.
+
+타격이 받쳐 주지 않으면 계산은 달라진다. 2022\~2026년에 {ft.min_pa}타석 이상 뛰고도 우르크가 85에 못 미친 중견수 {low.n}시즌은 타격 WAR\* 중앙값이 {f2(low.war.median)}였다. 30이닝 이상 구원 투수의 투수 WAR\* 중앙값 {f2(rel.all_30ip.war_ra9.median)}보다 낮다. 우르크 90이 가능해야 아이토 영입이 이득이고, 못 친다면 올해 어느 정도 견적이 잡힌 이이무라가 더 낫다.
+
+## 롯데의 선택은
+
+이이무라는 FIP 기준 A급 투수다. 남기면 올해 마무리까지 맡아 본 불펜 투수를 지킨다. 아이토를 데려오면 올해 일본 1군에서도 중견수를 본 수비를 얻는 대신 타격이라는 미지수를 안는다. 여러분이라면 누구를 고르겠는가.
