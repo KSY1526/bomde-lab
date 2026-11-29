@@ -2,7 +2,6 @@
 // 선수 페이지 /players/<id>/ (설계 docs/블로그/선수검색-설계.md 2·4절, 1차: 상단 + 기록 탭).
 // 데이터 src/data/players/<id>.json(scripts/export_players.py). 연도 버튼·연도별 작은 육각형을 누르면 위 육각형·유형·등급이 바뀐다(모두 미리 그려 두고 숨김 전환)
 import Base from '../../layouts/Base.astro';
-import PlayerSearch from '../../components/PlayerSearch.astro';
 import Silhouette from '../../components/Silhouette.astro';
 import Hexagon from '../../components/Hexagon.astro';
 import { teamColor, darken } from '../../lib/teams';
@@ -123,7 +122,6 @@ const chat = {
 const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO 연도별 스탯${situYears.length ? `, 좌우·득점권 상황별 기록과 ${bat ? '구종별 대응' : '구종·구속'}` : ''}. 통산 ${tiles.map(([v, l]) => `${l} ${v}`).slice(1).join(', ')}.`;
 ---
 <Base wide title={title} description={desc} chat={chat} image={cardData ? `og/players/${p.id}.jpg` : undefined} breadcrumbs={[{ name: '홈', path: '/' }, { name: '선수검색', path: '/players/' }, { name: p.name, path: `/players/${p.id}/` }]}>
-  <PlayerSearch />
   <section class="player" data-player>
     <div class="upper">
     <div class="top">
@@ -287,11 +285,21 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
   const root = document.querySelector<HTMLElement>('[data-player]')!;
   // 로그(Visit.astro 화면 이벤트): 탭·연도·상황별 시즌·비교 링크
   const ev = (n: string, d?: string) => (window as unknown as { bomdeEvent?: (n: string, d?: string) => void }).bomdeEvent?.(n, d);
+  // 휴대폰: 연도 버튼은 한 줄 가로 밀기 → 고른 연도가 보이게 가운데로(2026-11-30)
+  const yrs = root.querySelector<HTMLElement>('.years')!;
+  const showYear = () => {
+    const on = yrs.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!on || yrs.scrollWidth <= yrs.clientWidth) return;
+    const a = on.getBoundingClientRect(), r = yrs.getBoundingClientRect();
+    yrs.scrollLeft += a.left - r.left - (r.width - a.width) / 2;
+  };
+  showYear();
   root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.pick!;
     ev('player_year', k);
     root.querySelectorAll<HTMLElement>('[data-y]').forEach((el) => { el.hidden = el.dataset.y !== k; });
     root.querySelectorAll<HTMLButtonElement>('.years [data-pick]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.pick === k)));
+    showYear();
     const cl = root.querySelector<HTMLAnchorElement>('[data-cmplink]')!;
     cl.href = cl.href.replace(/:[^:]*$/, `:${k}`);
     if (b.classList.contains('mini')) root.querySelector('.hexwrap')!.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -363,6 +371,17 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     x.toggleAttribute('aria-current', now);
     if (now) jump.scrollLeft = x.offsetLeft - (jump.clientWidth - x.offsetWidth) / 2;
   });
+  // 상황별 구역 버튼은 화면에 보이는 차례(위→아래, 같은 줄이면 왼쪽→오른쪽)로. PC 2칸 배치는 좌우 옆에 존이 와서 HTML 차례와 다르다(2026-11-30 사용자)
+  const order = () => {
+    const rs = [...jump.querySelectorAll<HTMLButtonElement>('[data-to]')].filter((b) => !['top', 'record', 'posts'].includes(b.dataset.to!))
+      .map((b) => [b, target(b.dataset.to!)?.getBoundingClientRect()] as const);
+    if (rs.some(([, r]) => !r || !r.height)) return; // 상황별 탭이 닫혀 있으면 그대로
+    rs.sort(([, a], [, b]) => (Math.abs(a!.top - b!.top) > 4 ? a!.top - b!.top : a!.left - b!.left));
+    let prev: Element = jump.querySelector('[data-to="top"]')!;
+    for (const [b] of rs) { prev.after(b); prev = b; }
+  };
+  order();
+  wide.addEventListener('change', order);
   jump.addEventListener('click', (e) => {
     const to = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-to]')?.dataset.to;
     if (!to) return;
@@ -403,6 +422,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     ev('player_tab', t.textContent ?? '');
     root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
     root.querySelectorAll<HTMLElement>('[data-panel]').forEach((el) => { el.hidden = el.dataset.panel !== t.dataset.tab; });
+    order();
     history.replaceState(null, '', t.dataset.tab === '1' ? '#record' : location.pathname);
   }));
   // 주소 끝 #record = 시즌별 기록 탭을 연 채로(공유용). 상황별이 기본 탭(2026-10-28 사용자)
@@ -538,6 +558,12 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     .hexwrap { margin-right: -6px; }
     .hexhead b { font-size: 15px; }
     .years button { font-size: 14px; padding: 0 6px; }
+    /* 연도 버튼: 줄바꿈 대신 한 줄 가로 밀기('통산'만 다음 줄로 떨어지지 않게, 2026-11-30 사용자). 넘치지 않으면 가운데 */
+    .years { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .years::-webkit-scrollbar { display: none; }
+    .years button { flex: none; }
+    .years button:first-child { margin-left: auto; }
+    .years button:last-child { margin-right: auto; }
     .side { margin-top: 4px; }
     .pcardbtn { font-size: 12px; padding: 2px 6px; }
     .mini { width: 74px; }
