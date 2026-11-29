@@ -5,7 +5,7 @@
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/site';
 ---
-<Base title="글 검색" description="봄데 연구소 글 검색">
+<Base title="글 검색" description="봄데연구소 글 검색">
   <h1>글 검색</h1>
   <form class="search-page" action={url('search/')} method="get" data-page-form data-index={`${url()}search.json`} data-base={url()}>
     <label class="sr-only" for="page-q">검색어</label>

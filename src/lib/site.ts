@@ -1,5 +1,5 @@
 export const SITE = {
-  title: '봄데 연구소',
+  title: '봄데연구소',
   tagline: 'KBO 선수 기록 검색과 숫자로 읽는 칼럼',
   description: 'KBO 투구·기록 데이터를 가공한 통계와 차트로 읽는 야구 블로그. 크봇에게 기록을 물어보세요.',
 };

@@ -20,7 +20,7 @@ interface Props {
 const { id, name, seeds, fa } = Astro.props;
 const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 const teams = ['두산', 'KIA', 'KT', 'SSG', '삼성', '롯데', '한화', 'NC', '키움', 'LG'].filter((t) => t !== fa?.team);
-const head = fa ? [`${fa.grade}등급`, fa.pred != null ? `봄데 연구소 예측 ${fa.pred}억` : ''].filter(Boolean).join(' · ') : '';
+const head = fa ? [`${fa.grade}등급`, fa.pred != null ? `봄데연구소 예측 ${fa.pred}억` : ''].filter(Boolean).join(' · ') : '';
 const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 ---
 <div class="talk" data-talk data-api={api} data-player={id} data-name={name} data-fa={fa ? '' : undefined}>

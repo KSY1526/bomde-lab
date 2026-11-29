@@ -3188,7 +3188,7 @@
     ]
   },
   "samsung_bomde_calc": {
-    "note": "영상용 파생 계산(2026-11-10). 원소속 FA 두 명을 봄데 연구소 예측(bomde/years) 연평균으로 넣은 삼성 2027 합계. cap27.삼성.ex_fa + 원태인 bomde/years + 구자욱 bomde/years, 프랜차이즈 예외는 원태인 연평균의 50%를 뺀다. 원문 표(모델 예상 연평균 기준 keep 147.9·room 3.3·room_franchise 18.2)와 기준이 다르다. room_bomde_franchise는 151.17 기준 6.3~6.4(반올림 경계), 영상은 '약 6억'으로 표기.",
+    "note": "영상용 파생 계산(2026-11-10). 원소속 FA 두 명을 봄데연구소 예측(bomde/years) 연평균으로 넣은 삼성 2027 합계. cap27.삼성.ex_fa + 원태인 bomde/years + 구자욱 bomde/years, 프랜차이즈 예외는 원태인 연평균의 50%를 뺀다. 원문 표(모델 예상 연평균 기준 keep 147.9·room 3.3·room_franchise 18.2)와 기준이 다르다. room_bomde_franchise는 151.17 기준 6.3~6.4(반올림 경계), 영상은 '약 6억'으로 표기.",
     "won_aav_bomde": 38.75,
     "gu_aav_bomde": 31.75,
     "keep_bomde": 164.2,

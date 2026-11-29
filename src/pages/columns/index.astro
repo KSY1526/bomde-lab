@@ -9,7 +9,7 @@ import { url } from '../../lib/site';
 
 const posts = await publishedPosts();
 ---
-<Base title="칼럼" description="봄데 연구소의 모든 글을 최신순으로 모았습니다. 시즌·선수·경기 분석과 야구 지표 해설을 글 검색으로 찾아보세요." breadcrumbs={[{ name: '홈', path: url() }, { name: '칼럼', path: url('columns') }]}>
+<Base title="칼럼" description="봄데연구소의 모든 글을 최신순으로 모았습니다. 시즌·선수·경기 분석과 야구 지표 해설을 글 검색으로 찾아보세요." breadcrumbs={[{ name: '홈', path: url() }, { name: '칼럼', path: url('columns') }]}>
   <h1>칼럼</h1>
   <PlayerSearch mode="posts" qid="columns-q" />
   <p class="muted count">전체 글 {posts.length}편 · 최신순</p>

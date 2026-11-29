@@ -55,7 +55,8 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
       .then((r) => (r.ok ? r.json() : {}))
       .then((d: { views?: number }) => {
         if (views && typeof d.views === 'number') {
-          views.textContent = `${views.dataset.bare != null ? '' : ' · '}조회 ${d.views.toLocaleString('ko-KR')}`;
+          const n = d.views.toLocaleString('ko-KR');
+          views.textContent = views.dataset.bare != null ? `조회 ${n}회` : ` · 조회 ${n}`; // 선수 카드는 '회'(2026-11-29)
           views.hidden = false;
         }
       })

@@ -13,7 +13,7 @@ const label = CATEGORIES[category];
 const desc = CATEGORY_DESC[category];
 const posts = (await publishedPosts()).filter((p) => p.data.category === category);
 ---
-<Base title={label} description={desc ?? `봄데 연구소 ${label} 글 모음`} breadcrumbs={[{ name: '홈', path: url() }, { name: label, path: url(`category/${category}`) }]}>
+<Base title={label} description={desc ?? `봄데연구소 ${label} 글 모음`} breadcrumbs={[{ name: '홈', path: url() }, { name: label, path: url(`category/${category}`) }]}>
   <h1>{label}</h1>
   {desc && <p class="muted desc">{desc}</p>}
   {posts.length
