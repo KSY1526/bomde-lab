@@ -1,6 +1,7 @@
 ---
 // 자체 닉네임 댓글(사용자 결정 2026-10-10). 서버는 챗봇과 같은 곳(2단계에서 구현).
-//   GET    {API}/comments?post=<slug>          → { comments: [{ id, nickname, body, created_at }] }
+//   GET    {API}/comments?post=<slug>          → { comments: [{ id, nickname, body, created_at, likes, liked }] }
+//   POST   {API}/comments/<id>/like            → { likes, liked }  (추천만, 다시 누르면 취소. 2026-11-29)
 //   POST   {API}/comments { post, nickname, body } → { comment(+token) } | 4xx { error }
 //   DELETE {API}/comments/<id> { password: token 또는 관리자 비밀번호 } → { ok }
 // 비밀번호 칸 없음(사용자 결정 2026-11-29). 삭제 버튼은 쓴 기기에만 보이고, 관리자는 주소 끝에 #admin.
@@ -27,7 +28,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 </section>
 
 <script>
-  type C = { id: string; nickname: string; body: string; created_at: string };
+  type C = { id: string; nickname: string; body: string; created_at: string; likes?: number; liked?: boolean };
   document.querySelectorAll<HTMLElement>('[data-comments]').forEach((root) => {
     const api = root.dataset.api ?? '';
     const slug = root.dataset.slug ?? '';
@@ -54,6 +55,23 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     };
     const offline = () => { empty('댓글 서버가 지금은 쉬는 중이에요. 잠시 후 다시 들러 주세요.'); submit.disabled = true; };
 
+    function likeButton(c: C) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'up';
+      const show = () => {
+        b.textContent = c.likes ? `추천 ${c.likes.toLocaleString('ko-KR')}` : '추천';
+        b.setAttribute('aria-pressed', String(!!c.liked));
+      };
+      show();
+      b.addEventListener('click', async () => {
+        b.disabled = true;
+        const r = await fetch(`${api}/comments/${encodeURIComponent(c.id)}/like`, { method: 'POST' }).catch(() => null);
+        if (r?.ok) { const j = await r.json(); c.likes = j.likes; c.liked = j.liked; show(); }
+        b.disabled = false;
+      });
+      return b;
+    }
+
     function render(comments: C[]) {
       total.textContent = comments.length ? String(comments.length) : '';
       if (!comments.length) { empty('첫 댓글을 남겨 주세요.'); return; }
@@ -74,6 +92,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
         const body = document.createElement('p');
         body.textContent = c.body;
         li.append(head, body);
+        if (typeof c.likes === 'number') li.append(likeButton(c));
         return li;
       }));
     }
@@ -131,11 +150,13 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   .comments { margin-top: 40px; }
   h2 { margin: 0 0 4px; font-size: 18px; padding-bottom: 6px; border-bottom: 1px solid var(--text); }
   .list { list-style: none; margin: 0 0 16px; padding: 0; }
-  .list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .list li.empty { border: 0; }
+  .list :global(li) { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .list :global(li.empty) { border: 0; }
   .list :global(.head) { display: flex; gap: 8px; align-items: baseline; }
   .list :global(.del) { margin-left: auto; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; }
   .list :global(p) { margin: 4px 0 0; white-space: pre-wrap; }
+  .list :global(.up) { margin-top: 6px; min-width: 52px; min-height: 28px; padding: 1px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: none; color: var(--muted); font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .list :global(.up[aria-pressed='true']) { color: var(--accent); border-color: var(--accent); font-weight: 600; }
   .form { display: grid; gap: 8px; }
   .row { display: grid; grid-template-columns: minmax(0, 240px); }
   input, textarea {

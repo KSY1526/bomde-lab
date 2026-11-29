@@ -1,0 +1,415 @@
+---
+// 선수 페이지 '의견 + AI 답변'(사용자 2026-11-29, 설계 _workspace/handoff/community-ideation/build/설계.md).
+// AI 요약 카드(.ai) 안 아래에 둔다. 손님 의견(최신순) 다음에 씨앗 질문(why 카드 say/reply, 없으면 q/a)이 같은 모양으로 이어진다.
+//   GET  {API}/comments?post=player-<id> → { comments: [{ id, nickname, body, created_at, likes, liked, answer }] }
+//   POST {API}/comments { post, nickname, body, choice? } → { comment(+token), ai? }   POST {API}/comments/<id>/like → { likes, liked }
+//   GET  {API}/fa?player=<id> → { fa }   POST {API}/vote { player, choice, team? } → { fa }
+// 서버가 꺼져 있으면 입력·투표를 숨기고 씨앗 질문만 남는다. 손님 글·AI 답은 textContent로만 넣는다.
+// 삭제 열쇠·관리자(#admin)·닉네임 저장 키는 Comments.astro와 같다.
+import WhyBars from './WhyBars.astro';
+
+interface Item { name: string; value: number; text: string }
+interface Seed { q: string; a: string; viz?: { label: string; items: Item[] } | null }
+interface Props {
+  id: string;
+  name: string;
+  seeds: Seed[];
+  /** FA 승인 선수만(src/data/fa-2027.json) */
+  fa?: { team: string; grade: string; pred: number | null } | null;
+}
+const { id, name, seeds, fa } = Astro.props;
+const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
+const teams = ['두산', 'KIA', 'KT', 'SSG', '삼성', '롯데', '한화', 'NC', '키움', 'LG'].filter((t) => t !== fa?.team);
+const head = fa ? [`${fa.grade}등급`, fa.pred != null ? `봄데 연구소 예측 ${fa.pred}억` : ''].filter(Boolean).join(' · ') : '';
+const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+---
+<div class="talk" data-talk data-api={api} data-player={id} data-name={name} data-fa={fa ? '' : undefined}>
+  {fa && (
+    <div class="talk-fa">
+      <h2 data-fa-head>{head}</h2>
+      <div data-vote class="wait">
+        <div class="talk-vote" role="group" aria-label={`${name} 잔류 또는 이적`}>
+          <button type="button" data-v="stay" aria-pressed="false">{fa.team} 잔류<span data-pct="stay"></span></button>
+          <button type="button" data-v="move" aria-pressed="false">이적<span data-pct="move"></span></button>
+        </div>
+        <div class="talk-teams" role="group" aria-label="이적할 팀" data-teams hidden>
+          {teams.map((t) => <button type="button" data-team={t} aria-pressed="false">{t}</button>)}
+        </div>
+        <p class="talk-msg" data-vote-msg role="status"></p>
+      </div>
+    </div>
+  )}
+
+  <form data-form>
+    <label class="sr-only" for="talk-body">의견</label>
+    <textarea id="talk-body" name="body" rows="2" maxlength="100" placeholder="한 줄 의견" required></textarea>
+    <div class="talk-row">
+      <label class="sr-only" for="talk-nick">닉네임</label>
+      <input id="talk-nick" name="nickname" maxlength="20" placeholder="닉네임" required />
+      <button type="submit" data-submit disabled>남기기</button>
+    </div>
+    <p class="talk-msg" data-msg role="status"></p>
+  </form>
+
+  <div class="talk-lists">
+    <ol class="talk-list" data-list aria-live="polite"></ol>
+    <ol class="talk-list" data-seeds>
+      {seeds.map((x, i) => (
+        <li>
+          <p class="talk-q">{x.q}</p>
+          <details open={i === 0} data-seed={i}>
+            <summary>AI 답변 보기</summary>
+            <div class="talk-re">
+              <b>AI 답변</b>
+              {x.viz && <WhyBars viz={x.viz} />}
+              <p set:html={html(x.a)} />
+            </div>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <p class="talk-kbot"><button type="button" data-kbot>크봇에게 묻기</button></p>
+</div>
+
+<script>
+  type Answer = { status: 'pending' | 'done' | 'none'; text?: string | null };
+  type C = { id: string; nickname: string; body: string; created_at: string; likes?: number; liked?: boolean; answer?: Answer | null };
+  type Fa = { contract: string | null; total: number; stay: number | null; move: number | null; mine: 'stay' | 'move' | null; mineTeam: string | null };
+
+  const ev = (n: string, d?: string) => (window as unknown as { bomdeEvent?: (n: string, d?: string) => void }).bomdeEvent?.(n, d);
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-talk]');
+  if (root) {
+    const api = root.dataset.api ?? '';
+    const player = root.dataset.player ?? '';
+    const name = root.dataset.name ?? '';
+    const slug = `player-${player}`;
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const list = $('[data-list]');
+    const form = $<HTMLFormElement>('[data-form]');
+    const submit = $<HTMLButtonElement>('[data-submit]');
+    const msg = $('[data-msg]');
+    const body = $<HTMLTextAreaElement>('textarea');
+    const nick = $<HTMLInputElement>('input[name=nickname]');
+    try { nick.value = localStorage.getItem('kbot.nickname') ?? ''; } catch { /* 무시 */ }
+
+    const mine = (): Record<string, string> => {
+      try { return JSON.parse(localStorage.getItem('kbot.mycomments') ?? '{}') ?? {}; } catch { return {}; }
+    };
+    const admin = location.hash === '#admin';
+
+    const ask = (text: string) => {
+      ev('why_ask', player);
+      window.dispatchEvent(new CustomEvent('kbot:ask', { detail: text }));
+    };
+    $('[data-kbot]').addEventListener('click', () => ask(`${name} `));
+
+    // 답 펼치기 기록(씨앗·손님 글 공통). 처음부터 열린 것은 세지 않는다
+    root.querySelectorAll<HTMLDetailsElement>('details[data-seed]').forEach((d) => {
+      d.querySelector('summary')!.addEventListener('click', () => { ev('why_open', d.dataset.seed); ev('talk_open', `seed${d.dataset.seed}`); });
+    });
+
+    // ---- 의견 목록 ----
+    const opened = new Set<string>(); // 펼친 답(다시 그려도 유지)
+    let shown = '';
+    let timer = 0;
+    let until = 0; // pending 다시 읽기 마감 시각
+    let first = true;
+
+    function answerBox(c: C): HTMLElement | null {
+      const a = c.answer;
+      if (!a) return null;
+      const box = el('div', 'talk-re');
+      box.append(el('b', '', 'AI 답변'));
+      if (a.status === 'done' && a.text) box.append(el('p', '', a.text));
+      else if (a.status === 'pending') box.append(el('p', 'wait', '기록 찾는 중…'));
+      else {
+        const b = el('button', 'talk-ask', '크봇에게 묻기');
+        b.type = 'button';
+        b.addEventListener('click', () => ask(c.body.includes(name) ? c.body : `${name} ${c.body}`));
+        const none = el('div', 'talk-re none');
+        none.append(b);
+        return none;
+      }
+      if (a.status !== 'done' || opened.has(c.id)) return box;
+      const d = el('details');
+      const s = el('summary', '', 'AI 답변 보기');
+      s.addEventListener('click', () => { opened.add(c.id); ev('talk_open', c.id); });
+      d.append(s, box);
+      return d;
+    }
+
+    function likeButton(c: C): HTMLButtonElement {
+      const b = el('button', 'talk-like');
+      b.type = 'button';
+      const show = () => {
+        b.textContent = c.likes ? `추천 ${c.likes.toLocaleString('ko-KR')}` : '추천';
+        b.setAttribute('aria-pressed', String(!!c.liked));
+      };
+      show();
+      b.addEventListener('click', async () => {
+        b.disabled = true;
+        try {
+          const r = await fetch(`${api}/comments/${encodeURIComponent(c.id)}/like`, { method: 'POST', signal: AbortSignal.timeout(5000) });
+          if (r.ok) {
+            const j = await r.json();
+            c.likes = j.likes; c.liked = j.liked; show();
+            if (j.liked) ev('talk_like', c.id);
+          }
+        } catch { /* 서버가 꺼져 있음 */ }
+        b.disabled = false;
+      });
+      return b;
+    }
+
+    function render(comments: C[]) {
+      const sorted = [...comments].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+      const key = JSON.stringify(sorted);
+      if (key === shown) return;
+      shown = key;
+      // 맨 위 의견의 답은 처음부터 펼친다
+      if (first && sorted[0]) opened.add(sorted[0].id);
+      first = false;
+      list.replaceChildren(...sorted.map((c) => {
+        const li = el('li');
+        const by = el('div', 'talk-by');
+        by.append(el('span', 'who', c.nickname));
+        if (typeof c.likes === 'number') by.append(likeButton(c));
+        if (admin || mine()[c.id]) {
+          const del = el('button', 'talk-del', '지우기');
+          del.type = 'button';
+          del.addEventListener('click', () => remove(c.id));
+          by.append(del);
+        }
+        li.append(el('p', 'talk-q', c.body), by);
+        const a = answerBox(c);
+        if (a) li.append(a);
+        return li;
+      }));
+    }
+
+    function offline() {
+      clearTimeout(timer);
+      form.hidden = true;
+      list.replaceChildren();
+      shown = '';
+      root!.querySelector<HTMLElement>('[data-vote]')?.setAttribute('hidden', '');
+    }
+
+    async function fetchComments(): Promise<C[]> {
+      const r = await fetch(`${api}/comments?post=${slug}`, { signal: AbortSignal.timeout(5000) });
+      if (!r.ok) throw new Error();
+      return (await r.json()).comments ?? [];
+    }
+
+    // pending이 있으면 5초마다 다시 읽는다(최대 3분)
+    function poll(comments: C[]) {
+      clearTimeout(timer);
+      if (!comments.some((c) => c.answer?.status === 'pending')) return;
+      if (Date.now() >= until) {
+        list.querySelectorAll('.wait').forEach((x) => { x.textContent = '답이 늦어지고 있어요. 잠시 후 다시 들러 주세요.'; });
+        return;
+      }
+      timer = window.setTimeout(async () => {
+        try {
+          const next = await fetchComments();
+          render(next);
+          poll(next);
+        } catch { poll(comments); }
+      }, 5000);
+    }
+
+    async function load() {
+      const comments = await fetchComments();
+      render(comments);
+      submit.disabled = false;
+      poll(comments);
+    }
+
+    async function remove(cid: string) {
+      let password: string | null = mine()[cid] ?? null;
+      if (password) { if (!confirm('이 글을 지울까요?')) return; }
+      else password = prompt('관리자 비밀번호를 입력하세요');
+      if (!password) return;
+      const r = await fetch(`${api}/comments/${encodeURIComponent(cid)}`, {
+        method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }),
+      }).catch(() => null);
+      if (r?.ok) load().catch(() => {}); else alert('삭제할 수 없어요.');
+    }
+
+    // ---- FA 투표 ----
+    let fa: Fa | null = null;
+    let moving = false; // '이적'을 눌러 팀 고르기를 펼친 상태
+    const voteBox = root.querySelector<HTMLElement>('[data-vote]');
+    const voteMsg = root.querySelector<HTMLElement>('[data-vote-msg]');
+
+    function showFa() {
+      if (!voteBox) return;
+      if (!fa) { voteBox.hidden = true; return; }
+      if (fa.contract) {
+        $('[data-fa-head]').textContent = fa.contract;
+        voteBox.hidden = true;
+        return;
+      }
+      voteBox.hidden = false;
+      voteBox.classList.remove('wait');
+      const pick = moving ? 'move' : fa.mine;
+      voteBox.querySelectorAll<HTMLButtonElement>('[data-v]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === pick)));
+      voteBox.querySelectorAll<HTMLButtonElement>('[data-team]').forEach((b) => b.setAttribute('aria-pressed', String(fa!.mine === 'move' && b.dataset.team === fa!.mineTeam)));
+      $('[data-teams]').hidden = pick !== 'move';
+      // 득표 비율은 10표 이상일 때만
+      const sum = (fa.stay ?? 0) + (fa.move ?? 0);
+      const pct = fa.total >= 10 && fa.stay != null && sum > 0 ? Math.round((fa.stay / sum) * 100) : null;
+      $('[data-pct="stay"]').textContent = pct == null ? '' : `${pct}%`;
+      $('[data-pct="move"]').textContent = pct == null ? '' : `${100 - pct}%`;
+    }
+
+    async function vote(choice: 'stay' | 'move', team?: string) {
+      if (voteMsg) voteMsg.textContent = '';
+      try {
+        const r = await fetch(`${api}/vote`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ player, choice, team }), signal: AbortSignal.timeout(5000),
+        });
+        if (r.status === 409) { await loadFa(); return; } // 그 사이 계약 완료
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.fa) throw new Error(j.error ?? '');
+        fa = j.fa;
+        showFa();
+        ev('talk_vote', team ?? choice);
+      } catch (e) {
+        moving = fa?.mine === 'move';
+        showFa();
+        if (voteMsg) voteMsg.textContent = (e as Error).message || '투표하지 못했어요.';
+      }
+    }
+
+    voteBox?.querySelectorAll<HTMLButtonElement>('[data-v]').forEach((b) => b.addEventListener('click', () => {
+      const v = b.dataset.v as 'stay' | 'move';
+      moving = v === 'move';
+      showFa();
+      voteBox.querySelectorAll<HTMLButtonElement>('[data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('[data-teams]').hidden = v !== 'move';
+      if (fa?.mine !== v) vote(v);
+    }));
+    voteBox?.querySelectorAll<HTMLButtonElement>('[data-team]').forEach((b) => b.addEventListener('click', () => vote('move', b.dataset.team)));
+
+    async function loadFa() {
+      if (!voteBox) return;
+      try {
+        const r = await fetch(`${api}/fa?player=${player}`, { signal: AbortSignal.timeout(5000) });
+        if (!r.ok) throw new Error();
+        fa = (await r.json()).fa ?? null;
+        moving = fa?.mine === 'move';
+      } catch { fa = null; }
+      showFa();
+    }
+
+    // 의견에 붙는 선택: 'stay' | 팀명 | 'move'
+    const choice = () => (!fa || fa.contract || !fa.mine ? undefined : fa.mine === 'stay' ? 'stay' : fa.mineTeam ?? 'move');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = body.value.trim();
+      const who = nick.value.trim();
+      if (!text || !who) return;
+      submit.disabled = true;
+      msg.textContent = '';
+      try {
+        const r = await fetch(`${api}/comments`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ post: slug, nickname: who, body: text, choice: choice() }),
+          signal: AbortSignal.timeout(10_000),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) { msg.textContent = j.error ?? '남기지 못했어요.'; return; }
+        const c = j.comment;
+        if (c?.token) {
+          try { localStorage.setItem('kbot.mycomments', JSON.stringify({ ...mine(), [c.id]: c.token })); } catch { /* 무시 */ }
+        }
+        try { localStorage.setItem('kbot.nickname', who); } catch { /* 무시 */ }
+        if (c?.id) { opened.add(c.id); ev('talk_post', c.id); }
+        body.value = '';
+        // 한도는 닿았을 때만 알린다
+        if (j.ai === 'limit') msg.textContent = '의견은 남겼어요. 오늘 AI 답변은 여기까지예요.';
+        until = Date.now() + 180_000;
+        await load().catch(() => {});
+      } catch {
+        msg.textContent = '서버와 연결이 끊겼어요.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    if (!api) offline();
+    else {
+      until = Date.now() + 180_000;
+      load().then(loadFa).catch(offline);
+    }
+  }
+</script>
+
+<style is:global>
+  .talk { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; word-break: keep-all; overflow-wrap: anywhere; }
+  .talk [hidden] { display: none !important; }
+  .talk p { margin: 0; text-wrap: pretty; }
+  .talk button, .talk input, .talk textarea { font: inherit; color: var(--text); border-radius: var(--radius); }
+  .talk button { cursor: pointer; white-space: nowrap; }
+  .talk button:disabled { opacity: .55; cursor: default; }
+  .talk :is(button, input, textarea, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .talk-fa { margin-bottom: 12px; }
+  .talk-fa h2 { font-size: 17px; margin: 0; padding: 0; border: 0; line-height: 1.5; text-wrap: balance; }
+  .talk-fa .wait { visibility: hidden; }
+  .talk-vote { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .talk-vote button, .talk-teams button { border: 1px solid var(--line); background: var(--bg); }
+  .talk-vote button { min-height: 42px; font-size: 16px; font-weight: 600; }
+  .talk-vote span:not(:empty) { margin-left: 8px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .talk-teams { margin-top: 8px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .talk-teams button { min-height: 34px; font-size: 14px; padding: 0; }
+  .talk .talk-fa button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); font-weight: 700; }
+
+  .talk textarea, .talk input { width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--bg); padding: 8px 10px; font-size: 16px; line-height: 1.5; }
+  .talk textarea { display: block; resize: none; }
+  .talk ::placeholder { color: var(--muted); }
+  .talk-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 8px; }
+  .talk-row button { border: 1px solid var(--accent); background: var(--bg); color: var(--accent) !important; font-weight: 700; font-size: 15px; padding: 0 18px; }
+  .talk .talk-msg { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .talk .talk-msg:empty { display: none; }
+
+  .talk-lists { margin-top: 16px; border-top: 1px solid var(--text); }
+  .talk-lists:not(:has(li)) { display: none; }
+  .talk-list { list-style: none; margin: 0; padding: 0; }
+  .talk-list > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .talk-list > li:has(details:not([open])) { padding-bottom: 4px; }
+  .talk .talk-q { font-family: var(--font-body); font-size: 16px; font-weight: 600; line-height: 1.6; white-space: pre-wrap; }
+  .talk-by { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+  .talk-by .who { margin-right: auto; min-width: 0; }
+  .talk .talk-by button { border: 0; background: none; min-width: 40px; min-height: 28px; padding: 0 2px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .talk .talk-by .talk-like[aria-pressed='true'] { color: var(--accent); font-weight: 700; }
+  .talk .talk-by .talk-del { text-decoration: underline; text-underline-offset: 3px; }
+
+  .talk-re { position: relative; margin-top: 6px; padding-left: 20px; }
+  .talk-re::before { content: ''; position: absolute; left: 3px; top: 3px; width: 9px; height: 9px; border-left: 1px solid var(--muted); border-bottom: 1px solid var(--muted); }
+  .talk-re > b { display: block; color: var(--navy); font-size: 13px; line-height: 1.5; }
+  .talk .talk-re p { font-family: var(--font-body); font-size: 16px; line-height: 1.7; font-variant-numeric: tabular-nums; }
+  .talk .talk-re p.wait { color: var(--muted); }
+  .talk-re .wbars { padding: 2px 0 8px; }
+  .talk .talk-re.none::before { top: 9px; }
+  .talk .talk-ask { border: 0; background: none; padding: 0; min-height: 28px; font-size: 14px; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .talk details summary { list-style: none; cursor: pointer; min-height: 32px; display: flex; align-items: center; font-size: 14px; color: var(--link); padding-left: 20px; position: relative; }
+  .talk summary::-webkit-details-marker { display: none; }
+  .talk summary::before { content: ''; position: absolute; left: 3px; top: 9px; width: 9px; height: 7px; border-left: 1px solid var(--muted); border-bottom: 1px solid var(--muted); }
+  .talk details[open] > summary { display: none; }
+
+  .talk .talk-kbot { margin-top: 8px; text-align: right; }
+  .talk .talk-kbot button { border: 0; background: none; padding: 4px 0; min-height: 32px; font-size: 13px; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+</style>
