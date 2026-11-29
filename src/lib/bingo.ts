@@ -1,4 +1,4 @@
-// 오늘의 봄데연구소 선수빙고(2026-11-29). 빙고 페이지(pages/bingo/index.astro)와 홈 입구(components/BingoEntry.astro)가 브라우저에서 같이 쓴다.
+// 오늘의 봄데연구소 선수빙고(2026-11-29). 홈 블록(components/Bingo.astro)이 브라우저에서 쓴다.
 // 하루 문제 = /bingo/<YYYY-MM-DD>.json(src/data/bingo/, scripts/make_bingo.py가 120일치를 미리 만든다). 날짜는 한국시간 기준.
 // 진행·결과는 localStorage(KEY + 날짜), 참여한 날 목록은 DAYS_KEY(연속 참여일 계산).
 
@@ -70,7 +70,7 @@ export const summary = (s: State) => `${hits(s)}/9 · 빙고 ${lines(s)}줄`;
 // 공유 문구의 색 네모는 사용자 허용(화면 아이콘으로는 이모지를 쓰지 않는다)
 export function shareText(d: Day, s: State): string {
   const rows = [0, 1, 2].map((r) => [1, 2, 3].map((c) => (s.f[r * 3 + c] ? '🟩' : '⬜')).join('')).join('\n');
-  return `오늘의 봄데연구소 선수빙고 #${d.no} ${summary(s)}\n${rows}\nbomdelab.com/bingo`;
+  return `오늘의 봄데연구소 선수빙고 #${d.no} ${summary(s)}\n${rows}\nbomdelab.com`;
 }
 
 export const ev = (n: string, d?: string) => (window as unknown as { bomdeEvent?: (n: string, d?: string) => void }).bomdeEvent?.(n, d);

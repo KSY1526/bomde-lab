@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import PlayerSearch from '../components/PlayerSearch.astro';
 import TodayPlayer from '../components/TodayPlayer.astro';
-import BingoEntry from '../components/BingoEntry.astro';
+import Bingo from '../components/Bingo.astro';
 import WarBoard from '../components/WarBoard.astro';
 import { publishedPosts } from '../lib/posts';
 import { CATEGORIES, url } from '../lib/site';
@@ -14,7 +14,7 @@ import popular from '../data/popular-players.json';
 const RECENT = 5;
 const PER_CATEGORY = 2;
 
-// 블록 순서(2026-11-03 사용자: 홈 C안 + B안 순위표): 통합 검색·예시 선수 → 오늘의 선수(+비교 바로가기) → 선수빙고 입구(2026-11-29 사용자: 오늘의 선수 아래) → 최근 글(최신 5개)
+// 블록 순서(2026-11-03 사용자: 홈 C안 + B안 순위표): 통합 검색·예시 선수 → 오늘의 선수(+비교 바로가기) → 선수빙고(2026-11-29 사용자: 오늘의 선수 아래, 홈에서 바로 맞춘다) → 최근 글(최신 5개)
 // → 2026 WAR 순위 → 카테고리별 글. 홈에 나오는 선수는 모두 2026에 뛴 선수만(2026-11-03 사용자).
 // 카테고리별 글은 메뉴 순서대로 카테고리마다 최근 글에 없는 글 2개. 남는 글이 없는 카테고리는 제목만 둔다.
 const posts = await publishedPosts();
@@ -47,7 +47,7 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
 
 
   <TodayPlayer posts={posts} />
-  <BingoEntry />
+  <Bingo />
 
   <section class="cat" aria-labelledby="recent-h">
     <div class="sec-head">

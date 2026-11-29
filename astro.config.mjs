@@ -20,9 +20,12 @@ const lastmod = Object.fromEntries(
 export default defineConfig({
   site: 'https://bomdelab.com',
   trailingSlash: 'always',
+  // 선수빙고 상세 페이지는 없애고 홈 블록에서 한다(2026-11-29 사용자). 이미 공유된 /bingo/ 링크는 홈 블록으로. sitemap에서는 뺀다
+  redirects: { '/bingo': '/#bingo' },
   integrations: [
     mdx(),
     sitemap({
+      filter: (page) => !page.endsWith('/bingo/'),
       serialize(item) {
         const slug = item.url.match(/\/posts\/([^/]+)\/$/)?.[1];
         if (slug && lastmod[slug]) item.lastmod = lastmod[slug];
