@@ -109,7 +109,7 @@ ${t(992, 122, p.team, 60, { f: BIG, w: 400, a: 'end' })}
 ${t(992, 172, `${p.no ? `#${p.no} · ` : ''}${p.pos}`, 34, { a: 'end' })}
 
 <!-- 이름 -->
-${t(76, 744, p.type, 50, { c: F.hi, ...([...p.type].length > 13 ? { len: 590 } : {}) })}
+${t(76, 728, p.type, 50, { c: F.hi, ...([...p.type].length > 13 ? { len: 590 } : {}) })}
 ${t(72, 884, p.name, nameSize, { w: 600, ...(nameW ? { len: nameW } : {}) })}
 ${rank ? `<path d="${cut(696, 736, 312, 176, 22)}" fill="url(#foil2)"/>`
     + t(852, 784, `${best[0]} ${best[2]}`, 30, { a: 'middle', c: F.ink, ...(`${best[0]} ${best[2]}`.length > 11 ? { len: 270 } : {}) })
