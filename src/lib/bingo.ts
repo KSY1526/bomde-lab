@@ -8,7 +8,6 @@ export type Day = { date: string; no: number; teams: string[]; conds: Cond[]; ce
 // g = 시도 [칸번호(1~9), 선수id, 맞음 1/0], f = 맞힌 칸 {칸번호: [선수id, 이름]}
 export type State = { g: [number, string, 0 | 1][]; f: Record<string, [string, string]>; done: boolean };
 
-export const CHANCES = 9;
 const KEY = 'bomde-bingo26b:';
 const DAYS_KEY = 'bomde-bingo:days';
 
@@ -51,26 +50,25 @@ export function streak(): number {
   return n;
 }
 
-export const left = (s: State) => CHANCES - s.g.length;
 export const hits = (s: State) => Object.keys(s.f).length;
 
 // 가로 3·세로 3·대각선 2 중 세 칸이 다 맞은 줄 수
 const LINES = [[1, 2, 3], [4, 5, 6], [7, 8, 9], [1, 4, 7], [2, 5, 8], [3, 6, 9], [1, 5, 9], [3, 5, 7]];
 export const lines = (s: State) => LINES.filter((l) => l.every((c) => s.f[c])).length;
 
-export const isOver = (s: State) => s.done || left(s) <= 0 || hits(s) === 9;
+// 시도 횟수는 제한하지 않는다(2026-11-29 사용자). 9칸을 다 맞히거나 '결과 보기'를 누르면 끝
+export const isOver = (s: State) => s.done || hits(s) === 9;
 
 export async function hash(date: string, cell: number, id: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${date}|${cell}|${id}`));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 12);
 }
 
-export const summary = (s: State) => `${hits(s)}/9 · 빙고 ${lines(s)}줄`;
-
 // 공유 문구의 색 네모는 사용자 허용(화면 아이콘으로는 이모지를 쓰지 않는다)
 export function shareText(d: Day, s: State): string {
-  const rows = [0, 1, 2].map((r) => [1, 2, 3].map((c) => (s.f[r * 3 + c] ? '🟩' : '⬜')).join('')).join('\n');
-  return `오늘의 봄데연구소 선수빙고 #${d.no} ${summary(s)}\n${rows}\nbomdelab.com`;
+  const rows = [0, 1, 2].map((r) => [1, 2, 3].map((c) => (s.f[r * 3 + c] ? '🟦' : '⬜')).join('')).join('\n');
+  const n = lines(s), md = `${Number(d.date.slice(5, 7))}/${Number(d.date.slice(8, 10))}`;
+  return `⚾ 봄데연구소 선수빙고 ${md}\n9칸 중 ${hits(s)}칸 맞힘${n ? `, 빙고 ${n}줄` : ''}\n\n${rows}\n\n너는 몇 칸? https://bomdelab.com/#bingo`;
 }
 
 export const ev = (n: string, d?: string) => (window as unknown as { bomdeEvent?: (n: string, d?: string) => void }).bomdeEvent?.(n, d);

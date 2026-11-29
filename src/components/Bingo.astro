@@ -2,8 +2,8 @@
 // 오늘의 봄데연구소 선수빙고(2026-11-29 사용자: 홈에서 바로 맞추고 상세 페이지는 없앤다). 홈 '오늘의 선수' 아래 블록 하나(#bingo).
 // 옛 주소 /bingo/는 /#bingo로 보낸다(astro.config.mjs redirects).
 // 가로 = 팀 3개, 세로 = 시즌 기록 조건 3개, 칸마다 "그 팀에서 뛴 시즌에 그 조건을 달성한 선수"를 고른다
-// (2026 정규시즌만, 시즌 중 이적한 선수는 두 팀 모두 인정). 기회 9번, 한 선수는 한 번만.
-// 하루 1판(한국시간). 문제 = /bingo/<날짜>.json(정답은 해시로만, scripts/make_bingo.py), 진행·결과·연속 참여일 = localStorage(lib/bingo.ts).
+// (2026 정규시즌만, 시즌 중 이적한 선수는 두 팀 모두 인정). 시도 횟수 제한 없음, 한 선수는 한 번만.
+// 하루 1판(한국시간). 문제 = /bingo/<날짜>.json(정답은 해시로만, scripts/make_bingo.py), 진행·결과 = localStorage(lib/bingo.ts).
 // 칸을 누르면 격자 바로 아래에 입력창, 후보는 아래 블록을 밀지 않게 겹쳐 뜬다. 맞힌 칸을 누르면 선수 페이지.
 // 끝나면 같은 격자가 결과판이 된다(위에 점수·칭호, 아래에 공유·남은 시간, 가장 어려웠던 칸·칸별 예시는 접기 하나).
 // 결과판의 작은 실루엣 값은 /bingo/players.json, 팀 색은 그 칸의 가로 팀(lib/teams.ts).
@@ -18,7 +18,7 @@ import { url } from '../lib/site';
     <p class="meta" data-meta>오늘 문제를 불러오는 중이에요.</p>
     <noscript><p class="how">선수빙고는 자바스크립트를 켜야 할 수 있어요.</p></noscript>
     <p class="ask" data-ask></p>
-    <p class="how">떠오르는 이름이 있다면 칸을 눌러 넣어 보세요. 이렇게 9칸, 기회는 딱 9번입니다.</p>
+    <p class="how">떠오르는 이름이 있다면 칸을 눌러 넣어 보세요.</p>
 
     <div class="top" data-top hidden>
       <p class="big digits" data-big></p>
@@ -63,7 +63,7 @@ import { url } from '../lib/site';
 </section>
 
 <script>
-  import { kstDate, loadDay, loadState, saveState, streak, left, hits, lines, isOver, hash, shareText, ev, CHANCES, type Day, type State } from '../lib/bingo';
+  import { kstDate, loadDay, loadState, saveState, hits, lines, isOver, hash, shareText, ev, type Day, type State } from '../lib/bingo';
   import { askText, cellAsk } from '../lib/bingo-ask';
   import { silhouette } from '../lib/silhouette';
   import { teamColor } from '../lib/teams';
@@ -85,12 +85,6 @@ import { url } from '../lib/site';
   const loadIndex = () => (loading ??= fetch(`${base}player-index.json`).then((r) => r.json()).then((j) => { rows = j; }));
   const cellName = (n: number) => `${day!.teams[Math.floor((n - 1) / 3)]} × ${day!.conds[(n - 1) % 3].label}`;
 
-  function renderMeta() {
-    const md = `${Number(date.slice(5, 7))}월 ${Number(date.slice(8, 10))}일`;
-    const s = streak();
-    meta.textContent = `#${day!.no} · ${md} · ${isOver(st) ? '끝' : `남은 기회 ${left(st)}번`}${s > 0 ? ` · 연속 ${s}일 참여` : ''}`;
-  }
-
   function render() {
     if (!day) return;
     const over = isOver(st);
@@ -106,7 +100,7 @@ import { url } from '../lib/site';
       b.classList.toggle('sel', !over && sel === n);
       if (over) continue; // 끝난 판은 renderBoard가 채운다
       // 맞힌 칸은 선수 페이지 링크, 빈 칸은 누르는 버튼
-      if (f) b.innerHTML = `<a class="hit" href="${base}players/${f[0]}/" aria-label="${esc(`${cellName(n)}: ${f[1]} 정답, 선수 페이지`)}">${esc(f[1])}</a>`;
+      if (f) b.innerHTML = `<a class="hit" href="${base}players/${f[0]}/" aria-label="${esc(`${cellName(n)}: ${f[1]} 정답, 선수 페이지`)}"><b>${esc(f[1])}</b><small>✓ 정답</small></a>`;
       else b.innerHTML = `<button type="button" aria-pressed="${sel === n}" aria-label="${esc(`${cellName(n)}, 빈 칸${tried ? `, 틀린 시도 ${tried}번` : ''}`)}"><span class="q" aria-hidden="true">?</span>${tried ? `<span class="pn">틀림 ${tried}</span>` : ''}</button>`;
     }
     // 예시 질문 = 정답이 가장 많은 칸(처음 온 사람이 하나는 떠올릴 수 있게)
@@ -118,7 +112,7 @@ import { url } from '../lib/site';
       pickLabel.innerHTML = `<b>${esc(cellAsk(team, c.id, c.label))}</b><small>${esc(c.label)} · ${esc(c.note)} · 정답 ${day.cells[sel - 1].n}명</small>`;
     }
     stop.hidden = over || st.g.length === 0;
-    renderMeta();
+    meta.hidden = true; // 문제를 불러온 뒤에는 안내 줄을 숨긴다(2026-11-29 사용자)
     if (over) renderResult();
   }
 
@@ -158,7 +152,7 @@ import { url } from '../lib/site';
     const n = hits(st);
     $('[data-big]').innerHTML = `${n}<span>/9</span>`;
     titleEl.textContent = title(n);
-    $('[data-tally]').textContent = `빙고 ${lines(st)}줄, 기회 ${CHANCES - left(st)}번 씀`;
+    $('[data-tally]').textContent = `빙고 ${lines(st)}줄, ${st.g.length}번 시도`;
     renderBoard();
     loadSil();
 
@@ -193,6 +187,7 @@ import { url } from '../lib/site';
     if (!day || isOver(st) || st.f[n]) return;
     sel = sel === n ? 0 : n; // 고른 칸을 다시 누르면 닫는다
     msg.textContent = '';
+    msg.classList.remove('good');
     input.value = '';
     hitsList = [];
     closeCands();
@@ -230,8 +225,8 @@ import { url } from '../lib/site';
   async function guess(r: Row) {
     if (!day || !sel || busy || isOver(st)) return;
     const [id, name] = r, n = sel;
-    if (Object.values(st.f).some((f) => f[0] === id)) { closeCands(); msg.textContent = `${name} 선수는 이미 다른 칸에 썼어요. 기회는 그대로예요.`; return; }
-    if (st.g.some((g) => g[0] === n && g[1] === id)) { closeCands(); msg.textContent = `이 칸에서 이미 골랐던 선수예요. 기회는 그대로예요.`; return; }
+    if (Object.values(st.f).some((f) => f[0] === id)) { closeCands(); msg.textContent = `${name} 선수는 이미 다른 칸에 썼어요.`; return; }
+    if (st.g.some((g) => g[0] === n && g[1] === id)) { closeCands(); msg.textContent = `이 칸에서 이미 골랐던 선수예요.`; return; }
     busy = true;
     const ok = day.cells[n - 1].h.includes(await hash(day.date, n, id));
     busy = false;
@@ -243,8 +238,8 @@ import { url } from '../lib/site';
     const over = isOver(st);
     if (over && !st.done) { st.done = true; ev('bingo_done', `${hits(st)}|${lines(st)}`); }
     saveState(date, st);
-    msg.textContent = ok ? `정답, ${name}.${over ? '' : ` 남은 기회 ${left(st)}번.`}` : `${name} 선수는 이 칸 조건에 맞지 않아요.${over ? '' : ` 남은 기회 ${left(st)}번.`}`;
-    if (over) msg.textContent += ' 오늘 판이 끝났어요.';
+    msg.textContent = ok ? `정답! ${name}${over ? '. 9칸을 다 채웠어요.' : ''}` : `${name} 선수는 이 칸 조건에 맞지 않아요.`;
+    msg.classList.toggle('good', ok);
     render();
     if (over) showResult();
     else if (ok) {
@@ -295,6 +290,7 @@ import { url } from '../lib/site';
     ev('bingo_done', `${hits(st)}|${lines(st)}`);
     saveState(date, st);
     msg.textContent = '오늘 판을 마쳤어요.';
+    msg.classList.remove('good');
     render();
     showResult();
   });
@@ -339,20 +335,24 @@ import { url } from '../lib/site';
   .cell :global(button:disabled) { cursor: default; }
   .cell :global(button:focus-visible), .cell :global(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; }
   .cell.sel :global(button) { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--chip-bg); }
-  .cell.ok { background: var(--chip-bg); }
-  .cell :global(.hit) { padding: 4px 3px; font-weight: 700; font-size: 15.5px; line-height: 1.35; color: var(--link); text-decoration: underline; text-underline-offset: 4px; word-break: keep-all; overflow-wrap: anywhere; }
+  /* 맞힌 칸은 강조색으로 꽉 채운다(2026-11-29 사용자: 맞았는지 티가 나게). '✓ 정답' 글자를 함께 둬 색만으로 구분하지 않는다 */
+  .cell.ok { background: var(--accent); }
+  .cell :global(.hit) { padding: 4px 3px; gap: 2px; font-size: 15.5px; line-height: 1.35; color: var(--bg); word-break: keep-all; overflow-wrap: anywhere; }
+  .cell :global(.hit b) { font-weight: 700; }
+  .cell :global(.hit small) { font-size: 12px; font-weight: 700; }
+  .cell :global(.hit:hover) { color: var(--bg); }
   .cell :global(.q) { font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--muted); }
   .cell :global(.pn) { font-size: 13px; color: var(--muted); }
 
   /* 끝난 판: 같은 격자가 결과판 */
   .cell :global(.rc) { justify-content: flex-start; gap: 1px; padding: 8px 3px 6px; line-height: 1.35; }
   .cell :global(.rc:hover) { background: var(--chip-bg); text-decoration: none; }
-  .cell :global(.rc.mine) { box-shadow: inset 0 0 0 2px var(--accent); }
+  .cell :global(.rc.mine), .cell :global(.rc.mine:hover) { background: var(--accent); color: var(--bg); }
   .cell :global(.tsil) { flex: none; width: 46px; height: 56px; padding: 3px 4px; margin-bottom: 3px; border: 1px solid var(--thumb-edge); border-radius: var(--radius); background: var(--tc); }
   .cell :global(.sil) { display: block; width: 100%; height: 100%; overflow: visible; }
   .cell :global(.rc b) { font-size: 14px; }
   .cell :global(.rc small) { font-size: 12px; color: var(--muted); }
-  .cell :global(.rc.mine small) { color: var(--text); font-weight: 700; }
+  .cell :global(.rc.mine small) { color: var(--bg); font-weight: 700; }
 
   .pick { margin: 12px 0 0; }
   .pick[hidden], .top[hidden] { display: none; }
@@ -374,6 +374,8 @@ import { url } from '../lib/site';
   .cands :global(.none) { padding: 10px 12px; font-size: 14px; color: var(--muted); }
   .msg { margin: 8px 0 0; font-size: 15.5px; }
   .msg:empty { display: none; }
+  .msg.good { color: var(--accent); font-weight: 700; font-size: 17px; }
+  .meta[hidden] { display: none; }
   .stop { margin: 4px 0 0; }
   .link { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .link:hover { color: var(--accent); }
