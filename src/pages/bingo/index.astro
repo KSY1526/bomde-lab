@@ -1,17 +1,17 @@
 ---
 // 오늘의 봄데연구소 선수빙고 /bingo/ (2026-11-29 사용자 결정). 가로 = 팀 3개, 세로 = 시즌 기록 조건 3개, 칸마다 "그 팀에서 뛴 시즌에
-// 그 조건을 달성한 선수"를 고른다(2010~2026 정규시즌, 시즌 중 이적한 해는 두 팀 모두 인정). 기회 9번, 한 선수는 한 번만.
+// 그 조건을 달성한 선수"를 고른다(2026 정규시즌만, 시즌 중 이적한 선수는 두 팀 모두 인정). 기회 9번, 한 선수는 한 번만.
 // 하루 1판(한국시간). 문제 = /bingo/<날짜>.json(정답은 해시로만, scripts/make_bingo.py), 진행·결과·연속 참여일 = localStorage(lib/bingo.ts).
 // 선수 고르기는 선수 검색과 같은 /player-index.json 색인. 로그(Visit.astro): bingo_start, bingo_guess(칸|맞음/틀림), bingo_done(맞힌수|줄수), bingo_share
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/site';
-const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선수를 고르는 하루 한 판 퀴즈. 2010~2026 정규시즌 기록과 투구 단위 데이터로 판정합니다.';
+const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선수를 고르는 하루 한 판 퀴즈. 2026 정규시즌 기록과 투구 단위 데이터로 판정합니다.';
 ---
 <Base title="오늘의 봄데연구소 선수빙고" description={DESC}>
   <div class="bingo" data-bingo data-base={url()}>
     <h1>오늘의 봄데연구소 선수빙고</h1>
     <p class="meta" data-meta>오늘 문제를 불러오는 중이에요.</p>
-    <p class="how">가로 팀과 세로 기록이 만나는 칸을 누르고, 그 팀에서 뛴 시즌에 그 기록을 낸 선수를 고르세요. 기회는 9번, 한 선수는 한 번만 쓸 수 있어요.</p>
+    <p class="how">가로 팀과 세로 기록이 만나는 칸을 누르고, 2026 시즌에 그 팀에서 그 기록을 낸 선수를 고르세요. 기회는 9번, 한 선수는 한 번만 쓸 수 있어요.</p>
 
     <div class="grid" data-grid>
       <div class="corner"></div>
@@ -43,7 +43,7 @@ const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선�
       <p class="muted small">내일 새 문제가 나와요(한국시간 자정).</p>
     </section>
 
-    <p class="rules muted small">판정: 2010~2026 정규시즌, 기록을 낸 시즌의 소속팀 기준. 시즌 중 팀을 옮긴 해는 그 시즌 합계 기록으로 두 팀 모두 인정합니다. 팀은 지금 이름으로 셉니다(SK는 SSG, 넥센은 키움). WAR은 선수 페이지의 WAR, 구속·상대 기록은 선수 페이지 상황별 기록과 같은 값입니다.</p>
+    <p class="rules muted small">판정: 2026 정규시즌 기록 기준. 시즌 중 팀을 옮긴 선수는 시즌 합계 기록으로 두 팀 모두 인정합니다. WAR은 선수 페이지의 WAR, 구속·상대 기록은 선수 페이지 상황별 기록과 같은 값입니다.</p>
   </div>
 </Base>
 
@@ -124,7 +124,7 @@ const DESC = '팀 3개와 기록 조건 3개가 만나는 칸에 맞는 KBO 선�
     hitsList = hitsList.slice(0, 8);
     cands.innerHTML = hitsList.length
       ? hitsList.map((r, i) => `<li><button type="button" data-i="${i}"><b>${esc(r[1])}</b><span>${esc(r[7].join('·'))} · ${esc(r[4])} · ${r[5] === r[6] ? r[5] : `${r[5]}–${r[6]}`}</span></button></li>`).join('')
-      : '<li class="none">2010년 이후 1군에서 뛴 선수 중에 없어요.</li>';
+      : '<li class="none">2026년에 뛴 선수 중에 없어요.</li>';
     cands.hidden = false;
   }
 
