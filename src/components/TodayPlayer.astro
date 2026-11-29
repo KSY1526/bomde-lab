@@ -5,7 +5,6 @@
 import type { CollectionEntry } from 'astro:content';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import Hexagon from './Hexagon.astro';
 import Silhouette from './Silhouette.astro';
 import { teamColor } from '../lib/teams';
 import { todayCandidates, nameIsAmbiguous, SEASON } from '../lib/home';
@@ -35,13 +34,18 @@ const items = cands.map((c) => {
     {items.map(({ c, related, ai }, i) => (
       <div class="tp" data-tp={i} hidden={i !== 0}>
         <div class="grid">
-          <div class="hx"><Hexagon vals={c.vals} size={300} /></div>
+          <a class="card" href={url(`players/${c.id}`)} style={`--tc:${teamColor(c.team).c}`} aria-label={`${c.name} 선수 페이지`}>
+            <span class="c-top"><span>{c.team}</span><b>{c.grade}</b></span>
+            <span class="c-sil"><Silhouette pitcher={c.kind === 'p'} height={c.height ?? undefined} weight={c.weight ?? undefined} flip={c.left} no={c.no ?? ''} c={teamColor(c.team).c} /></span>
+            <span class="c-band"><b>{c.name}</b><span>{c.no ? `#${c.no} · ` : ''}{c.pos}</span></span>
+          </a>
           <div class="info">
-            <div class="tsil" style={`--tc:${teamColor(c.team).c}`}><Silhouette pitcher={c.kind === 'p'} height={c.height ?? undefined} weight={c.weight ?? undefined} flip={c.left} no={c.no ?? ''} c={teamColor(c.team).c} /></div>
             <h3 class="name"><a href={url(`players/${c.id}`)}>{c.name}</a></h3>
             <p class="sub">{c.team} · {c.pos} · {SEASON} 정규시즌</p>
-            <p class="grade"><b>{c.grade}</b><span>{c.type}</span></p>
+            <p class="grade"><span>{c.type}</span></p>
             <p class="rank">{c.kind === 'b' ? '타자' : '투수'} WAR {c.rank}위 <span class="muted">({c.war.toFixed(2)})</span></p>
+          </div>
+          <div class="more">
             {ai && (
               <>
                 <div class="aibox">
@@ -79,16 +83,20 @@ const items = cands.map((c) => {
 
 <style>
   .today { margin-bottom: 40px; }
-  .grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: center; padding-top: 14px; }
-  .hx { max-width: 300px; }
-  .info { position: relative; }
-  .tsil { position: absolute; top: 0; right: 0; width: 116px; height: 144px; padding: 6px 8px; border-radius: 6px; background: var(--tc); }
-  .name, .sub { padding-right: 128px; }
+  .grid { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px 22px; align-items: center; padding-top: 14px; }
+  .card { display: flex; flex-direction: column; overflow: hidden; border-radius: 6px; background: var(--tc); color: #fff; }
+  .card:hover { text-decoration: none; }
+  .c-top { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; font-size: 13px; font-weight: 600; }
+  .c-top b { border: 1.5px solid currentColor; border-radius: 3px; padding: 1px 7px; font: 700 22px/1.1 var(--num); }
+  .c-sil { display: block; height: 170px; padding: 0 12px; }
+  .c-band { display: block; padding: 6px 10px 8px; background: color-mix(in srgb, var(--tc) 55%, black); }
+  .c-band b { display: block; font-size: 19px; line-height: 1.2; }
+  .c-band span { font-size: 12.5px; opacity: .85; }
+  .more { grid-column: 1 / -1; }
   .name { margin: 0; font-size: 26px; letter-spacing: -.02em; }
   .name a { color: var(--text); }
   .sub { margin: 4px 0 12px; font-size: 14px; color: var(--muted); }
   .grade { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; }
-  .grade b { font: 700 34px/1 var(--num); color: var(--navy); }
   .grade span { font-size: 17px; font-weight: 700; }
   .rank { margin: 0 0 14px; font-size: 15px; font-variant-numeric: tabular-nums; }
   .aibox { margin: 0 0 14px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
@@ -102,10 +110,8 @@ const items = cands.map((c) => {
   .go i { font-style: normal; font-size: 22px; line-height: 1; color: var(--accent); }
   .go:hover { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); text-decoration: none; }
   @media (max-width: 560px) {
-    .grid { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    .hx { margin: 0 auto; width: 100%; }
+    .grid { grid-template-columns: 140px minmax(0, 1fr); gap: 14px; }
+    .c-sil { height: 136px; }
     .name { font-size: 24px; }
-    .tsil { width: 96px; height: 120px; }
-    .name, .sub { padding-right: 108px; }
   }
 </style>
