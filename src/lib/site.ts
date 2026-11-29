@@ -6,8 +6,8 @@ export const SITE = {
 
 // 쇼츠·릴스 채널. 푸터와 소개 페이지에 링크로 나온다.
 export const SOCIAL = [
-  { key: 'youtube', label: '유튜브', href: 'https://www.youtube.com/@bomde_lab' },
-  { key: 'instagram', label: '인스타그램', href: 'https://www.instagram.com/bomde_lab/' },
+  { key: 'youtube', label: '유튜브', href: 'https://www.youtube.com/@%EB%B4%84%EB%8D%B0%EC%97%B0%EA%B5%AC%EC%86%8C', handle: '@봄데연구소' },
+  { key: 'instagram', label: '인스타그램', href: 'https://www.instagram.com/bomde_lab/', handle: '@bomde_lab' },
 ];
 
 // 메뉴 = 카테고리. 새 카테고리는 사용자가 정할 때 여기에 추가한다(content.config.ts enum도 같이).
