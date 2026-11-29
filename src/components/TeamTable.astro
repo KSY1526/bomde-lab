@@ -4,6 +4,8 @@
 import { TEAM_SEASONS, seasonTeams, RECORD_DATE } from '../lib/team-records';
 import { SEASON } from '../lib/home';
 import { url } from '../lib/site';
+import { teamRankHref } from '../lib/team-link';
+import { teamColor } from '../lib/teams';
 
 interface Props { season: number }
 const { season } = Astro.props;
@@ -11,67 +13,104 @@ const rows = seasonTeams(season);
 const seasonHref = (y: number) => (y === SEASON ? url('teams') : url(`teams/${y}`));
 const rate = (v: number) => v.toFixed(3).replace(/^0/, '');
 const sign = (v: number, d = 0) => (v > 0 ? '+' : '') + v.toFixed(d);
+// 열: 이름, 설명(title), 낮을수록 좋음, 좋고 나쁨 없음(1~3위 강조 안 함), 정렬값, 표시
+type Row = (typeof rows)[number];
+type Col = { label: string; tip?: string; low?: boolean; flat?: boolean; v: (r: Row) => number; t: (r: Row) => string | number };
+const tables: { cls: string; title: string; cols: Col[] }[] = [
+  { cls: 't1', title: '순위·득실', cols: [
+    { label: '경기', tip: '경기', flat: true, v: (r) => r.g, t: (r) => r.g },
+    { label: '승', v: (r) => r.w, t: (r) => r.w },
+    { label: '패', low: true, v: (r) => r.l, t: (r) => r.l },
+    { label: '무', flat: true, v: (r) => r.d, t: (r) => r.d },
+    { label: '승률', tip: '승률', v: (r) => r.pct, t: (r) => rate(r.pct) },
+    { label: '득점', v: (r) => r.rs, t: (r) => r.rs },
+    { label: '실점', low: true, v: (r) => r.ra, t: (r) => r.ra },
+    { label: '득실차', tip: '득점 − 실점', v: (r) => r.diff, t: (r) => sign(r.diff) },
+    { label: '기대승률', tip: '득점·실점으로 계산한 기대 승률(피타고리안, 지수 1.83)', v: (r) => r.pyth, t: (r) => rate(r.pyth) },
+    { label: '운(승)', tip: '실제 승수 − 득실 기준 기대 승수. 플러스면 득실차보다 더 많이 이긴 팀', flat: true, v: (r) => r.luck, t: (r) => sign(r.luck, 1) },
+  ] },
+  { cls: 't2', title: '팀 타격·투구', cols: [
+    { label: '타율', v: (r) => r.avg, t: (r) => rate(r.avg) },
+    { label: '출루율', v: (r) => r.obp, t: (r) => rate(r.obp) },
+    { label: '장타율', v: (r) => r.slg, t: (r) => rate(r.slg) },
+    { label: 'OPS', v: (r) => r.ops, t: (r) => rate(r.ops) },
+    { label: 'wRC+', tip: '조정 득점 창출력(리그 평균 100)', v: (r) => r.wrc, t: (r) => r.wrc.toFixed(0) },
+    { label: '홈런', v: (r) => r.hr, t: (r) => r.hr },
+    { label: '도루', v: (r) => r.sb, t: (r) => r.sb },
+    { label: 'ERA', tip: '평균자책점', low: true, v: (r) => r.era, t: (r) => r.era.toFixed(2) },
+    { label: 'WHIP', tip: '이닝당 출루 허용', low: true, v: (r) => r.whip, t: (r) => r.whip.toFixed(2) },
+    { label: 'K%', tip: '투수 탈삼진률', v: (r) => r.k, t: (r) => `${r.k.toFixed(1)}%` },
+    { label: 'BB%', tip: '투수 볼넷률', low: true, v: (r) => r.bb, t: (r) => `${r.bb.toFixed(1)}%` },
+  ] },
+];
 ---
 <div class="tm">
   <nav class="seasons" aria-label="시즌">
     {TEAM_SEASONS.map((y) => (y === season ? <span aria-current="page">{y}</span> : <a href={seasonHref(y)}>{y}</a>))}
   </nav>
 
-  <h2 class="th">순위·득실</h2>
-  <div class="scroll">
-    <table class="t1">
-      <thead>
-        <tr>
-          <th class="c s1" scope="col">순위</th><th class="s2" scope="col">팀</th>
-          <th class="n" title="경기">경기</th><th class="n">승</th><th class="n">패</th><th class="n">무</th>
-          <th class="n" title="승률">승률</th><th class="n">득점</th><th class="n">실점</th><th class="n" title="득점 − 실점">득실차</th>
-          <th class="n" title="득점·실점으로 계산한 기대 승률(피타고리안, 지수 1.83)">기대승률</th>
-          <th class="n" title="실제 승수 − 득실 기준 기대 승수. 플러스면 득실차보다 더 많이 이긴 팀">운(승)</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr>
-            <td class="c s1">{r.rank}</td><td class="s2">{r.team}</td>
-            <td class="n">{r.g}</td><td class="n">{r.w}</td><td class="n">{r.l}</td><td class="n">{r.d}</td>
-            <td class="n">{rate(r.pct)}</td><td class="n">{r.rs}</td><td class="n">{r.ra}</td><td class="n">{sign(r.diff)}</td>
-            <td class="n">{rate(r.pyth)}</td><td class="n">{sign(r.luck, 1)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-
-  <h2 class="th">팀 타격·투구</h2>
-  <div class="scroll">
-    <table class="t2">
-      <thead>
-        <tr>
-          <th class="c s1" scope="col">순위</th><th class="s2" scope="col">팀</th>
-          <th class="n">타율</th><th class="n">출루율</th><th class="n">장타율</th><th class="n">OPS</th>
-          <th class="n" title="조정 득점 창출력(리그 평균 100)">wRC+</th><th class="n">홈런</th><th class="n">도루</th>
-          <th class="n" title="평균자책점">ERA</th><th class="n" title="이닝당 출루 허용">WHIP</th>
-          <th class="n" title="투수 탈삼진률">K%</th><th class="n" title="투수 볼넷률">BB%</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr>
-            <td class="c s1">{r.rank}</td><td class="s2">{r.team}</td>
-            <td class="n">{rate(r.avg)}</td><td class="n">{rate(r.obp)}</td><td class="n">{rate(r.slg)}</td><td class="n">{rate(r.ops)}</td>
-            <td class="n">{r.wrc.toFixed(0)}</td><td class="n">{r.hr}</td><td class="n">{r.sb}</td>
-            <td class="n">{r.era.toFixed(2)}</td><td class="n">{r.whip.toFixed(2)}</td>
-            <td class="n">{r.k.toFixed(1)}%</td><td class="n">{r.bb.toFixed(1)}%</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+  {tables.map((tb) => (
+    <>
+      <h2 class="th">{tb.title}</h2>
+      <div class="scroll">
+        <table class={tb.cls} data-sortable>
+          <thead>
+            <tr>
+              <th class="c s1" scope="col" data-ranktitle>순위</th><th class="s2" scope="col">팀</th>
+              {tb.cols.map((c) => (
+                <th class="n" scope="col"><button type="button" data-low={c.low ? '1' : undefined} data-flat={c.flat ? '1' : undefined} data-label={c.label} data-tip={c.tip} title={c.tip}>{c.label}</button></th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr class:list={{ top: r.rank <= 3 }}>
+                <td class="c s1" data-league={r.rank}>{r.rank}</td>
+                <td class="s2" style={`--tc:${teamColor(r.team).c}`}><a href={teamRankHref(r.team, season)}>{r.team}</a></td>
+                {tb.cols.map((c) => <td class="n" data-s={c.v(r)}>{c.t(r)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  ))}
   <p class="note">
     {season === SEASON && RECORD_DATE ? `${RECORD_DATE}까지의 정규시즌 기록입니다. ` : ''}팀 이름은 지금 이름으로 통일했습니다(SK=SSG, 넥센=키움).
-    기대승률은 득점·실점으로 계산한 값이고, 운(승)이 플러스면 득실차보다 더 많이 이긴 팀입니다. 열 이름에 마우스를 올리면 설명이 나옵니다.
+    기대승률은 득점·실점으로 계산한 값이고, 운(승)이 플러스면 득실차보다 더 많이 이긴 팀입니다. 열 이름을 누르면 그 기록으로 다시 줄 세웁니다. 설명은 열 이름을 누르거나(휴대폰) 마우스를 올리면(PC) 나옵니다. 팀 이름은 그 팀 선수 순위로 갑니다.
   </p>
 </div>
+
+<script>
+  import { termTips } from '../lib/term-tip';
+  termTips();
+  // 열 이름으로 정렬(2026-11-30). 처음 누르면 좋은 쪽부터, 다시 누르면 반대. 순위 칸 머리는 'OPS순'처럼 바뀐다
+  document.querySelectorAll<HTMLTableElement>('table[data-sortable]').forEach((table) => {
+    const heads = [...table.tHead!.rows[0].cells];
+    table.tHead!.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      const th = b.closest('th')!, col = th.cellIndex, low = !!b.dataset.low;
+      const desc = th.hasAttribute('aria-sort') ? th.getAttribute('aria-sort') === 'ascending' : !low;
+      const val = (tr: HTMLTableRowElement) => Number(tr.cells[col].dataset.s);
+      const rows = [...table.tBodies[0].rows].sort((x, y) => (desc ? val(y) - val(x) : val(x) - val(y)) || Number(x.cells[0].dataset.league) - Number(y.cells[0].dataset.league));
+      const good = !b.dataset.flat && desc === !low;
+      rows.forEach((tr) => {
+        const rank = 1 + rows.filter((o) => (desc ? val(o) > val(tr) : val(o) < val(tr))).length;
+        tr.cells[0].textContent = String(rank);
+        tr.classList.toggle('top', good && rank <= 3);
+        table.tBodies[0].appendChild(tr);
+        for (let i = 2; i < tr.cells.length; i++) tr.cells[i].classList.toggle('sorted', i === col);
+      });
+      heads.forEach((h, i) => {
+        if (i === col) h.setAttribute('aria-sort', desc ? 'descending' : 'ascending');
+        else h.removeAttribute('aria-sort');
+        h.classList.toggle('sorted', i === col);
+      });
+      heads[0].textContent = `${b.dataset.label}순`;
+    });
+  });
+</script>
 
 <style>
   .seasons { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; font-variant-numeric: tabular-nums; margin: 4px 0 16px; }
@@ -87,6 +126,21 @@ const sign = (v: number, d = 0) => (v > 0 ? '+' : '') + v.toFixed(d);
   .c { text-align: center; width: 52px; }
   .s1, .s2 { position: sticky; background: var(--bg); z-index: 1; }
   .s1 { left: 0; }
-  .s2 { left: 52px; font-weight: 600; }
+  .s2 { left: 52px; font-weight: 600; box-shadow: inset 3px 0 var(--tc); padding-left: 10px; }
+  th.s2 { box-shadow: none; }
+  .s2 a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; width: 100%; text-align: right; white-space: nowrap; }
+  th button:hover { color: var(--text); text-decoration: underline; }
+  th[aria-sort] { color: var(--board-text); }
+  th[aria-sort='descending'] button::after { content: ' ↓'; }
+  th[aria-sort='ascending'] button::after { content: ' ↑'; }
+  .sorted { background-color: var(--board); }
+  td.sorted { font-weight: 600; }
+  tr.top td.s1 { font-weight: 700; color: var(--bg); background-image: linear-gradient(var(--navy), var(--navy)); background-size: 24px 24px; background-position: center; background-repeat: no-repeat; }
+  @media (pointer: coarse) {
+    .seasons a, .seasons [aria-current] { min-height: 40px; display: inline-flex; align-items: center; }
+    th button { min-height: 36px; }
+    .s2 a { display: block; min-height: 26px; }
+  }
   .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
 </style>

@@ -84,7 +84,8 @@ const notes = [...marks].sort((a, b) => a.rank - b.rank).flatMap((m) => {
   return [{ rank: m.rank, label: m.label, px, py, lx, ly, side: wp(p) >= 50 ? 'home' : 'away', left: c[0] < 0 }];
 });
 ---
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&text=0123456789%EC%9C%84&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&text=0123456789%EC%9C%84&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&text=0123456789%EC%9C%84&display=swap" /></noscript>
 <figure class="wp" style={vars}>
   <figcaption class="title">{title}</figcaption>
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}, 결정적 순간 TOP ${marks.length}`}>

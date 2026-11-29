@@ -1,0 +1,58 @@
+---
+// 글 끝 '이 글의 선수' 카드 줄(2026-11-29 사용자 승인): 실루엣·이름·팀·등급·WAR. 값은 글 연도 시즌(없으면 그 전 마지막 시즌)의 선수 기록
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Silhouette from './Silhouette.astro';
+import { gradeOf } from '../lib/grade';
+import { teamColor, darken } from '../lib/teams';
+import { url } from '../lib/site';
+import type { PostPlayer } from '../lib/post-players';
+
+interface Props { players: PostPlayer[]; year: number }
+const { players, year } = Astro.props;
+const cards = players.map((q) => {
+  const p = JSON.parse(readFileSync(join(process.cwd(), 'src/data/players', `${q.id}.json`), 'utf8'));
+  const row = p.rows.filter((r: { season: number }) => r.season <= year).at(-1);
+  const g = row ? gradeOf(p.hex[String(row.season)]) : null;
+  const team: string = row?.team || p.team;
+  return { ...q, p, team, season: row?.season as number | undefined, war: row?.war as number | null | undefined, grade: g === '표본 적음' ? null : g, c: teamColor(team) };
+});
+---
+{cards.length > 0 && (
+  <section class="pps" data-pcards aria-labelledby="pps-title">
+    <h2 id="pps-title">이 글의 선수</h2>
+    <ul>
+      {cards.map((x) => (
+        <li>
+          <a href={url(`players/${x.id}`)} data-plink={x.id}>
+            <span class="head" style={`--tc:${x.c.c};--tc3:${darken(x.c.c, 0.4)}`}>
+              <span class="sil" aria-hidden="true"><Silhouette pitcher={x.p.kind === 'p'} height={x.p.height ?? undefined} weight={x.p.weight ?? undefined} flip={x.p.left} c={x.c.c} /></span>
+              <span class="who"><span>{x.team} · {x.p.pos}</span><b>{x.name}</b></span>
+              {x.grade && <span class="grade">{x.grade}</span>}
+            </span>
+            <span class="num"><b>{x.war == null ? '-' : x.war.toFixed(2).replace('-', '−')}</b><span>{x.season} WAR</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .pps { margin-top: 32px; }
+  h2 { font-size: 17px; margin: 0 0 10px; line-height: 1.4; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  /* 넓은 화면은 최대 6장이 한 줄(5+1로 갈라지지 않게) */
+  @media (min-width: 760px) { ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  li a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; }
+  li a:hover { border-color: var(--accent); }
+  .head { position: relative; display: flex; flex-direction: column; background: var(--tc); border-bottom: 3px solid var(--tc3); color: #fff; padding: 8px 8px 7px; line-height: 1.35; }
+  .sil { display: block; height: 52px; width: 52px; }
+  .who { display: block; margin-top: 6px; }
+  .who span { display: block; font-size: 12px; }
+  .who b { display: block; font-size: 17px; }
+  .grade { position: absolute; top: 8px; right: 8px; border: 1.5px solid #fffa; border-radius: 3px; padding: 1px 7px; font: 700 22px/1.15 var(--num); }
+  .num { display: block; padding: 7px 4px 8px; text-align: center; line-height: 1.2; }
+  .num b { display: block; font: 700 28px/1.1 var(--num); color: var(--navy); font-variant-numeric: tabular-nums; }
+  .num span { font-size: 12px; color: var(--muted); }
+</style>

@@ -99,10 +99,10 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   });
   for (const [sel] of seen) { const el = document.querySelector(sel); if (el) io.observe(el); }
   // 글 본문 선수 링크(2026-11-29, PlayerLinks.astro): 선수 id별로 한 번씩
-  prose?.addEventListener('click', (e) => {
+  document.querySelectorAll<HTMLElement>('.prose, [data-pcards]').forEach((box) => box.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-plink]');
     if (a?.dataset.plink) send('post_player', a.dataset.plink);
-  });
+  }));
   document.querySelector('.related')?.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
     if (a) send('related_click', new URL(a.href).pathname);

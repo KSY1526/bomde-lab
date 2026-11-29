@@ -4,6 +4,22 @@
 // 슬롯 색은 고정 순서 --cmp1~3(global.css, dataviz 검증기 통과). AI 비교 요약은 폐기(전 선수에 못 만듦, 2026-11-07) → 맨 아래 크봇이 비교 중인 선수를 배경으로 받아 답한다
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/site';
+import { qualified, SEASON } from '../../lib/home';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+// 빈 화면 추천 대결(2026-11-30): 올 시즌 규정 충족 타자 WAR 1·2위, 투수 WAR 1·2위, 타자 WAR 1위의 올 시즌과 직전에 뛴 시즌
+const q = qualified();
+const recs: { title: string; note: string; p: string }[] = [];
+for (const [list, kind] of [[q.b, '타자'], [q.p, '투수']] as const) {
+  const [a, b] = list;
+  if (a && b) recs.push({ title: `${a.name} vs ${b.name}`, note: `${SEASON} ${kind} WAR ${a.war.toFixed(2)} · ${b.war.toFixed(2)}`, p: `${a.id}:${SEASON},${b.id}:${SEASON}` });
+}
+const top = q.b[0];
+if (top) {
+  const d: { rows: { season: number; war: number | null }[]; hex: Record<string, unknown> } = JSON.parse(readFileSync(join(process.cwd(), 'src/data/players', `${top.id}.json`), 'utf8'));
+  const prev = d.rows.filter((r) => r.season < SEASON && r.war != null && d.hex[String(r.season)]).at(-1);
+  if (prev) recs.push({ title: `${top.name} ${SEASON} vs ${prev.season}`, note: `WAR ${top.war.toFixed(2)} · ${prev.war!.toFixed(2)}`, p: `${top.id}:${SEASON},${top.id}:${prev.season}` });
+}
 // 맨 아래 크봇: 위에서 고른 선수들이 질문에 자동으로 들어간다(window.kbotCtx, 아래 스크립트). 그래서 예시는 이름 없이 쓴다
 const chat = {
   ctx: 'compare',
@@ -23,7 +39,14 @@ const chat = {
         <ol class="cands" data-list hidden></ol>
       </span>
     </div>
-    <p class="empty" data-empty>위 칸에 선수 이름을 넣어 보세요.</p>
+    <div data-empty>
+      <p class="empty">위 칸에 선수 이름을 넣어 보세요.</p>
+      {recs.length > 0 && (
+        <ul class="recs">
+          {recs.map((r) => <li><a href={`${url('players/compare')}?p=${r.p}`}><b>{r.title}</b><span>{r.note}</span></a></li>)}
+        </ul>
+      )}
+    </div>
     <div class="body" data-body hidden>
       <div class="hexbox" data-hex></div>
       <div class="tw"><table class="tab" data-tab></table></div>
@@ -34,6 +57,7 @@ const chat = {
 
 <script>
   import { compareHex, compareTable } from '../../lib/compare';
+  import { byQuery } from '../../lib/player-order';
   type Hex = { q: boolean; n: number | null; vals: [string, number, string][]; type: string };
   type P = { id: string; name: string; kind: 'b' | 'p'; team: string; pos: string; hex: Record<string, Hex> };
   type Row = [string, string, 'b' | 'p', string, string, number, number, string[]];
@@ -93,7 +117,7 @@ const chat = {
     const kind = sel.length ? (await getP(sel[0].id)).kind : null;
     if (!words.length || !rows) { list.hidden = true; return; }
     hits = rows.filter((r) => (!kind || r[2] === kind) && words.every((w) => r[1].includes(w) || r[7].some((t) => t.toLowerCase() === w.toLowerCase())));
-    hits.sort((a, b) => Number(words.includes(b[1])) - Number(words.includes(a[1])));
+    hits.sort(byQuery(words));
     hits = hits.slice(0, 15);
     list.innerHTML = hits.length ? hits.map((r, i) => `<li><button type="button" data-h="${i}"><b>${esc(r[1])}</b><span>${esc(r[7].join('·'))} · ${esc(r[4])} · ${r[5] === r[6] ? r[5] : `${r[5]}–${r[6]}`}</span></button></li>`).join('')
       : `<li class="none">${kind ? `${kind === 'b' ? '타자' : '투수'} 중에 ` : ''}찾는 선수가 없어요.</li>`;
@@ -135,7 +159,12 @@ const chat = {
   .cands :global(b) { font-weight: 600; white-space: nowrap; }
   .cands :global(span) { font-size: 13px; color: var(--muted); }
   .cands :global(.none) { padding: 8px 12px; font-size: 14px; color: var(--muted); }
-  .empty { color: var(--muted); font-size: 15px; margin: 28px 0; }
+  .empty { color: var(--muted); font-size: 15px; margin: 28px 0 12px; }
+  .recs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 420px; }
+  .recs a { display: block; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; }
+  .recs a:hover { border-color: var(--accent); }
+  .recs b { display: block; font-size: 16px; }
+  .recs span { display: block; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .body { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 16px; }
   .body[hidden] { display: none; }
   .tw { overflow-x: auto; }
@@ -151,4 +180,8 @@ const chat = {
   .tab :global(td.ty) { font-weight: 700; color: var(--navy); font-size: 14px; }
   .note { font-size: 13px; color: var(--muted); }
   @media (max-width: 760px) { .body { grid-template-columns: 1fr; } }
+  @media (pointer: coarse) {
+    .pick :global(.chip select), .pick :global(.chip button), .add input { min-height: 40px; }
+    .pick :global(.chip button) { min-width: 40px; }
+  }
 </style>

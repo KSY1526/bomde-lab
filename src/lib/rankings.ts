@@ -53,7 +53,11 @@ export const COLS: Record<'b' | 'p', Col[]> = {
 /** 한 칸: 정렬값 s(없으면 null), 표시 t */
 export type Cell = { s: number | null; t: string };
 /** q = 규정 충족, ratio = 규정 대비 비율(타석 또는 아웃), rel = 구원투수 30이닝 이상(불펜 보기) */
-export type RankRow = { id: string; name: string; team: string; grade: string; rank: string; cells: Cell[]; q: boolean; ratio: number; rel: boolean };
+/** pos = 타자 포지션 묶음(포수·내야·외야·지명). 선수 JSON에는 마지막 시즌 포지션만 있어 지금 시즌에만 채운다 */
+export type RankRow = { id: string; name: string; team: string; pos: string; grade: string; rank: string; cells: Cell[]; q: boolean; ratio: number; rel: boolean };
+
+export const POS_GROUPS = ['포수', '내야', '외야', '지명'];
+const posGroup = (pos: string) => (pos === '포수' ? '포수' : /^(1루수|2루수|3루수|유격수)$/.test(pos) ? '내야' : /^(좌익수|중견수|우익수)$/.test(pos) ? '외야' : pos === '지명타자' ? '지명' : '');
 
 // 이닝 '131.1' → 정렬용 아웃 수(131*3+1)
 const ipOuts = (v: string | number) => { const [a, b = '0'] = String(v).split('.'); return Number(a) * 3 + Number(b); };
@@ -93,7 +97,7 @@ export function seasonRankings(season: number): { b: RankRow[]; p: RankRow[] } {
     const vol = p.kind === 'b' ? Number(row.pa ?? 0) : ipOuts(row.ip ?? 0);
     if (!vol) continue;
     const rel = p.kind === 'p' && Number(row.gs) * 2 < Number(row.g) && vol >= 90;
-    raw[p.kind].push({ id: p.id, name: p.name, team: row.team, grade: topGradeOf(h as never), rank: '', cells, q: !!h.q, ratio: 0, rel, war: h.war, vol });
+    raw[p.kind].push({ id: p.id, name: p.name, team: row.team, pos: p.kind === 'b' && season === SEASON ? posGroup(p.pos) : '', grade: topGradeOf(h as never), rank: '', cells, q: !!h.q, ratio: 0, rel, war: h.war, vol });
   }
   const out = { b: [] as RankRow[], p: [] as RankRow[] };
   for (const k of ['b', 'p'] as const) {

@@ -32,8 +32,8 @@ const {
 const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 ---
 {!inline && (
-  <button class="chat-fab" type="button" aria-controls="kbot-panel" aria-expanded="false" data-chat-toggle>
-    크봇에게 물어보기
+  <button class="chat-fab" type="button" aria-label="크봇에게 물어보기" aria-controls="kbot-panel" aria-expanded="false" data-chat-toggle>
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z" /></svg>
   </button>
 )}
 
@@ -320,9 +320,9 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   }
   @media (max-width: 1023px) {
     .chat-fab {
-      display: inline-flex; gap: 6px; align-items: center; position: fixed; right: 16px; bottom: 16px; z-index: 40;
-      padding: 11px 18px; border: 0; border-radius: var(--radius); background: var(--accent); color: var(--bg);
-      font: inherit; font-weight: 600; box-shadow: 0 2px 8px rgb(0 0 0 / 18%); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; position: fixed; right: 16px; bottom: 16px; z-index: 40;
+      width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--bg);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 18%); cursor: pointer;
     }
     .chat.popup { display: none; }
     .chat.popup.open {

@@ -26,7 +26,7 @@
 .situ .track em, .situ .rv em { position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--muted); }
 .situ .track i, .situ .rv i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
 .situ i.l { right: 50%; } .situ i.r { left: 50%; }
-.situ i.pos { background: var(--pos); } .situ i.neg { background: var(--neg); }
+.situ i.pos { background: var(--good); } .situ i.neg { background: var(--bad); }
 .situ .gapcap { text-align: center; font-size: 13px; color: var(--muted); margin: 4px 0 0; }
 .situ .gapcap b { color: var(--text); }
 
@@ -68,14 +68,16 @@
 .situ .cg-s { display: grid; grid-template-rows: repeat(3, 1fr); font-size: 12px; color: var(--muted); align-items: center; text-align: right; margin-top: 22px; }
 .situ .cgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
 .situ .cc { border-radius: var(--radius); padding: 8px 4px; text-align: center; min-height: 78px; background: var(--surface); }
-.situ .cc em { display: block; font-style: normal; font-size: 12px; color: var(--muted); }
+.situ .cc em { display: block; font-style: normal; font-size: 12px; color: var(--text); }
 .situ .cc b { display: block; font-family: var(--num); font-size: 26px; line-height: 1.1; }
-.situ .cc span { font-size: 11px; color: var(--muted); }
+.situ .cc span { font-size: 12px; color: var(--text); }
 .situ .cc.dk em, .situ .cc.dk b, .situ .cc.dk span { color: var(--bg); }
+.situ .cc.dkm em, .situ .cc.dkm b, .situ .cc.dkm span { color: var(--cell-ink); }
 .situ .cc.thin { background-image: repeating-linear-gradient(45deg, transparent 0 6px, color-mix(in srgb, var(--text) 18%, transparent) 6px 8px) !important; }
 .situ .clegend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
-.situ .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-left: 8px; }
-.situ .sw.neg { background: var(--neg); } .situ .sw.pos { background: var(--pos); }
+.situ .clegend .li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin-left: 8px; }
+.situ .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+.situ .sw.neg { background: var(--bad); } .situ .sw.pos { background: var(--good); }
 .situ .sw.mid { background: var(--mid); }
 .situ .sw.thinsw { background: repeating-linear-gradient(45deg, var(--surface) 0 3px, color-mix(in srgb, var(--text) 20%, transparent) 3px 5px); }
 
@@ -141,7 +143,8 @@
   .situ .diamonds { grid-template-columns: repeat(2, 1fr); row-gap: 14px; }
   .situ .cc { min-height: 64px; padding: 6px 2px; }
   .situ .cc b { font-size: 21px; }
-  .situ .cc span { font-size: 10px; }
+  .situ .cc span { display: block; line-height: 1.45; }
+  .situ .cc span.sep { display: none; }
   .situ .hops b { font-size: 34px; }
 }
 
@@ -162,16 +165,32 @@
 .situ .zo-bl { grid-area: 3 / 1; } .situ .zo-b { grid-area: 3 / 2; } .situ .zo-br { grid-area: 3 / 3; }
 .situ .zc.sm { min-height: 58px; padding: 4px 1px; opacity: .92; }
 .situ .zc.sm b { font-size: 17px; }
-.situ .zc.sm span { font-size: 10px; }
-.situ .zc.sm em { font-size: 10px; white-space: nowrap; }
+.situ .zc.sm em { white-space: nowrap; }
 .situ .zside { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding: 0 4px 4px; }
 .situ .zgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
 .situ .zc { border-radius: 2px; padding: 6px 2px; text-align: center; min-height: 78px; background: var(--surface); display: flex; flex-direction: column; justify-content: center; }
 .situ .zc b { font-family: var(--num); font-size: 30px; line-height: 1.1; }
-.situ .zc span, .situ .zc em { font-style: normal; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.situ .zc span, .situ .zc em { font-style: normal; font-size: 12px; color: var(--text); line-height: 1.4; }
 .situ .zc.dk b, .situ .zc.dk span, .situ .zc.dk em { color: var(--bg); }
+.situ .zc.dkm b, .situ .zc.dkm span, .situ .zc.dkm em { color: var(--cell-ink); }
 .situ .zc.thin { background-image: repeating-linear-gradient(45deg, transparent 0 6px, color-mix(in srgb, var(--text) 18%, transparent) 6px 8px) !important; } /* 칸 색(인라인 background)이 빗금을 지우던 문제 */
 .situ .fvrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .situ .fvrow .fvl { text-align: center; font-size: 12px; color: var(--muted); font-weight: 600; padding: 2px 0; }
 .situ .fvrow .cc.fv { min-height: 0; padding: 10px 2px; }
-@media (max-width: 520px) { .situ .fvrow .fvl { font-size: 10px; } .situ .fvrow .cc.fv b { font-size: 19px; } .situ .fvrow .cc.fv span { font-size: 9px; } }
+@media (max-width: 520px) { .situ .fvrow { gap: 4px; } .situ .fvrow .fvl { color: var(--text); letter-spacing: -.03em; } .situ .fvrow .cc.fv b { font-size: 19px; } }
+/* 터치 기기: 누르는 자리 약 40px(2026-11-29) */
+@media (pointer: coarse) {
+  .situ .sidebar button { min-height: 40px; padding: 3px 16px; }
+  .situ .yrsel { min-height: 40px; padding: 1px 10px; }
+  .situ h2:has(.yrslot) { display: flex; flex-wrap: wrap; align-items: center; }
+  .situ h2 .yrslot { float: none; margin-left: auto; }
+}
+
+/* PC(2026-11-30): 구역 상자 2단 패널. 좁은 화면의 .sp는 모양 없는 상자 */
+@media (min-width: 1024px) {
+  .situ { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: row dense; gap: 16px; align-items: start; margin-top: 16px; }
+  .situ > .sp { min-width: 0; padding: 0 16px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .situ > .sp.wide, .situ > .soon { grid-column: 1 / -1; }
+  .situ > .sp > h2:first-child, .situ > .sp > .two h2 { margin-top: 14px; }
+  .situ > .sp .hand, .situ > .sp .front { background: var(--bg); }
+}

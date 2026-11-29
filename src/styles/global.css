@@ -18,6 +18,10 @@
   --chip-bg: #e9e7e0;
   --pos: #2c4f86;
   --neg: var(--red);
+  /* 선수 페이지 상황별: 좋음=빨강, 나쁨=파랑(2026-11-29 사용자). 테마별 값은 --pos·--neg를 따라간다. 글 그래프의 --pos·--neg 뜻은 그대로 */
+  --good: var(--neg);
+  --bad: var(--pos);
+  --cell-ink: var(--text); /* 상황별 칸 중간 진하기 글자(lib/situ.ts dkm) */
   --mid: #e9e8e3; /* 리그 평균 수준 칸(배경색과 겹치지 않는 중립 회색) */
   --warn-bg: #fbefc6;
   --warn-text: #6b5200;
@@ -54,6 +58,7 @@
     --pos: #8fb0e6;
     --neg: #ff7f89;
   --mid: #383e4a; /* 리그 평균 수준 칸(배경색과 겹치지 않는 중립 회색) */
+  --cell-ink: var(--bg);
     --warn-bg: #4a3d0a;
     --warn-text: #ffe28a;
     --ok: #5fcf8e;
@@ -80,6 +85,7 @@
   --pos: #8fb0e6;
   --neg: #ff7f89;
   --mid: #383e4a; /* 리그 평균 수준 칸(배경색과 겹치지 않는 중립 회색) */
+  --cell-ink: var(--bg);
   --warn-bg: #4a3d0a;
   --warn-text: #ffe28a;
   --ok: #5fcf8e;
@@ -113,6 +119,8 @@ img, svg { max-width: 100%; }
   padding-bottom: 48px;
 }
 .layout > main { max-width: 832px; margin: 0 auto; }
+/* 선수 페이지 PC: 머리말과 왼쪽 선을 맞춘 1200px(2026-11-30). 맨 아래 크봇은 읽기 좋은 폭 그대로 */
+@media (min-width: 1024px) { .layout.wide > main { max-width: none; } .layout.wide .chat.inline { max-width: 832px; } }
 
 /* 숫자판(블로그 표식) — 글 목록·점수판·순서 번호에만 */
 .board { background: var(--board); color: var(--board-text); border-radius: var(--radius); }
@@ -161,3 +169,7 @@ img, svg { max-width: 100%; }
 .prose table.pitch td:first-child { width: 6.5em; min-width: 6.5em; color: var(--muted); }
 .prose table.wide th { text-align: center; }
 .prose table.wide thead tr:first-child th { border-bottom: 0; color: var(--text); }
+
+/* 용어 설명 상자(lib/term-tip.ts, 터치 기기) */
+.termtip { position: absolute; z-index: 60; width: max-content; max-width: min(260px, calc(100vw - 16px)); padding: 8px 12px; background: var(--text); color: var(--bg); border-radius: var(--radius); font-size: 13px; line-height: 1.5; }
+.termtip b { display: block; }

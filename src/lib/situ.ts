@@ -16,6 +16,9 @@ export type SituP = {
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const f3 = (x: number | null | undefined) => (x == null ? '-' : Math.abs(x) < 1 ? x.toFixed(3).replace(/^(-?)0/, '$1') : x.toFixed(3));
 const n0 = (x: number) => x.toFixed(0);
+// 칸 진하기(0~1)별 글자색. dk = 바탕색 글자. 좋음=빨강은 파랑보다 밝아 라이트는 0.75부터(2026-11-29).
+// dkm(0.6~0.75)은 다크에서만 바탕색 글자(--cell-ink): 다크 칸 색이 밝아 0.6부터 어두운 글자가 대비가 높다
+const ink = (a: number) => (a > 0.75 ? ' dk' : a > 0.6 ? ' dkm' : '');
 
 // 실루엣(Silhouette.astro와 같은 모양, 체격 기본값). 색은 currentColor
 function sil(pitcher: boolean, flip: boolean): string {
@@ -23,7 +26,11 @@ function sil(pitcher: boolean, flip: boolean): string {
 }
 
 // yr = 시즌 고르기 자리(구종·존·카운트 제목 옆). [id].astro가 시즌 선택 칸을 채우고, 어느 쪽을 바꿔도 상황별 전체가 바뀐다
-const h2 = (t: string, small = '', yr = false) => `<h2>${t}${small ? `<small>${small}</small>` : ''}${yr ? '<span class="yrslot"></span>' : ''}</h2>`;
+// sec = 선수 페이지 구역 바로가기가 찾는 이름([id].astro .jump)
+const h2 = (t: string, small = '', yr = false, sec = '') => `<h2${sec ? ` data-sec="${sec}"` : ''}>${t}${small ? `<small>${small}</small>` : ''}${yr ? '<span class="yrslot"></span>' : ''}</h2>`;
+
+// 상황별 한 구역 상자. PC는 2단 패널(situ.css), wide = 두 칸 폭
+const panel = (html: string, wide = false) => (html ? `<div class="sp${wide ? ' wide' : ''}">${html}</div>` : '');
 
 // 좌우 두 칸: 상대 실루엣 + 큰 OPS + 한 줄 기록. 타자 화면엔 상대 투수, 투수 화면엔 상대 타자
 function hands(sp: Record<string, Split>, who: [string, string, boolean][], bat: boolean): string {
@@ -54,22 +61,24 @@ function countGrid(sp: Record<string, Split>, lg: Record<string, number>, goodHi
   let cells = '';
   for (let s = 0; s < 3; s++) for (let b = 0; b < 4; b++) {
     const k = `${b}-${s}`, row = sp[k], pa = row?.[0] ?? 0, ops = row?.[4] ?? null, L = lg[k];
-    if (ops == null || !pa) { cells += `<div class="cc thin"><em>${k}</em><b>-</b><span>${pa}타석${pa ? ' · 타수 없음' : ''}</span></div>`; continue; }
+    if (ops == null || !pa) { cells += `<div class="cc thin"><em>${k}</em><b>-</b><span>${pa}타석</span>${pa ? '<span class="sep"> · </span><span>타수 없음</span>' : ''}</div>`; continue; }
     const d = ops - L, good = (d > 0) === goodHigh, a = Math.min(1, Math.abs(d) / 0.5);
-    cells += `<div class="cc${pa < 20 ? ' thin' : ''}${a > 0.5 ? ' dk' : ''}" style="background:color-mix(in srgb, var(${good ? '--pos' : '--neg'}) ${Math.round(a * 85)}%, var(--mid))"><em>${k}</em><b>${f3(ops)}</b><span>${pa}타석 · 리그 평균 ${f3(L)}</span></div>`;
+    cells += `<div class="cc${pa < 20 ? ' thin' : ''}${ink(a)}" style="background:color-mix(in srgb, var(${good ? '--good' : '--bad'}) ${Math.round(a * 85)}%, var(--mid))"><em>${k}</em><b>${f3(ops)}</b><span>${pa}타석</span><span class="sep"> · </span><span>평균 ${f3(L)}</span></div>`;
   }
   return `<div class="cgrid-wrap"><div class="cg-y">스트라이크</div><div class="cg-s"><span>0</span><span>1</span><span>2</span></div><div><div class="cg-x"><span>볼 0</span><span>1</span><span>2</span><span>3</span></div>
 <div class="cgrid">${cells}</div></div></div>
 ${legend(goodHigh, 20, `<span class="zn">칸 숫자 = ${goodHigh ? 'OPS' : '피OPS'} · 칸 이름 = 볼-스트라이크</span>`)}`;
 }
-const legend = (goodHigh: boolean, n: number, note = '') => `<div class="clegend"><span class="sw neg"></span>${goodHigh ? '리그 평균보다 약함' : '리그 평균보다 많이 맞음'}<span class="sw mid"></span>리그 평균 수준<span class="sw pos"></span>${goodHigh ? '리그 평균보다 강함' : '리그 평균보다 잘 막음'}<span class="sw thinsw"></span>${n}타석 미만(표본 적음)${note}</div>`;
+// 색 네모와 글자는 한 묶음(.li)으로 줄바꿈
+const li = (sw: string, text: string) => `<span class="li"><span class="sw ${sw}"></span>${text}</span>`;
+const legend = (goodHigh: boolean, n: number, note = '') => `<div class="clegend">${li('neg', goodHigh ? '리그 평균보다 약함' : '리그 평균보다 많이 맞음')}${li('mid', '리그 평균 수준')}${li('pos', goodHigh ? '리그 평균보다 강함' : '리그 평균보다 잘 막음')}${li('thinsw', `${n}타석 미만(표본 적음)`)}${note}</div>`;
 
 // 존 9분할 + 바깥 8칸: 스트라이크존을 가로·세로 3등분, 칸 색 = 리그 같은 칸 대비 차이(0.5 OPS에서 최대), 10타석 미만 빗금. 포수 시점
 // 바깥 8칸(위·아래·왼·오른·네 모서리)은 존 밖에서 끝난 타석. o·lo는 9칸 배열(위·가운데·아래 × 왼·가운데·오른), 가운데(4번)는 비어 있음
 function zcell([pa, ops]: ZoneCell, L: number | null | undefined, goodHigh: boolean, cls = ''): string {
   if (ops == null || !pa || L == null) return `<div class="zc ${cls} thin"><b>-</b><span>${pa}타석</span></div>`;
   const d = ops - L, good = (d > 0) === goodHigh, a = Math.min(1, Math.abs(d) / 0.5);
-  return `<div class="zc ${cls}${pa < 10 ? ' thin' : ''}${a > 0.5 ? ' dk' : ''}" style="background:color-mix(in srgb, var(${good ? '--pos' : '--neg'}) ${Math.round(a * 85)}%, var(--mid))"><b>${f3(ops)}</b><span>${pa}타석</span><em>리그 평균 ${f3(L)}</em></div>`;
+  return `<div class="zc ${cls}${pa < 10 ? ' thin' : ''}${ink(a)}" style="background:color-mix(in srgb, var(${good ? '--good' : '--bad'}) ${Math.round(a * 85)}%, var(--mid))"><b>${f3(ops)}</b><span>${pa}타석</span><em>평균 ${f3(L)}</em></div>`;
 }
 function zoneGrid(z: ZoneCell[], lg: (number | null)[], goodHigh: boolean, o?: ZoneCell[], lo?: (number | null)[]): string {
   const inner = `<div class="zgrid">${z.map((c, i) => zcell(c, lg[i], goodHigh)).join('')}</div>`;
@@ -88,7 +97,7 @@ function zoneSection(e: ZoneSrc, hands: [string, string, string][], title: strin
   const sets = hands.map(([k, lab, h]) => [k, lab, h ? e.zoneS?.[h] : e.zone, h ? e.lgzS?.[h] : e.lgz, h ? e.zoutS?.[h] : e.zout, h ? e.lgoS?.[h] : e.lgo] as const)
     .filter(([, , z, l]) => z && l && z.some((c) => c[0] >= 5));
   const tabs = sets.length > 1 ? `<div class="sidebar" role="group" aria-label="상대 고르기">${sets.map(([k, lab], i) => `<button type="button" data-side="${k}" aria-pressed="${i === 0}">${lab}</button>`).join('')}</div>` : '';
-  return h2(title, small, true) + `<div class="sgrp">${tabs}${sets.map(([k, , z, l, o, lo], i) => `<div data-side-body="${k}"${i ? ' hidden' : ''}>${zoneGrid(z!, l!, goodHigh, o, lo)}</div>`).join('')}</div>`;
+  return h2(title, small, true, 'zone') + `<div class="sgrp">${tabs}${sets.map(([k, , z, l, o, lo], i) => `<div data-side-body="${k}"${i ? ' hidden' : ''}>${zoneGrid(z!, l!, goodHigh, o, lo)}</div>`).join('')}</div>`;
 }
 
 function diamonds(sp: Record<string, Split>): string {
@@ -122,10 +131,13 @@ function spray(cnt: Record<string, [number, number, number]>): string {
 export function renderBatter(e: SituB): string {
   const sp = e.sp ?? {};
   let out = '';
+  let from = 0; // 지금 구역이 시작한 자리
+  const close = (wide = false) => { out = out.slice(0, from) + panel(out.slice(from), wide); from = out.length; };
   if (sp['좌투'] || sp['우투']) {
-    out += h2('좌우 투수') + `<div class="hands">${hands(sp, [['좌투', 'vs 좌투수', true], ['우투', 'vs 우투수', false]], true)}</div>`;
+    out += h2('좌우 투수', '', false, 'hand') + `<div class="hands">${hands(sp, [['좌투', 'vs 좌투수', true], ['우투', 'vs 우투수', false]], true)}</div>`;
     out += gap('좌투', sp['좌투']?.[4] ?? null, '우투', sp['우투']?.[4] ?? null, true);
   }
+  close();
   // 구종별 대응: 전체 · 좌투수 · 우투수 탭(2026-11-07 사용자). 탭 전환은 [id].astro가 [data-side]로
   const ptRows = (rs: [string, number, number | null, number | null, number | null, number][]) => {
     const tot = rs.reduce((a, r) => a + r[1], 0);
@@ -136,10 +148,11 @@ export function renderBatter(e: SituB): string {
   const ptSets: [string, string, string][] = [['전체', '전체', ptRows(allPt)], ['좌투', '좌투수', ptRows(e.ptS?.['좌투'] ?? [])], ['우투', '우투수', ptRows(e.ptS?.['우투'] ?? [])]];
   const ptLive = ptSets.filter(([, , h]) => h);
   if (ptLive.length) {
-    out += h2('구종별 대응', '', true) + '<div class="sgrp">';
+    out += h2('구종별 대응', '', true, 'pitch') + '<div class="sgrp">';
     if (ptLive.length > 1) out += `<div class="sidebar" role="group" aria-label="상대 투수 고르기">${ptLive.map(([k, lab], i) => `<button type="button" data-side="${k}" aria-pressed="${i === 0}">${lab}</button>`).join('')}</div>`;
     out += `<div class="tw"><table class="pt"><thead><tr><th class="t">구종</th><th>비율</th>${rvHead(true)}<th>헛스윙</th><th>OPS(타석)</th></tr></thead>${ptLive.map(([k, , h], i) => `<tbody data-side-body="${k}"${i ? ' hidden' : ''}>${h}</tbody>`).join('')}</table></div></div>`;
   }
+  close();
   // 포심 구속 구간별 OPS(2026-11-07 사용자): 타석 마지막 공이 포심인 타석만
   if (e.fv?.some((r) => r[0] > 0)) {
     const labs = ['154km/h 이상', '150~153km/h', '145~149km/h', '144km/h 이하'];
@@ -148,12 +161,15 @@ export function renderBatter(e: SituB): string {
       const L = e.lfv?.[i];
       if (ops == null || !pa || L == null) return `<div class="cc fv thin"><b>-</b><span>${pa}타석</span></div>`;
       const d = ops - L, a = Math.min(1, Math.abs(d) / 0.5);
-      return `<div class="cc fv${pa < 20 ? ' thin' : ''}${a > 0.5 ? ' dk' : ''}" style="background:color-mix(in srgb, var(${d > 0 ? '--pos' : '--neg'}) ${Math.round(a * 85)}%, var(--mid))"><b>${f3(ops)}</b><span>${pa}타석 · 리그 평균 ${f3(L)}</span></div>`;
+      return `<div class="cc fv${pa < 20 ? ' thin' : ''}${ink(a)}" style="background:color-mix(in srgb, var(${d > 0 ? '--good' : '--bad'}) ${Math.round(a * 85)}%, var(--mid))"><b>${f3(ops)}</b><span>${pa}타석</span><span class="sep"> · </span><span>평균 ${f3(L)}</span></div>`;
     }).join('');
     out += h2('포심 구속별 대응', '', true) + `<div class="fvrow">${heads}${cells}</div>${legend(true, 20, '<span class="zn">칸 숫자 = OPS</span>')}`;
   }
+  close();
   out += zoneSection(e, [['전체', '전체', ''], ['좌투', '좌투수', '좌'], ['우투', '우투수', '우']], '스트라이크 존별 대응', '', true);
-  if (Object.keys(sp).some((k) => /^\d-\d$/.test(k))) out += h2('카운트별 대응', '', true) + countGrid(sp, e.lgc, true);
+  close();
+  if (Object.keys(sp).some((k) => /^\d-\d$/.test(k))) out += h2('카운트별 대응', '', true, 'count') + countGrid(sp, e.lgc, true);
+  close();
   const sprayHtml = e.spray ? spray(e.spray) : '';
   const runners = sp['주자 없음'] ? `<div>${h2('주자 상황', 'OPS')}${diamonds(sp)}</div>` : '';
   if (sprayHtml || runners) {
@@ -164,6 +180,7 @@ export function renderBatter(e: SituB): string {
     out += `<div class="two">${runners}${sprayHtml ? `<div>${h2('타구 방향', `인플레이 타구 ${n}개`)}${sprayHtml}
 <p class="note">당겨친 쪽(${e.side === 'L' ? '우측·우중간' : '좌측·좌중간'}) ${n0(pull)}%${ha}</p></div>` : ''}</div>`;
   }
+  close(true);
   return out || '<p class="soon">이 시즌은 상황별 기록이 없습니다.</p>';
 }
 
@@ -236,13 +253,16 @@ function move(ars: NonNullable<SituP['ars']>, lgm: SituP['lgm'], throws: 'L' | '
 export function renderPitcher(e: SituP, name: string, height: number, season: string): string {
   const sp = e.sp ?? {};
   let out = '';
+  let from = 0; // 지금 구역이 시작한 자리
+  const close = (wide = false) => { out = out.slice(0, from) + panel(out.slice(from), wide); from = out.length; };
   if (sp['좌타'] || sp['우타']) {
-    out += h2('좌우 타자') + `<div class="hands">${hands(sp, [['좌타', 'vs 좌타자', true], ['우타', 'vs 우타자', false]], false)}</div>`;
+    out += h2('좌우 타자', '', false, 'hand') + `<div class="hands">${hands(sp, [['좌타', 'vs 좌타자', true], ['우타', 'vs 우타자', false]], false)}</div>`;
     out += gap('좌타', sp['좌타']?.[4] ?? null, '우타', sp['우타']?.[4] ?? null, false);
   }
+  close();
   const ars = e.ars ?? [];
   if (ars.length) {
-    out += h2('구종 · 구종가치', '', true);
+    out += h2('구종 · 구종가치', '', true, 'pitch');
     const hasMove = ars.some((r) => r[4] != null);
     out += '<div class="arsenal">';
     if (e.rel) {
@@ -262,8 +282,13 @@ ${lg ? `<br><span class="muted">리그 ${hand} 평균(${n0(lg[1])}cm)${Math.abs(
     if (live.length > 1) out += `<div class="sidebar" role="group" aria-label="상대 타자 고르기">${live.map(([k, lab], i) => `<button type="button" data-side="${k}" aria-pressed="${i === 0}">${lab}</button>`).join('')}</div>`;
     out += `<div class="tw"><table class="pt"><thead><tr><th class="t">구종</th><th>비율</th><th>구속</th><th>헛스윙</th>${rvHead()}<th>피OPS(타석)</th></tr></thead>${live.map(([k, , rs], i) => `<tbody data-side-body="${k}"${i ? ' hidden' : ''}>${body(rs)}</tbody>`).join('')}</table></div></div>`;
   }
+  // 구종·구종가치는 그림 둘 + 표라 두 칸 폭. 좌우 타자 옆 칸은 존이 채운다(grid-auto-flow: dense)
+  close(true);
   out += zoneSection(e, [['전체', '전체', ''], ['좌타', '좌타자', '좌'], ['우타', '우타자', '우']], '스트라이크 존별 대응', '', false);
-  if (Object.keys(sp).some((k) => /^\d-\d$/.test(k))) out += h2('카운트별 결과', '', true) + countGrid(sp, e.lgc, false);
+  close();
+  if (Object.keys(sp).some((k) => /^\d-\d$/.test(k))) out += h2('카운트별 결과', '', true, 'count') + countGrid(sp, e.lgc, false);
+  close();
   if (sp['주자 없음']) out += h2('주자 상황', '피OPS') + diamonds(sp);
+  close();
   return out || '<p class="soon">이 시즌은 상황별 기록이 없습니다.</p>';
 }

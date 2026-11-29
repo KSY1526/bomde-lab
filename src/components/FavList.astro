@@ -1,0 +1,43 @@
+---
+// 선수 검색 첫 화면의 '관심 선수'·'최근 본 선수'(2026-11-30 사용자, 시안 전후3/10b 안 A). 이 브라우저에 담긴 것만, 비면 묶음 숨김
+import { url } from '../lib/site';
+---
+<div data-favlists data-base={url()}>
+  <section data-favsec="fav" aria-labelledby="fav-h" hidden><h2 id="fav-h">★ 관심 선수</h2><ul></ul></section>
+  <section data-favsec="recent" aria-labelledby="recent-p-h" hidden><h2 id="recent-p-h">최근 본 선수</h2><ul></ul></section>
+</div>
+
+<script>
+  import { favs, recents } from '../lib/fav';
+  import { teamColor } from '../lib/teams';
+  const root = document.querySelector<HTMLElement>('[data-favlists]')!;
+  function render() {
+    for (const [key, items] of [['fav', favs()], ['recent', recents()]] as const) {
+      const sec = root.querySelector<HTMLElement>(`[data-favsec="${key}"]`)!;
+      sec.hidden = items.length === 0;
+      sec.querySelector('ul')!.replaceChildren(...items.map((p) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `${root.dataset.base}players/${encodeURIComponent(p.id)}/`;
+        a.style.setProperty('--tc', teamColor(p.team).c);
+        const b = document.createElement('b'), t = document.createElement('span');
+        b.textContent = p.name; t.textContent = p.team;
+        a.append(b, t);
+        li.append(a);
+        return li;
+      }));
+    }
+  }
+  render();
+  addEventListener('pageshow', render); // 뒤로 가기로 돌아왔을 때도 지금 목록
+</script>
+
+<style>
+  section { margin-top: 16px; }
+  section[hidden] { display: none; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  ul :global(a) { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px 4px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: inset 4px 0 var(--tc); color: var(--text); text-decoration: none; }
+  ul :global(a:hover) { border-color: var(--accent); }
+  ul :global(span) { font-size: 13px; color: var(--muted); }
+</style>

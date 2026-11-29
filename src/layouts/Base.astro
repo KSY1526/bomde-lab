@@ -19,8 +19,10 @@ interface Props {
   breadcrumbs?: { name: string; path: string }[];
   /** 본문 맨 아래 크봇(선수 페이지 등, 2026-10-28). 없으면 크봇은 헤더 검색에서 부를 때만 뜬다 */
   chat?: { examples: string[]; lead?: string; ctx?: string };
+  /** PC에서 본문을 머리말 폭(1200px)까지 넓힌다(선수 페이지, 2026-11-30). 글 본문 폭은 그대로 */
+  wide?: boolean;
 }
-const { title, description = SITE.description, image = 'og/default.png?v=4', published, updated, tags = [], breadcrumbs = [], chat } = Astro.props;
+const { title, description = SITE.description, image = 'og/default.png?v=4', published, updated, tags = [], breadcrumbs = [], chat, wide = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} — ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -59,9 +61,8 @@ const subCurrent = (p: string) => {
   if (p === 'columns') return path === href;
   return path.startsWith(href) || crumbPaths.includes(href);
 };
-// 머리말 검색: 구역 모드로. 같은 구역 검색창이 페이지에 이미 있으면 숨김(홈·선수 검색 첫 화면·선수 페이지·칼럼 첫 화면)
-const searchMode: SearchMode = section === 'players' ? 'players' : section === 'columns' ? 'posts' : 'all';
-const hideSearch = path === url() || path === url('players') || isPlayerPage || path === url('columns');
+// 머리말 검색: 모든 화면의 같은 자리(2026-11-30 사용자). 선수 검색 구역은 선수만, 그 밖(칼럼 포함)은 선수+글
+const searchMode: SearchMode = section === 'players' ? 'players' : 'all';
 ---
 <!doctype html>
 <html lang="ko">
@@ -97,8 +98,13 @@ const hideSearch = path === url() || path === url('players') || isPlayerPage || 
     <script is:inline>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <!-- 글꼴 CSS는 화면을 막지 않게 받는다(2026-11-30): print로 받다가 다 오면 all. JS가 꺼지면 noscript -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" />
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    </noscript>
   </head>
   <body>
     <header class="site-header">
@@ -111,17 +117,16 @@ const hideSearch = path === url() || path === url('players') || isPlayerPage || 
           </span>
         </a>
         <div class="head-right">
+          <Search mode={searchMode} />
           <div class="social-top">
             {SOCIAL.map((s) => (
               <a class="soc" href={s.href} target="_blank" rel="noopener" aria-label={`${s.label} 채널`}>
                 {s.key === 'youtube'
                   ? <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" fill="currentColor"/><path d="M10 9.2v5.6l5-2.8z" fill="var(--bg)"/></svg>
                   : <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg>}
-                <span>{s.label}</span>
               </a>
             ))}
           </div>
-          <Search hideButton={hideSearch} mode={searchMode} />
         </div>
       </div>
       <nav class="wrap nav" aria-label="주 메뉴">
@@ -136,7 +141,7 @@ const hideSearch = path === url() || path === url('players') || isPlayerPage || 
       )}
     </header>
 
-    <div class="wrap layout">
+    <div class:list={['wrap', 'layout', { wide }]}>
       <main id="main">
         <slot />
         {chat && <ChatPanel inline examples={chat.examples} lead={chat.lead} ctx={chat.ctx} />}
@@ -200,13 +205,15 @@ const hideSearch = path === url() || path === url('players') || isPlayerPage || 
   .nav a[aria-current='page'] { color: var(--accent); font-weight: 600; box-shadow: inset 0 -2px var(--accent); }
   /* 소분류 줄: 대분류 아래 가는 선으로 나눈 두 번째 줄. 휴대폰은 가로 스크롤 */
   .subnav-row { border-top: 1px solid var(--line); }
-  .head-right { display: flex; align-items: center; gap: 8px; flex: none; }
-  .social-top { display: flex; gap: 6px; }
-  .soc { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--text); border-radius: var(--radius); color: var(--text); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
-  .soc svg { width: 17px; height: 17px; flex: none; }
-  .soc:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
-  /* 휴대폰: 글자를 빼고 아이콘만(머리말이 한 줄에 들어가게) */
-  @media (max-width: 640px) { .soc span { display: none; } .soc { padding: 6px 8px; } }
+  /* 머리말: 검색은 늘 같은 자리, 유튜브·인스타는 작은 아이콘(2026-11-30) */
+  .head-right { display: flex; flex: 1; min-width: 0; justify-content: flex-end; align-items: center; gap: 8px; }
+  .social-top { display: flex; flex: none; }
+  .soc { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 40px; color: var(--muted); }
+  .soc svg { width: 18px; height: 18px; }
+  .soc:hover { color: var(--accent); text-decoration: none; }
+  .brand { flex: none; }
+  /* 휴대폰: 검색 자리를 내려고 부제를 숨기고 로고·이름을 줄인다 */
+  @media (max-width: 640px) { .brand { gap: 8px; } .brand small { display: none; } .brand strong { font-size: 18px; } .logo { width: 30px; height: 30px; } }
   .nav.sub { gap: 18px; padding-top: 2px; }
   .nav.sub a { font-size: 14px; padding: 7px 0 8px; }
 

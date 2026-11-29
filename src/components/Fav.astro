@@ -1,0 +1,77 @@
+---
+// 선수 페이지 '관심 선수' 버튼(2026-11-30 사용자: 좋아요 자리, ☆/★, 누른 사람 수도 보임).
+// 수는 기존 선수 좋아요(slug player-<id>)를 그대로 잇는다. 서버는 IP 해시당 하나, POST /likes가 누름·취소를 번갈아 한다.
+//   누르기 전에 GET으로 지금 상태를 읽고, 원하는 상태와 다를 때만 POST(중복·거꾸로 집계 방지).
+//   이미 1을 올린 브라우저는 IP가 바뀌어도 다시 올리지 않는다(lib/fav.ts counted).
+// 서버가 꺼져 있으면 수만 비우고 담기·빼기는 된다. 예전에 좋아요를 누른 선수는 그 페이지에 들어오면 관심 선수로 담긴다.
+interface Props { id: string; name: string; team: string }
+const { id, name, team } = Astro.props;
+const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
+---
+<button type="button" class="fav" data-fav data-api={api} data-id={id} data-name={name} data-team={team} aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1-5.6 3.1 1.2-6.2L3 9.5l6.3-.8z" /></svg>
+  <span>관심 선수</span><span class="n" data-favn></span>
+</button>
+
+<script>
+  import { favs, setFav, addRecent, marked, mark } from '../lib/fav';
+  const btn = document.querySelector<HTMLButtonElement>('[data-fav]');
+  if (btn) {
+    const { api, id, name, team } = btn.dataset as Record<string, string>;
+    const me = { id, name, team };
+    const count = btn.querySelector<HTMLElement>('[data-favn]')!;
+    const has = () => favs().some((x) => x.id === id);
+    let on = has();
+    const show = (n?: number) => {
+      btn.setAttribute('aria-pressed', String(on));
+      if (typeof n === 'number') count.textContent = n ? n.toLocaleString('ko-KR') : '';
+    };
+    type Likes = { count: number; liked: boolean };
+    const call = async (post: boolean): Promise<Likes | null> => {
+      if (!api) return null;
+      try {
+        const r = await fetch(post ? `${api}/likes` : `${api}/likes?post=player-${id}`, post
+          ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ post: `player-${id}` }), signal: AbortSignal.timeout(5000) }
+          : { signal: AbortSignal.timeout(5000) });
+        const j = r.ok ? await r.json() : null;
+        return j && typeof j.count === 'number' ? j : null;
+      } catch { return null; }
+    };
+    addRecent(me);
+    show();
+    btn.hidden = false;
+    call(false).then((s) => {
+      if (!s) return;
+      if (s.liked) {
+        mark('counted', id, true);
+        if (!marked('off', id) && !has()) { setFav(me, true); on = true; }
+      }
+      show(s.count);
+    });
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      on = !has();
+      setFav(me, on);
+      mark('off', id, !on);
+      show();
+      let s = await call(false);
+      if (s && on !== s.liked && !(on && marked('counted', id))) {
+        s = await call(true);
+        if (s) mark('counted', id, s.liked);
+      }
+      show(s?.count);
+      btn.disabled = false;
+    });
+  }
+</script>
+
+<style>
+  .fav { display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: 100%; min-height: 40px; padding: 4px 6px; font: 600 14px/1.3 var(--font); white-space: nowrap; border: 1px solid var(--navy); border-radius: var(--radius); background: var(--surface); color: var(--navy); cursor: pointer; }
+  .fav[hidden] { display: none; }
+  .fav[aria-pressed='true'] { background: var(--navy); color: var(--bg); }
+  svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  .fav[aria-pressed='true'] svg { fill: currentColor; }
+  .n { font-family: var(--num); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .n:empty { display: none; }
+  @media (max-width: 760px) { .fav { font-size: 12px; gap: 3px; padding: 4px 2px; } svg { width: 13px; height: 13px; } .n { font-size: 14px; } }
+</style>

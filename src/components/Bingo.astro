@@ -17,7 +17,7 @@ import { url } from '../lib/site';
   <div class="inner">
     <p class="meta" data-meta>오늘 문제를 불러오는 중이에요.</p>
     <noscript><p class="how">선수빙고는 자바스크립트를 켜야 할 수 있어요.</p></noscript>
-    <p class="how">떠오르는 이름이 있다면 칸을 눌러 넣어 보세요.</p>
+    <p class="how">떠오르는 선수가 있다면 칸을 눌러 넣어 보세요.</p>
 
     <div class="top" data-top hidden>
       <p class="big digits" data-big></p>
@@ -62,6 +62,7 @@ import { url } from '../lib/site';
 </section>
 
 <script>
+  import { byQuery } from '../lib/player-order';
   import { kstDate, loadDay, loadState, saveState, hits, lines, isOver, hash, shareText, ev, type Day, type State } from '../lib/bingo';
   import { cellAsk } from '../lib/bingo-ask';
   import { silhouette } from '../lib/silhouette';
@@ -209,7 +210,7 @@ import { url } from '../lib/site';
     const q = input.value.trim(), words = q.split(/\s+/).filter(Boolean);
     if (!words.length || !rows) { cands.hidden = true; hitsList = []; return; }
     hitsList = rows.filter((r) => r[6] === 2026 && words.every((w) => r[1].includes(w) || r[7].some((t) => t.toLowerCase() === w.toLowerCase())));
-    hitsList.sort((a, b) => Number(words.includes(b[1])) - Number(words.includes(a[1])) || (b[9] ?? 0) - (a[9] ?? 0));
+    hitsList.sort(byQuery(words));
     hitsList = hitsList.slice(0, 8);
     cands.innerHTML = hitsList.length
       ? hitsList.map((r, i) => `<li><button type="button" data-i="${i}"><b>${esc(r[1])}</b><span>${esc(r[7].join('·'))} · ${esc(r[4])} · ${r[5] === r[6] ? r[5] : `${r[5]}–${r[6]}`}</span></button></li>`).join('')

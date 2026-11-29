@@ -7,7 +7,6 @@ import RelatedPosts from '../../components/RelatedPosts.astro';
 import YouTube from '../../components/YouTube.astro';
 import PlayerLinks from '../../components/PlayerLinks.astro';
 import { publishedPosts } from '../../lib/posts';
-import { playersOfPost } from '../../lib/post-players';
 import { CATEGORIES, url, formatDate, imgVersion } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -18,7 +17,6 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const { title, description, date, updated, category, tags, draft, youtube } = post.data;
-const { players: postPlayers } = playersOfPost(post);
 const crumbs = [
   { name: '홈', path: url() },
   { name: CATEGORIES[category], path: url(`category/${category}`) },
@@ -36,13 +34,10 @@ const crumbs = [
       <p class="muted lead">{description}</p>
       <p class="muted small"><time datetime={date.toISOString()}>{formatDate(date)}</time><span hidden data-views data-slug={post.id}></span></p>
     </header>
-    <div class="prose">
-      <PlayerLinks players={postPlayers}><Content /></PlayerLinks>
-    </div>
-    <YouTube videos={youtube} />
-    {postPlayers.length > 0 && (
-      <p class="who small">이 글의 선수 {postPlayers.slice(0, 8).map((q, i) => <>{i > 0 && ' · '}<a href={url(`players/${q.id}`)}>{q.name}</a></>)}</p>
-    )}
+    <PlayerLinks post={post}>
+      <Content />
+      <YouTube slot="after" videos={youtube} />
+    </PlayerLinks>
     {tags.length > 0 && (
       <footer class="tags muted small">
         <p>{tags.map((t) => <span>#{t}</span>)}</p>
@@ -63,15 +58,13 @@ const crumbs = [
   h1 { margin: 12px 0 8px; font-size: clamp(24px, 4vw, 32px); line-height: 1.35; letter-spacing: -.02em; }
   .lead { font-size: 17px; margin: 0 0 8px; }
   .small { font-size: 13.5px; margin: 0; }
-  .who { margin-top: 28px; color: var(--muted); }
-  .who a { margin-left: 2px; }
   .tags { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 32px; }
   .tags p { margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
   .draft { color: var(--warn-text); background: var(--warn-bg); padding: 0 6px; border-radius: var(--radius); }
   /* 경기 분석 글 맨 앞 표 = 이닝 점수표 → 숫자판 색으로 (글 파일은 그대로 두고 화면에서만) */
-  .cat-game .prose :global(> table:first-of-type) { display: table; background: var(--board); color: var(--board-text); border-radius: var(--radius); font-family: var(--num); font-size: 17px; }
-  .cat-game .prose :global(> table:first-of-type th), .cat-game .prose :global(> table:first-of-type td) { border-bottom: 0; text-align: center; padding: 6px 4px; }
-  .cat-game .prose :global(> table:first-of-type th) { color: var(--board-text); opacity: .6; font-family: var(--num); font-size: 15px; }
-  .cat-game .prose :global(> table:first-of-type :is(th, td):first-child) { text-align: left; padding-left: 12px; font-family: var(--font); font-size: 13px; }
-  .cat-game .prose :global(> table:first-of-type td.cur) { color: var(--accent); }
+  .cat-game :global(.prose > table:first-of-type) { display: table; background: var(--board); color: var(--board-text); border-radius: var(--radius); font-family: var(--num); font-size: 17px; }
+  .cat-game :global(.prose > table:first-of-type th), .cat-game :global(.prose > table:first-of-type td) { border-bottom: 0; text-align: center; padding: 6px 4px; }
+  .cat-game :global(.prose > table:first-of-type th) { color: var(--board-text); opacity: .6; font-family: var(--num); font-size: 15px; }
+  .cat-game :global(.prose > table:first-of-type :is(th, td):first-child) { text-align: left; padding-left: 12px; font-family: var(--font); font-size: 13px; }
+  .cat-game :global(.prose > table:first-of-type td.cur) { color: var(--accent); }
 </style>
