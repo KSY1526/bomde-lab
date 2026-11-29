@@ -110,7 +110,7 @@ ${t(992, 172, `${p.no ? `#${p.no} · ` : ''}${p.pos}`, 34, { a: 'end' })}
 
 <!-- 이름 -->
 ${t(76, 744, p.type, 50, { c: F.hi, ...([...p.type].length > 13 ? { len: 590 } : {}) })}
-${t(70, 898, p.name, nameSize, { f: BIG, w: 400, ...(nameW ? { len: nameW } : {}), x: ' paint-order="stroke" stroke="#0b0f19" stroke-width="10" stroke-linejoin="round"' })}
+${t(70, 898, p.name, nameSize, { w: 600, ...(nameW ? { len: nameW } : {}) })}
 ${rank ? `<path d="${cut(696, 736, 312, 176, 22)}" fill="url(#foil2)"/>`
     + t(852, 784, `${best[0]} ${best[2]}`, 30, { a: 'middle', c: F.ink, ...(`${best[0]} ${best[2]}`.length > 11 ? { len: 270 } : {}) })
     + t(852, 884, rank, 82, { f: BIG, w: 400, a: 'middle', c: F.ink, len: 270 })
