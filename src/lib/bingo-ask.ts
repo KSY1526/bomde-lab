@@ -1,4 +1,4 @@
-// 선수빙고 첫 화면의 예시 질문(2026-11-29 사용자: 처음 본 사람이 흥미롭고 이해 쉽게). 조건 id는 scripts/make_bingo.py의 COND와 같다.
+// 선수빙고 칸 질문(2026-11-29 사용자). 첫 화면의 예시 질문은 같은 날 없앴다. 조건 id는 scripts/make_bingo.py의 COND와 같다.
 // 값은 팀 이름 뒤에 붙는 말: "에서…"는 붙여 쓰고 나머지는 띄어 쓴다. 조건을 새로 만들면 여기에도 문장을 넣는다.
 const ASK: Record<string, string> = {
   hr5: "타자 중에 홈런 5개를 채운 선수",
@@ -105,11 +105,6 @@ const ASK: Record<string, string> = {
   rp_g30: "불펜투수 중에 30경기 넘게 나선 선수",
   rp_so30: "불펜투수 중에 삼진 30개를 잡은 선수",
 };
-
-export function askText(team: string, id: string, label: string): string {
-  const t = ASK[id] ?? `에서 '${label}' 기록을 낸 선수`;
-  return `2026년 ${team}${t.startsWith('에서') ? '' : ' '}${t}, 누가 있을까요?`;
-}
 
 // 칸을 눌렀을 때 입력창 위에 뜨는 짧은 질문(2026-11-29). 괄호 속 기준은 둘째 줄에 따로 보이므로 뺀다.
 // "포수 중에 안타 20개를 채운 선수" → "안타 20개를 채운 삼성 포수는?", "에서 …한 투수" → "…한 삼성 투수는?"

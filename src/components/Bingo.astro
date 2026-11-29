@@ -17,7 +17,6 @@ import { url } from '../lib/site';
   <div class="inner">
     <p class="meta" data-meta>오늘 문제를 불러오는 중이에요.</p>
     <noscript><p class="how">선수빙고는 자바스크립트를 켜야 할 수 있어요.</p></noscript>
-    <p class="ask" data-ask></p>
     <p class="how">떠오르는 이름이 있다면 칸을 눌러 넣어 보세요.</p>
 
     <div class="top" data-top hidden>
@@ -64,7 +63,7 @@ import { url } from '../lib/site';
 
 <script>
   import { kstDate, loadDay, loadState, saveState, hits, lines, isOver, hash, shareText, ev, type Day, type State } from '../lib/bingo';
-  import { askText, cellAsk } from '../lib/bingo-ask';
+  import { cellAsk } from '../lib/bingo-ask';
   import { silhouette } from '../lib/silhouette';
   import { teamColor } from '../lib/teams';
   type Row = [string, string, 'b' | 'p', string, string, number, number, string[], string, number];
@@ -103,9 +102,6 @@ import { url } from '../lib/site';
       if (f) b.innerHTML = `<a class="hit" href="${base}players/${f[0]}/" aria-label="${esc(`${cellName(n)}: ${f[1]} 정답, 선수 페이지`)}"><b>${esc(f[1])}</b><small>✓ 정답</small></a>`;
       else b.innerHTML = `<button type="button" aria-pressed="${sel === n}" aria-label="${esc(`${cellName(n)}, 빈 칸${tried ? `, 틀린 시도 ${tried}번` : ''}`)}"><span class="q" aria-hidden="true">?</span>${tried ? `<span class="pn">틀림 ${tried}</span>` : ''}</button>`;
     }
-    // 예시 질문 = 정답이 가장 많은 칸(처음 온 사람이 하나는 떠올릴 수 있게)
-    const ei = day.cells.reduce((best, c, i) => (c.n > day!.cells[best].n ? i : best), 0), ec = day.conds[ei % 3];
-    root.querySelector('[data-ask]')!.textContent = askText(day.teams[Math.floor(ei / 3)], ec.id, ec.label);
     pick.hidden = over || !sel;
     if (sel && !over) {
       const team = day.teams[Math.floor((sel - 1) / 3)], c = day.conds[(sel - 1) % 3];
@@ -315,10 +311,9 @@ import { url } from '../lib/site';
   .bingo { margin-bottom: 40px; scroll-margin-top: 12px; }
   .inner { max-width: 560px; margin: 0 auto; }
   .meta { margin: 10px 0 4px; font-size: 14.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .ask { margin: 0 0 6px; font-size: 19px; font-weight: 700; line-height: 1.45; word-break: keep-all; min-height: 2.9em; }
   .pick label :global(b) { display: block; font-size: 17px; line-height: 1.45; word-break: keep-all; }
   .pick label :global(small) { display: block; margin: 2px 0 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
-  .how { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
+  .how { margin: 10px 0 12px; font-size: 16px; line-height: 1.6; }
   .grid { display: grid; grid-template-columns: minmax(48px, 0.55fr) repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--text); }
   .grid > * { border-bottom: 1px solid var(--line); }
   .grid > :not(:nth-child(4n + 1)) { border-left: 1px solid var(--line); }
@@ -381,7 +376,7 @@ import { url } from '../lib/site';
   .link:hover { color: var(--accent); }
   .link:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .bingo.over :is(.ask, .how, .stop) { display: none; }
+  .bingo.over :is(.how, .stop) { display: none; }
   .top { display: flex; align-items: center; gap: 16px; margin: 6px 0 12px; scroll-margin-top: 12px; }
   .top p, .title { margin: 0; }
   .big { font-size: 64px; line-height: .95; color: var(--navy); white-space: nowrap; }
