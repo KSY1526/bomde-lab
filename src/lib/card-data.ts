@@ -21,6 +21,3 @@ export function cardDataOf(p: CardPlayer): CardData | null {
     season, grade: gradeOf(h)!, type: h.type, war: h.war, vals: h.vals,
   };
 }
-
-/** 링크 미리보기를 카드 그림으로 만드는 시즌(빌드 시간 때문에 지금 시즌만) */
-export const OG_CARD_SEASON = '2026';

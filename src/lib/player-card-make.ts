@@ -87,7 +87,7 @@ export async function openCard(d: CardData, log: (name: string, detail?: string)
   box.showModal();
 
   // 링크는 그림을 기다리지 않고 바로 보낼 수 있다. 받은 사람에게는 카드 미리보기 그림이 뜬다
-  const link = `https://bomdelab.com/players/${d.id}/?from=card`;
+  const link = `https://bomdelab.com/players/${d.id}/?from=card&v=2`;
   q('[data-link]').addEventListener('click', async () => {
     const msg = q('[data-msg]');
     msg.textContent = '';

@@ -20,7 +20,7 @@ interface Props {
   /** 본문 맨 아래 크봇(선수 페이지 등, 2026-10-28). 없으면 크봇은 헤더 검색에서 부를 때만 뜬다 */
   chat?: { examples: string[]; lead?: string; ctx?: string };
 }
-const { title, description = SITE.description, image = 'og/default.png?v=3', published, updated, tags = [], breadcrumbs = [], chat } = Astro.props;
+const { title, description = SITE.description, image = 'og/default.png?v=4', published, updated, tags = [], breadcrumbs = [], chat } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} — ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

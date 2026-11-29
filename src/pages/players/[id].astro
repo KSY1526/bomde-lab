@@ -14,7 +14,7 @@ import faSeeds from '../../data/fa-seeds.json';
 import { renderBatter, renderPitcher } from '../../lib/situ';
 import { RECORD_DATE } from '../../lib/team-records';
 import { gradeOf } from '../../lib/grade';
-import { cardDataOf, OG_CARD_SEASON } from '../../lib/card-data';
+import { cardDataOf } from '../../lib/card-data';
 import '../../styles/situ.css';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -112,7 +112,7 @@ const chat = {
 };
 const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO 연도별 스탯${situYears.length ? `, 좌우·득점권 상황별 기록과 ${bat ? '구종별 대응' : '구종·구속'}` : ''}. 통산 ${tiles.map(([v, l]) => `${l} ${v}`).slice(1).join(', ')}.`;
 ---
-<Base title={title} description={desc} chat={chat} image={cardData?.season === OG_CARD_SEASON ? `og/players/${p.id}.png?v=card` : undefined} breadcrumbs={[{ name: '홈', path: '/' }, { name: '선수검색', path: '/players/' }, { name: p.name, path: `/players/${p.id}/` }]}>
+<Base title={title} description={desc} chat={chat} image={cardData ? `og/players/${p.id}.jpg` : undefined} breadcrumbs={[{ name: '홈', path: '/' }, { name: '선수검색', path: '/players/' }, { name: p.name, path: `/players/${p.id}/` }]}>
   <PlayerSearch />
   <section class="player" data-player>
     <div class="top">
