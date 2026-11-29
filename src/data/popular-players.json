@@ -1,23 +1,41 @@
 {
- "asOf": "2026-11-23",
+ "asOf": "2026-11-30",
  "days": 14,
  "players": [
+  {
+   "id": "68220",
+   "name": "곽빈",
+   "team": "두산",
+   "visitors": 4
+  },
   {
    "id": "52605",
    "name": "김도영",
    "team": "KIA",
+   "visitors": 3
+  },
+  {
+   "id": "62404",
+   "name": "구자욱",
+   "team": "삼성",
+   "visitors": 3
+  },
+  {
+   "id": "68525",
+   "name": "한동희",
+   "team": "롯데",
+   "visitors": 3
+  },
+  {
+   "id": "54529",
+   "name": "레이예스",
+   "team": "롯데",
    "visitors": 2
   },
   {
-   "id": "53919",
-   "name": "신영우",
-   "team": "NC",
-   "visitors": 2
-  },
-  {
-   "id": "55903",
-   "name": "라일리",
-   "team": "NC",
+   "id": "55268",
+   "name": "최민석",
+   "team": "두산",
    "visitors": 2
   },
   {
@@ -27,21 +45,9 @@
    "visitors": 2
   },
   {
-   "id": "60263",
-   "name": "이재학",
-   "team": "NC",
-   "visitors": 2
-  },
-  {
-   "id": "64995",
-   "name": "배재환",
-   "team": "NC",
-   "visitors": 2
-  },
-  {
-   "id": "65933",
-   "name": "구창모",
-   "team": "NC",
+   "id": "56523",
+   "name": "비슬리",
+   "team": "롯데",
    "visitors": 2
   }
  ]
