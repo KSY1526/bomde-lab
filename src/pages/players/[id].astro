@@ -63,6 +63,18 @@ const wpaTotal = wpaVals.length ? wpaVals.reduce((a, b) => a + b, 0) : null; // 
 const head = (k: string) => (k === 'career' ? `통산 ${word} 육각형` : `${k} ${word} 육각형`);
 // 등급(2026-10-28 사용자: 7단계, 기준은 화면에 안 씀). 표본 적음은 데이터(export_players.py)의 판정을 따른다
 const grade = (h: Hex) => gradeOf(h); // 구원투수는 WAR 기반 + WPA 보너스(lib/grade.ts)
+// 공유 카드(lib/player-card.ts): 화면의 연도 버튼과 상관없이 등급이 있는 가장 최근 시즌. 없으면(표본 적음뿐) 버튼을 두지 않는다
+const cardSeason = keys.filter((k) => k !== 'career' && ![null, '표본 적음'].includes(gradeOf(p.hex[k]))).at(-1);
+const cardData = (() => {
+  if (!cardSeason) return null;
+  const h = p.hex[cardSeason];
+  const team: string = p.rows.find((x) => String(x.season) === cardSeason)?.team || p.team;
+  return {
+    id: p.id, name: p.name, kind: p.kind, pos: p.pos, height: p.height, weight: p.weight, left: p.left,
+    team, no: team === p.team ? p.no : null, // 지금과 다른 팀 시절이면 지금 등번호는 쓰지 않는다
+    season: cardSeason, grade: gradeOf(h)!, type: h.type, war: h.war, vals: h.vals,
+  };
+})();
 // 표본 충족: 규정 충족(q) 또는 구원투수 30이닝 이상(rq, scripts/export_patch.py). 구원은 '미달' 대신 중간·마무리로 표시
 const ok = (h: Hex) => h.q || !!h.rq;
 const missingNote = p.missing.length ? `${p.missing.join('·')}년은 1군 기록 없음.` : '';
@@ -122,6 +134,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
         <div class="pstats">
           <Like slug={`player-${p.id}`} compact />
           <span class="pviews" data-views data-bare data-slug={`player-${p.id}`} hidden></span>
+          {cardData && <button type="button" class="pcardbtn" data-card={JSON.stringify(cardData)}>카드 저장·공유</button>}
         </div>
       </div>
 
@@ -293,6 +306,17 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     grp.querySelectorAll<HTMLElement>('[data-side-body]').forEach((y) => { y.hidden = y.dataset.sideBody !== b.dataset.side; });
   });
   root.querySelector('[data-cmplink]')!.addEventListener('click', () => ev('player_compare'));
+  // 공유 카드: 코드와 글꼴은 누를 때만 불러온다
+  root.querySelector<HTMLButtonElement>('[data-card]')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    b.disabled = true;
+    try {
+      const { openCard } = await import('../../lib/player-card-make');
+      openCard(JSON.parse(b.dataset.card!), ev);
+    } finally {
+      b.disabled = false;
+    }
+  });
   root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((t) => t.addEventListener('click', () => {
     ev('player_tab', t.textContent ?? '');
     root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
@@ -318,6 +342,8 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
 
   .pstats { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 10px; min-height: 32px; margin-top: 6px; }
   .pviews { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pcardbtn { font: 600 13px/1.4 var(--font); min-height: 30px; padding: 2px 9px; white-space: nowrap; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; }
+  .pcardbtn:hover { border-color: var(--accent); }
 
   .hexwrap { grid-area: hex; text-align: center; min-width: 0; }
   .hexhead b { font-size: 17px; display: block; }
@@ -395,6 +421,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     .hexhead b { font-size: 15px; }
     .years button { font-size: 14px; padding: 0 6px; }
     .side { margin-top: 4px; }
+    .pcardbtn { font-size: 12px; padding: 2px 6px; }
     .mini { width: 74px; }
   }
 </style>
