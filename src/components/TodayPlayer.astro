@@ -34,6 +34,8 @@ const cardOf = (id: string): { svgs: { cls: string; svg: string }[] } | null => 
   const draw = (light: boolean, k: string) => cardSVG(d, { light, footer: false })
     .replace('<style>text{font-variant-numeric:tabular-nums}</style>', '')
     .replace(/<rect width="1080" height="\d+" fill="#[0-9a-f]+"\/>/, '') // 카드 밖 네모 바탕은 홈 패널에서 상자로 보여 뺀다(깎은 모서리 밖은 패널 색)
+    // 홈에는 Black Han Sans를 안 불러와 대체 글꼴 400으로 얇게 나온다(상위 N%·팀 이름). 굵게(2026-11-30 사용자)
+    .replace(/(font-family="'Black Han Sans'[^"]*"[^>]*?font-weight=")400"/g, '$1800"')
     .replace(/width="1080" height="\d+" /,'class="cardsvg" aria-hidden="true" focusable="false" ')
     .replace(IDS, `$1tc${k}${id}-$2`);
   const svgs = [{ cls: 'cv cv-l', svg: draw(true, 'l') }, { cls: 'cv cv-d', svg: draw(false, 'd') }];
