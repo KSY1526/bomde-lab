@@ -17,7 +17,7 @@ import { url } from '../lib/site';
 </Base>
 
 <script>
-  import { load, loaded, search, renderRows, ev, askKbot } from '../lib/search';
+  import { load, loaded, search, renderRows, ev, askKbot, searchLog } from '../lib/search';
   const form = document.querySelector<HTMLFormElement>('[data-page-form]')!;
   const input = form.querySelector<HTMLInputElement>('[data-page-q]')!;
   const list = document.querySelector<HTMLOListElement>('[data-page-results]')!;
@@ -37,14 +37,15 @@ import { url } from '../lib/site';
   ev('search_page', input.value.trim().slice(0, 100));
   load(form.dataset.index!).then(render);
 
-  let typing: ReturnType<typeof setTimeout> | undefined;
+  // 검색 로그(2026-11-30): 최종 검색어만 'search' detail '검색어|글N', 0건이면 search_zero(lib/search.ts searchLog)
+  const slog = searchLog(['search'], (q) => [['글', loaded() ? search(q, 999).length : null]], () => load(form.dataset.index!));
   input.addEventListener('input', () => {
     render();
     const q = input.value.trim();
     history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
-    clearTimeout(typing);
-    typing = setTimeout(() => { if (q) ev('search', q.slice(0, 100)); }, 1500);
+    slog.typed(q);
   });
+  input.addEventListener('blur', () => slog.now(input.value.trim()));
   // 엔터: 이미 결과가 떠 있으니 키보드만 내린다(휴대폰)
   form.addEventListener('submit', (e) => { e.preventDefault(); input.blur(); });
   toKbot.addEventListener('click', () => { const q = input.value.trim(); if (q) askKbot(q); });

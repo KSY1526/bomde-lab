@@ -6,6 +6,59 @@ type Row = { it: Item; hit: number; score: number; first: number };
 export const ev = (name: string, detail?: string) =>
   (window as unknown as { bomdeEvent?: (n: string, d?: string) => void }).bomdeEvent?.(name, detail);
 
+// 검색 로그(2026-11-30): 타이핑 중간 글자('터'·'턴')는 빼고 최종 검색어만, 결과 수를 붙여 남긴다.
+//   입력이 1초 멈추면 후보로 두고, 이어 친 글자(타자 순서 낱자로 풀어 앞부분이 같음: '턴'→'터너')면 후보를 바꿔치기, 다른 검색어면 앞 후보를 보낸다.
+//   보내는 때: 다른 검색어로 바뀜·입력 지움·엔터·결과 클릭·검색창 벗어남·화면 숨김. 같은 내용은 Visit.astro가 한 번만 보낸다.
+//   detail = '검색어|선수N|글M'(그 창에 있는 결과만, 색인을 아직 못 받았으면 ?), 결과가 모두 0이면 search_zero(검색어)도.
+export type Counts = [label: string, n: number | null][];
+// 한글을 타자 순서대로 낱자로 푼다('턴'→ㅌㅓㄴ, '터너'→ㅌㅓㄴㅓ, '과'→ㄱㅗㅏ). 이어 친 글자인지 앞부분 비교에 쓴다
+const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'.split('');
+const JUNG = 'ㅏ ㅐ ㅑ ㅒ ㅓ ㅔ ㅕ ㅖ ㅗ ㅗㅏ ㅗㅐ ㅗㅣ ㅛ ㅜ ㅜㅓ ㅜㅔ ㅜㅣ ㅠ ㅡ ㅡㅣ ㅣ'.split(' ');
+const JONG = '- ㄱ ㄲ ㄱㅅ ㄴ ㄴㅈ ㄴㅎ ㄷ ㄹ ㄹㄱ ㄹㅁ ㄹㅂ ㄹㅅ ㄹㅌ ㄹㅍ ㄹㅎ ㅁ ㅂ ㅂㅅ ㅅ ㅆ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ'.split(' ').map((j) => (j === '-' ? '' : j));
+const COMPAT: Record<string, string> = { ㄳ: 'ㄱㅅ', ㄵ: 'ㄴㅈ', ㄶ: 'ㄴㅎ', ㄺ: 'ㄹㄱ', ㄻ: 'ㄹㅁ', ㄼ: 'ㄹㅂ', ㄽ: 'ㄹㅅ', ㄾ: 'ㄹㅌ', ㄿ: 'ㄹㅍ', ㅀ: 'ㄹㅎ', ㅄ: 'ㅂㅅ',
+  ㅘ: 'ㅗㅏ', ㅙ: 'ㅗㅐ', ㅚ: 'ㅗㅣ', ㅝ: 'ㅜㅓ', ㅞ: 'ㅜㅔ', ㅟ: 'ㅜㅣ', ㅢ: 'ㅡㅣ' };
+export function keystrokes(t: string): string {
+  let out = '';
+  for (const ch of t.toLowerCase()) {
+    const c = ch.charCodeAt(0) - 0xac00;
+    if (c >= 0 && c < 11172) out += CHO[Math.floor(c / 588)] + JUNG[Math.floor((c % 588) / 28)] + JONG[c % 28];
+    else out += COMPAT[ch] ?? ch;
+  }
+  return out;
+}
+export function searchLog(names: string[], count: (q: string) => Counts, ready?: () => Promise<unknown>) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let pending: { q: string; detail: string; zero: boolean } | null = null;
+  function flush() {
+    if (!pending) return;
+    const p = pending;
+    pending = null;
+    for (const n of names) ev(n, p.detail);
+    if (p.zero) ev('search_zero', p.q.slice(0, 100));
+  }
+  function settle(q: string) {
+    const c = count(q);
+    const suffix = c.map(([l, n]) => `|${l}${n ?? '?'}`).join('');
+    if (pending && !keystrokes(q).startsWith(keystrokes(pending.q))) flush();
+    pending = { q, detail: q.slice(0, 100 - suffix.length) + suffix, zero: c.length > 0 && c.every(([, n]) => n === 0) };
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { clearTimeout(timer); flush(); } });
+  return {
+    /** 입력할 때마다. 1초 멈추면 후보로 둔다 */
+    typed(q: string) {
+      clearTimeout(timer);
+      if (!q) { flush(); return; }
+      timer = setTimeout(() => { Promise.resolve(ready?.()).then(() => settle(q)); }, 1000);
+    },
+    /** 엔터·결과 클릭·창 벗어남: 지금 검색어를 바로 확정해 보낸다 */
+    now(q: string) {
+      clearTimeout(timer);
+      if (q) settle(q);
+      flush();
+    },
+  };
+}
+
 let index: Item[] | null = null;
 let loading: Promise<Item[] | null> | null = null;
 export function load(src: string) {

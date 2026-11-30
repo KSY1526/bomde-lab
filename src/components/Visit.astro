@@ -7,11 +7,15 @@
 // 검수 표시: ?review=1로 검수 모드 저장, ?review=0으로 해제. 방문·이벤트 모두 review를 보내 별도 로그로 분리한다.
 // 화면 이벤트(2026-10-24): POST {API}/event { name, path, post?, detail?, me } — 글 50%·끝까지 읽음, 댓글 칸·좋아요 보임, 다음에 읽을 글 클릭.
 //   다른 컴포넌트는 window.bomdeEvent(name, detail?)로 보낸다(크봇 열기 등). 같은 페이지에서 같은 이름은 한 번만.
-//   검색 이벤트(search·search_click·search_kbot)는 이름 + 내용이 같을 때만 한 번(검색어마다 남게, 2026-10-25).
+//   검색 이벤트(search·search_click·search_kbot·search_zero)는 이름 + 내용이 같을 때만 한 번(검색어마다 남게, 2026-10-25).
+//   2026-11-30부터 psearch·search detail은 1초 멈춘 최종 검색어 + 결과 수(검색어|선수N|글M), 0건이면 search_zero(lib/search.ts searchLog).
 //   선수 페이지 의견 칸(talk_post·talk_vote·talk_like·talk_open, PlayerTalk.astro)도 내용마다 한 번.
 //   선수 공유 카드(card_make=만듦, detail 시즌 / card_share=detail link·share·save, 2026-11-29)도 내용마다 한 번.
 //   글 본문 선수 링크 클릭(post_player, detail=선수 id, 2026-11-29)도 선수마다 한 번.
 //   선수검색 이벤트(psearch·psearch_click·player_tab·player_year·player_situ_year·player_pitch_side·player_compare·cmp_add, 2026-10-28)도 같은 방식.
+// 행동 분석(2026-11-30): 방문·이벤트 모두 익명 vid(localStorage bomde.vid)·sid(30분 무활동이면 새로)·pv(로드마다)·seq·vw·theme을 싣는다.
+//   click(문서 전체 클릭 위임, detail=구역>대상, 입력창 글자는 안 남김)·sec_seen(제목 있는 section 노출)은 내용마다 한 번,
+//   page_leave(dur=보이던 누적 초, depth=최대 스크롤 %)는 화면이 숨겨질 때마다 누적값을 보낸다(분석은 pv별 마지막 값).
 const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 ---
 <span hidden data-visit data-api={api}></span>
@@ -39,6 +43,37 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   }
   const me = marker('bomde.me', meParam);
   const review = marker('bomde.review', reviewParam);
+
+  // 익명 식별자(2026-11-30): 개인정보 없이 무작위 값만. 저장이 막히면 페이지 안에서만 쓴다.
+  function rid(): string {
+    const a = new Uint8Array(10);
+    try { crypto.getRandomValues(a); } catch { for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256); }
+    return Array.from(a, (b) => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-6);
+  }
+  let vid = '';
+  try { vid = localStorage.getItem('bomde.vid') ?? ''; } catch { /* 저장소 차단 */ }
+  if (!/^[0-9a-z]{8,24}$/.test(vid)) vid = rid();
+  try { localStorage.setItem('bomde.vid', vid); } catch { /* 저장 불가 */ }
+  const pv = rid();
+  const SESSION_GAP = 30 * 60 * 1000;
+  const okId = (x: unknown): x is string => typeof x === 'string' && /^[0-9a-z]{8,24}$/.test(x);
+  let sess = { id: '', at: 0, seq: 0 };
+  function anon() {
+    // 세션은 탭끼리 같이 쓴다: 저장된 세션이 30분 안에 쓰였으면 이어 쓰고, 아니면 새로 연다
+    const now = Date.now();
+    try {
+      const cur = JSON.parse(localStorage.getItem('bomde.sess') ?? 'null');
+      if (cur && okId(cur.id) && now - Number(cur.at) < SESSION_GAP && (cur.id === sess.id || Number(cur.at) >= sess.at))
+        sess = { id: cur.id, at: Number(cur.at), seq: Math.max(cur.id === sess.id ? sess.seq : 0, Number(cur.seq) || 0) };
+    } catch { /* 저장소 차단·깨진 값이면 페이지 안 값으로 */ }
+    if (!sess.id || now - sess.at >= SESSION_GAP) sess = { id: rid(), at: now, seq: 0 };
+    sess.at = now;
+    sess.seq += 1;
+    try { localStorage.setItem('bomde.sess', JSON.stringify(sess)); } catch { /* 저장 불가 */ }
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    return { vid, sid: sess.id, pv, seq: sess.seq, vw: Math.round(innerWidth), theme: dark ? 'dark' : 'light' };
+  }
   if (src || meParam !== null || reviewParam !== null) {
     params.delete('from');
     params.delete('me');
@@ -50,7 +85,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     fetch(`${api}/visit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ path: location.pathname, post, ref: document.referrer, src, me, review }),
+      body: JSON.stringify({ path: location.pathname, post, ref: document.referrer, src, me, review, ...anon() }),
       signal: AbortSignal.timeout(5000),
     })
       .then((r) => (r.ok ? r.json() : {}))
@@ -65,18 +100,91 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   }
 
   const sent = new Set<string>();
-  function send(name: string, detail?: string) {
-    const key = /^(search|psearch|player_|cmp_|why_|post_player|bingo_|talk_|card_)/.test(name) ? `${name}|${detail}` : name;
-    if (!api || sent.has(key)) return;
-    sent.add(key);
+  function send(name: string, detail?: string, extra?: { dur: number; depth: number }) {
+    const key = /^(search|psearch|player_|cmp_|why_|post_player|bingo_|talk_|card_|click$|sec_seen$)/.test(name) ? `${name}|${detail}` : name;
+    if (!api) return;
+    if (name !== 'page_leave') { // page_leave는 숨겨질 때마다 누적값을 보낸다
+      if (sent.has(key)) return;
+      sent.add(key);
+    }
     fetch(`${api}/event`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, path: location.pathname, post, detail, me, review }),
+      body: JSON.stringify({ name, path: location.pathname, post, detail, me, review, ...anon(), ...extra }),
       keepalive: true,
     }).catch(() => {});
   }
-  (window as unknown as { bomdeEvent: typeof send }).bomdeEvent = send;
+  (window as unknown as { bomdeEvent: (name: string, detail?: string) => void }).bomdeEvent = (name, detail) => send(name, detail);
+
+  // 페이지 떠남(2026-11-30): 보이던 시간과 최대 스크롤 깊이. 스크롤은 따로 보내지 않고 여기 몰아 담는다.
+  let activeMs = 0;
+  let visibleSince = document.visibilityState === 'visible' ? performance.now() : -1;
+  let maxDepth = 0;
+  let lastSent = '';
+  let depthQueued = false;
+  const measure = () => {
+    depthQueued = false;
+    const h = document.documentElement.scrollHeight;
+    if (h > 0) maxDepth = Math.max(maxDepth, Math.min(100, Math.round(((scrollY + innerHeight) / h) * 100)));
+  };
+  addEventListener('scroll', () => { if (!depthQueued) { depthQueued = true; requestAnimationFrame(measure); } }, { passive: true });
+  addEventListener('load', measure);
+  measure();
+  function leave() {
+    if (visibleSince >= 0) { activeMs += performance.now() - visibleSince; visibleSince = -1; }
+    const dur = Math.round(activeMs / 100) / 10;
+    const sig = `${dur}|${maxDepth}`;
+    if (sig === lastSent) return; // visibilitychange 뒤 pagehide가 또 와도 한 번만
+    lastSent = sig;
+    send('page_leave', undefined, { dur, depth: maxDepth });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') leave();
+    else if (visibleSince < 0) visibleSince = performance.now();
+  });
+  addEventListener('pagehide', leave);
+  addEventListener('pageshow', (e) => { if (e.persisted && document.visibilityState === 'visible') visibleSince = performance.now(); });
+
+  // 구역 이름: 가장 가까운 section·nav의 제목(aria-labelledby/aria-label), 또는 header·nav·footer, 없으면 main
+  const squash = (t: string | null | undefined, n: number) => (t ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+  function secName(box: Element | null): string {
+    if (!box) return 'main';
+    const by = box.getAttribute('aria-labelledby');
+    const title = squash(by ? document.getElementById(by)?.textContent : box.getAttribute('aria-label'), 30);
+    return title || box.tagName.toLowerCase();
+  }
+  const SEC = 'section[aria-labelledby], section[aria-label], nav, header, footer';
+
+  // 클릭 위임(2026-11-30): 문서 전체에서 한 곳. 입력창·편집 칸은 건너뛰고, 글자는 링크 경로·버튼 이름만 짧게.
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element | null;
+    if (!t || !t.closest || t.closest('input, textarea, select, [contenteditable]')) return;
+    const el = t.closest<HTMLElement>('a[href], button, summary, [role="button"], [role="tab"], label');
+    if (!el) return;
+    let target: string;
+    if (el instanceof HTMLAnchorElement) {
+      try {
+        const u = new URL(el.href, location.href);
+        target = u.origin === location.origin ? u.pathname + (u.hash && u.pathname === location.pathname ? u.hash : '') : `ext:${u.hostname}`;
+      } catch { target = 'a'; }
+    } else {
+      const d = el.dataset;
+      const key = Object.keys(d).find((k) => d[k] && d[k]!.length <= 30);
+      target = squash(el.getAttribute('aria-label') || el.textContent, 30) || (key ? `${key}=${d[key]}` : el.tagName.toLowerCase());
+    }
+    send('click', `${secName(el.closest(SEC))}>${target}`.slice(0, 100));
+  }, { capture: true, passive: true });
+
+  // 구역 노출(2026-11-30): 제목 있는 section이 화면에 들어오면 페이지당 한 번
+  const secIo = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const name = secName(e.target);
+      if (name !== 'section') send('sec_seen', name);
+      secIo.unobserve(e.target);
+    }
+  });
+  document.querySelectorAll('section[aria-labelledby], section[aria-label]').forEach((el) => secIo.observe(el));
 
   const prose = document.querySelector<HTMLElement>('.prose');
   if (prose) {
