@@ -4,7 +4,7 @@ import { silhouette } from './silhouette';
 import { teamColor, darken } from './teams';
 
 /** 카드 아래 오른쪽 문구(2026-11-29 사용자 확정). '올해'는 아래 시즌 카드에만, 지난 시즌 카드는 연도로 */
-export const cardCta = (season: string) => `${season}년 이 선수, 이 정도였어`; // '올해' 대신 연도(2026-11-29 사용자)
+export const cardCta = (season: string, name: string) => `${season} ${name}, 이 정도였어`; // '이 선수' 대신 이름(2026-11-30 사용자)
 
 export type CardData = {
   id: string; name: string; kind: 'b' | 'p'; team: string; no: string | null; pos: string;
@@ -164,6 +164,6 @@ ${foot ? `
 <!-- 바닥 -->
 ${t(30, 1316, '봄데연구소', 46, { f: BIG, w: 400 })}
 ${t(272, 1314, 'bomdelab.com', 38, { f: NUM, c: th.hiTxt })}
-${t(1050, 1314, cardCta(season), 38, { a: 'end' })}` : ''}
+${t(1050, 1314, cardCta(season, p.name), 38, { a: 'end', ...([...p.name].length > 5 ? { len: 560 } : {}) })}` : ''}
 </svg>`;
 }

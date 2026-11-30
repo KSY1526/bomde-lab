@@ -80,7 +80,7 @@ export async function openCard(d: CardData, log: (name: string, detail?: string)
   const box = document.createElement('dialog');
   box.className = 'cardbox';
   box.setAttribute('aria-label', `${d.name} 선수 카드`);
-  box.innerHTML = '<p role="status" data-wait>카드 만드는 중…</p><div><button type="button" data-link>링크 보내기</button><button type="button" data-share hidden>이미지 공유</button><button type="button" data-save hidden>이미지 저장</button><button type="button" data-close>닫기</button></div><p data-msg role="status"></p>';
+  box.innerHTML = '<p role="status" data-wait>카드 만드는 중…</p><div><button type="button" data-link>링크 보내기</button><button type="button" data-close>닫기</button></div><p data-msg role="status"></p>';
   document.body.append(box);
   const q = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
   let url = '';
@@ -135,29 +135,4 @@ export async function openCard(d: CardData, log: (name: string, detail?: string)
   img.alt = `${d.name} ${d.season} 선수 카드, 등급 ${d.grade}`;
   img.style.height = 'auto';
   q('[data-wait]').replaceWith(img);
-
-  const name = `bomdelab-${d.name.replace(/[\\/:*?"<>|\s]+/g, '-')}-${d.season}.png`;
-  const save = () => {
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = name;
-    box.append(a);
-    a.click();
-    a.remove();
-    log('card_share', 'save');
-  };
-  q('[data-save]').hidden = false;
-  q('[data-save]').addEventListener('click', save);
-  const file = new File([blob], name, { type: 'image/png' });
-  if (navigator.canShare?.({ files: [file] })) {
-    q('[data-share]').hidden = false;
-    q('[data-share]').addEventListener('click', async () => {
-      try {
-        await navigator.share({ files: [file] }); // 글·주소를 같이 넣으면 이미지가 빠지는 앱이 있어 파일만
-        log('card_share', 'share');
-      } catch (e) {
-        if ((e as Error).name !== 'AbortError') save(); // 공유가 안 되는 환경은 저장
-      }
-    });
-  }
 }
