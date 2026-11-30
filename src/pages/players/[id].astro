@@ -125,8 +125,27 @@ const chat = {
     : [`${p.name} ${ly} 월별 성적`, `${p.name} ${ly} 이닝별 피OPS`, ...(p.pos === '선발투수' ? [`${p.name} ${ly} 투구 수 50구 전후 피OPS`] : []), `${p.name} ${ly} 상대 팀별 성적`, `${p.name} ${ly} 가장 많이 상대한 타자 성적`],
 };
 const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO 연도별 스탯${situYears.length ? `, 좌우·득점권 상황별 기록과 ${bat ? '구종별 대응' : '구종·구속'}` : ''}. 통산 ${tiles.map(([v, l]) => `${l} ${v}`).slice(1).join(', ')}.`;
+// 구조화 데이터(2026-12-01): 구글·AI 검색이 '이 페이지 = KBO 선수 한 명의 기록 프로필'로 읽게. 숫자는 desc 문장에 담긴 것만
+const pageUrl = new URL(`/players/${p.id}/`, Astro.site).href;
+const ld = {
+  '@type': 'ProfilePage',
+  url: pageUrl,
+  name: title,
+  description: desc,
+  inLanguage: 'ko',
+  isPartOf: { '@type': 'WebSite', name: '봄데연구소', url: new URL('/', Astro.site).href },
+  mainEntity: {
+    '@type': 'Person',
+    name: p.name,
+    url: pageUrl,
+    jobTitle: `KBO 프로야구 ${p.pos}`,
+    ...(p.team ? { affiliation: { '@type': 'SportsTeam', name: p.team, sport: 'Baseball' } } : {}),
+    ...(p.height ? { height: { '@type': 'QuantitativeValue', value: p.height, unitCode: 'CMT' } } : {}),
+    ...(p.weight ? { weight: { '@type': 'QuantitativeValue', value: p.weight, unitCode: 'KGM' } } : {}),
+  },
+};
 ---
-<Base wide noindex={noindex} title={title} description={desc} chat={chat} image={cardData ? `og/players/${p.id}.jpg` : undefined} breadcrumbs={[{ name: '홈', path: '/' }, { name: '선수검색', path: '/players/' }, { name: p.name, path: `/players/${p.id}/` }]}>
+<Base wide noindex={noindex} ld={ld} title={title} description={desc} chat={chat} image={cardData ? `og/players/${p.id}.jpg` : undefined} breadcrumbs={[{ name: '홈', path: '/' }, { name: '선수검색', path: '/players/' }, { name: p.name, path: `/players/${p.id}/` }]}>
   <section class="player" data-player>
     <div class="upper">
     <div class="top">

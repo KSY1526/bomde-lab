@@ -35,7 +35,11 @@ const lastSeason = new Map((playerIndex as IRow[]).map((r) => [r[0], r[6]]));
 const POPULAR = 5;
 const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).slice(0, POPULAR);
 ---
-<Base wide>
+<Base wide ld={{
+  // 사이트 이름·검색창(2026-12-01): 구글이 사이트 이름을 '봄데연구소'로, AI 검색이 선수 검색 주소를 알게
+  '@type': 'WebSite', name: '봄데연구소', alternateName: 'bomdelab', url: 'https://bomdelab.com/', inLanguage: 'ko',
+  potentialAction: { '@type': 'SearchAction', target: 'https://bomdelab.com/search/?q={search_term_string}', 'query-input': 'required name=search_term_string' },
+}}>
   <div class="home-search">
     <PlayerSearch qid="home-q" />
     {examples.length > 0 && (
