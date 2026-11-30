@@ -298,6 +298,14 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     yrs.scrollLeft += a.left - r.left - (r.width - a.width) / 2;
   };
   showYear();
+  const yFade = () => {
+    const over = yrs.scrollWidth > yrs.clientWidth + 1;
+    yrs.toggleAttribute('data-fl', over && yrs.scrollLeft > 2);
+    yrs.toggleAttribute('data-fr', over && yrs.scrollLeft < yrs.scrollWidth - yrs.clientWidth - 2);
+  };
+  yFade();
+  yrs.addEventListener('scroll', yFade, { passive: true });
+  addEventListener('resize', yFade);
   // 상황별 시즌 버튼도 한 줄 가로 밀기 → 고른 시즌이 보이게
   const sbar = root.querySelector<HTMLElement>('.seasonbar');
   const showSeason = () => {
@@ -607,6 +615,10 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     .years button { flex: none; }
     .years button:first-child { margin-left: auto; }
     .years button:last-child { margin-right: auto; }
+    /* 잘린 쪽 끝을 흐리게(2026-11-30 사용자: 왼쪽에 잘린 연도가 카드에 붙어 카드 안에 들어간 것처럼 보임). 넘칠 때만 data-fl/fr */
+    .years[data-fl] { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px); mask-image: linear-gradient(to right, transparent, #000 28px); }
+    .years[data-fr] { -webkit-mask-image: linear-gradient(to left, transparent, #000 28px); mask-image: linear-gradient(to left, transparent, #000 28px); }
+    .years[data-fl][data-fr] { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
   }
   .seasonbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .seasonbar::-webkit-scrollbar { display: none; }
