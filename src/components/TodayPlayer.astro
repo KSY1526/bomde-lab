@@ -33,7 +33,8 @@ const cardOf = (id: string): { svgs: { cls: string; svg: string }[]; vals: [stri
   if (!d) return null;
   const draw = (light: boolean, k: string) => cardSVG(d, { light, footer: false })
     .replace('<style>text{font-variant-numeric:tabular-nums}</style>', '')
-    .replace(/width="1080" height="\d+" /, 'class="cardsvg" aria-hidden="true" focusable="false" ')
+    .replace(/<rect width="1080" height="\d+" fill="#[0-9a-f]+"\/>/, '') // 카드 밖 네모 바탕은 홈 패널에서 상자로 보여 뺀다(깎은 모서리 밖은 패널 색)
+    .replace(/width="1080" height="\d+" /,'class="cardsvg" aria-hidden="true" focusable="false" ')
     .replace(IDS, `$1tc${k}${id}-$2`);
   const svgs = [{ cls: 'cv cv-l', svg: draw(true, 'l') }, { cls: 'cv cv-d', svg: draw(false, 'd') }];
   // 핵심 숫자: WAR(순위 줄에 따로 있음) 말고 백분위 높은 4개를 카드 순서대로
