@@ -1,0 +1,73 @@
+---
+// 선수 페이지 맨 끝 PC 크봇 오른쪽 빈칸 '이 선수 다음으로'(4차 2026-11-30 사용자 승인, 시안 전후5/42 ②).
+// 팀 순위·포지션(투수는 전체) 순위·추천 비교 링크. 순위 숫자는 순위 페이지와 같은 계산(lib/rankings.ts seasonRankings, 규정 충족끼리 WAR)이고,
+// 규정을 못 채운 시즌이면 숫자 없이 링크만 둔다. 휴대폰에선 숨긴다(그 자리는 위 '비슷한 선수' 버튼이 맡는다).
+import { seasonRankings, FIRST_SEASON } from '../lib/rankings';
+import { similarPlayers } from '../lib/similar';
+import { SEASON, tieRanks } from '../lib/home';
+import { url } from '../lib/site';
+
+type Hex = { q: boolean; war: number | null };
+interface Props { player: Parameters<typeof similarPlayers>[0] }
+const { player: p } = Astro.props;
+const bat = p.kind === 'b';
+const hexYears = Object.keys(p.hex).filter((k) => k !== 'career').sort();
+const season = hexYears.includes(String(SEASON)) ? String(SEASON) : hexYears.at(-1);
+const year = Number(season);
+
+type Item = { href: string; label: string; note?: string };
+const items: Item[] = [];
+if (season && year >= FIRST_SEASON) {
+  const all = seasonRankings(year)[p.kind];
+  const me = all.find((r) => r.id === p.id);
+  const base = url(year === SEASON ? 'rankings' : `rankings/${year}`);
+  const hash = bat ? '' : '#pitchers';
+  const who = bat ? '타자' : '투수';
+  const rankIn = (pool: typeof all) => {
+    if (!me?.q) return undefined;
+    const qs = pool.filter((r) => r.q);
+    const i = qs.findIndex((r) => r.id === p.id);
+    return i < 0 ? undefined : `${tieRanks(qs.map((r) => r.cells[0].s ?? -99))[i]}위`;
+  };
+  // 팀: 그 시즌 마지막 팀(트레이드면 '·'로 이어진 마지막)
+  const team = me?.team.split('·').at(-1);
+  if (me && team) {
+    const pool = all.filter((r) => r.team.split('·').includes(team));
+    const rk = rankIn(pool);
+    items.push({ href: `${base}?team=${encodeURIComponent(team)}${hash}`, label: `${team} ${who} 순위`, note: rk && `팀 안 WAR ${rk}` });
+  }
+  if (me && bat && me.pos) {
+    const name = { 포수: '포수', 내야: '내야수', 외야: '외야수', 지명: '지명타자' }[me.pos] ?? me.pos;
+    const rk = rankIn(all.filter((r) => r.pos === me.pos));
+    items.push({ href: `${base}?pos=${encodeURIComponent(me.pos)}`, label: `${name} 순위`, note: rk && `WAR ${rk}` });
+  } else if (me) {
+    const rk = rankIn(all);
+    items.push({ href: `${base}${hash}`, label: `${year} ${who} 전체 순위`, note: rk && `WAR ${rk}` });
+  }
+  // 추천 비교: 바로 앞 시즌 기록이 있으면 그 시즌과, 없으면 가장 비슷한 선수와
+  const prev = hexYears.filter((y) => Number(y) < year && (p.hex[y] as Hex).war != null).at(-1);
+  const sim = similarPlayers(p);
+  if (prev) items.push({ href: `${url('players/compare')}?p=${p.id}:${season},${p.id}:${prev}`, label: `${p.name} ${season} vs ${prev} 비교` });
+  else if (sim) items.push({ href: `${url('players/compare')}?p=${p.id}:${season},${sim.list[0].id}:${sim.season}`, label: `${p.name} vs ${sim.list[0].name} 비교` });
+}
+---
+{items.length > 0 && (
+  <nav class="pnext" aria-labelledby="pnext-title">
+    <h2 id="pnext-title">이 선수 다음으로</h2>
+    <ul>
+      {items.map((it) => (
+        <li><a href={it.href}>{it.label}</a>{it.note && <span>{it.note}</span>}</li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .pnext { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 14px 16px 10px; }
+  h2 { margin: 0 0 6px; font-size: 15px; line-height: 1.4; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  li:first-child { border-top: 0; }
+  a { color: var(--link); font-weight: 600; }
+  span { flex: none; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+</style>

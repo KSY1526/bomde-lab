@@ -37,3 +37,10 @@ export function compareTable(items: Item[]): string {
   }).join('');
   return `${head}<tbody>${rows}<tr><td class="t">유형</td>${items.map((it) => `<td class="ty">${esc(it.hex.type ?? '')}</td>`).join('')}</tr></tbody>`;
 }
+
+// 비교 화면 맨 아래 크봇: 위에서 고른 선수들이 질문에 자동으로 들어간다(window.kbotCtx). 그래서 예시는 이름 없이 쓴다. /players/compare/와 /players/vs/<key>/가 같이 쓴다
+export const COMPARE_CHAT = {
+  ctx: 'compare',
+  lead: '위에서 고른 선수들을 기준으로 답해 드려요. 이름은 따로 안 적어도 됩니다. 2010년부터의 정규시즌 투구·타석 데이터로 답해요.',
+  examples: ['좌·우 상대 성적 비교', '월별 성적 비교', '상대 팀별 성적 비교', '구장별 성적 비교', '득점권 성적 비교'],
+};

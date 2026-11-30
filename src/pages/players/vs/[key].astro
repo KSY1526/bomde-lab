@@ -1,0 +1,28 @@
+---
+// 미리 만든 두 선수 비교 페이지 /players/vs/<id1>-<id2>/ (2026-11-30 사용자 승인, 4차 23). 조합은 lib/vs.ts.
+// 내용은 비교 화면과 같다(CompareView). 다른 점은 처음 고른 두 선수와, 링크를 보냈을 때 뜨는 두 선수 카드 그림(og/vs/<key>.jpg)
+import Base from '../../../layouts/Base.astro';
+import { COMPARE_CHAT as chat } from '../../../lib/compare';
+import CompareView from '../../../components/CompareView.astro';
+import { vsPairs, type VsPair } from '../../../lib/vs';
+
+export function getStaticPaths() {
+  return vsPairs().map((v) => ({ params: { key: v.key }, props: { v } }));
+}
+const { v } = Astro.props as { v: VsPair };
+const { a, b } = v;
+const title = `${a.name} vs ${b.name} 비교`;
+const kind = a.kind === 'b' ? '타자' : '투수';
+
+const wa = (s: string) => { const c = s.charCodeAt(s.length - 1) - 0xac00; return c >= 0 && c < 11172 && c % 28 ? '과' : '와'; };
+---
+<Base wide title={title} description={`${a.name}(${a.team})${wa(a.team)} ${b.name}(${b.team})의 ${a.season} ${kind} 육각형을 겹쳐 비교합니다.`} image={`og/vs/${v.key}.jpg`} chat={chat}>
+  <h1>육각형 비교</h1>
+  <p class="lead">선수를 검색해 최대 3명까지 겹쳐 봅니다. 같은 선수의 다른 연도도 넣을 수 있습니다. 타자는 타자끼리, 투수는 투수끼리.</p>
+  <CompareView initial={`${a.id}:${a.season},${b.id}:${b.season}`} preKey={v.key} />
+</Base>
+
+<style>
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .lead { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+</style>

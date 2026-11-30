@@ -21,7 +21,9 @@ const sides = (thumb.players ?? (thumb.player ? [thumb.player] : [])).length
   ? (thumb.players ?? [thumb.player!]).map((n) => ({ name: n, p: player(n), team: player(n)?.team }))
   : (thumb.teams ?? [thumb.team]).map((t) => ({ name: '', p: undefined, team: t }));
 const one = sides.length === 1 ? sides[0] : undefined;
-const col = sides.map((s) => teamColor(s.team));
+// 4차(2026-11-30, 36): 국가대표 경기 글은 주인공의 KBO 팀 표시·색 대신 '대한민국' 표시와 대표팀 색(목록에서 두산·KIA 경기로 읽히지 않게)
+const national = !!one && data.category === 'game' && (data.tags ?? []).includes('국가대표');
+const col = national ? [teamColor('대한민국')] : sides.map((s) => teamColor(s.team));
 
 // 띠에 넣을 짧은 설명: 비교 꼬리표가 연도·팀 이름이면 short, 아니면 꼬리표를 이어서("평균자책점 vs FIP")
 const items = stat?.items ?? [];
@@ -30,15 +32,18 @@ const joined = items.map((it) => it.cap).join(` ${stat?.sep ?? '→'} `);
 // 꼬리표가 판의 두 선수 이름이면 이름 대신 기준(short)을 띠에 쓴다(무슨 숫자인지 보이게)
 const capIsSide = sides.length === 2 && items.every((it, k) => it.cap === sides[k]?.name);
 const caption = items.length && !capIsTag && !capIsSide && joined.length <= 11 ? joined : (stat?.short ?? '');
-const label = one?.p ? `${one.team} #${one.p.no}` : one?.team ?? '';
+const label = national ? '대한민국' : one?.p ? `${one.team} #${one.p.no}` : one?.team ?? '';
 const bandName = one?.p ? one.name : '';
 // 두 쪽 판의 맨 위 글: 비교 숫자는 반쪽마다 하나씩, 숫자가 하나뿐이면 목록처럼 아래 띠에
 const twoBand = lead && sides.length === 2 && !items.length;
 const capShown = (cap: string, k: number) => !(sides.length === 2 && cap === sides[k]?.team);
+// 4차(2026-11-30, 35): 띠 숫자가 작은 네모를 넘치면(윤동희 '22.5%→42.9%') 그 폭에 맞게 글자만 줄인다. 글자 수(화살표는 1자로)를 넘겨 CSS가 계산
+const wlen = (t: string) => [...t].reduce((n, ch) => n + (/[가-힣]/.test(ch) ? 2 : ch === ' ' || ch === ',' || ch === '.' ? 0.6 : 1), 0); // 한글은 숫자 두 배 폭
+const bvLen = items.length ? items.reduce((n, it) => n + wlen(String(it.v)), 0) + (items.length - 1) * 1.6 : wlen(String(stat?.value ?? ''));
 ---
 <Tag class:list={['thumb', lead ? 'wide' : 'square', { two: sides.length === 2 }]} href={bare ? undefined : href} tabindex={bare ? undefined : '-1'} aria-hidden="true">
   {col.map((c, i) => <span class="half" style={`background:${c.c};${sides.length === 2 ? (i ? 'left:50%' : 'right:50%') : ''}`}></span>)}
-  {one?.p && <span class="ghost digits">{one.p.no}</span>}
+  {one?.p && !national && <span class="ghost digits">{one.p.no}</span>}
   {label && <span class="label">{label}</span>}
   {sides.length === 2 && sides.map((s, i) => <span class:list={['label', 'tl', `t${i}`]}>{s.p ? `${s.team} #${s.p.no}` : s.team}</span>)}
   {sides.length === 2 && <span class="seam"></span>}
@@ -63,7 +68,7 @@ const capShown = (cap: string, k: number) => !(sides.length === 2 && cap === sid
     one && bandName && <span class="band name" style={`background:${darken(col[0].c)};border-top-color:${col[0].c2}`}>{bandName}</span>
   ) : stat && (
     <span class="band" style={sides.length === 2 ? `background:linear-gradient(90deg, ${darken(col[0].c)} 50%, ${darken(col[1].c)} 50%);border-top-color:${col[0].c2}` : `background:${darken(col[0].c)};border-top-color:${col[0].c2}`}>
-      <span class="bv digits">
+      <span class="bv digits" style={`--n:${Math.max(1, bvLen).toFixed(1)}`}>
         {items.length ? items.map((it, k) => <>{k > 0 && <span class="bsep">{stat.sep ?? '→'}</span>}{it.v}</>) : stat.value}
       </span>
       {caption && <span class="bcap">{caption}</span>}
@@ -83,13 +88,15 @@ const capShown = (cap: string, k: number) => !(sides.length === 2 && cap === sid
   .band { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-top: 3px solid; z-index: 1; }
 
   /* 목록: 정사각, 판 아래 36%는 띠 */
-  .square { width: 100%; aspect-ratio: 1 / 1; font-size: 15px; }
+  .square { width: 100%; aspect-ratio: 1 / 1; font-size: 15px; container-type: inline-size; }
   .square .fig { left: 8%; right: 8%; top: 13%; bottom: 34%; }
   .square.two .fig { top: 20%; }
   .square.two .f0 { left: 0; right: 50%; }
   .square.two .f1 { left: 50%; right: 0; }
   .square .band { height: 36%; gap: 2px; }
-  .bv { font-size: 24px; line-height: 1; white-space: nowrap; }
+  .bv { --bvmax: 24px; font-size: 24px; line-height: 1; white-space: nowrap; }
+  /* 숫자 한 글자 ≈ 0.5em(Barlow Condensed). 띠 폭의 88% 안에 들어오게, 넘칠 때만 줄인다 */
+  .square .bv { font-size: min(var(--bvmax), calc(88cqi / var(--n, 1) / 0.5)); }
   .bsep { font-size: .62em; opacity: .7; margin: 0 3px; vertical-align: .18em; }
   .bcap { font-size: 11px; line-height: 1.2; opacity: .85; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis; }
 
@@ -127,7 +134,7 @@ const capShown = (cap: string, k: number) => !(sides.length === 2 && cap === sid
   }
 
   @media (max-width: 560px) {
-    .bv { font-size: 21px; }
+    .bv { --bvmax: 21px; font-size: 21px; }
     .bcap { font-size: 10px; }
     .label { font-size: .7em; }
     .wide { height: 170px; }

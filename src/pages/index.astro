@@ -13,6 +13,7 @@ import popular from '../data/popular-players.json';
 
 const RECENT = 5;
 const PER_CATEGORY = 2;
+const PER_CATEGORY_PC = 3; // PC(1024px 이상) 3열 카드 한 줄(2026-11-30 사용자). 3번째 글은 PC에서만 보인다
 
 // 블록 순서(2026-11-03 사용자: 홈 C안 + B안 순위표): 통합 검색·예시 선수 → 오늘의 선수(+비교 바로가기) → 선수빙고(2026-11-29 사용자: 오늘의 선수 아래, 홈에서 바로 맞춘다) → 최근 글(최신 5개)
 // → 2026 WAR 순위 → 카테고리별 글. 홈에 나오는 선수는 모두 2026에 뛴 선수만(2026-11-03 사용자).
@@ -23,7 +24,7 @@ const shown = new Set(recent.map((p) => p.id));
 const sections = Object.entries(CATEGORIES)
   .map(([key, label]) => {
     const inCat = posts.filter((p) => p.data.category === key);
-    return { key, label, total: inCat.length, latest: inCat.filter((p) => !shown.has(p.id)).slice(0, PER_CATEGORY) };
+    return { key, label, total: inCat.length, latest: inCat.filter((p) => !shown.has(p.id)).slice(0, PER_CATEGORY_PC) };
   })
   .filter((s) => s.total > 0);
 
@@ -69,7 +70,7 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
       </div>
       {s.latest.length > 0 && (
         <div class="posts">
-          {s.latest.map((p) => <PostCard post={p} />)}
+          {s.latest.map((p, i) => (i < PER_CATEGORY ? <PostCard post={p} /> : <div class="pc-only"><PostCard post={p} /></div>))}
         </div>
       )}
     </section>

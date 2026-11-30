@@ -66,6 +66,11 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
       <button type="submit" data-submit>보내기</button>
     </div>
   </form>
+  <p class="rest gate" data-gate hidden></p>
+  <div class="rest" data-rest hidden>
+    <p class="rest-main">크봇이 지금 쉬는 중이라 질문을 받지 못해요.</p>
+    <p class="rest-sub muted">조금 뒤 다시 와 주세요.</p>
+  </div>
   <p class="foot muted small">하루 질문 수에 제한이 있어요.</p>
 </section>
 
@@ -98,14 +103,32 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   const count = form.querySelector<HTMLElement>('[data-count]')!;
   const status = panel.querySelector<HTMLElement>('[data-status]')!;
   const statusText = panel.querySelector<HTMLElement>('[data-status-text]')!;
+  const rest = panel.querySelector<HTMLElement>('[data-rest]')!;
+  const gate = panel.querySelector<HTMLElement>('[data-gate]')!;
   let online = false;
 
   function setStatus(state: 'on' | 'off', text: string) {
+    checked = true;
     status.dataset.state = state;
     statusText.textContent = text;
     online = state === 'on';
     submit.disabled = !online;
+    applyState();
   }
+  // 4차(2026-11-30, 39): 쉬는 중이면 입력 칸·보내기 자리에 안내 한 줄, 예시 질문은 흐리게(누를 수 없게)
+  // 4차(40): 페이지가 아직 물을 대상이 없다고 알리면(선수 비교에서 2명 전, window.kbotGate·'kbot:gate') 첫 안내·예시·입력 칸 대신 그 한 줄만
+  let gateText = String((window as unknown as { kbotGate?: string | null }).kbotGate ?? '');
+  let checked = false;
+  function applyState() {
+    const gated = !!gateText;
+    gate.textContent = gateText;
+    gate.hidden = !gated;
+    intro.hidden = gated;
+    form.hidden = gated || (checked && !online);
+    rest.hidden = gated || !checked || online;
+    panel.querySelectorAll<HTMLButtonElement>('[data-example]').forEach((b) => { b.disabled = checked && !online; });
+  }
+  window.addEventListener('kbot:gate', (e) => { gateText = String((e as CustomEvent).detail ?? ''); applyState(); });
 
   function loadHistory(): Turn[] {
     try { return JSON.parse(store.get(HISTORY_KEY) ?? '[]'); } catch { return []; }
@@ -145,6 +168,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 
   // 첫 안내(예시 질문)는 답 아래마다 다시 보여 준다(2026-11-06 사용자: 답이 쌓이면 추가 질문이 어렵다) → 맨 아래로 옮긴다
   const intro = log.querySelector<HTMLLIElement>('.intro')!;
+  applyState();
   function showIntro() { log.append(intro); }
   // 답 맨 위가 보이게 스크롤(안내가 아래에 붙어 맨 아래로 내리면 답 앞부분이 가려진다)
   function scrollToAnswer(li: HTMLElement) { log.scrollTop += li.getBoundingClientRect().top - log.getBoundingClientRect().top - 4; }
@@ -290,7 +314,14 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     font: inherit; font-size: 13px; padding: 3px 9px; border-radius: var(--radius); cursor: pointer;
     border: 1px solid var(--line); background: var(--bg); color: var(--text);
   }
-  .examples button:hover { border-color: var(--accent); color: var(--accent); }
+  .examples button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .examples button:disabled { color: var(--muted); opacity: .6; cursor: default; }
+  .rest { margin: 12px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .rest[hidden], .ask[hidden], .log :global(.intro[hidden]) { display: none; }
+  .gate { font-size: 14.5px; }
+  .rest p { margin: 0; }
+  .rest-main { font-size: 15px; font-weight: 600; }
+  .rest-sub { margin-top: 4px !important; font-size: 13.5px; }
 
   .ask { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
   .ask input, .ask textarea {

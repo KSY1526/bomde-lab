@@ -9,6 +9,7 @@ import { Resvg } from '@resvg/resvg-js';
 import { SITE } from './site';
 import { cardSVG, type CardData } from './player-card';
 import { teamColor } from './teams';
+import type { PageOg } from './og-pages';
 
 // 빌드 때는 번들 위치가 바뀌어 import.meta.url 기준 경로가 깨진다 → 프로젝트 루트(빌드 실행 위치) 기준
 const font = (f: string) => readFileSync(join(process.cwd(), 'src/assets/fonts', f));
@@ -175,4 +176,94 @@ ${star(1162, 120, 22, 0.95)}${star(1156, 545, 13, 0.7)}${star(524, 92, 16, 0.85)
 
 export function ogCardPng(d: CardData): Uint8Array {
   return new Resvg(ogCardSvg(d), { font: { fontFiles: cardFonts(), loadSystemFonts: false, defaultFontFamily: 'IBM Plex Sans KR' } }).render().asPng();
+}
+
+// ── 두 선수 비교 공유 썸네일 /og/vs/<key>.jpg (2026-11-30 사용자 승인, 시안 전후5/23) ──────────────
+// 선수 공유 카드 두 장을 마주 보게 놓고 가운데 VS. 카드 안 값은 그 선수 2026 실제 기록(lib/vs.ts card2026)
+export function ogVsSvg(a: CardData, b: CardData): string {
+  // 2026-11-30: 글이 아닌 페이지 그림(D안)과 같은 톤 — 미색 바탕, 위 '봄데연구소 · bomdelab.com'과 남색 선, 그 아래 카드 두 장과 가운데 VS
+  const cut = (x: number, y: number, w: number, hh: number, k: number) => `M${x + k} ${y}H${x + w - k}L${x + w} ${y + k}V${y + hh - k}L${x + w - k} ${y + hh}H${x + k}L${x} ${y + hh - k}V${y + k}Z`;
+  const H = 1264; // 카드 아래 문구 띠는 잘라 낸다(선수 썸네일과 같다)
+  const shape = cut(0, 0, 1080, H, 60);
+  const S = 0.36;
+  const place = (x: number, y: number, deg: number) => `translate(${x} ${y}) rotate(${deg}) scale(${S}) translate(-540 ${-H / 2})`;
+  const one = (d: CardData, id: string) => {
+    // 카드 두 장이 한 SVG에 들어가므로 카드 안 id(그라데이션 등)가 겹치지 않게 앞에 붙인다
+    const card = cardSVG(d).replace('width="1080" height="1350" ', 'width="1080" height="1350" overflow="hidden" ')
+      .replace(/id="([\w-]+)"/g, `id="${id}-$1"`).replace(/url\(#([\w-]+)\)/g, `url(#${id}-$1)`).replace(/href="#([\w-]+)"/g, `href="#${id}-$1"`);
+    return `<clipPath id="${id}"><path d="${shape}"/></clipPath>
+ <path d="${cut(-18, -18, 1116, H + 36, 72)}" transform="translate(0 22)" fill="${NAVY}" opacity=".18"/>
+ <g clip-path="url(#${id})">${card}</g>`;
+  };
+  const KR = `'IBM Plex Sans KR'`, NUMF = `'Barlow Condensed'`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#e9e7e1"/>
+<text x="58" y="84" font-family="${KR}" font-weight="700" font-size="30" fill="${NAVY}" letter-spacing="-1">${SITE.title}</text>
+<text x="1142" y="82" font-family="${KR}" font-weight="600" font-size="23" fill="${NAVY}" text-anchor="end">bomdelab.com</text>
+<rect x="58" y="110" width="1084" height="2" fill="${NAVY}"/>
+<g transform="${place(330, 368, -3)}">${one(a, 'vs-ca')}</g>
+<g transform="${place(870, 368, 3)}">${one(b, 'vs-cb')}</g>
+<text x="600" y="392" font-family="${NUMF}" font-weight="700" font-size="104" text-anchor="middle" fill="${NAVY}">VS</text>
+<text x="600" y="438" font-family="${KR}" font-weight="700" font-size="25" text-anchor="middle" fill="${NAVY}">${a.season} 비교</text>
+</svg>`;
+}
+
+export function ogVsPng(a: CardData, b: CardData): Uint8Array {
+  return new Resvg(ogVsSvg(a, b), { font: { fontFiles: cardFonts(), loadSystemFonts: false, defaultFontFamily: 'IBM Plex Sans KR' } }).render().asPng();
+}
+
+// ── 글이 아닌 페이지 링크 미리보기(2026-11-30 사용자 D안, _workspace/handoff/og-design/안-D.html) ──────────
+// 미색 바탕 + 남색: 위 '봄데연구소 · bomdelab.com'과 선, 왼쪽 큰 두 줄(페이지 이름), 세로 선 오른쪽에 표시 그림과 한 줄
+const D_BG = '#e9e7e1';
+const pageIcon = (icon: PageOg['icon']): Node => {
+  const N = NAVY;
+  const kids: Record<PageOg['icon'], unknown[]> = {
+    search: [
+      { type: 'circle', props: { cx: 142, cy: 142, r: 85, fill: 'none', stroke: N, 'stroke-width': 24 } },
+      { type: 'path', props: { d: 'M205 205L284 284', stroke: N, 'stroke-width': 28, 'stroke-linecap': 'round' } },
+    ],
+    bars: [
+      { type: 'rect', props: { x: 40, y: 170, width: 64, height: 130, rx: 4, fill: N } },
+      { type: 'rect', props: { x: 132, y: 65, width: 64, height: 235, rx: 4, fill: N } },
+      { type: 'rect', props: { x: 224, y: 125, width: 64, height: 175, rx: 4, fill: N } },
+    ],
+    list: [0, 1, 2, 3].flatMap((i) => [
+      { type: 'rect', props: { x: 40, y: 52 + i * 66, width: 46, height: 46, rx: 4, fill: i === 0 ? N : D_BG, stroke: N, 'stroke-width': 4 } },
+      { type: 'rect', props: { x: 108, y: 66 + i * 66, width: 212 - i * 34, height: 18, rx: 4, fill: N } },
+    ]),
+    hex: [
+      { type: 'path', props: { d: 'M180 40L301 110V250L180 320L59 250V110Z', fill: 'none', stroke: N, 'stroke-width': 14, 'stroke-linejoin': 'round' } },
+      { type: 'path', props: { d: 'M180 92L262 140L238 228L180 280L112 226L104 132Z', fill: N, opacity: 0.85 } },
+    ],
+    doc: [
+      { type: 'path', props: { d: 'M70 36H230L290 96V324H70Z', fill: 'none', stroke: N, 'stroke-width': 18, 'stroke-linejoin': 'round' } },
+      ...[150, 200, 250].map((y, i) => ({ type: 'rect', props: { x: 112, y, width: i === 2 ? 96 : 136, height: 18, rx: 4, fill: N } })),
+    ],
+  };
+  return { type: 'svg', props: { width: 265, height: 265, viewBox: '0 0 360 360', children: kids[icon] } };
+};
+
+export async function ogPagePng(o: PageOg): Promise<Uint8Array> {
+  const longest = Math.max(...o.lines.map((l) => [...l].length));
+  const size = longest <= 2 ? 139 : longest <= 3 ? 124 : 100;
+  const tree = h('div', {
+    width: 1200, height: 630, display: 'flex', flexDirection: 'column', background: D_BG, color: NAVY,
+    fontFamily: 'Plex', fontWeight: 700, padding: '42px 58px', boxSizing: 'border-box',
+  }, [
+    h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `2px solid ${NAVY}`, paddingBottom: 25 }, [
+      h('div', { fontSize: 30, letterSpacing: -1 }, SITE.title),
+      h('div', { fontSize: 23, fontWeight: 600 }, 'bomdelab.com'),
+    ]),
+    h('div', { display: 'flex', flex: 1, paddingTop: 34, gap: 48 }, [
+      h('div', { display: 'flex', flexDirection: 'column', width: 570, justifyContent: 'center' },
+        o.lines.map((l) => h('div', { fontSize: size, lineHeight: 1.14, letterSpacing: -7 }, l))),
+      h('div', { display: 'flex', flexDirection: 'column', flex: 1, borderLeft: `2px solid ${NAVY}`, paddingLeft: 42 }, [
+        h('div', { display: 'flex', flex: 1, alignItems: 'center', justifyContent: 'center' }, [pageIcon(o.icon)]),
+        h('div', { display: 'flex', flexDirection: 'column', fontSize: 27, fontWeight: 600, padding: '15px 0 3px', lineHeight: 1.5 },
+          (o.sub === SITE.tagline ? ['KBO 선수 기록 검색과', '숫자로 읽는 칼럼'] : [o.sub]).map((t) => h('div', {}, t))),
+      ]),
+    ]),
+  ]);
+  const svg = await satori(tree as never, { width: 1200, height: 630, fonts: FONTS });
+  return new Resvg(svg).render().asPng();
 }

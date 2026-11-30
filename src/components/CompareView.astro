@@ -1,0 +1,207 @@
+---
+// 육각형 비교 화면 본체(2026-11-30 4차: /players/compare/와 미리 만든 두 선수 비교 /players/vs/<key>/가 같이 쓴다).
+// initial = 처음 고른 선수('id:시즌,id:시즌'). 주소 ?p=가 있으면 그쪽이 먼저. 미리 만든 조합 목록은 /players/vs/list.json
+import { url } from '../lib/site';
+interface Props { recs?: { title: string; note: string; p: string }[]; initial?: string; preKey?: string }
+const { recs = [], initial, preKey } = Astro.props;
+---
+<div class="cmp pcpanel" data-cmp data-base={url()} data-init={initial} data-prekey={preKey}>
+  <div class="pick">
+    <span data-chips></span>
+    <span class="add" data-add>
+      <label class="sr-only" for="cmp-q">비교할 선수 추가</label>
+      <input id="cmp-q" type="search" maxlength="40" autocomplete="off" placeholder="+ 선수 추가" data-q />
+      <ol class="cands" data-list hidden></ol>
+    </span>
+  </div>
+  <div class="sharerow" data-sharerow hidden>
+    <button type="button" data-cmpshare>링크 보내기</button>
+    <p class="sharemsg" data-sharemsg role="status"></p>
+  </div>
+  <div data-empty>
+    <p class="empty">위 칸에 선수 이름을 넣어 보세요.</p>
+    {recs.length > 0 && (
+      <ul class="recs">
+        {recs.map((r) => <li><a href={`${url('players/compare')}?p=${r.p}`}><b>{r.title}</b><span>{r.note}</span></a></li>)}
+      </ul>
+    )}
+  </div>
+  <div class="body" data-body hidden>
+    <div class="hexbox" data-hex></div>
+    <div class="tw"><table class="tab" data-tab></table></div>
+  </div>
+  <p class="note" data-note hidden></p>
+</div>
+
+<script>
+  import { compareHex, compareTable } from '../lib/compare';
+  import { byQuery } from '../lib/player-order';
+  type Hex = { q: boolean; n: number | null; vals: [string, number, string][]; type: string };
+  type P = { id: string; name: string; kind: 'b' | 'p'; team: string; pos: string; hex: Record<string, Hex> };
+  type Row = [string, string, 'b' | 'p', string, string, number, number, string[]];
+
+  const root = document.querySelector<HTMLElement>('[data-cmp]')!;
+  const base = root.dataset.base ?? '/';
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const chips = $('[data-chips]'), add = $('[data-add]'), input = $<HTMLInputElement>('[data-q]'), list = $<HTMLOListElement>('[data-list]');
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const cache = new Map<string, Promise<P>>();
+  const getP = (id: string) => { if (!cache.has(id)) cache.set(id, fetch(`${base}players/${id}/hex.json`).then((r) => r.json())); return cache.get(id)!; };
+  const ylab = (k: string) => (k === 'career' ? '통산' : k);
+  const defYear = (p: P) => (p.hex['2026'] ? '2026' : Object.keys(p.hex).filter((k) => k !== 'career').sort().at(-1) ?? 'career');
+
+  const init = root.dataset.init ?? '';
+  let sel: { id: string; y: string }[] = (new URLSearchParams(location.search).get('p') ?? init)
+    .split(',').map((s) => s.split(':')).filter(([id]) => /^\d+$/.test(id ?? '')).map(([id, y]) => ({ id, y: y || '' })).slice(0, 3);
+
+  async function render() {
+    const ps = await Promise.all(sel.map((s) => getP(s.id).catch(() => null)));
+    sel = sel.filter((_, i) => ps[i]);
+    const items = sel.map((s, i) => { const p = ps.filter(Boolean)[i]!; if (!p.hex[s.y]) s.y = defYear(p); return { p, y: s.y, slot: i + 1 }; });
+    // 첫 선수와 종류(타자·투수)가 다른 선수는 뺀다
+    const kind = items[0]?.p.kind;
+    const ok = items.filter((it) => it.p.kind === kind);
+    const pstr = ok.map((it) => `${it.p.id}:${it.y}`).join(',');
+    // 미리 만든 비교 페이지(/players/vs/<key>/)에서 처음 조합 그대로면 그 주소를 두고, 바꾸면 비교 화면 주소(?p=)로
+    if (init) history.replaceState(null, '', pstr === init ? location.pathname : pstr ? `${base}players/compare/?p=${pstr}` : `${base}players/compare/`);
+    else history.replaceState(null, '', ok.length ? `?p=${pstr}` : location.pathname);
+    shareRow.hidden = ok.length < 2;
+    if (ok.length >= 2) loadPre();
+    shareState = { ok: ok.map((it) => ({ id: it.p.id, y: it.y })), pstr };
+    shareMsg.textContent = '';
+    chips.innerHTML = ok.map((it, i) => `<span class="chip"><i style="background:var(--cmp${i + 1})"></i><a href="${base}players/${it.p.id}/">${esc(it.p.name)}</a>
+<label class="sr-only" for="cy${i}">${esc(it.p.name)} 시즌</label><select id="cy${i}" data-i="${i}">${Object.keys(it.p.hex).sort().map((k) => `<option value="${k}"${k === it.y ? ' selected' : ''}>${ylab(k)}</option>`).join('')}</select>
+<button type="button" data-x="${i}" aria-label="${esc(it.p.name)} 빼기">×</button></span>`).join('');
+    add.hidden = ok.length >= 3;
+    input.placeholder = ok.length ? `+ ${kind === 'b' ? '타자' : '투수'} 추가` : '+ 선수 추가';
+    $('[data-empty]').hidden = ok.length > 0;
+    $('[data-body]').hidden = ok.length === 0;
+    const note = $('[data-note]');
+    note.hidden = ok.length === 0;
+    if (ok.length) {
+      const its = ok.map((it, i) => ({ name: it.p.name, year: ylab(it.y), hex: it.p.hex[it.y], color: `var(--cmp${i + 1})` }));
+      $('[data-hex]').innerHTML = compareHex(its);
+      $('[data-tab]').innerHTML = compareTable(its);
+      note.textContent = `칸의 큰 숫자 = 실제 기록, 작은 숫자 = 그 시즌 ${kind === 'b' ? '규정타석' : '규정이닝'} 70% 이상 선수 중 백분위(통산은 시즌별 백분위 가중 평균). 밑줄 = 셋 중 백분위가 가장 높은 값. 점선 = 리그 중간(50).`;
+    }
+    sel = ok.map((it) => ({ id: it.p.id, y: it.y }));
+    ctxText = ok.map((it) => `${it.p.name}(${it.p.team}) ${ylab(it.y)}`).join(', ');
+    // 4차(2026-11-30, 40): 2명을 고르기 전엔 크봇 첫 안내·예시 질문·입력 칸 대신 안내 한 줄만(ChatPanel 'kbot:gate')
+    const gate = ok.length < 2 ? '선수를 2명 고르면 두 선수를 두고 물어볼 수 있어요.' : '';
+    (window as unknown as { kbotGate?: string }).kbotGate = gate;
+    window.dispatchEvent(new CustomEvent('kbot:gate', { detail: gate }));
+  }
+  (window as unknown as { kbotGate?: string }).kbotGate = sel.length < 2 ? '선수를 2명 고르면 두 선수를 두고 물어볼 수 있어요.' : '';
+  // 링크 보내기(4차 23, 2026-11-30 사용자 승인): 2명 이상일 때만. 지금 조합이 미리 만든 조합(2026끼리 두 선수)이면 그 페이지 주소
+  // (받는 쪽에 두 선수 카드 그림이 뜬다), 아니면 지금 ?p= 주소. 기기 공유 창, 없으면 복사. 기록 compare_share 'pre 123-456' / 'live 123-456'
+  const shareRow = $('[data-sharerow]'), shareMsg = $('[data-sharemsg]');
+  let shareState: { ok: { id: string; y: string }[]; pstr: string } = { ok: [], pstr: '' };
+  let pre: Set<string> | null = null, preLoading: Promise<void> | null = null;
+  const loadPre = () => (preLoading ??= fetch(`${base}players/vs/list.json`).then((r) => r.json()).then((j: string[]) => { pre = new Set(j); }).catch(() => { pre = new Set(); }));
+  $('[data-cmpshare]').addEventListener('click', async () => {
+    const { ok, pstr } = shareState;
+    if (ok.length < 2) return;
+    const ids = ok.map((x) => x.id);
+    const key = ok.length === 2 && ok.every((x) => x.y === '2026') ? [...ids].sort((a, b) => Number(a) - Number(b)).join('-') : '';
+    const isPre = !!key && !!pre?.has(key);
+    const link = isPre ? `${location.origin}${base}players/vs/${key}/` : `${location.origin}${base}players/compare/?p=${pstr}`;
+    const log = () => (window as unknown as { bomdeEvent?: (n: string, d?: string) => void }).bomdeEvent?.('compare_share', `${isPre ? 'pre' : 'live'} ${ids.join('-')}`);
+    shareMsg.textContent = '';
+    if (navigator.share) {
+      try { await navigator.share({ url: link }); log(); return; }
+      catch (e) { if ((e as Error).name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(link); shareMsg.textContent = '링크를 복사했어요.'; log(); }
+    catch { shareMsg.textContent = link; }
+  });
+
+  // 크봇(ChatPanel)이 질문을 보낼 때 가져가는 "지금 비교 중인 선수들"
+  let ctxText = '';
+  (window as unknown as { kbotCtx?: () => string }).kbotCtx = () => ctxText;
+
+  chips.addEventListener('change', (e) => { const t = e.target as HTMLSelectElement; sel[Number(t.dataset.i)].y = t.value; render(); });
+  chips.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-x]'); if (b) { sel.splice(Number(b.dataset.x), 1); render(); } });
+
+  // 선수 추가 검색(색인은 처음 입력할 때 한 번)
+  let rows: Row[] | null = null, loading: Promise<void> | null = null, hits: Row[] = [];
+  const load = () => (loading ??= fetch(`${base}player-index.json`).then((r) => r.json()).then((j) => { rows = j; }));
+  async function search() {
+    await load();
+    const words = input.value.trim().split(/\s+/).filter(Boolean);
+    const kind = sel.length ? (await getP(sel[0].id)).kind : null;
+    if (!words.length || !rows) { list.hidden = true; return; }
+    hits = rows.filter((r) => (!kind || r[2] === kind) && words.every((w) => r[1].includes(w) || r[7].some((t) => t.toLowerCase() === w.toLowerCase())));
+    hits.sort(byQuery(words));
+    hits = hits.slice(0, 15);
+    list.innerHTML = hits.length ? hits.map((r, i) => `<li><button type="button" data-h="${i}"><b>${esc(r[1])}</b><span>${esc(r[7].join('·'))} · ${esc(r[4])} · ${r[5] === r[6] ? r[5] : `${r[5]}–${r[6]}`}</span></button></li>`).join('')
+      : `<li class="none">${kind ? `${kind === 'b' ? '타자' : '투수'} 중에 ` : ''}찾는 선수가 없어요.</li>`;
+    list.hidden = false;
+  }
+  async function pick(r: Row) {
+    const p = await getP(r[0]);
+    sel.push({ id: r[0], y: defYear(p) });
+    (window as unknown as { bomdeEvent?: (n: string, d?: string) => void }).bomdeEvent?.('cmp_add', `${r[0]} ${r[1]}`);
+    input.value = ''; list.hidden = true;
+    render();
+  }
+  input.addEventListener('focus', () => { load(); });
+  input.addEventListener('input', search);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (hits[0]) pick(hits[0]); } });
+  list.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-h]'); if (b) pick(hits[Number(b.dataset.h)]); });
+  document.addEventListener('click', (e) => { if (!add.contains(e.target as Node)) list.hidden = true; });
+  render();
+</script>
+
+<style>
+  .pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pick [data-chips] { display: contents; }
+  .pick :global(.chip) { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 4px 6px 4px 10px; font-weight: 600; }
+  .pick :global(.chip i) { width: 12px; height: 12px; display: inline-block; border-radius: 2px; }
+  .pick :global(.chip a) { color: var(--text); }
+  .pick :global(.chip select) { font: 600 15px var(--num); color: var(--link); background: transparent; border: 0; cursor: pointer; }
+  .pick :global(.chip button) { border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 4px; }
+  .add { position: relative; }
+  .add[hidden] { display: none; }
+  .add input { font: inherit; font-size: 15px; padding: 6px 10px; border: 1px dashed var(--line); border-radius: var(--radius); background: transparent; color: var(--text); width: 170px; }
+  .add input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .cands { position: absolute; z-index: 20; left: 0; top: calc(100% + 4px); width: 320px; max-width: 80vw; margin: 0; padding: 0; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); max-height: 360px; overflow-y: auto; }
+  .cands :global(li + li) { border-top: 1px solid var(--line); }
+  .cands :global(button) { display: flex; gap: 10px; align-items: baseline; width: 100%; text-align: left; padding: 8px 12px; border: 0; background: none; font: inherit; color: var(--text); cursor: pointer; }
+  .cands :global(button:hover), .cands :global(button:focus) { background: var(--chip-bg); }
+  .cands :global(b) { font-weight: 600; white-space: nowrap; }
+  .cands :global(span) { font-size: 13px; color: var(--muted); }
+  .cands :global(.none) { padding: 8px 12px; font-size: 14px; color: var(--muted); }
+  .sharerow { margin-top: 12px; }
+  .sharerow[hidden] { display: none; }
+  .sharerow button { display: block; width: 100%; max-width: 420px; min-height: 46px; font: 700 16px/1.4 var(--font); border: 1px solid var(--navy); border-radius: var(--radius); background: var(--navy); color: var(--bg); cursor: pointer; }
+  .sharerow button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sharemsg { margin: 6px 0 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; user-select: all; }
+  .sharemsg:empty { display: none; }
+  .empty { color: var(--muted); font-size: 15px; margin: 28px 0 12px; }
+  .recs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 420px; }
+  .recs a { display: block; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; }
+  .recs a:hover { border-color: var(--accent); }
+  .recs b { display: block; font-size: 16px; }
+  .recs span { display: block; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .body { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 16px; }
+  .body[hidden] { display: none; }
+  .tw { overflow-x: auto; }
+  .tab :global(th), .tab :global(td) { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  .tab { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .tab :global(th) { font-size: 14px; }
+  .tab :global(th i) { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; }
+  .tab :global(th small) { color: var(--muted); font-weight: 400; display: block; }
+  .tab :global(td.t) { text-align: left; font-size: 14px; }
+  .tab :global(td b) { font-family: var(--num); font-size: 21px; font-weight: 600; }
+  .tab :global(td small) { color: var(--muted); margin-left: 5px; font-size: 12px; }
+  .tab :global(td.best b) { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .tab :global(td.ty) { font-weight: 700; color: var(--navy); font-size: 14px; }
+  .note { font-size: 13px; color: var(--muted); }
+  @media (max-width: 760px) { .body { grid-template-columns: 1fr; } }
+  /* PC 1200px 틀(2026-11-30 3차 25): 넓어진 폭만큼 육각형을 키운다 */
+  @media (min-width: 1024px) { .body { grid-template-columns: 460px minmax(0, 1fr); gap: 32px; } }
+  @media (pointer: coarse) {
+    .pick :global(.chip select), .pick :global(.chip button), .add input { min-height: 40px; }
+    .pick :global(.chip button) { min-width: 40px; }
+  }
+</style>

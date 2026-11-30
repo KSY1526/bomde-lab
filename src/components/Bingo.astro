@@ -49,7 +49,7 @@ import { url } from '../lib/site';
     <p class="stop" data-stop hidden><button type="button" class="link" data-giveup>여기까지 하고 결과 보기</button></p>
 
     <div class="result" data-result hidden>
-      <button type="button" class="btn" data-share>결과 문구 복사</button>
+      <button type="button" class="btn primary" data-share>결과 보내기</button>
       <p class="copied muted" data-copied aria-live="polite"></p>
       <p class="next" data-next></p>
       <details class="more">
@@ -139,7 +139,7 @@ import { url } from '../lib/site';
     const out = $('[data-next]');
     if (kstDate() !== date) { out.innerHTML = '새 문제가 나왔어요. <a href="">새 문제 풀기</a>'; return; }
     const m = Math.ceil((86400e3 - ((Date.now() + 9 * 3600e3) % 86400e3)) / 60e3), h = Math.floor(m / 60);
-    out.textContent = `다음 문제까지 ${h ? `${h}시간 ` : ''}${m % 60}분 (한국시간 자정)`;
+    out.textContent = `다음 문제까지 ${h ? `${h}시간 ` : ''}${m % 60}분`;
   }
 
   let ticking = false;
@@ -296,6 +296,12 @@ import { url } from '../lib/site';
   $('[data-share]').addEventListener('click', async () => {
     if (!day) return;
     const t = shareText(day, st), out = $('[data-copied]');
+    // 4차(2026-11-30, 37): 기기 공유 창(카톡·문자)을 먼저 열고, 공유 창이 없는 기기(PC 등)만 복사로 대신한다. 사용자가 창을 닫으면 아무것도 안 한다
+    out.querySelector('pre')?.remove(); out.textContent = '';
+    if (navigator.share) {
+      try { await navigator.share({ text: t }); ev('bingo_share', `${hits(st)}|${lines(st)}`); return; }
+      catch (e) { if ((e as Error)?.name === 'AbortError') return; }
+    }
     try { await navigator.clipboard.writeText(t); out.textContent = '복사했어요.'; }
     catch { out.querySelector('pre')?.remove(); out.textContent = '복사하지 못했어요. 아래 문구를 직접 복사해 주세요.'; out.insertAdjacentHTML('beforeend', `<pre class="sharetext">${esc(t)}</pre>`); }
     ev('bingo_share', `${hits(st)}|${lines(st)}`);
@@ -390,6 +396,8 @@ import { url } from '../lib/site';
   .result { margin-top: 12px; }
   .btn { display: block; width: 100%; min-height: 50px; font: inherit; font-size: 16.5px; font-weight: 700; padding: 11px 16px; color: var(--text); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); border: 1px solid var(--accent); border-radius: 6px; cursor: pointer; white-space: nowrap; }
   .btn:hover { background: color-mix(in srgb, var(--accent) 26%, var(--surface)); }
+  .btn.primary { color: var(--bg); background: var(--accent); }
+  .btn.primary:hover { background: color-mix(in srgb, var(--accent) 85%, #000); }
   .copied { margin: 6px 0 0; font-size: 14px; }
   .copied:empty { display: none; }
   .copied :global(.sharetext) { margin: 6px 0 0; font-family: var(--font); font-size: 14px; color: var(--text); white-space: pre-wrap; user-select: all; }

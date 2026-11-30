@@ -10,6 +10,7 @@ import { postsByPlayer } from '../../lib/post-players';
 import PlayerTalk from '../../components/PlayerTalk.astro';
 import Fav from '../../components/Fav.astro';
 import SimilarPlayers from '../../components/SimilarPlayers.astro';
+import PlayerNext from '../../components/PlayerNext.astro';
 import faSeeds from '../../data/fa-seeds.json';
 import { renderBatter, renderPitcher } from '../../lib/situ';
 import { RECORD_DATE } from '../../lib/team-records';
@@ -174,7 +175,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
       {situHtml.includes('data-sec="pitch"') && <button type="button" data-to="pitch">구종</button>}
       {situHtml.includes('data-sec="zone"') && <button type="button" data-to="zone">존</button>}
       {situHtml.includes('data-sec="count"') && <button type="button" data-to="count">카운트</button>}
-      <button type="button" data-to="record">시즌 기록</button>
+      <button type="button" data-to="record">시즌별 기록</button>
       <button type="button" data-to="posts">관련 글</button>
     </nav>
 
@@ -277,6 +278,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     </div>
     <SimilarPlayers player={p} />
   </section>
+  <PlayerNext slot="chatside" player={p} />
 </Base>
 
 <script>
@@ -465,8 +467,11 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
   .jump { position: sticky; top: 0; z-index: 15; display: flex; gap: 6px; overflow-x: auto; margin: 16px 0 0; padding: 6px 0; background: var(--bg); border-bottom: 1px solid var(--line); scrollbar-width: none; }
   .jump::-webkit-scrollbar { display: none; }
   .jump[hidden] { display: none; }
-  .jump button { flex: none; font: 600 13px/1.4 var(--font); min-height: 36px; padding: 3px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--text); cursor: pointer; }
-  .jump button[aria-current] { background: var(--navy); color: var(--bg); border-color: var(--navy); }
+  /* 4차(2026-11-30, 41): 이동 줄은 네모 버튼 대신 밑줄 막대(네모 = 연도·시즌 고르기만). 이름은 아래 탭과 같게('시즌별 기록') */
+  .jump { gap: 2px; padding: 0; }
+  .jump button { flex: none; font: 600 14px/1.4 var(--font); min-height: 40px; padding: 4px 11px; border: 0; border-radius: 0; background: transparent; color: var(--muted); cursor: pointer; box-shadow: inset 0 -3px transparent; }
+  .jump button:hover { color: var(--text); }
+  .jump button[aria-current] { color: var(--text); box-shadow: inset 0 -3px var(--navy); }
   .pname, .tabs, .player :global([data-sec]) { scroll-margin-top: 60px; }
   .rec th:first-child, .rec td:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
   .rec tr.on td:first-child { background: var(--board); }

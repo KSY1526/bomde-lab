@@ -29,8 +29,8 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
       <h2 data-fa-head>{head}</h2>
       <div data-vote class="wait">
         <div class="talk-vote" role="group" aria-label={`${name} 잔류 또는 이적`}>
-          <button type="button" data-v="stay" aria-pressed="false">{fa.team} 잔류<span data-pct="stay"></span></button>
-          <button type="button" data-v="move" aria-pressed="false">이적<span data-pct="move"></span></button>
+          <button type="button" data-v="stay" aria-pressed="false" disabled>{fa.team} 잔류<span data-pct="stay"></span></button>
+          <button type="button" data-v="move" aria-pressed="false" disabled>이적<span data-pct="move"></span></button>
         </div>
         <div class="talk-teams" role="group" aria-label="이적할 팀" data-teams hidden>
           {teams.map((t) => <button type="button" data-team={t} aria-pressed="false">{t}</button>)}
@@ -201,7 +201,21 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
       form.hidden = true;
       list.replaceChildren();
       shown = '';
-      root!.querySelector<HTMLElement>('[data-vote]')?.setAttribute('hidden', '');
+      voteOff();
+    }
+
+    // 4차(2026-11-30, 38): 의견 서버가 쉬면 투표를 말없이 숨기지 않고 버튼을 흐리게 두고 한 줄 안내.
+    // 기다리는 동안에도 같은 자리에 흐린 버튼을 먼저 보여 줘서 늦게 끼어들며 화면이 밀리지 않게 한다
+    function voteOff() {
+      const box = root!.querySelector<HTMLElement>('[data-vote]');
+      if (!box) return;
+      box.hidden = false;
+      box.classList.remove('wait');
+      box.classList.add('off');
+      box.querySelectorAll<HTMLButtonElement>('button').forEach((b) => { b.disabled = true; b.setAttribute('aria-pressed', 'false'); });
+      root!.querySelector<HTMLElement>('[data-teams]')?.setAttribute('hidden', '');
+      const m = root!.querySelector<HTMLElement>('[data-vote-msg]');
+      if (m) m.textContent = '투표는 잠시 쉬는 중이에요. 조금 뒤 다시 열려요.';
     }
 
     async function fetchComments(): Promise<C[]> {
@@ -260,7 +274,8 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
         return;
       }
       voteBox.hidden = false;
-      voteBox.classList.remove('wait');
+      voteBox.classList.remove('wait', 'off');
+      voteBox.querySelectorAll<HTMLButtonElement>('button').forEach((b) => { b.disabled = false; });
       const pick = moving ? 'move' : fa.mine;
       voteBox.querySelectorAll<HTMLButtonElement>('[data-v]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === pick)));
       voteBox.querySelectorAll<HTMLButtonElement>('[data-team]').forEach((b) => b.setAttribute('aria-pressed', String(fa!.mine === 'move' && b.dataset.team === fa!.mineTeam)));
@@ -309,7 +324,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
         if (!r.ok) throw new Error();
         fa = (await r.json()).fa ?? null;
         moving = fa?.mine === 'move';
-      } catch { fa = null; }
+      } catch { fa = null; voteOff(); return; }
       showFa();
     }
 
@@ -352,7 +367,9 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
     if (!api) offline();
     else {
       until = Date.now() + 180_000;
-      load().then(loadFa).catch(offline);
+      // 투표는 의견 목록을 기다리지 않고 같이 불러온다(4차 38)
+      loadFa();
+      load().catch(offline);
     }
   }
 </script>
@@ -368,7 +385,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
 
   .talk-fa { margin-bottom: 12px; }
   .talk-fa h2 { font-size: 17px; margin: 0; padding: 0; border: 0; line-height: 1.5; text-wrap: balance; }
-  .talk-fa .wait { visibility: hidden; }
+  .talk-fa .wait .talk-vote button, .talk-fa .off .talk-vote button { opacity: .5; }
   .talk-vote { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
   .talk-vote button, .talk-teams button { border: 1px solid var(--line); background: var(--bg); }
   .talk-vote button { min-height: 42px; font-size: 16px; font-weight: 600; }

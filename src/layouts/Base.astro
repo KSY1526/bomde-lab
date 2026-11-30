@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import ChatPanel from '../components/ChatPanel.astro';
+import { pageOgName } from '../lib/og-pages';
 import Visit from '../components/Visit.astro';
 import Search from '../components/Search.astro';
 import { SITE, SOCIAL, MENU, SUBMENU, sectionOf, url, type SearchMode } from '../lib/site';
@@ -30,10 +31,13 @@ const popupAsk: { examples?: string[]; placeholder?: string } =
   : askPath.startsWith('/teams') ? { examples: [`${SEASON} 팀 득점권 OPS 순위`, '롯데 월별 팀 승률', '불펜 평균자책점 1위 팀'], placeholder: '예) 올해 팀 홈런 1위는?' }
   : askPath.startsWith('/players') ? { examples: ['김도영 2026 월별 성적', '구자욱 좌투수 상대 OPS', '원태인 구종별 피안타율'], placeholder: '예) 노시환 득점권 타율' }
   : {};
-const { title, description = SITE.description, image = 'og/default.png?v=4', published, updated, tags = [], breadcrumbs = [], chat, wide = false } = Astro.props;
+const { title, description = SITE.description, image: imageProp, published, updated, tags = [], breadcrumbs = [], chat, wide = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} — ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// 글이 아닌 페이지는 그 페이지 이름 그림(2026-11-30 사용자 D안, lib/og-pages.ts). 해당 없으면 예전 기본 그림
+const pageOg = imageProp ? null : pageOgName(Astro.url.pathname.slice(base.length) || '/');
+const image = imageProp ?? (pageOg ? `og/page/${pageOg}.png` : 'og/default.png?v=4');
 const ogImage = new URL(`${base}/${image}`, Astro.site).href;
 const jsonLd = published && {
   '@context': 'https://schema.org',
@@ -67,6 +71,7 @@ const subCurrent = (p: string) => {
   const href = url(p);
   if (p === 'players') return path === href || isPlayerPage;
   if (p === 'columns') return path === href;
+  if (p === 'players/compare') return path.startsWith(href) || path.startsWith(url('players/vs')); // 미리 만든 두 선수 비교도 선수 비교
   return path.startsWith(href) || crumbPaths.includes(href);
 };
 // 머리말 검색: 모든 화면의 같은 자리(2026-11-30 사용자). 선수 검색 구역은 선수만, 그 밖(칼럼 포함)은 선수+글
@@ -152,7 +157,12 @@ const searchMode: SearchMode = section === 'players' ? 'players' : 'all';
     <div class:list={['wrap', 'layout', { wide }]}>
       <main id="main">
         <slot />
-        {chat && <ChatPanel inline examples={chat.examples} lead={chat.lead} ctx={chat.ctx} />}
+        {chat && (Astro.slots.has('chatside') ? (
+          <div class="chatrow">
+            <ChatPanel inline examples={chat.examples} lead={chat.lead} ctx={chat.ctx} />
+            <div class="chatside"><slot name="chatside" /></div>
+          </div>
+        ) : <ChatPanel inline examples={chat.examples} lead={chat.lead} ctx={chat.ctx} />)}
         <slot name="after" />
       </main>
       {!chat && <ChatPanel {...popupAsk} />}
@@ -185,6 +195,39 @@ const searchMode: SearchMode = section === 'players' ? 'players' : 'all';
           try { localStorage.setItem('theme', t); } catch {}
           label();
         });
+      })();
+    </script>
+    <script is:inline>
+      // 4차(2026-11-30, 33): 휴대폰에서 옆으로 밀어야 보이는 표에 오른쪽 그림자 + 화살표만 표시. 끝까지 밀면 사라진다
+      (() => {
+        const mark = (el) => {
+          if (el.dataset.xs) return;
+          el.dataset.xs = '1';
+          const wrap = document.createElement('div');
+          wrap.className = 'xs-wrap';
+          el.parentNode.insertBefore(wrap, el);
+          wrap.appendChild(el);
+          const hint = document.createElement('span');
+          hint.className = 'xs-hint';
+          hint.setAttribute('aria-hidden', 'true');
+          hint.textContent = '→';
+          wrap.appendChild(hint);
+          const upd = () => {
+            const more = el.scrollWidth - el.clientWidth > 4;
+            wrap.classList.toggle('xs-more', more && el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+          };
+          el.addEventListener('scroll', upd, { passive: true });
+          addEventListener('resize', upd);
+          if (window.ResizeObserver) new ResizeObserver(upd).observe(el);
+          upd();
+        };
+        // 글 표는 지금 실제로 넘치는 것만 감싼다(경기 글 첫 점수표처럼 '.prose > table' 자리로 꾸민 표를 건드리지 않게). 선수 기록표(.tw)는 숨은 탭에 있어 늘 감싼다
+        const scan = () => {
+          document.querySelectorAll('.prose table').forEach((t) => { if (getComputedStyle(t).display === 'block' && t.scrollWidth - t.clientWidth > 4) mark(t); });
+          document.querySelectorAll('.tw').forEach(mark);
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
+        addEventListener('load', scan);
       })();
     </script>
     <!-- Cloudflare Web Analytics (2026-10-18): PC가 꺼져도 방문이 집계되게. 쿠키 없음. DNS only라 자동 설정 대신 스니펫 -->
