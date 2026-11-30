@@ -32,7 +32,6 @@ const rows = POS.map((p) => {
   return { ...p, winR: win, rivR: riv, gap, lv: level(gap), topRiv: riv.find((r) => r.war === top)! };
 });
 const byClose = [...rows].sort((a, b) => a.gap - b.gap);
-const count = (k: string) => rows.filter((r) => r.lv.k === k).length;
 
 // 필드 명찰 자리(시안 A 좌표, %). 외야는 선수마다 하나씩, 치열한 정도는 그 선수 WAR − 외야 경쟁자 최고 WAR
 const of = rows.find((r) => r.key === 'of')!;
@@ -44,6 +43,8 @@ const plates = [
     .map(([k, x, y]) => { const r = rows.find((z) => z.key === k)!; return { r, who: r.winR[0], x, y }; }),
 ].map((p) => { const g = p.who.war - p.r.topRiv.war; return { ...p, g, lv: level(g) }; });
 const dh = rows.find((r) => r.key === 'dh')!;
+// 자리 수로 센다(외야 세 자리는 선수마다). 열 자리 합이 10
+const count = (k: string) => [...plates.map((p) => p.lv.k), dh.lv.k].filter((x) => x === k).length;
 
 // 비교 막대: 타자 WAR·wRC+·OPS, 투수 WAR·평균자책점(낮을수록 좋음)·탈삼진
 const mets = (kind: 'b' | 'p') => kind === 'p'
@@ -186,7 +187,7 @@ const desc = `2026 KBO 골든글러브 포지션별 예상 수상자와 경쟁�
   .plate .nm { display: block; font-weight: 700; font-size: 14.5px; line-height: 1.25; letter-spacing: -.02em; white-space: nowrap; }
   .plate .tm { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); line-height: 1.2; }
   .plate .tm .v { color: var(--text); font-weight: 700; font-size: 13px; }
-  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent); margin-right: 4px; vertical-align: 1px; }
 
   .dh, .sum { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
   .lab { font-size: 11.5px; color: var(--muted); margin-bottom: 5px; }
