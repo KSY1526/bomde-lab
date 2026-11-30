@@ -68,6 +68,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
         </li>
       ))}
     </ol>
+    <button type="button" class="talk-more" data-more hidden>더 많은 질문 보기</button>
   </div>
 
   <p class="talk-kbot"><button type="button" data-kbot>크봇에게 묻기</button></p>
@@ -112,9 +113,25 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
     };
     $('[data-kbot]').addEventListener('click', () => ask(`${name} `));
 
+    // 정리 규칙(2026-11-30 사용자): 추천은 글 오른쪽 위에 눈에 띄게. 손님 의견이 하나라도 있으면 AI 질문(씨앗)의 답은 접는다.
+    // 손님 의견은 추천 많은 순(같으면 최신), 위 3개만 답을 펼친다. 질문이 10개를 넘으면 '더 많은 질문 보기'로 10개씩 더.
+    const OPEN_TOP = 3, PAGE = 10;
+    const seedOpened = new Set<HTMLDetailsElement>(); // 손님이 직접 펼친 씨앗 답(접지 않음)
+    let limit = PAGE;
+    const more = $<HTMLButtonElement>('[data-more]');
+    function paginate() {
+      const items = [...root!.querySelectorAll<HTMLElement>('[data-list] > li, [data-seeds] > li')];
+      items.forEach((li, i) => { li.hidden = i >= limit; });
+      const rest = items.length - limit;
+      more.hidden = rest <= 0;
+      more.textContent = `더 많은 질문 보기 (${rest}개)`;
+    }
+    more.addEventListener('click', () => { limit += PAGE; paginate(); });
+    paginate();
+
     // 답 펼치기 기록(씨앗·손님 글 공통). 처음부터 열린 것은 세지 않는다
     root.querySelectorAll<HTMLDetailsElement>('details[data-seed]').forEach((d) => {
-      d.querySelector('summary')!.addEventListener('click', () => { ev('why_open', d.dataset.seed); ev('talk_open', `seed${d.dataset.seed}`); });
+      d.querySelector('summary')!.addEventListener('click', () => { seedOpened.add(d); ev('why_open', d.dataset.seed); ev('talk_open', `seed${d.dataset.seed}`); });
     });
 
     // ---- 의견 목록 ----
@@ -122,8 +139,9 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
     let shown = '';
     let timer = 0;
     let until = 0; // pending 다시 읽기 마감 시각
-    let first = true;
+    let pinned = ''; // 방금 남긴 내 의견은 추천 순과 상관없이 맨 위
 
+    let top = new Set<string>(); // 답을 펼쳐 둘 추천 상위 3개
     function answerBox(c: C): HTMLElement | null {
       const a = c.answer;
       if (!a) return null;
@@ -139,7 +157,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
         none.append(b);
         return none;
       }
-      if (a.status !== 'done' || opened.has(c.id)) return box;
+      if (a.status !== 'done' || opened.has(c.id) || top.has(c.id)) return box;
       const d = el('details');
       const s = el('summary', '', 'AI 답변 보기');
       s.addEventListener('click', () => { opened.add(c.id); ev('talk_open', c.id); });
@@ -151,7 +169,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
       const b = el('button', 'talk-like');
       b.type = 'button';
       const show = () => {
-        b.textContent = c.likes ? `추천 ${c.likes.toLocaleString('ko-KR')}` : '추천';
+        b.textContent = `추천 ${(c.likes ?? 0).toLocaleString('ko-KR')}`;
         b.setAttribute('aria-pressed', String(!!c.liked));
       };
       show();
@@ -171,29 +189,33 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
     }
 
     function render(comments: C[]) {
-      const sorted = [...comments].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+      const sorted = [...comments].sort((a, b) => Number(b.id === pinned) - Number(a.id === pinned)
+        || (b.likes ?? 0) - (a.likes ?? 0) || String(b.created_at).localeCompare(String(a.created_at)));
       const key = JSON.stringify(sorted);
       if (key === shown) return;
       shown = key;
-      // 맨 위 의견의 답은 처음부터 펼친다
-      if (first && sorted[0]) opened.add(sorted[0].id);
-      first = false;
+      top = new Set(sorted.slice(0, OPEN_TOP).map((c) => c.id));
+      // 손님 의견이 있으면 씨앗 답은 접는다(손님이 직접 펼친 것은 둔다)
+      if (sorted.length) root!.querySelectorAll<HTMLDetailsElement>('details[data-seed]').forEach((d) => { if (!seedOpened.has(d)) d.open = false; });
       list.replaceChildren(...sorted.map((c) => {
         const li = el('li');
+        const head = el('div', 'talk-head');
+        head.append(el('p', 'talk-q', c.body));
+        if (typeof c.likes === 'number') head.append(likeButton(c));
         const by = el('div', 'talk-by');
         by.append(el('span', 'who', c.nickname));
-        if (typeof c.likes === 'number') by.append(likeButton(c));
         if (admin || mine()[c.id]) {
           const del = el('button', 'talk-del', '지우기');
           del.type = 'button';
           del.addEventListener('click', () => remove(c.id));
           by.append(del);
         }
-        li.append(el('p', 'talk-q', c.body), by);
+        li.append(head, by);
         const a = answerBox(c);
         if (a) li.append(a);
         return li;
       }));
+      paginate();
     }
 
     function offline() {
@@ -201,6 +223,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
       form.hidden = true;
       list.replaceChildren();
       shown = '';
+      paginate();
       voteOff();
     }
 
@@ -351,7 +374,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
           try { localStorage.setItem('kbot.mycomments', JSON.stringify({ ...mine(), [c.id]: c.token })); } catch { /* 무시 */ }
         }
         try { localStorage.setItem('kbot.nickname', who); } catch { /* 무시 */ }
-        if (c?.id) { opened.add(c.id); ev('talk_post', c.id); }
+        if (c?.id) { opened.add(c.id); pinned = c.id; ev('talk_post', c.id); }
         body.value = '';
         // 한도는 닿았을 때만 알린다
         if (j.ai === 'limit') msg.textContent = '의견은 남겼어요. 오늘 AI 답변은 여기까지예요.';
@@ -410,8 +433,12 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
   .talk .talk-q { font-family: var(--font-body); font-size: 16px; font-weight: 600; line-height: 1.6; white-space: pre-wrap; }
   .talk-by { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
   .talk-by .who { margin-right: auto; min-width: 0; }
+  .talk-head { display: flex; align-items: flex-start; gap: 10px; }
+  .talk-head .talk-q { flex: 1; min-width: 0; }
+  .talk .talk-head .talk-like { flex: none; min-height: 32px; padding: 0 12px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .talk .talk-head .talk-like[aria-pressed='true'] { background: var(--accent); color: var(--surface); }
+  .talk-more { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 1px solid var(--line) !important; background: var(--bg); font-size: 15px; font-weight: 600; }
   .talk .talk-by button { border: 0; background: none; min-width: 40px; min-height: 28px; padding: 0 2px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .talk .talk-by .talk-like[aria-pressed='true'] { color: var(--accent); font-weight: 700; }
   .talk .talk-by .talk-del { text-decoration: underline; text-underline-offset: 3px; }
 
   .talk-re { position: relative; margin-top: 6px; padding-left: 20px; }
