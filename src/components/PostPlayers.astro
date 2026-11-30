@@ -47,8 +47,9 @@ const cards = players.map((q) => {
   li a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; }
   li a:hover { border-color: var(--accent); }
   .head { position: relative; display: flex; flex-direction: column; background: var(--tc); border-bottom: 3px solid var(--tc3); box-shadow: inset 0 0 0 1px var(--tcedge); color: #fff; padding: 8px 8px 7px; line-height: 1.35; }
-  .sil { display: block; height: 52px; width: 52px; }
-  .who { display: block; margin-top: 6px; }
+  /* 가운데 정렬(2026-11-30 사용자: 선수가 왼쪽으로 쏠려 보임). 아래 WAR 숫자와 같은 축 */
+  .sil { display: block; height: 64px; width: 64px; margin: 2px auto 0; }
+  .who { display: block; margin-top: 6px; text-align: center; }
   .who span { display: block; font-size: 12px; }
   .who b { display: block; font-size: 17px; }
   .grade { position: absolute; top: 8px; right: 8px; border: 1.5px solid #fffa; border-radius: 3px; padding: 1px 7px; font: 700 22px/1.15 var(--num); }
