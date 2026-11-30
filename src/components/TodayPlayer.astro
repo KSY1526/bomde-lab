@@ -28,7 +28,7 @@ const aiOf = (id: string): string => {
 // 라이트·다크 두 벌(2026-11-30 사용자: 밝은 모드는 안-A 밝은 카드, 다크는 어두운 카드). CSS(data-theme·prefers-color-scheme)가 하나만 보인다.
 // 홈 카드는 맨 아래 줄(사이트 이름·주소·문구)을 뺀다(공유·저장 그림에만).
 const IDS = /\b(id="|url\(#)(foil2|foil|art|glow|fade|sheen|pastel|in)\b/g;
-const cardOf = (id: string): { svgs: { cls: string; svg: string }[]; vals: [string, number, string][] } | null => {
+const cardOf = (id: string): { svgs: { cls: string; svg: string }[] } | null => {
   const d = cardDataOf(JSON.parse(readFileSync(join(process.cwd(), 'src/data/players', `${id}.json`), 'utf8')));
   if (!d) return null;
   const draw = (light: boolean, k: string) => cardSVG(d, { light, footer: false })
@@ -37,9 +37,7 @@ const cardOf = (id: string): { svgs: { cls: string; svg: string }[]; vals: [stri
     .replace(/width="1080" height="\d+" /,'class="cardsvg" aria-hidden="true" focusable="false" ')
     .replace(IDS, `$1tc${k}${id}-$2`);
   const svgs = [{ cls: 'cv cv-l', svg: draw(true, 'l') }, { cls: 'cv cv-d', svg: draw(false, 'd') }];
-  // 핵심 숫자: WAR(순위 줄에 따로 있음) 말고 백분위 높은 4개를 카드 순서대로
-  const top = d.vals.filter((v) => v[0] !== 'WAR' && v[2] !== '-').sort((a, b) => b[1] - a[1]).slice(0, 4);
-  return { svgs, vals: d.vals.filter((v) => top.includes(v)) };
+  return { svgs };
 };
 const items = cands.map((c) => {
   const amb = nameIsAmbiguous(c.name);
@@ -61,10 +59,6 @@ const items = cands.map((c) => {
             <p class="sub">{c.team} · {c.pos} · {SEASON} 정규시즌</p>
             <p class="grade"><span>{c.type}</span></p>
             <p class="rank">{c.kind === 'b' ? '타자' : '투수'} WAR {c.rank}위 <span class="muted">({c.war.toFixed(2)})</span></p>
-            <p class="key">
-              <b>{card!.vals.slice(0, 2).map((v) => `${v[0]} ${v[2]}`).join(' · ')}</b>
-              {card!.vals.length > 2 && <span>{card!.vals.slice(2).map((v) => `${v[0]} ${v[2]}`).join(' · ')}</span>}
-            </p>
           </div>
           <div class="more">
             {ai && (
@@ -119,9 +113,6 @@ const items = cands.map((c) => {
   :global(:root[data-theme='dark']) .cv-d { display: block; }
   .card :global(text) { font-variant-numeric: tabular-nums; }
   .card:hover { transform: translateY(-2px); }
-  .key { margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-  .key b, .key span { display: block; }
-  .key span { color: var(--muted); font-size: 13.5px; }
   .more { grid-column: 1 / -1; }
   .name { margin: 0; font-size: 26px; letter-spacing: -.02em; }
   .name a { color: var(--text); }
@@ -130,7 +121,8 @@ const items = cands.map((c) => {
   .grade span { font-size: 17px; font-weight: 700; }
   .rank { margin: 0 0 14px; font-size: 15px; font-variant-numeric: tabular-nums; }
   .aibox { margin: 0 0 14px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
-  .aitext { margin: 0 0 4px; font-size: 13.5px; line-height: 1.6; }
+  /* 홈은 글을 줄인다(2026-11-30 사용자 B안): AI 요약은 2줄만, 카드와 겹치는 숫자 줄은 뺐다. 전문은 상세 페이지 */
+  .aitext { margin: 0 0 4px; font-size: 13.5px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .who { margin: 0; font-size: 12px; color: var(--muted); }
   .rel-h { margin: 0 0 4px; font-size: 14px; }
   .rel { margin: 0 0 10px; padding-left: 18px; font-size: 14.5px; }
@@ -153,7 +145,5 @@ const items = cands.map((c) => {
     .sub { margin-bottom: 8px; font-size: 13px; }
     .grade span { font-size: 16px; }
     .rank { margin-bottom: 8px; font-size: 14px; }
-    .key { margin-bottom: 0; font-size: 13.5px; }
-    .key span { font-size: 12.5px; }
-  }
+      }
 </style>
