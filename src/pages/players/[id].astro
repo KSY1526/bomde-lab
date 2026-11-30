@@ -155,16 +155,19 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
         </div>
 
         <div class="hexwrap">
-          {keys.map((k) => <div class="hexhead" data-y={k} hidden={k !== first}><b>{head(k)}{p.hex[k].role && k !== 'career' ? <span class="role"> · {p.hex[k].role}</span> : null}</b></div>)}
+          {/* 물음표는 육각형 숫자 설명이라 제목 옆에(2026-11-30 사용자: 비교 링크 옆은 연관 없어 보임) */}
+          <div class="hextitle">
+            {keys.map((k) => <div class="hexhead" data-y={k} hidden={k !== first}><b>{head(k)}{p.hex[k].role && k !== 'career' ? <span class="role"> · {p.hex[k].role}</span> : null}</b></div>)}
+            <button type="button" class="hexq" data-hexq aria-expanded="false" aria-controls="hexhelp" aria-label="육각형 설명"><span aria-hidden="true">?</span></button>
+          </div>
+          <p class="hexhelp" id="hexhelp" hidden>괄호 안은 100에 가까울수록 리그 상위</p>
           <div class="years" role="group" aria-label="시즌 고르기">
             {keys.map((k) => <button type="button" data-pick={k} aria-pressed={k === first ? 'true' : 'false'} class:list={{ nq: !ok(p.hex[k]) }}>{k === 'career' ? '통산' : k}</button>)}
           </div>
           {keys.map((k) => <div class="hexbig" data-y={k} hidden={k !== first}><Hexagon vals={p.hex[k].vals} size={340} /></div>)}
           <div class="hexfoot">
             <a class="cmplink" data-cmplink href={`${url('players/compare')}?p=${p.id}:${first}`}>다른 선수와 육각형 비교</a>
-            <button type="button" class="hexq" data-hexq aria-expanded="false" aria-controls="hexhelp" aria-label="육각형 설명"><span aria-hidden="true">?</span></button>
           </div>
-          <p class="hexhelp" id="hexhelp" hidden>괄호 안은 100에 가까울수록 리그 상위</p>
         </div>
       </div>
     </div>
@@ -508,6 +511,8 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
 
   .hexwrap { grid-area: hex; text-align: center; min-width: 0; }
   .hexhead b { font-size: 17px; display: block; }
+  .hextitle { display: flex; justify-content: center; align-items: center; margin: -8px 0 -8px; }
+  .hextitle .hexhead { min-width: 0; }
   .hexhead .role { font-weight: 400; color: var(--muted); font-size: 14px; }
   .years { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 10px 0 0; }
   .years button {
@@ -525,7 +530,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
   .hexq span { width: 22px; height: 22px; border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: 700 13px/20px var(--font); }
   .hexq[aria-expanded='true'] span { background: var(--navy); border-color: var(--navy); color: var(--bg); }
   .hexq:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .hexhelp { margin: 0; font-size: 13px; color: var(--muted); }
+  .hexhelp { margin: 0 0 2px; font-size: 13px; color: var(--muted); }
 
   .side { grid-area: side; }
   .type { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.35; }
