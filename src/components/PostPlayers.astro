@@ -46,7 +46,7 @@ const cards = players.map((q) => {
   @media (min-width: 760px) { ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   li a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; }
   li a:hover { border-color: var(--accent); }
-  .head { position: relative; display: flex; flex-direction: column; background: var(--tc); border-bottom: 3px solid var(--tc3); color: #fff; padding: 8px 8px 7px; line-height: 1.35; }
+  .head { position: relative; display: flex; flex-direction: column; background: var(--tc); border-bottom: 3px solid var(--tc3); box-shadow: inset 0 0 0 1px var(--tcedge); color: #fff; padding: 8px 8px 7px; line-height: 1.35; }
   .sil { display: block; height: 52px; width: 52px; }
   .who { display: block; margin-top: 6px; }
   .who span { display: block; font-size: 12px; }

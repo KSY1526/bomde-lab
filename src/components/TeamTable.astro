@@ -49,8 +49,9 @@ const tables: { cls: string; title: string; cols: Col[] }[] = [
     {TEAM_SEASONS.map((y) => (y === season ? <span aria-current="page">{y}</span> : <a href={seasonHref(y)}>{y}</a>))}
   </nav>
 
+  <div class="tblks">
   {tables.map((tb) => (
-    <>
+    <div class="tblk pcpanel">
       <h2 class="th">{tb.title}</h2>
       <div class="scroll">
         <table class={tb.cls} data-sortable>
@@ -73,8 +74,9 @@ const tables: { cls: string; title: string; cols: Col[] }[] = [
           </tbody>
         </table>
       </div>
-    </>
+    </div>
   ))}
+  </div>
   <p class="note">
     {season === SEASON && RECORD_DATE ? `${RECORD_DATE}까지의 정규시즌 기록입니다. ` : ''}팀 이름은 지금 이름으로 통일했습니다(SK=SSG, 넥센=키움).
     기대승률은 득점·실점으로 계산한 값이고, 운(승)이 플러스면 득실차보다 더 많이 이긴 팀입니다. 열 이름을 누르면 그 기록으로 다시 줄 세웁니다. 설명은 열 이름을 누르거나(휴대폰) 마우스를 올리면(PC) 나옵니다. 팀 이름은 그 팀 선수 순위로 갑니다.
@@ -124,9 +126,9 @@ const tables: { cls: string; title: string; cols: Col[] }[] = [
   td { padding: 7px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   .n { text-align: right; }
   .c { text-align: center; width: 52px; }
-  .s1, .s2 { position: sticky; background: var(--bg); z-index: 1; }
+  .s1, .s2 { position: sticky; background: var(--panel-bg, var(--bg)); z-index: 1; }
   .s1 { left: 0; }
-  .s2 { left: 52px; font-weight: 600; box-shadow: inset 3px 0 var(--tc); padding-left: 10px; }
+  .s2 { left: 52px; font-weight: 600; box-shadow: inset 3px 0 color-mix(in srgb, var(--tc), #fff var(--tcmix)); padding-left: 10px; }
   th.s2 { box-shadow: none; }
   .s2 a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
   th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; width: 100%; text-align: right; white-space: nowrap; }
@@ -136,11 +138,20 @@ const tables: { cls: string; title: string; cols: Col[] }[] = [
   th[aria-sort='ascending'] button::after { content: ' ↑'; }
   .sorted { background-color: var(--board); }
   td.sorted { font-weight: 600; }
-  tr.top td.s1 { font-weight: 700; color: var(--bg); background-image: linear-gradient(var(--navy), var(--navy)); background-size: 24px 24px; background-position: center; background-repeat: no-repeat; }
+  tr.top td.s1 { font-weight: 700; color: var(--rank-ink); background-image: linear-gradient(var(--rank-bg), var(--rank-bg)); background-size: 24px 24px; background-position: center; background-repeat: no-repeat; }
   @media (pointer: coarse) {
     .seasons a, .seasons [aria-current] { min-height: 40px; display: inline-flex; align-items: center; }
     th button { min-height: 36px; }
     .s2 a { display: block; min-height: 26px; }
   }
   .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  /* PC: 표 두 개를 좌우 상자로(2026-11-30 3차 25) */
+  @media (min-width: 1024px) {
+    .tblks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 14px; }
+    .tblk .th { margin-top: 0; }
+    .tblk table { min-width: 0; font-size: 13px; }
+    .tblk th, .tblk td { padding-left: 4px; padding-right: 4px; }
+    .tblk .c { width: 40px; }
+    .tblk .s2 { left: 40px; padding-left: 8px; }
+  }
 </style>

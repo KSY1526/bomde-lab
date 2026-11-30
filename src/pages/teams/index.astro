@@ -5,7 +5,7 @@ import TeamTable from '../../components/TeamTable.astro';
 import { SEASON } from '../../lib/home';
 import { url } from '../../lib/site';
 ---
-<Base title={`${SEASON} 팀 순위`} description={`${SEASON} KBO 10개 팀의 순위, 득실, 기대승률과 팀 타격·투구 기록`} breadcrumbs={[{ name: '홈', path: url() }, { name: '팀 순위', path: url('teams') }]}>
+<Base wide title={`${SEASON} 팀 순위`} description={`${SEASON} KBO 10개 팀의 순위, 득실, 기대승률과 팀 타격·투구 기록`} breadcrumbs={[{ name: '홈', path: url() }, { name: '팀 순위', path: url('teams') }]}>
   <h1 class="rk-h">{SEASON} 팀 순위</h1>
   <TeamTable season={SEASON} />
 </Base>

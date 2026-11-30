@@ -4,6 +4,7 @@ import ChatPanel from '../components/ChatPanel.astro';
 import Visit from '../components/Visit.astro';
 import Search from '../components/Search.astro';
 import { SITE, SOCIAL, MENU, SUBMENU, sectionOf, url, type SearchMode } from '../lib/site';
+import { SEASON } from '../lib/home';
 
 interface Props {
   title?: string;
@@ -22,6 +23,13 @@ interface Props {
   /** PC에서 본문을 머리말 폭(1200px)까지 넓힌다(선수 페이지, 2026-11-30). 글 본문 폭은 그대로 */
   wide?: boolean;
 }
+// 크봇 창 예시 질문을 그 화면에 맞게(2026-11-30 3차 30). 선수 페이지·비교는 chat으로 따로 넘긴다
+const askPath = Astro.url.pathname;
+const popupAsk: { examples?: string[]; placeholder?: string } =
+  askPath.startsWith('/rankings') ? { examples: [`${SEASON} 불펜 WAR 순위`, '롯데 타자 WAR 순위', '득점권 타율 1위'], placeholder: '예) 올해 도루 1위는?' }
+  : askPath.startsWith('/teams') ? { examples: [`${SEASON} 팀 득점권 OPS 순위`, '롯데 월별 팀 승률', '불펜 평균자책점 1위 팀'], placeholder: '예) 올해 팀 홈런 1위는?' }
+  : askPath.startsWith('/players') ? { examples: ['김도영 2026 월별 성적', '구자욱 좌투수 상대 OPS', '원태인 구종별 피안타율'], placeholder: '예) 노시환 득점권 타율' }
+  : {};
 const { title, description = SITE.description, image = 'og/default.png?v=4', published, updated, tags = [], breadcrumbs = [], chat, wide = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} — ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -92,7 +100,7 @@ const searchMode: SearchMode = section === 'players' ? 'players' : 'all';
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {crumbLd && <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />}
-    <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#e9e7e1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#151c28" media="(prefers-color-scheme: dark)" />
     <!-- 다크/밝게 버튼으로 고른 값(브라우저에만 저장)을 그리기 전에 적용해 깜빡임을 막는다 -->
     <script is:inline>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
@@ -147,7 +155,7 @@ const searchMode: SearchMode = section === 'players' ? 'players' : 'all';
         {chat && <ChatPanel inline examples={chat.examples} lead={chat.lead} ctx={chat.ctx} />}
         <slot name="after" />
       </main>
-      {!chat && <ChatPanel />}
+      {!chat && <ChatPanel {...popupAsk} />}
     </div>
 
     <footer class="site-footer">

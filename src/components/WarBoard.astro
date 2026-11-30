@@ -8,7 +8,7 @@ const TOP = 5;
 const pools = qualified();
 const tables = (['b', 'p'] as const).map((k) => ({ k, title: k === 'b' ? '타자' : '투수', n: pools[k].length, rows: pools[k].slice(0, TOP) }));
 ---
-<section class="war-board" aria-labelledby="war-h">
+<section class="war-board pcpanel" aria-labelledby="war-h">
   <div class="sec-head"><h2 id="war-h" class="sec-title">{SEASON} WAR 순위</h2><a class="more" href={url('rankings')}>전체 순위 보기</a></div>
   <div class="two">
     {tables.map((t) => (

@@ -33,12 +33,12 @@ const teamsHere = TEAMS.filter((t) => [...data.b, ...data.p].some((r) => r.team.
   </div>
 
   {tables.map((t) => (
-    <section id={t.id} class="pane" role="tabpanel" aria-labelledby={`tab-${t.id}`} data-pane={t.id}>
+    <section id={t.id} class="pane pcpanel" role="tabpanel" aria-labelledby={`tab-${t.id}`} data-pane={t.id}>
       <div class="phead">
         <h2 class="th">{t.title} <span data-count>({t.rows.filter((r) => r.q).length}명)</span></h2>
         <div class="tools" data-tools hidden>
           <button type="button" data-more aria-expanded="false" aria-controls={`more-${t.id}`}>상세 설정</button>
-          <button type="button" data-select aria-pressed="false">선수 비교</button>
+          <button type="button" data-select aria-pressed="false">골라서 비교</button>
         </div>
         <div class="filters" role="group" aria-label={`${t.title} 표시 범위`} data-filters hidden>
           {FILTERS[t.k].map(([key, label]) => <button type="button" data-f={key} aria-pressed={key === 'q' ? 'true' : 'false'}>{label}</button>)}
@@ -171,7 +171,7 @@ const teamsHere = TEAMS.filter((t) => [...data.b, ...data.p].some((r) => r.team.
     document.querySelectorAll<HTMLAnchorElement>('[data-rk] .seasons a').forEach((a) => { a.search = state.team ? `?team=${encodeURIComponent(state.team)}` : ''; });
   }
 
-  // 순위표에서 골라 비교: '선수 비교'를 눌러야 체크칸이 보인다. 최대 3명(비교 화면과 같다)
+  // 순위표에서 골라 비교: '골라서 비교'를 눌러야 체크칸이 보인다. 최대 3명(비교 화면과 같다)
   const bar = document.querySelector<HTMLElement>('[data-pickbar]')!;
   const go = bar.querySelector<HTMLAnchorElement>('[data-pickgo]')!;
   let selecting: HTMLElement | null = null;
@@ -314,7 +314,7 @@ const teamsHere = TEAMS.filter((t) => [...data.b, ...data.p].some((r) => r.team.
   th[aria-sort='descending'] button::after { content: ' ↓'; }
   th[aria-sort='ascending'] button::after { content: ' ↑'; }
   /* 휴대폰: 가로로 밀어도 순위·선수 열은 고정 */
-  .s1, .s2 { position: sticky; background: var(--bg); z-index: 1; }
+  .s1, .s2 { position: sticky; background: var(--panel-bg, var(--bg)); z-index: 1; }
   .s1 { left: 0; }
   .s2 { left: 68px; }
   th.s1, th.s2 { z-index: 2; }
@@ -322,18 +322,22 @@ const teamsHere = TEAMS.filter((t) => [...data.b, ...data.p].some((r) => r.team.
   .sub { display: none; }
   .tm a, .sub a { display: inline; color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   /* 팀 색 막대·1~3위·정렬 열(2026-11-30). 팀 색은 구분용이고 좋고 나쁨이 아니다 */
-  td.s2 { box-shadow: inset 3px 0 var(--tc); padding-left: 10px; }
+  td.s2 { box-shadow: inset 3px 0 color-mix(in srgb, var(--tc), #fff var(--tcmix)); padding-left: 10px; }
   .sorted { background-color: var(--board); }
   th.sorted { color: var(--board-text); }
   td.sorted { font-weight: 600; }
-  tr.top td.s1 { font-weight: 700; color: var(--bg); }
-  tr.top td.s1 { background-image: linear-gradient(var(--navy), var(--navy)); background-size: 24px 24px; background-position: center; background-repeat: no-repeat; }
+  tr.top td.s1 { font-weight: 700; color: var(--rank-ink); }
+  tr.top td.s1 { background-image: linear-gradient(var(--rank-bg), var(--rank-bg)); background-size: 24px 24px; background-position: center; background-repeat: no-repeat; }
   /* 상세 설정(기본 접힘)과 선수 고르기 */
   .phead .th { margin-right: auto; }
   .tools { display: flex; gap: 6px; }
   .tools[hidden], .more[hidden], .pickbar[hidden], .none[hidden] { display: none; }
   .tools button, .chips button { font: 600 13px/1.4 var(--font); padding: 3px 11px; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--text); cursor: pointer; }
   .tools button.on { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+  /* 상세 설정 펼침 표시(2026-11-30 3차): ▾ 접힘 / ▴ 펼침 + 테두리 강조 */
+  .tools button[aria-expanded]::after { content: ' ▾'; font-size: 11px; }
+  .tools button[aria-expanded='true']::after { content: ' ▴'; }
+  .tools button[aria-expanded='true'] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
   .tools button[aria-pressed='true'], .chips button[aria-pressed='true'] { background: var(--navy); color: var(--bg); border-color: var(--navy); }
   .more { margin: 0 0 8px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }

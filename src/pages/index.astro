@@ -34,7 +34,7 @@ const lastSeason = new Map((playerIndex as IRow[]).map((r) => [r[0], r[6]]));
 const POPULAR = 5;
 const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).slice(0, POPULAR);
 ---
-<Base>
+<Base wide>
   <div class="home-search">
     <PlayerSearch qid="home-q" />
     {examples.length > 0 && (
@@ -54,7 +54,8 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
       <h2 id="recent-h" class="sec-title">최근 글</h2>
     </div>
     <div class="posts">
-      {recent.map((p, i) => <PostCard post={p} lead={i === 0} />)}
+      {/* 맨 위 글: 휴대폰은 크게(lead), PC는 다른 글과 같은 크기 카드(2026-11-30 3차 26) */}
+      {recent.map((p, i) => (i === 0 ? <><div class="m-only"><PostCard post={p} lead /></div><div class="pc-only"><PostCard post={p} /></div></> : <PostCard post={p} />))}
     </div>
   </section>
 
@@ -94,4 +95,12 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
   .more:hover { color: var(--accent); }
   .small { font-size: 13.5px; }
   .posts { display: grid; }
+  .pc-only { display: none; }
+  /* PC 홈(2026-11-30 3차 26c 기반, WAR 순위는 옆 칸으로 올리지 않음): 1200px 틀 + 상자, 글은 같은 크기 카드 3열. 휴대폰 순서·모양 그대로 */
+  @media (min-width: 1024px) {
+    .m-only { display: none; }
+    .pc-only { display: contents; }
+    .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; }
+    :global(.today), :global(.bingo) { margin-bottom: 28px; }
+  }
 </style>

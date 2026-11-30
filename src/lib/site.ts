@@ -43,7 +43,7 @@ export const SUBMENU: Partial<Record<Section, { label: string; path: string }[]>
 
 // 구역별 검색(2026-11-03 사용자, 2026-11-30 바꿈): 선수 검색 구역 = 선수만, 그 밖(칼럼 구역 포함) = 통합. PlayerSearch mode·머리말 Search가 쓴다
 export type SearchMode = 'all' | 'players' | 'posts';
-export const SEARCH_PLACEHOLDER: Record<SearchMode, string> = { all: '선수 이름 or 글 검색', players: '선수 이름', posts: '글 검색' };
+export const SEARCH_PLACEHOLDER: Record<SearchMode, string> = { all: '선수·글 검색', players: '선수 이름', posts: '글 검색' };
 
 /** 주소(base 포함 pathname)로 구역. 소개·검색 결과·404 같은 구역 없는 페이지는 null */
 export function sectionOf(pathname: string): Section | null {

@@ -1,8 +1,37 @@
 ---
+// 404(2026-11-30 3차 30): 홈 하나뿐이던 갈 곳에 선수 검색·많이 찾은 선수·빙고·선수 순위를 더한다(홈과 같은 '많이 찾은 선수' 값)
 import Base from '../layouts/Base.astro';
+import PlayerSearch from '../components/PlayerSearch.astro';
 import { url } from '../lib/site';
+import { SEASON } from '../lib/home';
+import playerIndex from '../data/player-index.json';
+import popular from '../data/popular-players.json';
+
+type IRow = [string, string, string, string, string, number, number, string[]];
+const lastSeason = new Map((playerIndex as IRow[]).map((r) => [r[0], r[6]]));
+const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).slice(0, 5);
 ---
 <Base title="페이지를 찾을 수 없어요">
   <h1>4-0-4, 삼자범퇴</h1>
   <p class="muted">찾는 페이지가 없어요. <a href={url()}>홈으로 돌아가기</a></p>
+  <div class="go">
+    <PlayerSearch qid="nf-q" mode="players" />
+    {examples.length > 0 && (
+      <p class="ex"><span>많이 찾은 선수</span>{examples.map((e) => <a href={url(`players/${e.id}`)}>{e.name}<small>{e.team}</small></a>)}</p>
+    )}
+    <p class="btns"><a class="b main" href={`${url()}#bingo`}>오늘의 선수빙고</a><a class="b" href={url('rankings')}>선수 순위</a></p>
+  </div>
 </Base>
+
+<style>
+  .go { margin-top: 24px; }
+  .ex { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 14.5px; }
+  .ex span { width: 100%; color: var(--muted); font-size: 13px; }
+  .ex a { display: inline-flex; align-items: baseline; gap: 5px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); }
+  .ex a:hover { border-color: var(--accent); text-decoration: none; }
+  .ex small { font-size: 12px; color: var(--muted); }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 420px; margin: 18px 0 0; }
+  .b { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--navy); border-radius: var(--radius); background: var(--surface); color: var(--navy); font-weight: 700; }
+  .b.main { background: var(--navy); color: var(--bg); }
+  .b:hover { text-decoration: none; }
+</style>

@@ -45,12 +45,39 @@ const crumbs = [
     )}
   </article>
   <!-- 댓글을 글 바로 아래, 다음에 읽을 글은 그 뒤 (2026-10-18). docs/블로그/진단-2026-10-18.md -->
-  <Like slug={post.id} />
+  {/* 글 공유(2026-11-30 3차 30): 기기 공유 창, 없으면 링크 복사. 좋아요 서버가 꺼져도 보인다 */}
+  <div class="endbar">
+    <Like slug={post.id} />
+    <button type="button" class="share" data-share={`https://bomdelab.com/posts/${post.id}/`} data-title={title}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg>글 공유
+    </button>
+    <span class="share-msg" data-share-msg role="status"></span>
+  </div>
   <Comments slug={post.id} />
   <RelatedPosts post={post} />
 </Base>
 
+<script>
+  const sb = document.querySelector<HTMLButtonElement>('[data-share]');
+  sb?.addEventListener('click', async () => {
+    const link = sb.dataset.share!, msg = document.querySelector<HTMLElement>('[data-share-msg]')!;
+    const ev = (window as unknown as { bomdeEvent?: (n: string, d?: string) => void }).bomdeEvent;
+    msg.textContent = '';
+    if (navigator.share) {
+      try { await navigator.share({ title: sb.dataset.title, url: link }); ev?.('post_share', 'share'); return; }
+      catch (e) { if ((e as Error).name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(link); msg.textContent = '링크를 복사했어요.'; ev?.('post_share', 'copy'); }
+    catch { msg.textContent = link; }
+  });
+</script>
+
 <style>
+  .endbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 32px; }
+  .endbar :global(.like) { margin-top: 0; }
+  .share { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; font: 600 15px var(--font); border: 1px solid var(--navy); border-radius: var(--radius); background: var(--navy); color: var(--bg); cursor: pointer; }
+  .share svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .share-msg { font-size: 13.5px; color: var(--muted); }
   .post header { margin-bottom: 28px; }
   .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); }
   .crumbs a { color: var(--muted); }

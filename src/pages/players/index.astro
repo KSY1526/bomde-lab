@@ -8,15 +8,18 @@ import { url } from '../../lib/site';
 // 첫 화면엔 크봇을 두지 않는다. 크봇은 선수를 고른 뒤(선수 페이지 맨 아래) 추가 질문용(2026-10-28 사용자)
 const nb = index.filter((r) => r[2] === 'b').length, np = index.length - nb;
 ---
-<Base title="선수 검색" description="2010년 이후 KBO 1군 타자·투수의 연도별 기록과 육각형을 선수 이름으로 찾아봅니다.">
+<Base wide title="선수 검색" description="2010년 이후 KBO 1군 타자·투수의 연도별 기록과 육각형을 선수 이름으로 찾아봅니다.">
   <h1>선수 검색</h1>
-  <PlayerSearch autofocus />
-  <FavList />
-  <p class="muted note">2010년 이후 1군 타자 {nb.toLocaleString()}명 · 투수 {np.toLocaleString()}명</p>
-  <p class="note"><a href={url('players/compare')}>육각형 비교</a>: 최대 3명을 겹쳐 봅니다.</p>
+  <div class="pcpanel box">
+    <PlayerSearch autofocus />
+    <FavList />
+    <p class="muted note">2010년 이후 1군 타자 {nb.toLocaleString()}명 · 투수 {np.toLocaleString()}명</p>
+    <p class="note"><a href={url('players/compare')}>육각형 비교</a>: 최대 3명을 겹쳐 봅니다.</p>
+  </div>
 </Base>
 
 <style>
   h1 { font-size: 26px; margin: 0 0 14px; }
   .note { font-size: 14px; margin-top: 10px; }
+  .box > :last-child { margin-bottom: 0; }
 </style>

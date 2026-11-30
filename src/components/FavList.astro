@@ -37,7 +37,7 @@ import { url } from '../lib/site';
   section[hidden] { display: none; }
   h2 { font-size: 15px; margin: 0 0 8px; }
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  ul :global(a) { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px 4px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: inset 4px 0 var(--tc); color: var(--text); text-decoration: none; }
+  ul :global(a) { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px 4px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: inset 4px 0 color-mix(in srgb, var(--tc), #fff var(--tcmix)); color: var(--text); text-decoration: none; }
   ul :global(a:hover) { border-color: var(--accent); }
   ul :global(span) { font-size: 13px; color: var(--muted); }
 </style>

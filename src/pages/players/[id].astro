@@ -133,7 +133,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
         <div class="side">
           {keys.map((k) => <div class="type" data-y={k} hidden={k !== first}>{p.hex[k].type}</div>)}
           {keys.map((k) => <div class="tiles" data-y={k} hidden={k !== first}><span class="tl">{k === 'career' ? '통산' : `${k} 시즌`}</span>{tilesOf(k).map(([v, l]) => <div class="tile"><b>{v}</b><span>{l}</span></div>)}</div>)}
-          {keys.map((k) => { const t = k === 'career' ? '' : leagueRank(p.id, Number(k)); return t && <p class="lgrank" data-y={k} hidden={k !== first}>{t}</p>; })}
+          {keys.map((k) => { const t = k === 'career' ? '' : leagueRank(p.id, Number(k)); return t && <p class="lgrank" data-y={k} hidden={k !== first}>{t.split(' · ').map((x, i) => <>{i ? ' · ' : ''}<span class="rk">{x}</span></>)}</p>; })}
           {bio && <p class="cap bio">{bio}</p>}
           {RECORD_DATE && <p class="cap asof">기록 기준일 {RECORD_DATE} ({CUR} 정규시즌까지)</p>}
         </div>
@@ -294,6 +294,15 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     yrs.scrollLeft += a.left - r.left - (r.width - a.width) / 2;
   };
   showYear();
+  // 상황별 시즌 버튼도 한 줄 가로 밀기 → 고른 시즌이 보이게
+  const sbar = root.querySelector<HTMLElement>('.seasonbar');
+  const showSeason = () => {
+    const on = sbar?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!sbar || !on || sbar.scrollWidth <= sbar.clientWidth) return;
+    const a = on.getBoundingClientRect(), r = sbar.getBoundingClientRect();
+    sbar.scrollLeft += a.left - r.left - (r.width - a.width) / 2;
+  };
+  showSeason();
   root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.pick!;
     ev('player_year', k);
@@ -321,12 +330,14 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     cur = y;
     ev('player_situ_year', y);
     seasonBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.season === y)));
+    showSeason();
     root.querySelectorAll<HTMLElement>('[data-sy]').forEach((x) => { x.hidden = x.dataset.sy !== y; });
     all ??= fetch(box.dataset.src!).then((r) => r.json());
     const e = (await all)[y];
     box.innerHTML = !e ? '<p class="soon">이 시즌은 상황별 기록이 없습니다.</p>'
       : box.dataset.kind === 'b' ? renderBatter(e) : renderPitcher(e, box.dataset.name!, Number(box.dataset.height), y);
     mountYr();
+    watch();
   };
   seasonBtns.forEach((b) => b.addEventListener('click', () => load(b.dataset.season!)));
   box.addEventListener('change', (x) => {
@@ -380,8 +391,24 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     let prev: Element = jump.querySelector('[data-to="top"]')!;
     for (const [b] of rs) { prev.after(b); prev = b; }
   };
-  order();
-  wide.addEventListener('change', order);
+  // PC 상황별 2단(2026-11-30 3차): 상자마다 제 높이만큼 줄을 차지하게 해 짧은 상자 아래 구멍을 메운다.
+  // 높이가 바뀌면(시즌·전체/좌/우 탭·탭 열기) 다시 잰다. 휴대폰은 그대로 한 줄
+  const ROW = 4, GAP = 16;
+  const pack = () => {
+    const on = wide.matches;
+    box.classList.toggle('packed', on);
+    box.querySelectorAll<HTMLElement>(':scope > *').forEach((el) => {
+      const h = el.offsetHeight;
+      el.style.gridRowEnd = on && h ? `span ${Math.ceil((h + GAP) / ROW)}` : '';
+    });
+    order();
+  };
+  let packing = 0;
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(packing); packing = requestAnimationFrame(pack); });
+  function watch() { ro.disconnect(); box.querySelectorAll(':scope > *').forEach((el) => ro.observe(el)); }
+  watch();
+  pack();
+  wide.addEventListener('change', pack);
   jump.addEventListener('click', (e) => {
     const to = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-to]')?.dataset.to;
     if (!to) return;
@@ -432,6 +459,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
 <style>
   .pname { grid-area: name; margin: 0 0 -2px; padding-bottom: 10px; border-bottom: 2px solid var(--head-line); font-size: clamp(22px, 4vw, 28px); line-height: 1.35; letter-spacing: -.02em; }
   .pname a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; }
+  .lgrank .rk { white-space: nowrap; } /* 'WPA / 1위'처럼 항목 중간에서 갈라지지 않게 */
   .lgrank { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--navy); line-height: 1.6; font-variant-numeric: tabular-nums; }
   /* 구역 바로가기: 내리면 위에 붙는다. 휴대폰은 가로로 민다 */
   .jump { position: sticky; top: 0; z-index: 15; display: flex; gap: 6px; overflow-x: auto; margin: 16px 0 0; padding: 6px 0; background: var(--bg); border-bottom: 1px solid var(--line); scrollbar-width: none; }
@@ -558,23 +586,30 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     .hexwrap { margin-right: -6px; }
     .hexhead b { font-size: 15px; }
     .years button { font-size: 14px; padding: 0 6px; }
-    /* 연도 버튼: 줄바꿈 대신 한 줄 가로 밀기('통산'만 다음 줄로 떨어지지 않게, 2026-11-30 사용자). 넘치지 않으면 가운데 */
-    .years { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-    .years::-webkit-scrollbar { display: none; }
-    .years button { flex: none; }
-    .years button:first-child { margin-left: auto; }
-    .years button:last-child { margin-right: auto; }
     .side { margin-top: 4px; }
     .pcardbtn { font-size: 12px; padding: 2px 6px; }
     .mini { width: 74px; }
   }
 
+  /* 연도 버튼: 줄바꿈 대신 한 줄 가로 밀기('통산'만 다음 줄로 떨어지지 않게, 2026-11-30 사용자). 넘치지 않으면 가운데.
+     휴대폰과 PC 2단(육각형 칸이 좁다) 모두. 상황별 시즌 버튼도 같은 규칙 */
+  @media (max-width: 760px), (min-width: 1024px) {
+    .years { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .years::-webkit-scrollbar { display: none; }
+    .years button { flex: none; }
+    .years button:first-child { margin-left: auto; }
+    .years button:last-child { margin-right: auto; }
+  }
+  .seasonbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .seasonbar::-webkit-scrollbar { display: none; }
+  .seasonbar > * { flex: none; }
+
   /* PC(2026-11-30, 시안 전후/05): 1200px, 팀 색 머리띠 + 왼쪽 카드·육각형, 오른쪽 요약·연도별 패널 */
   @media (min-width: 1024px) {
     .player { margin-top: 18px; }
-    .upper { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .upper { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
     .top { display: contents; }
-    .banner { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-auto-rows: min-content; align-content: center; column-gap: 20px; padding: 18px 22px; border-radius: var(--radius); background: var(--tcb); color: #fff; }
+    .banner { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-auto-rows: min-content; align-content: center; column-gap: 20px; padding: 18px 22px; border-radius: var(--radius); background: var(--tcb); color: #fff; box-shadow: inset 0 0 0 1px var(--tcedge); }
     .bgrade { grid-column: 1; grid-row: 1 / span 6; align-self: center; display: block; min-width: 64px; padding: 4px 10px; text-align: center; border: 2px solid #fffa; border-radius: var(--radius); font: 700 36px/1.2 var(--num); }
     .bgrade[hidden] { display: none; }
     .bgrade.thin { font: 600 13px/1.6 var(--font); }
@@ -586,11 +621,14 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     .cap { grid-column: 2; margin: 4px 0 0; color: #fff; font-size: 13px; }
     .bio { grid-row: 5; }
     .asof { grid-row: 6; margin-top: 0; opacity: .85; }
-    .tiles { grid-column: 3; grid-row: 1 / span 6; align-self: center; grid-template-columns: repeat(6, 76px); }
+    .tiles { grid-column: 3; grid-row: 1 / span 6; align-self: center; grid-template-columns: repeat(6, minmax(76px, auto)); }
+    .tile b { white-space: nowrap; } /* '1.053'·'161.0'이 두 줄로 갈라지던 것 */
     .tl { color: #fff; text-align: right; }
     .tile { padding: 10px 4px 8px; }
     .shape { display: grid; grid-column: 1; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; align-content: start; align-items: start; min-width: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
     .shape > .cardcol, .shape > .hexwrap { grid-area: auto; }
+    /* 안 A(2026-11-30 3차 28): 머리띠와 겹치는 이름·팀·번호·등급을 카드에서 빼고 그림만. 공유 카드 그림은 따로 그려 그대로 */
+    .pcard .pc-top, .pcard .pc-band { display: none; }
     .rpanel { grid-column: 2; min-width: 0; padding: 0 16px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
     .rpanel .ai { margin: 0; padding: 16px 0 4px; border: 0; background: none; }
   }

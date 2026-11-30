@@ -49,7 +49,7 @@ const sub = (x: number | null) => (x == null ? '-' : bat ? x.toFixed(3).replace(
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   li a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); text-align: center; text-decoration: none; }
   li a:hover { border-color: var(--accent); }
-  .head { display: block; background: var(--tc); border-bottom: 3px solid var(--tc3); color: #fff; padding: 8px 4px 7px; line-height: 1.35; }
+  .head { display: block; background: var(--tc); border-bottom: 3px solid var(--tc3); box-shadow: inset 0 0 0 1px var(--tcedge); color: #fff; padding: 8px 4px 7px; line-height: 1.35; }
   .head span { display: block; font-size: 12px; }
   .head b { display: block; font-size: 17px; }
   .war { display: block; padding-top: 8px; line-height: 1.2; }

@@ -42,10 +42,11 @@ function hands(sp: Record<string, Split>, who: [string, string, boolean][], bat:
   }).join('');
 }
 
+// 막대는 성적이 더 좋은 쪽으로 뻗고 늘 좋음 색(빨강). 투수는 피OPS가 낮은 쪽(2026-11-30 3차: 빨간 막대가 나쁜 쪽을 가리키던 문제)
 function gap(aLab: string, a: number | null, bLab: string, b: number | null, goodHigh: boolean): string {
   if (a == null || b == null) return '';
   const d = a - b, w = Math.min(50, (Math.abs(d) / 0.4) * 50), better = (d > 0) === goodHigh;
-  return `<div class="gap"><span>${aLab}</span><div class="track"><i class="${d > 0 ? 'l' : 'r'} ${better ? 'pos' : 'neg'}" style="width:${w.toFixed(0)}%"></i><em></em></div><span>${bLab}</span></div>
+  return `<div class="gap"><span>${aLab}</span><div class="track"><i class="${better ? 'l' : 'r'} pos" style="width:${w.toFixed(0)}%"></i><em></em></div><span>${bLab}</span></div>
 <p class="gapcap">${goodHigh ? 'OPS' : '피OPS'} 차이 <b>${f3(Math.abs(d))}</b> (${better ? aLab : bLab} 상대 성적이 더 좋음)</p>`;
 }
 

@@ -10,7 +10,7 @@
 // 선수 고르기는 선수 검색과 같은 /player-index.json 색인. 로그(Visit.astro): bingo_start, bingo_guess(칸|맞음/틀림), bingo_done(맞힌수|줄수), bingo_share
 import { url } from '../lib/site';
 ---
-<section id="bingo" class="bingo" aria-labelledby="bingo-h" data-bingo data-base={url()}>
+<section id="bingo" class="bingo pcpanel" aria-labelledby="bingo-h" data-bingo data-base={url()}>
   <div class="sec-head">
     <h2 id="bingo-h" class="sec-title">오늘의 봄데연구소 선수빙고</h2>
   </div>
@@ -210,7 +210,9 @@ import { url } from '../lib/site';
     const q = input.value.trim(), words = q.split(/\s+/).filter(Boolean);
     if (!words.length || !rows) { cands.hidden = true; hitsList = []; return; }
     hitsList = rows.filter((r) => r[6] === 2026 && words.every((w) => r[1].includes(w) || r[7].some((t) => t.toLowerCase() === w.toLowerCase())));
-    hitsList.sort(byQuery(words));
+    // 그 칸(줄)의 팀에서 뛴 선수 먼저, 그 안은 lib/player-order.ts 규칙(2026-11-30 3차)
+    const rowTeam = sel ? day?.teams[Math.floor((sel - 1) / 3)] : undefined;
+    hitsList.sort(byQuery(words, rowTeam ? (r) => (r[7] as string[]).includes(rowTeam) : undefined));
     hitsList = hitsList.slice(0, 8);
     cands.innerHTML = hitsList.length
       ? hitsList.map((r, i) => `<li><button type="button" data-i="${i}"><b>${esc(r[1])}</b><span>${esc(r[7].join('·'))} · ${esc(r[4])} · ${r[5] === r[6] ? r[5] : `${r[5]}–${r[6]}`}</span></button></li>`).join('')
