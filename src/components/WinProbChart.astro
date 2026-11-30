@@ -55,6 +55,8 @@ const spans: Span[] = groups.map((g, k) => {
 // 순위 주석: 점 둘레 후보 자리 중 그림 안이면서 다른 주석·곡선·다른 점과 겹치지 않는 가장 가까운 자리.
 // 경기마다 점 위치가 달라 고정 좌표를 쓰지 않는다(1위부터 좋은 자리를 고른다)
 const LW = 34, LH = 20;
+// 캡처 출처 표식(2026-11-30): 오른쪽 위, 축 제목('… 승리확률 (%)')과 같은 줄의 반대편. 그림 위쪽 여백(T=34 위)이라 곡선과 안 겹친다
+const WM_X0 = R - 112, WM_Y1 = 24;
 const curveY = (cx: number) => {
   for (let k = 1; k < timeline.length; k++) {
     const a = timeline[k - 1], b = timeline[k], xa = x(a.i), xb = x(b.i);
@@ -75,6 +77,7 @@ const notes = [...marks].sort((a, b) => a.rank - b.rank).flatMap((m) => {
     const { lx, ly } = box(c), top = ly - LH / 2 - 6, bot = ly + LH / 2 + 8; // 4차(34): 곡선과 여유를 더 둬 KS 5차전처럼 몰린 점에서 글자가 선에 붙지 않게
     if (lx < L + 2 || lx + LW > W - 2 || top < 4 || bot > B - 2) return false;
     for (let cx = lx - 8; cx <= lx + LW + 8; cx += 1) { const cy = curveY(cx); if (cy > top && cy < bot) return false; }
+    if (lx + LW > WM_X0 - 4 && top < WM_Y1) return false; // 오른쪽 위 출처 표식 자리
     if (markPts.some((q) => q.x > lx - 4 && q.x < lx + LW + 4 && q.y > top && q.y < bot)) return false;
     return placed.every((q) => Math.abs(q.x - lx) > LW + 6 || Math.abs(q.y - ly) > LH + 6);
   };
@@ -98,6 +101,7 @@ const notes = [...marks].sort((a, b) => a.rank - b.rank).flatMap((m) => {
     <line x1={L} x2={R} y1={MID} y2={MID} class="mid" />
     {[0, 50, 100].map((v) => <text x={L - 10} y={y(v)} class="tick" text-anchor="end" dominant-baseline="central">{v}%</text>)}
     <text x={L} y={16} class="tick" dominant-baseline="central">{upTeam} 승리확률 (%)</text>
+    <text x={R} y={16} class="wm" text-anchor="end" dominant-baseline="central" aria-hidden="true">bomdelab.com</text>
     {spans.map((s, k) => (
       <g>
         {k % 2 === 0 && <rect x={s.left} y={B + 5} width={s.right - s.left} height={38} class="strip" />}
@@ -144,12 +148,15 @@ const notes = [...marks].sort((a, b) => a.rank - b.rank).flatMap((m) => {
   .inn { fill: var(--text); font-size: 14px; font-weight: 600; }
   .half { fill: var(--muted); font-size: 11px; }
   .inn.mo { display: none; }
+  /* 캡처 출처 표식(2026-11-30) */
+  .wm { fill: var(--muted); opacity: .55; font-size: 8px; } /* PC는 그래프가 약 1.5배로 커져 실제 약 12px */
   /* 4차(2026-11-30, 34): 휴대폰은 그래프가 줄어 글자가 7~9px이 되므로 회·축 글자를 키우고 초/말 글자는 뺀다(회 구분 띠는 그대로) */
   @media (max-width: 640px) {
     .half, .inn.pc { display: none; }
     .inn.mo { display: inline; font-size: 21px; }
     .tick { font-size: 18px; }
     .hand { font-size: 22px; }
+    .wm { font-size: 16px; } /* 휴대폰(390px 폭)에서 실제 약 11px */
   }
   .area { stroke: none; opacity: var(--wp-area); }
   .area.home { fill: var(--wp-home); }

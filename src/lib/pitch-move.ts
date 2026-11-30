@@ -64,10 +64,14 @@ export function staticTexts(armLeft: boolean): { t: string; x: number; y: number
   ];
 }
 
+// 캡처 출처 표식(2026-11-30): 오른쪽 위 모서리. 위 가운데 축 글자보다 위·오른쪽이고, 이름표가 피해 가도록 statics에 넣는다
+export const WM = { t: 'bomdelab.com', x: W - 3, y: 12, fs: 11 };
+
 type Ars = [string, number, ...unknown[]][];
 export function layoutMove(ars: Ars, lgm: Record<string, [number, number]>, throws: 'L' | 'R'): MoveLayout {
   const sx = (x: number) => W / 2 + x * K, sy = (y: number) => H / 2 - y * K;
   const statics = staticTexts(throws === 'R').map((s) => boxAt(s.x, s.y, textW(s.t) * (11 / FS), s.anchor));
+  statics.push(boxAt(WM.x, WM.y, textW(WM.t) * (WM.fs / FS), 'end'));
   const dots: Dot[] = [], lgs: Lg[] = [], arrows: Seg[] = [];
   for (const r of ars) {
     const t = r[0], hm = r[4] as number | null, vm = r[5] as number | null;

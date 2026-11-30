@@ -16,6 +16,7 @@
 // 행동 분석(2026-11-30): 방문·이벤트 모두 익명 vid(localStorage bomde.vid)·sid(30분 무활동이면 새로)·pv(로드마다)·seq·vw·theme을 싣는다.
 //   click(문서 전체 클릭 위임, detail=구역>대상, 입력창 글자는 안 남김)·sec_seen(제목 있는 section 노출)은 내용마다 한 번,
 //   page_leave(dur=보이던 누적 초, depth=최대 스크롤 %)는 화면이 숨겨질 때마다 누적값을 보낸다(분석은 pv별 마지막 값).
+// 복사 출처(2026-11-30): 30자 넘는 복사에 출처 한 줄을 붙이고 copy(detail=구역 이름)를 구역마다 한 번 남긴다.
 const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 ---
 <span hidden data-visit data-api={api}></span>
@@ -101,7 +102,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 
   const sent = new Set<string>();
   function send(name: string, detail?: string, extra?: { dur: number; depth: number }) {
-    const key = /^(search|psearch|player_|cmp_|why_|post_player|bingo_|talk_|card_|click$|sec_seen$)/.test(name) ? `${name}|${detail}` : name;
+    const key = /^(search|psearch|player_|cmp_|why_|post_player|bingo_|talk_|card_|click$|sec_seen$|copy$)/.test(name) ? `${name}|${detail}` : name;
     if (!api) return;
     if (name !== 'page_leave') { // page_leave는 숨겨질 때마다 누적값을 보낸다
       if (sent.has(key)) return;
@@ -185,6 +186,29 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     }
   });
   document.querySelectorAll('section[aria-labelledby], section[aria-label]').forEach((el) => secIo.observe(el));
+
+  // 복사 출처(2026-11-30): 30자 넘게 골라 복사하면 끝에 '출처: 봄데연구소 https://bomdelab.com<경로>' 한 줄을 붙인다.
+  //   입력창·편집 칸 안 복사와 짧은 복사(이름 하나 등)는 그대로. 이벤트 copy(detail=구역 이름)는 구역마다 한 번
+  document.addEventListener('copy', (e) => {
+    const sel = document.getSelection();
+    const text = sel?.toString() ?? '';
+    if (!sel || !e.clipboardData || text.replace(/\s+/g, '').length <= 30) return;
+    const node = sel.anchorNode;
+    const at = node instanceof Element ? node : node?.parentElement ?? null;
+    const active = document.activeElement;
+    if (at?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    if (active && active.matches('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    const src = `출처: 봄데연구소 https://bomdelab.com${location.pathname}`;
+    e.clipboardData.setData('text/plain', `${text.replace(/\s+$/, '')}\n\n${src}`);
+    const box = document.createElement('div');
+    for (let i = 0; i < sel.rangeCount; i++) box.append(sel.getRangeAt(i).cloneContents());
+    const p = document.createElement('p');
+    p.textContent = src;
+    box.append(p);
+    e.clipboardData.setData('text/html', box.innerHTML);
+    e.preventDefault();
+    send('copy', secName(at?.closest(SEC) ?? null));
+  });
 
   const prose = document.querySelector<HTMLElement>('.prose');
   if (prose) {

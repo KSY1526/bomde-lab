@@ -1,5 +1,5 @@
 import { silhouette } from './silhouette';
-import { layoutMove, staticTexts, famOf, pitchName, FAM_LABEL, W as MW, H as MH, M as MM, K as MK } from './pitch-move';
+import { layoutMove, staticTexts, famOf, pitchName, FAM_LABEL, WM, W as MW, H as MH, M as MM, K as MK } from './pitch-move';
 
 // 선수 페이지 상황별 탭(설계 docs/블로그/선수검색-설계.md 5절). 목업 gen4.py·release_mock.py의 그림을 옮긴 것.
 // HTML 문자열을 돌려주는 함수라서 빌드 때(기본 시즌, set:html)와 브라우저에서(다른 시즌 버튼, situ.json을 받아) 똑같이 쓴다.
@@ -125,6 +125,7 @@ function spray(cnt: Record<string, [number, number, number]>): string {
     const fa = 0.12 + (0.78 * k) / mx, m = A((a0 + a1) / 2, 140);
     g += `<path d="${d}" style="fill:color-mix(in srgb, var(--navy) ${Math.round(fa * 100)}%, var(--surface))" class="wd"/><text x="${m[0].toFixed(1)}" y="${(m[1] - 4).toFixed(1)}" class="wl${fa > 0.5 ? ' dk' : ''}">${n0((k / n) * 100)}%</text>`;
   });
+  g += `<text x="318" y="207" class="wm" aria-hidden="true">bomdelab.com</text>`; // 캡처 출처 표식(2026-11-30): 오른쪽 아래, 부채꼴(아래 끝 y≈179) 밖
   g += `<text x="${cx - 150}" y="${cy - 140}" class="wa">좌측</text><text x="${cx}" y="12" class="wa">중앙</text><text x="${cx + 150}" y="${cy - 140}" class="wa">우측</text>`;
   const leg = Z.map((z) => `<span><b>${z}</b> ${n0((cnt[z][0] / n) * 100)}% · 안타 ${cnt[z][1]} · 홈런 ${cnt[z][2]}</span>`).join('');
   return `<svg viewBox="0 0 320 210" class="spray" role="img" aria-label="타구 방향 비율">${g}</svg><div class="sleg">${leg}</div>`;
@@ -240,6 +241,7 @@ function move(ars: NonNullable<SituP['ars']>, lgm: SituP['lgm'], throws: 'L' | '
   g += `<line x1="${M}" y1="${H / 2}" x2="${W - M}" y2="${H / 2}" class="ax"/><line x1="${W / 2}" y1="${M}" x2="${W / 2}" y2="${H - M}" class="ax"/>`;
   for (const r of [20, 40, 60]) g += `<circle cx="${W / 2}" cy="${H / 2}" r="${r * K}" class="ring"/>`;
   for (const t of staticTexts(armLeft)) g += `<text x="${f(t.x)}" y="${f(t.y)}" class="${t.cls}"${t.anchor === 'start' ? '' : ` text-anchor="${t.anchor}"`}>${t.t}</text>`;
+  g += `<text x="${WM.x}" y="${WM.y}" class="wm" text-anchor="end" aria-hidden="true">${WM.t}</text>`; // 캡처 출처 표식(2026-11-30)
   for (const p of lay.lgs) g += `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="5" class="lgp"/>`;
   lay.arrows.forEach((a) => {
     const k = lay.dots.find((d) => d.x === a.x1 && d.y === a.y1)?.fam ?? 'etc';

@@ -1,6 +1,6 @@
 ---
 // 선수 육각형(선수검색). 목업 mock_lib3.py hexsvg()를 옮긴 것: 위부터 시계 방향 6축, 점선 = 리그 중간(50),
-// 축 글자 = 이름 + 실제 값(크게, Barlow Condensed) + (백분위)(아주 작게 회색, 2026-10-28 사용자: 모양으로 보이니 줄이고 괄호). labels=false면 작은 판(연도별 줄)
+// 축 글자 = 이름 + 실제 값(크게, Barlow Condensed) + (백분위)(아주 작게 회색, 2026-10-28 사용자: 모양으로 보이니 줄이고 괄호). labels=false면 작은 판(연도별 줄, 출처 표식 없음)
 interface Props { vals: [string, number, string][]; size?: number; labels?: boolean; ring?: boolean }
 const { vals, size = 300, labels = true, ring = true } = Astro.props;
 const R = size * (labels ? 0.30 : 0.42), cx = size / 2, cy = size / 2;
@@ -30,6 +30,7 @@ const label = (i: number) => {
       </>
     );
   })}
+  {labels && <text x={size - 2} y={size - 4} text-anchor="end" class="wm" aria-hidden="true">bomdelab.com</text>}
 </svg>
 
 <style>
@@ -43,4 +44,7 @@ const label = (i: number) => {
   .hp { font-size: 12px; fill: var(--muted); }
   .rv { font-family: var(--num); font-size: 20px; fill: var(--navy); font-weight: 700; }
   .pc { font-size: 10px; fill: var(--muted); }
+  /* 캡처 출처 표식(2026-11-30): 오른쪽 아래 모서리, 아래 축 글자·오른쪽 아래 축 글자와 떨어진 자리 */
+  .wm { font-size: 12px; fill: var(--muted); opacity: .55; font-family: var(--font); }
+  @media (max-width: 640px) { .wm { font-size: 15px; } } /* 휴대폰은 육각형이 약 250px로 줄어 실제 약 11px */
 </style>
