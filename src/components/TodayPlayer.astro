@@ -146,10 +146,10 @@ const items = cands.map((c) => {
     .card { grid-row: 1 / span 2; }
     .more { grid-column: 2; grid-row: 2; align-self: start; }
   }
-  /* 휴대폰: 카드 작게(화면 높이 절반 이하) + 옆에 이름·핵심 숫자 */
+  /* 휴대폰: 카드는 화면 폭 절반(2026-11-30 사용자 A안, 136px가 작다) + 옆에 이름·핵심 숫자 */
   @media (max-width: 560px) {
-    .grid { grid-template-columns: 136px minmax(0, 1fr); gap: 14px; align-items: start; }
-    .name { font-size: 24px; }
+    .grid { grid-template-columns: minmax(0, 52%) minmax(0, 1fr); gap: 12px; align-items: start; }
+    .name { font-size: 22px; }
     .sub { margin-bottom: 8px; font-size: 13px; }
     .grade span { font-size: 16px; }
     .rank { margin-bottom: 8px; font-size: 14px; }
