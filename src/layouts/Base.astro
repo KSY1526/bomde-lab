@@ -23,6 +23,8 @@ interface Props {
   chat?: { examples: string[]; lead?: string; ctx?: string };
   /** PC에서 본문을 머리말 폭(1200px)까지 넓힌다(선수 페이지, 2026-11-30). 글 본문 폭은 그대로 */
   wide?: boolean;
+  /** 검색 제외(noindex, follow). 내용이 아주 적은 선수 페이지(2026-11-30) */
+  noindex?: boolean;
 }
 // 크봇 창 예시 질문을 그 화면에 맞게(2026-11-30 3차 30). 선수 페이지·비교는 chat으로 따로 넘긴다
 const askPath = Astro.url.pathname;
@@ -31,7 +33,7 @@ const popupAsk: { examples?: string[]; placeholder?: string } =
   : askPath.startsWith('/teams') ? { examples: [`${SEASON} 팀 득점권 OPS 순위`, '롯데 월별 팀 승률', '불펜 평균자책점 1위 팀'], placeholder: '예) 올해 팀 홈런 1위는?' }
   : askPath.startsWith('/players') ? { examples: ['김도영 2026 월별 성적', '구자욱 좌투수 상대 OPS', '원태인 구종별 피안타율'], placeholder: '예) 노시환 득점권 타율' }
   : {};
-const { title, description = SITE.description, image: imageProp, published, updated, tags = [], breadcrumbs = [], chat, wide = false } = Astro.props;
+const { title, description = SITE.description, image: imageProp, published, updated, tags = [], breadcrumbs = [], chat, wide = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} — ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -84,6 +86,7 @@ const searchMode: SearchMode = section === 'players' ? 'players' : 'all';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="google-site-verification" content="3I1VI-u3CaZScRVuPY9iX8UuNMOhKGzhFeUN39JyS7Q" />
     <meta name="naver-site-verification" content="b408612e49662b73ca683abd67a100b837fc9877" />
     <link rel="canonical" href={canonical} />

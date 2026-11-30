@@ -2,7 +2,8 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { isThinPlayer } from './src/lib/thin-player.mjs';
 
 // sitemap lastmod: 글 frontmatter의 updated(없으면 date). 검색엔진이 다시 수집할 때 참고한다 (2026-10-16)
 const POSTS_DIR = new URL('./src/content/posts/', import.meta.url);
@@ -16,6 +17,13 @@ const lastmod = Object.fromEntries(
     }),
 );
 
+// 검색 제외 선수(src/lib/thin-player.mjs)는 사이트맵에서도 뺀다(2026-11-30)
+const PLAYERS_DIR = new URL('./src/data/players/', import.meta.url);
+const thinIds = new Set(existsSync(PLAYERS_DIR)
+  ? readdirSync(PLAYERS_DIR).filter((f) => f.endsWith('.json'))
+    .filter((f) => isThinPlayer(JSON.parse(readFileSync(new URL(f, PLAYERS_DIR), 'utf8')))).map((f) => f.replace('.json', ''))
+  : []);
+
 // GitHub Pages + 개인 도메인 https://bomdelab.com (2026-10-18). 옛 주소 ksy1526.github.io/bomde-lab/... 는 GitHub가 같은 경로로 301 이동시킨다
 export default defineConfig({
   site: 'https://bomdelab.com',
@@ -25,7 +33,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.endsWith('/bingo/'),
+      filter: (page) => !page.endsWith('/bingo/') && !thinIds.has(page.match(/\/players\/(\d+)\/$/)?.[1] ?? ''),
       serialize(item) {
         const slug = item.url.match(/\/posts\/([^/]+)\/$/)?.[1];
         if (slug && lastmod[slug]) item.lastmod = lastmod[slug];
