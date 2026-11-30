@@ -171,6 +171,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
 
     <nav class="jump" aria-label="구역 바로가기" data-jump hidden>
       <button type="button" data-to="top">요약</button>
+      {p.years.length > 1 && <button type="button" data-to="shape">연도별 모양</button>}
       {situHtml.includes('data-sec="hand"') && <button type="button" data-to="hand">좌우</button>}
       {situHtml.includes('data-sec="pitch"') && <button type="button" data-to="pitch">구종</button>}
       {situHtml.includes('data-sec="zone"') && <button type="button" data-to="zone">존</button>}
@@ -193,22 +194,23 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
         ))}
         <PlayerTalk id={p.id} name={p.name} seeds={seeds} fa={fa} />
       </div>
+    </div>
+    </div>
 
-      {p.years.length > 1 && (
-        <>
-          <h2>연도별 모양 변화</h2>
-          <div class="strip">
-            {keys.filter((k) => k !== 'career').map((k) => (
-              <button type="button" class:list={['mini', { nq: !ok(p.hex[k]) }]} data-pick={k} aria-label={`${k} 육각형 보기`}>
-                <Hexagon vals={p.hex[k].vals} size={120} labels={false} ring={false} />
-                <span>{k}{p.hex[k].q ? '' : p.hex[k].rq ? ` · ${p.hex[k].role}` : ' · 미달'}</span>
-              </button>
-            ))}
-          </div>
-        </>
-      )}
-    </div>
-    </div>
+    {/* 연도별 모양 변화(2026-11-30 5차): 요약 패널에서 떼어 독립 구역. 상황별 탭 앞, 바로가기 '연도별 모양' */}
+    {p.years.length > 1 && (
+      <section class="yshape" data-sec="shape" aria-labelledby="yshape-h">
+        <h2 id="yshape-h">연도별 모양 변화</h2>
+        <div class="strip">
+          {keys.filter((k) => k !== 'career').map((k) => (
+            <button type="button" class:list={['mini', { nq: !ok(p.hex[k]) }]} data-pick={k} aria-label={`${k} 육각형 보기`}>
+              <Hexagon vals={p.hex[k].vals} size={120} labels={false} ring={false} />
+              <span>{k}{p.hex[k].q ? '' : p.hex[k].rq ? ` · ${p.hex[k].role}` : ' · 미달'}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+    )}
 
     <div class="tabs" role="tablist">
       {['상황별', '시즌별 기록', '관련 글'].map((t, i) => <button type="button" role="tab" data-tab={i} aria-selected={i === 0 ? 'true' : 'false'}>{t}</button>)}
@@ -370,7 +372,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
   // PC 2단에서는 막대가 두 단 사이에 끼므로 탭 위로 옮기고, 좁아지면 제자리(요약 위)로
   const wide = matchMedia('(min-width: 1024px)');
   const home = root.querySelector<HTMLElement>('.rpanel')!;
-  const place = () => { if (wide.matches) root.querySelector('.tabs')!.before(jump); else home.before(jump); };
+  const place = () => { if (wide.matches) (root.querySelector('.yshape') ?? root.querySelector('.tabs')!).before(jump); else home.before(jump); };
   wide.addEventListener('change', place);
   place();
   const openTab = (i: string) => {
@@ -378,7 +380,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     root.querySelectorAll<HTMLElement>('[data-panel]').forEach((el) => { el.hidden = el.dataset.panel !== i; });
   };
   const target = (to: string): HTMLElement | null =>
-    to === 'top' ? document.querySelector('h1') : to === 'record' || to === 'posts' ? root.querySelector('.tabs') : box.querySelector(`[data-sec="${to}"]`);
+    to === 'top' ? document.querySelector('h1') : to === 'shape' ? root.querySelector('.yshape') : to === 'record' || to === 'posts' ? root.querySelector('.tabs') : box.querySelector(`[data-sec="${to}"]`);
   const mark = (to: string) => jump.querySelectorAll<HTMLButtonElement>('button').forEach((x) => {
     const now = x.dataset.to === to;
     x.toggleAttribute('aria-current', now);
@@ -386,11 +388,11 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
   });
   // 상황별 구역 버튼은 화면에 보이는 차례(위→아래, 같은 줄이면 왼쪽→오른쪽)로. PC 2칸 배치는 좌우 옆에 존이 와서 HTML 차례와 다르다(2026-11-30 사용자)
   const order = () => {
-    const rs = [...jump.querySelectorAll<HTMLButtonElement>('[data-to]')].filter((b) => !['top', 'record', 'posts'].includes(b.dataset.to!))
+    const rs = [...jump.querySelectorAll<HTMLButtonElement>('[data-to]')].filter((b) => !['top', 'shape', 'record', 'posts'].includes(b.dataset.to!))
       .map((b) => [b, target(b.dataset.to!)?.getBoundingClientRect()] as const);
     if (rs.some(([, r]) => !r || !r.height)) return; // 상황별 탭이 닫혀 있으면 그대로
     rs.sort(([, a], [, b]) => (Math.abs(a!.top - b!.top) > 4 ? a!.top - b!.top : a!.left - b!.left));
-    let prev: Element = jump.querySelector('[data-to="top"]')!;
+    let prev: Element = jump.querySelector('[data-to="shape"]') ?? jump.querySelector('[data-to="top"]')!;
     for (const [b] of rs) { prev.after(b); prev = b; }
   };
   // PC 상황별 2단(2026-11-30 3차): 상자마다 제 높이만큼 줄을 차지하게 해 짧은 상자 아래 구멍을 메운다.
@@ -414,7 +416,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
   jump.addEventListener('click', (e) => {
     const to = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-to]')?.dataset.to;
     if (!to) return;
-    if (to !== 'top') openTab(to === 'record' ? '1' : to === 'posts' ? '2' : '0');
+    if (to !== 'top' && to !== 'shape') openTab(to === 'record' ? '1' : to === 'posts' ? '2' : '0');
     hold = Date.now() + 1000; // 옮겨 가는 동안에는 누른 구역 표시를 유지
     target(to)?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     mark(to);
@@ -426,7 +428,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     spy = requestAnimationFrame(() => {
       spy = 0;
       const panel = root.querySelector<HTMLElement>('[data-panel]:not([hidden])')!.dataset.panel;
-      const secs = panel === '0' ? ['hand', 'pitch', 'zone', 'count'] : [panel === '1' ? 'record' : 'posts'];
+      const secs = ['shape', ...(panel === '0' ? ['hand', 'pitch', 'zone', 'count'] : [panel === '1' ? 'record' : 'posts'])];
       let now = 'top', best = -Infinity;
       const cur = jump.querySelector<HTMLElement>('[aria-current]')?.dataset.to;
       for (const s of secs) {
@@ -472,7 +474,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
   .jump button { flex: none; font: 600 14px/1.4 var(--font); min-height: 40px; padding: 4px 11px; border: 0; border-radius: 0; background: transparent; color: var(--muted); cursor: pointer; box-shadow: inset 0 -3px transparent; }
   .jump button:hover { color: var(--text); }
   .jump button[aria-current] { color: var(--text); box-shadow: inset 0 -3px var(--navy); }
-  .pname, .tabs, .player :global([data-sec]) { scroll-margin-top: 60px; }
+  .pname, .tabs, .yshape, .player :global([data-sec]) { scroll-margin-top: 60px; }
   .rec th:first-child, .rec td:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
   .rec tr.on td:first-child { background: var(--board); }
   .term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
@@ -538,6 +540,7 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
 
   h2 { font-size: 17px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); line-height: 1.4; }
   h2 small { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 8px; }
+  .yshape h2 { margin-top: 24px; }
   .strip { display: flex; gap: 6px; flex-wrap: wrap; }
   .mini { width: 108px; padding: 4px 0 2px; background: none; border: 1px solid transparent; border-radius: var(--radius); cursor: pointer; color: var(--text); }
   .mini:hover { border-color: var(--line); }
@@ -636,6 +639,9 @@ const desc = `${p.name}(${p.team} ${p.pos}) ${ly} 시즌 성적과 ${span} KBO �
     .pcard .pc-top, .pcard .pc-band { display: none; }
     .rpanel { grid-column: 2; min-width: 0; padding: 0 16px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
     .rpanel .ai { margin: 0; padding: 16px 0 4px; border: 0; background: none; }
+    /* 연도별 모양: 두 단 아래 온 폭 상자 */
+    .yshape { margin-top: 16px; padding: 0 16px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .yshape h2 { margin-top: 14px; }
   }
   /* 좁은 PC는 카드를 줄여 육각형 글자를 지킨다 */
   @media (min-width: 1024px) and (max-width: 1199px) { .shape { grid-template-columns: 140px minmax(0, 1fr); gap: 10px; padding: 12px; } }

@@ -27,8 +27,11 @@ async function fontCss(svg: string): Promise<string> {
   return css;
 }
 
-export async function cardPng(d: CardData): Promise<Blob> {
-  let svg = cardSVG(d);
+// 저장·공유 그림은 지금 보고 있는 화면 모드를 따른다(2026-11-30 사용자: 밝은 모드면 밝은 카드). 판정은 머리말 밝기 버튼(Base.astro)과 같다
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+
+export async function cardPng(d: CardData, light = !isDark()): Promise<Blob> {
+  let svg = cardSVG(d, { light });
   const css = await fontCss(svg);
   svg = svg.replace('<style>', () => `<style>${css}`);
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
@@ -109,11 +112,12 @@ export async function openCard(d: CardData, log: (name: string, detail?: string)
     }
   });
 
-  const key = `${d.id}-${d.season}`;
+  const light = !isDark();
+  const key = `${d.id}-${d.season}-${light ? 'l' : 'd'}`;
   let blob = made.get(key);
   if (!blob) {
     try {
-      blob = await cardPng(d);
+      blob = await cardPng(d, light);
     } catch (e) {
       console.error(e);
       q('[data-wait]').textContent = '카드를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.';

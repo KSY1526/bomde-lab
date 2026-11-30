@@ -128,9 +128,10 @@ const tables: { cls: string; title: string; cols: Col[] }[] = [
   .c { text-align: center; width: 52px; }
   .s1, .s2 { position: sticky; background: var(--panel-bg, var(--bg)); z-index: 1; }
   .s1 { left: 0; }
-  .s2 { left: 52px; font-weight: 600; box-shadow: inset 3px 0 color-mix(in srgb, var(--tc), #fff var(--tcmix)); padding-left: 10px; }
-  th.s2 { box-shadow: none; }
-  .s2 a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .s2 { left: 52px; font-weight: 600; padding-left: 10px; }
+  /* 팀 칸 바탕 = 연한 팀 색(2026-11-30 5차, 색 선 대신). 글자는 본문색(링크색은 다크 한화 칸에서 4.5:1 미달) */
+  td.s2 { background-color: color-mix(in srgb, var(--tc) var(--tcbg), var(--tcbase)); }
+  .s2 a { color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--text) 45%, transparent); text-underline-offset: 3px; }
   th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; width: 100%; text-align: right; white-space: nowrap; }
   th button:hover { color: var(--text); text-decoration: underline; }
   th[aria-sort] { color: var(--board-text); }

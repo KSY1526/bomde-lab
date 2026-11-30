@@ -5,8 +5,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import Silhouette from './Silhouette.astro';
-import { teamColor } from '../lib/teams';
+import { cardDataOf } from '../lib/card-data';
+import { cardSVG } from '../lib/player-card';
 import { todayCandidates, nameIsAmbiguous, SEASON } from '../lib/home';
 import { CATEGORIES, url, formatDate } from '../lib/site';
 
@@ -22,28 +22,48 @@ const aiOf = (id: string): string => {
   const t = JSON.parse(readFileSync(f, 'utf8'))[String(SEASON)]?.text;
   return t ? aiHtml(t) : '';
 };
+// 수집 카드(2026-11-30 사용자 승인, 시안 전후6/today-A): 선수 페이지 '카드 공유'와 같은 값(cardDataOf)·같은 그림(cardSVG)을
+// 빌드 때 SVG로 바로 넣는다(그림 파일 요청 없음). 한 페이지에 후보 카드가 여럿이라 SVG 안 id(그라디언트·clip)는 선수마다 접두어를 붙인다.
+// 카드 속 글자는 그림이라 aria-hidden, 이름·핵심 숫자는 옆에 HTML 글자로 따로 둔다.
+// 라이트·다크 두 벌(2026-11-30 사용자: 밝은 모드는 안-A 밝은 카드, 다크는 어두운 카드). CSS(data-theme·prefers-color-scheme)가 하나만 보인다.
+// 홈 카드는 맨 아래 줄(사이트 이름·주소·문구)을 뺀다(공유·저장 그림에만).
+const IDS = /\b(id="|url\(#)(foil2|foil|art|glow|fade|sheen|pastel|in)\b/g;
+const cardOf = (id: string): { svgs: { cls: string; svg: string }[]; vals: [string, number, string][] } | null => {
+  const d = cardDataOf(JSON.parse(readFileSync(join(process.cwd(), 'src/data/players', `${id}.json`), 'utf8')));
+  if (!d) return null;
+  const draw = (light: boolean, k: string) => cardSVG(d, { light, footer: false })
+    .replace('<style>text{font-variant-numeric:tabular-nums}</style>', '')
+    .replace(/width="1080" height="\d+" /, 'class="cardsvg" aria-hidden="true" focusable="false" ')
+    .replace(IDS, `$1tc${k}${id}-$2`);
+  const svgs = [{ cls: 'cv cv-l', svg: draw(true, 'l') }, { cls: 'cv cv-d', svg: draw(false, 'd') }];
+  // 핵심 숫자: WAR(순위 줄에 따로 있음) 말고 백분위 높은 4개를 카드 순서대로
+  const top = d.vals.filter((v) => v[0] !== 'WAR' && v[2] !== '-').sort((a, b) => b[1] - a[1]).slice(0, 4);
+  return { svgs, vals: d.vals.filter((v) => top.includes(v)) };
+};
 const items = cands.map((c) => {
   const amb = nameIsAmbiguous(c.name);
   const related = posts.filter((p) => p.data.tags.includes(c.name) && (!amb || p.data.tags.includes(c.team))).slice(0, RELATED);
-  return { c, related, ai: aiOf(c.id) };
-});
+  return { c, related, ai: aiOf(c.id), card: cardOf(c.id) };
+}).filter((x) => x.card);
 ---
 {items.length > 0 && (
   <section class="today pcpanel" aria-labelledby="today-h" data-today>
     <div class="sec-head"><h2 id="today-h" class="sec-title">오늘의 선수</h2></div>
-    {items.map(({ c, related, ai }, i) => (
+    {items.map(({ c, related, ai, card }, i) => (
       <div class="tp" data-tp={i} hidden={i !== 0}>
         <div class="grid">
-          <a class="card" href={url(`players/${c.id}`)} style={`--tc:${teamColor(c.team).c}`} aria-label={`${c.name} 선수 페이지`}>
-            <span class="c-top"><span>{c.team}</span><b>{c.grade}</b></span>
-            <span class="c-sil"><Silhouette pitcher={c.kind === 'p'} height={c.height ?? undefined} weight={c.weight ?? undefined} flip={c.left} no={c.no ?? ''} c={teamColor(c.team).c} /></span>
-            <span class="c-band"><b>{c.name}</b><span>{c.no ? `#${c.no} · ` : ''}{c.pos}</span></span>
+          <a class="card" href={url(`players/${c.id}`)} aria-label={`${c.name} 선수 페이지`}>
+            {card!.svgs.map((v) => <span class={v.cls} set:html={v.svg} />)}
           </a>
           <div class="info">
             <h3 class="name"><a href={url(`players/${c.id}`)}>{c.name}</a></h3>
             <p class="sub">{c.team} · {c.pos} · {SEASON} 정규시즌</p>
             <p class="grade"><span>{c.type}</span></p>
             <p class="rank">{c.kind === 'b' ? '타자' : '투수'} WAR {c.rank}위 <span class="muted">({c.war.toFixed(2)})</span></p>
+            <p class="key">
+              <b>{card!.vals.slice(0, 2).map((v) => `${v[0]} ${v[2]}`).join(' · ')}</b>
+              {card!.vals.length > 2 && <span>{card!.vals.slice(2).map((v) => `${v[0]} ${v[2]}`).join(' · ')}</span>}
+            </p>
           </div>
           <div class="more">
             {ai && (
@@ -83,15 +103,24 @@ const items = cands.map((c) => {
 
 <style>
   .today { margin-bottom: 40px; }
-  .grid { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px 22px; align-items: center; padding-top: 14px; }
-  .card { display: flex; flex-direction: column; overflow: hidden; border-radius: 6px; background: var(--tc); color: #fff; }
-  .card:hover { text-decoration: none; }
-  .c-top { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; font-size: 13px; font-weight: 600; }
-  .c-top b { border: 1.5px solid currentColor; border-radius: 3px; padding: 1px 7px; font: 700 22px/1.1 var(--num); }
-  .c-sil { display: block; height: 170px; padding: 0 12px; }
-  .c-band { display: block; padding: 6px 10px 8px; background: color-mix(in srgb, var(--tc) 55%, black); }
-  .c-band b { display: block; font-size: 19px; line-height: 1.2; }
-  .c-band span { font-size: 12.5px; opacity: .85; }
+  .grid { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px 22px; align-items: center; padding-top: 14px; }
+  /* 수집 카드: 바닥 줄을 뺀 1080×1272 */
+  .card { display: block; aspect-ratio: 1080 / 1272; border-radius: 4px; transition: transform .15s; }
+  .cv { display: block; height: 100%; }
+  .card :global(.cardsvg) { display: block; width: 100%; height: 100%; }
+  /* 라이트·다크 두 벌 중 지금 모드 쪽만 */
+  .cv-d { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .cv-l { display: none; }
+    :global(:root:not([data-theme='light'])) .cv-d { display: block; }
+  }
+  :global(:root[data-theme='dark']) .cv-l { display: none; }
+  :global(:root[data-theme='dark']) .cv-d { display: block; }
+  .card :global(text) { font-variant-numeric: tabular-nums; }
+  .card:hover { transform: translateY(-2px); }
+  .key { margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .key b, .key span { display: block; }
+  .key span { color: var(--muted); font-size: 13.5px; }
   .more { grid-column: 1 / -1; }
   .name { margin: 0; font-size: 26px; letter-spacing: -.02em; }
   .name a { color: var(--text); }
@@ -110,13 +139,20 @@ const items = cands.map((c) => {
   .go i { font-style: normal; font-size: 22px; line-height: 1; color: var(--accent); }
   .go:hover { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); text-decoration: none; }
   /* PC 홈(2026-11-30 3차 26c): 카드·이름 옆 빈 자리에 요약·관련 칼럼 */
+  /* PC(2026-11-30 사용자): 카드를 왼쪽에 크게, 오른쪽에 이름·숫자 → AI 요약·관련 칼럼·상세 기록 */
   @media (min-width: 1024px) {
-    .grid { grid-template-columns: 170px minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: start; }
-    .more { grid-column: 3; grid-row: 1; }
+    .grid { grid-template-columns: 330px minmax(0, 1fr); gap: 14px 36px; align-items: start; }
+    .card { grid-row: 1 / span 2; }
+    .more { grid-column: 2; grid-row: 2; align-self: start; }
   }
+  /* 휴대폰: 카드 작게(화면 높이 절반 이하) + 옆에 이름·핵심 숫자 */
   @media (max-width: 560px) {
-    .grid { grid-template-columns: 140px minmax(0, 1fr); gap: 14px; }
-    .c-sil { height: 136px; }
+    .grid { grid-template-columns: 136px minmax(0, 1fr); gap: 14px; align-items: start; }
     .name { font-size: 24px; }
+    .sub { margin-bottom: 8px; font-size: 13px; }
+    .grade span { font-size: 16px; }
+    .rank { margin-bottom: 8px; font-size: 14px; }
+    .key { margin-bottom: 0; font-size: 13.5px; }
+    .key span { font-size: 12.5px; }
   }
 </style>

@@ -75,8 +75,8 @@ const teamsHere = TEAMS.filter((t) => [...data.b, ...data.p].some((r) => r.team.
             {t.rows.map((r) => (
               <tr class:list={{ top: r.q && Number(r.rank) <= 3 }} data-id={r.id} data-pos={r.pos || undefined} data-q={r.q ? '1' : '0'} data-r={r.ratio} data-rel={r.rel ? '1' : '0'} hidden={!r.q}>
                 <td class="c s1" data-rank>{r.rank}</td>
-                <td class="s2" style={`--tc:${teamColor(r.team.split('·').at(-1)).c}`}><a class="nm" href={url(`players/${r.id}`)}>{r.name}</a><small class="sub">{r.team.split('·').map((x, i) => <>{i > 0 && '·'}<a href={teamRankHref(x, season, t.k)}>{x}</a></>)}</small></td>
-                <td class="tm" data-teams={r.team}>{r.team.split('·').map((x, i) => <>{i > 0 && '·'}<a href={teamRankHref(x, season, t.k)}>{x}</a></>)}</td>
+                <td class="s2" style={`--tc:${teamColor(r.team.split('·').at(-1)).c}`}><a class="nm" href={url(`players/${r.id}`)}>{r.name}</a><small class="sub tint">{r.team.split('·').map((x, i) => <>{i > 0 && '·'}<a href={teamRankHref(x, season, t.k)}>{x}</a></>)}</small></td>
+                <td class="tm tint" data-teams={r.team} style={`--tc:${teamColor(r.team.split('·').at(-1)).c}`}>{r.team.split('·').map((x, i) => <>{i > 0 && '·'}<a href={teamRankHref(x, season, t.k)}>{x}</a></>)}</td>
                 {r.cells.map((c, i) => <td class:list={['n', { sorted: i === 0 }]} data-s={c.s ?? ''}>{c.t}</td>)}
               </tr>
             ))}
@@ -321,8 +321,8 @@ const teamsHere = TEAMS.filter((t) => [...data.b, ...data.p].some((r) => r.team.
   .note { font-size: 13px; color: var(--muted); }
   .sub { display: none; }
   .tm a, .sub a { display: inline; color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-  /* 팀 색 막대·1~3위·정렬 열(2026-11-30). 팀 색은 구분용이고 좋고 나쁨이 아니다 */
-  td.s2 { box-shadow: inset 3px 0 color-mix(in srgb, var(--tc), #fff var(--tcmix)); padding-left: 10px; }
+  /* 팀 칸 바탕 = 연한 팀 색(2026-11-30 5차, 이름 옆 색 선 대신). 팀 색은 구분용이고 좋고 나쁨이 아니다. 글자 대비 4.5:1 이상(--tcbg) */
+  td.tint { background-color: color-mix(in srgb, var(--tc) var(--tcbg), var(--tcbase)); }
   .sorted { background-color: var(--board); }
   th.sorted { color: var(--board-text); }
   td.sorted { font-weight: 600; }
@@ -366,6 +366,8 @@ const teamsHere = TEAMS.filter((t) => [...data.b, ...data.p].some((r) => r.team.
     .s2 { left: 34px; }
     th.tm, td.tm { padding: 0; font-size: 0; overflow: hidden; }
     .sub { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); }
+    /* 휴대폰은 팀 칸이 이름 아래 줄이라 그 글자 바탕만 팀 색 */
+    .sub.tint { display: table; margin-top: 1px; padding: 0 4px; border-radius: 2px; color: var(--text); background-color: color-mix(in srgb, var(--tc) var(--tcbg), var(--tcbase)); }
     .selecting td.s2 a.nm { display: inline; }
     tr.top td.s1 { background-size: 22px 22px; }
   }

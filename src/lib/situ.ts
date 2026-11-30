@@ -1,4 +1,5 @@
 import { silhouette } from './silhouette';
+import { layoutMove, staticTexts, famOf, pitchName, FAM_LABEL, W as MW, H as MH, M as MM, K as MK } from './pitch-move';
 
 // 선수 페이지 상황별 탭(설계 docs/블로그/선수검색-설계.md 5절). 목업 gen4.py·release_mock.py의 그림을 옮긴 것.
 // HTML 문자열을 돌려주는 함수라서 빌드 때(기본 시즌, set:html)와 브라우저에서(다른 시즌 버튼, situ.json을 받아) 똑같이 쓴다.
@@ -143,13 +144,13 @@ export function renderBatter(e: SituB): string {
   const ptRows = (rs: [string, number, number | null, number | null, number | null, number][]) => {
     const tot = rs.reduce((a, r) => a + r[1], 0);
     return rs.filter((r) => r[1] >= 40).sort((a, b) => b[1] - a[1]).map(([t, n, wh, rv, ops, pa]) =>
-      `<tr><td class="t"><b>${esc(t)}</b></td><td><span class="ub"><i style="width:${Math.min(100, (n / tot) * 250).toFixed(0)}%"></i></span><span class="ubn">${n0((n / tot) * 100)}%</span></td><td class="rvc">${rvBar(rv)}</td><td>${wh == null ? '-' : n0(wh) + '%'}</td><td>${ops == null ? '-' : f3(ops)}<span class="pa">(${pa})</span></td></tr>`).join('');
+      `<tr><td class="t"><b>${pname(t)}</b></td><td><span class="ub ${famOf(t)}"><i style="width:${Math.min(100, (n / tot) * 250).toFixed(0)}%"></i></span><span class="ubn">${n0((n / tot) * 100)}%</span></td><td class="rvc">${rvBar(rv)}</td><td>${wh == null ? '-' : n0(wh) + '%'}</td><td>${ops == null ? '-' : f3(ops)}<span class="pa">(${pa})</span></td></tr>`).join('');
   };
   const allPt = (e.pt ?? []).map(([t, n, wh, rv]) => [t, n, wh, rv, sp[t]?.[4] ?? null, sp[t]?.[0] ?? 0] as [string, number, number | null, number | null, number | null, number]);
   const ptSets: [string, string, string][] = [['전체', '전체', ptRows(allPt)], ['좌투', '좌투수', ptRows(e.ptS?.['좌투'] ?? [])], ['우투', '우투수', ptRows(e.ptS?.['우투'] ?? [])]];
   const ptLive = ptSets.filter(([, , h]) => h);
   if (ptLive.length) {
-    out += h2('구종별 대응', '', true, 'pitch') + '<div class="sgrp">';
+    out += h2('구종별 대응', '', true, 'pitch') + famLegend() + '<div class="sgrp">';
     if (ptLive.length > 1) out += `<div class="sidebar" role="group" aria-label="상대 투수 고르기">${ptLive.map(([k, lab], i) => `<button type="button" data-side="${k}" aria-pressed="${i === 0}">${lab}</button>`).join('')}</div>`;
     out += `<div class="tw"><table class="pt"><thead><tr><th class="t">구종</th><th>비율</th>${rvHead(true)}<th>헛스윙</th><th>OPS(타석)</th></tr></thead>${ptLive.map(([k, , h], i) => `<tbody data-side-body="${k}"${i ? ' hidden' : ''}>${h}</tbody>`).join('')}</table></div></div>`;
   }
@@ -223,32 +224,32 @@ function front(x: number, h: number, H: number, lg: [number, number] | undefined
   return `<svg viewBox="0 0 ${W} ${Ht}" class="front" role="img" aria-label="릴리스 위치: 높이 ${n0(h)}cm, 팔 각도 ${ang}도 ${slot(ang)}">${g}</svg>`;
 }
 
+// 구종 이름 + 계열 색 점(2026-11-30 5차: 직구 계열·오프스피드·브레이킹볼 세 색, 표·그림 공통)
+const pname = (t: string) => `<i class="pf ${famOf(t)}" aria-hidden="true"></i>${esc(pitchName(t))}`;
+const famLegend = () => {
+  return `<p class="pfleg">${FAM_LABEL.map(([k, l]) => `<span><i class="pf ${k}" aria-hidden="true"></i>${l}</span>`).join('')}</p>`;
+};
+
+// 이름표 자리는 pitch-move.ts가 충돌을 피해 고른다(점 둘레 8방향 → 안 되면 지시선으로 바깥). 겹침 검사 scripts/check_move_labels.mjs
 function move(ars: NonNullable<SituP['ars']>, lgm: SituP['lgm'], throws: 'L' | 'R', name: string, season: string, lgslot?: string): string {
-  const W = 320, H = 320, M = 30, K = 2.4, sx = (x: number) => W / 2 + x * K, sy = (y: number) => H / 2 - y * K, f = (v: number) => v.toFixed(1);
+  const W = MW, H = MH, M = MM, K = MK, f = (v: number) => v.toFixed(1);
   const armLeft = throws === 'R';
-  let g = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="ahd"/></marker></defs>';
+  const lay = layoutMove(ars, lgm, throws);
+  let g = '<defs>' + ['fast', 'off', 'brk', 'etc'].map((k) => `<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="ahd ${k}"/></marker>`).join('') + '</defs>';
   g += `<rect x="${armLeft ? M : W / 2}" y="${M}" width="${W / 2 - M}" height="${H - 2 * M}" class="armside"/>`;
   g += `<line x1="${M}" y1="${H / 2}" x2="${W - M}" y2="${H / 2}" class="ax"/><line x1="${W / 2}" y1="${M}" x2="${W / 2}" y2="${H - M}" class="ax"/>`;
   for (const r of [20, 40, 60]) g += `<circle cx="${W / 2}" cy="${H / 2}" r="${r * K}" class="ring"/>`;
-  g += `<text x="${W / 2 + 3}" y="${H / 2 - 40 * K - 3}" class="tk">40cm</text>`;
-  for (const [t, , , , hm, vm] of ars) {
-    if (hm == null || vm == null) continue;
-    const x = Math.max(M, Math.min(W - M, sx(hm))), y = Math.max(M, Math.min(H - M, sy(vm))), L = lgm[t];
-    if (L) {
-      const lx = sx(L[0]), ly = sy(L[1]);
-      g += `<circle cx="${f(lx)}" cy="${f(ly)}" r="5" class="lgp"/>`;
-      if (Math.hypot(x - lx, y - ly) > 9) g += `<line x1="${f(lx)}" y1="${f(ly)}" x2="${f(x)}" y2="${f(y)}" class="arw" marker-end="url(#ah)"/>`;
-    }
-    // 이름표는 화살표가 오는 반대쪽에 둔다(선과 겹치지 않게). 맨 위쪽 점은 아래에
-    const right = L ? x >= sx(L[0]) : hm >= 0;
-    const tx = f(x + (right ? 11 : -11)), anc = right ? 'start' : 'end', ty = f(y + (y < M + 22 ? 22 : 4));
-    g += `<circle cx="${f(x)}" cy="${f(y)}" r="7" class="pd"/><text x="${tx}" y="${ty}" class="pl" text-anchor="${anc}">${esc(t)}</text>`;
-  }
-  g += `<text x="${W / 2}" y="${M - 10}" class="tk" text-anchor="middle">덜 떨어짐(위로 솟음)</text><text x="${W / 2}" y="${H - M + 20}" class="tk" text-anchor="middle">더 떨어짐</text>`;
-  const [a, b] = armLeft ? ['← 던지는 팔 쪽', '반대쪽 →'] : ['← 반대쪽', '던지는 팔 쪽 →'];
-  g += `<text x="${M}" y="${H - M + 20}" class="tk${armLeft ? ' arml' : ''}">${a}</text><text x="${W - M}" y="${H - M + 20}" class="tk${armLeft ? '' : ' arml'}" text-anchor="end">${b}</text>`;
+  for (const t of staticTexts(armLeft)) g += `<text x="${f(t.x)}" y="${f(t.y)}" class="${t.cls}"${t.anchor === 'start' ? '' : ` text-anchor="${t.anchor}"`}>${t.t}</text>`;
+  for (const p of lay.lgs) g += `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="5" class="lgp"/>`;
+  lay.arrows.forEach((a) => {
+    const k = lay.dots.find((d) => d.x === a.x1 && d.y === a.y1)?.fam ?? 'etc';
+    g += `<line x1="${f(a.x0)}" y1="${f(a.y0)}" x2="${f(a.x1)}" y2="${f(a.y1)}" class="arw ${k}" marker-end="url(#ah-${k})"/>`;
+  });
+  for (const l of lay.labels) if (l.lead) g += `<line x1="${f(l.lead[0])}" y1="${f(l.lead[1])}" x2="${f(l.lead[2])}" y2="${f(l.lead[3])}" class="lead"/>`;
+  for (const d of lay.dots) g += `<circle cx="${f(d.x)}" cy="${f(d.y)}" r="7" class="pd ${d.fam}"/>`;
+  for (const l of lay.labels) g += `<text x="${f(l.x)}" y="${f(l.y)}" class="pl" text-anchor="${l.anchor}">${esc(l.t)}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" class="move" role="img" aria-label="구종별 움직임">${g}</svg>
-<div class="mleg"><span><i class="lgp-sw"></i>${season} ${lgslot ? `${lgslot} 투수 평균` : `리그 평균(${throws === 'R' ? '우' : '좌'}투수)`}</span><span><i class="pd-sw"></i>${esc(name)}</span><span>화살표 = 평균에서 옮겨 간 방향</span></div>`;
+<div class="mleg"><span><i class="lgp-sw"></i>${season} ${lgslot ? `${lgslot} 투수 평균` : `리그 평균(${throws === 'R' ? '우' : '좌'}투수)`}</span><span>색 점 = ${esc(name)}</span><span>화살표 = 평균에서 옮겨 간 방향</span></div>`;
 }
 
 export function renderPitcher(e: SituP, name: string, height: number, season: string): string {
@@ -263,7 +264,7 @@ export function renderPitcher(e: SituP, name: string, height: number, season: st
   close();
   const ars = e.ars ?? [];
   if (ars.length) {
-    out += h2('구종 · 구종가치', '', true, 'pitch');
+    out += h2('구종 · 구종가치', '', true, 'pitch') + famLegend();
     const hasMove = ars.some((r) => r[4] != null);
     out += '<div class="arsenal">';
     if (e.rel) {
@@ -276,7 +277,7 @@ ${lg ? `<br><span class="muted">리그 ${hand} 평균(${n0(lg[1])}cm)${Math.abs(
     out += '</div>';
     // 전체 · 좌타자 · 우타자 탭(2026-10-28 사용자). 탭 전환은 [id].astro가 [data-side]로
     const sets: [string, string, Ars][] = [['전체', '전체', ars], ['좌타', '좌타자', e.arsS?.['좌타'] ?? []], ['우타', '우타자', e.arsS?.['우타'] ?? []]];
-    const body = (rs: Ars) => rs.map(([t, u, v, w, hm, vm, rv, ops, pa]) => `<tr><td class="t"><b>${esc(t)}</b></td><td><span class="ub"><i style="width:${Math.min(100, u * 2.5).toFixed(0)}%"></i></span><span class="ubn">${u.toFixed(1)}%</span></td><td>${v?.toFixed(1) ?? '-'}</td><td>${w?.toFixed(1) ?? '-'}%</td>
+    const body = (rs: Ars) => rs.map(([t, u, v, w, hm, vm, rv, ops, pa]) => `<tr><td class="t"><b>${pname(t)}</b></td><td><span class="ub ${famOf(t)}"><i style="width:${Math.min(100, u * 2.5).toFixed(0)}%"></i></span><span class="ubn">${u.toFixed(1)}%</span></td><td>${v?.toFixed(1) ?? '-'}</td><td>${w?.toFixed(1) ?? '-'}%</td>
 <td class="rvc">${rvBar(rv)}</td><td>${f3(ops)}<span class="pa">(${pa})</span></td></tr>`).join('');
     const live = sets.filter(([, , rs]) => rs.length);
     out += '<div class="sgrp">';
