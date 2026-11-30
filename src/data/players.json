@@ -150,5 +150,13 @@
   "weight": 98,
   "pitcher": true,
   "left": false
+ },
+ "박치국": {
+  "team": "두산",
+  "no": "1",
+  "height": 177,
+  "weight": 78,
+  "pitcher": true,
+  "left": false
  }
 }

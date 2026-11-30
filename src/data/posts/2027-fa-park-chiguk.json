@@ -1,0 +1,10515 @@
+{
+ "data_until": "2026 정규시즌(크봇 DB). 두산 와일드카드 1경기 탈락",
+ "profile": {
+  "name": "박치국",
+  "player_id": "67266",
+  "birthday": "1998년 03월 10일",
+  "birth_year": 1998,
+  "age_2027": 29,
+  "career": "인천숭의초-인천신흥중-제물포고",
+  "joininfo": "17두산",
+  "salary_2026": "18700만원",
+  "salary_2026_man": 18700,
+  "hand": null,
+  "height": 177,
+  "weight": 78,
+  "back_no": "1",
+  "team_2026": "두산"
+ },
+ "grade_b": {
+  "rule": {
+   "protect": 25,
+   "pct_with": 100,
+   "pct_only": 200
+  },
+  "salary_2026_man": 18700,
+  "comp_with_player_man": 18700,
+  "comp_only_man": 37400,
+  "protect_n": 25,
+  "note": "B등급 보상: 직전 연봉 100% + 보호선수 25인 외 1명, 또는 200%(원소속 구단이 고름)",
+  "if_grade_a": {
+   "comp_with_player_man": 37400,
+   "comp_only_man": 56100,
+   "protect_n": 20,
+   "note": "같은 연봉으로 A등급이었다면(비교용)"
+  },
+  "grade_cases": {
+   "a_blocked": [
+    {
+     "name": "조상우",
+     "fa_year": 2026,
+     "grade": "A",
+     "team": "KIA",
+     "years": "2년",
+     "total": 15
+    },
+    {
+     "name": "주권",
+     "fa_year": 2024,
+     "grade": "A",
+     "team": "KT",
+     "years": "2+2년",
+     "total": 16
+    }
+   ],
+   "a_moved": [
+    {
+     "name": "최원태",
+     "fa_year": 2025,
+     "grade": "A",
+     "from_team": "LG",
+     "to_team": "삼성",
+     "years": "4년",
+     "total": 70
+    },
+    {
+     "name": "최원준",
+     "fa_year": 2026,
+     "grade": "A",
+     "from_team": "NC",
+     "to_team": "KT",
+     "years": "4년",
+     "total": 48
+    }
+   ],
+   "c_moved": [
+    {
+     "name": "박병호",
+     "fa_year": 2022,
+     "grade": "C",
+     "from_team": "키움",
+     "to_team": "KT",
+     "years": "3년",
+     "total": 30,
+     "comp": 22.5
+    },
+    {
+     "name": "김현수",
+     "fa_year": 2026,
+     "grade": "C",
+     "from_team": "LG",
+     "to_team": "KT",
+     "years": "3년",
+     "total": 50,
+     "comp": 7.5
+    }
+   ]
+  },
+  "comp_known": {
+   "won_salary_2026": 10,
+   "won_comp_max": 30,
+   "yj_salary_2026": 42,
+   "yj_comp_c": 63
+  }
+ },
+ "contract_prev": {
+  "kind": "없음(신규 FA, 단년 연봉 계약)",
+  "note": "톱스타뉴스 2026-11-16 '박치국은 신규', 엑스포츠뉴스 10-29 '생애 첫 FA'. 2026 연봉 1억8700만(SPOTV 11-29)"
+ },
+ "web_facts": {
+  "fa_approval": {
+   "date": "2026-11-16",
+   "grade": "B",
+   "source": "이투데이",
+   "note": "두산 B등급 박치국·정수빈, C등급 양의지"
+  },
+  "unsigned_as_of": "2026-11-29(SPOTV): 두산과 미계약. 구단명 밝힌 타 구단 관심 보도 없음(미확인)",
+  "surgery": [
+   {
+    "date": "2021-07",
+    "kind": "팔꿈치 인대 접합 수술(토미존)",
+    "note": "2021 캠프부터 팔꿈치 통증"
+   },
+   {
+    "date": "2022",
+    "kind": "같은 부위 재발",
+    "note": "6월 1군 복귀 뒤 15경기 만에 다시 불편, 6개월 넘는 2차 재활(재수술 여부 미확인)"
+   }
+  ],
+  "seasons_web": {
+   "2024": "4월부터 부진, 필승조→패전조, 2군 두 차례(날짜 미확인), 와일드카드 엔트리 제외",
+   "2025": "제로심 패스트볼 장착(오노 코치), 8-13 외조모상 경조휴가 말소(부상 아님)"
+  },
+  "demotions_2026": [
+   {
+    "date": "2026-04-07",
+    "reason": "우측 전완근 염좌(4-05 한화전 뒤 통증), 경미",
+    "back": "미확인(4-24 퓨처스 등판, 6-03~05 3연투 보도)"
+   }
+  ],
+  "role_2026": "4월 말소 전 '필승조' 표기. 이후 비중이 줄었다는 평가(SPOTV 11-29), 추격조 이동 기사는 없음",
+  "military": "미확인(2018 아시안게임 금메달 멤버)"
+ },
+ "seasons": [
+  {
+   "season": 2017,
+   "team": "두산",
+   "g": 21,
+   "gs": 3,
+   "role": "불펜(선발 겸)",
+   "w": 1,
+   "l": 1,
+   "sv": 0,
+   "hld": 0,
+   "ip": "32.0",
+   "outs": 96,
+   "era": 6.75,
+   "fip": 5.48,
+   "whip": 1.78,
+   "k_pct": 15.4,
+   "bb_pct": 9.4,
+   "k_bb": 6.0,
+   "hr9": 0.84,
+   "hr": 3,
+   "so": 23,
+   "bb": 14,
+   "hbp": 6,
+   "tbf": 149,
+   "opp_avg": 0.291,
+   "opp_ops": 0.818,
+   "babip": 0.333,
+   "lob_pct": 60.6,
+   "war_fip": -0.17,
+   "war_ra9": -0.59,
+   "war": -0.38,
+   "fb_velo": 138.1,
+   "fb_velo_max": 147.0,
+   "rel_g": 18,
+   "rel_ip": "21.1",
+   "st_ip": "10.2"
+  },
+  {
+   "season": 2018,
+   "team": "두산",
+   "g": 67,
+   "gs": 0,
+   "role": "불펜",
+   "w": 1,
+   "l": 5,
+   "sv": 3,
+   "hld": 17,
+   "ip": "67.0",
+   "outs": 201,
+   "era": 3.63,
+   "fip": 4.09,
+   "whip": 1.55,
+   "k_pct": 20.8,
+   "bb_pct": 3.8,
+   "k_bb": 17.0,
+   "hr9": 0.67,
+   "hr": 5,
+   "so": 60,
+   "bb": 11,
+   "hbp": 9,
+   "tbf": 289,
+   "opp_avg": 0.301,
+   "opp_ops": 0.754,
+   "babip": 0.371,
+   "lob_pct": 75.3,
+   "war_fip": 0.69,
+   "war_ra9": 1.03,
+   "war": 0.86,
+   "fb_velo": 140.6,
+   "fb_velo_max": 146.0,
+   "rel_g": 67,
+   "rel_ip": "67.0",
+   "st_ip": "0.0"
+  },
+  {
+   "season": 2019,
+   "team": "두산",
+   "g": 61,
+   "gs": 0,
+   "role": "불펜",
+   "w": 2,
+   "l": 2,
+   "sv": 3,
+   "hld": 14,
+   "ip": "52.0",
+   "outs": 156,
+   "era": 4.5,
+   "fip": 4.4,
+   "whip": 1.6,
+   "k_pct": 15.4,
+   "bb_pct": 5.3,
+   "k_bb": 10.1,
+   "hr9": 0.87,
+   "hr": 5,
+   "so": 35,
+   "bb": 12,
+   "hbp": 5,
+   "tbf": 227,
+   "opp_avg": 0.312,
+   "opp_ops": 0.825,
+   "babip": 0.353,
+   "lob_pct": 74.3,
+   "war_fip": -0.21,
+   "war_ra9": -0.02,
+   "war": -0.11,
+   "fb_velo": 141.6,
+   "fb_velo_max": 148.0,
+   "rel_g": 61,
+   "rel_ip": "52.0",
+   "st_ip": "0.0"
+  },
+  {
+   "season": 2020,
+   "team": "두산",
+   "g": 63,
+   "gs": 0,
+   "role": "불펜",
+   "w": 4,
+   "l": 4,
+   "sv": 0,
+   "hld": 7,
+   "ip": "71.2",
+   "outs": 215,
+   "era": 2.89,
+   "fip": 4.21,
+   "whip": 1.45,
+   "k_pct": 21.2,
+   "bb_pct": 9.3,
+   "k_bb": 11.9,
+   "hr9": 0.63,
+   "hr": 5,
+   "so": 66,
+   "bb": 29,
+   "hbp": 5,
+   "tbf": 312,
+   "opp_avg": 0.238,
+   "opp_ops": 0.672,
+   "babip": 0.294,
+   "lob_pct": 70.7,
+   "war_fip": 0.34,
+   "war_ra9": 0.65,
+   "war": 0.49,
+   "fb_velo": 143.2,
+   "fb_velo_max": 149.0,
+   "rel_g": 63,
+   "rel_ip": "71.2",
+   "st_ip": "0.0"
+  },
+  {
+   "season": 2021,
+   "team": "두산",
+   "g": 23,
+   "gs": 0,
+   "role": "불펜",
+   "w": 2,
+   "l": 1,
+   "sv": 0,
+   "hld": 8,
+   "ip": "22.0",
+   "outs": 66,
+   "era": 4.09,
+   "fip": 4.27,
+   "whip": 1.5,
+   "k_pct": 21.5,
+   "bb_pct": 9.7,
+   "k_bb": 11.8,
+   "hr9": 0.82,
+   "hr": 2,
+   "so": 20,
+   "bb": 9,
+   "hbp": 1,
+   "tbf": 93,
+   "opp_avg": 0.273,
+   "opp_ops": 0.772,
+   "babip": 0.345,
+   "lob_pct": 70.9,
+   "war_fip": 0.02,
+   "war_ra9": 0.07,
+   "war": 0.05,
+   "fb_velo": 143.7,
+   "fb_velo_max": 149.0,
+   "rel_g": 23,
+   "rel_ip": "22.0",
+   "st_ip": "0.0"
+  },
+  {
+   "season": 2022,
+   "team": "두산",
+   "g": 15,
+   "gs": 0,
+   "role": "불펜",
+   "w": 1,
+   "l": 2,
+   "sv": 0,
+   "hld": 3,
+   "ip": "11.2",
+   "outs": 35,
+   "era": 5.4,
+   "fip": 4.45,
+   "whip": 1.54,
+   "k_pct": 24.0,
+   "bb_pct": 16.0,
+   "k_bb": 8.0,
+   "hr9": 0.0,
+   "hr": 0,
+   "so": 12,
+   "bb": 8,
+   "hbp": 3,
+   "tbf": 50,
+   "opp_avg": 0.158,
+   "opp_ops": 0.505,
+   "babip": 0.231,
+   "lob_pct": 52.9,
+   "war_fip": -0.07,
+   "war_ra9": -0.26,
+   "war": -0.17,
+   "fb_velo": 144.2,
+   "fb_velo_max": 149.0,
+   "rel_g": 15,
+   "rel_ip": "11.2",
+   "st_ip": "0.0"
+  },
+  {
+   "season": 2023,
+   "team": "두산",
+   "g": 62,
+   "gs": 0,
+   "role": "불펜",
+   "w": 5,
+   "l": 3,
+   "sv": 2,
+   "hld": 11,
+   "ip": "52.2",
+   "outs": 158,
+   "era": 3.59,
+   "fip": 3.79,
+   "whip": 1.52,
+   "k_pct": 20.4,
+   "bb_pct": 8.5,
+   "k_bb": 11.9,
+   "hr9": 0.51,
+   "hr": 3,
+   "so": 48,
+   "bb": 20,
+   "hbp": 5,
+   "tbf": 235,
+   "opp_avg": 0.258,
+   "opp_ops": 0.701,
+   "babip": 0.323,
+   "lob_pct": 76.2,
+   "war_fip": 0.21,
+   "war_ra9": 0.52,
+   "war": 0.36,
+   "fb_velo": 143.6,
+   "fb_velo_max": 149.0,
+   "rel_g": 62,
+   "rel_ip": "52.2",
+   "st_ip": "0.0"
+  },
+  {
+   "season": 2024,
+   "team": "두산",
+   "g": 52,
+   "gs": 0,
+   "role": "불펜",
+   "w": 2,
+   "l": 3,
+   "sv": 1,
+   "hld": 3,
+   "ip": "48.0",
+   "outs": 144,
+   "era": 6.38,
+   "fip": 6.24,
+   "whip": 1.81,
+   "k_pct": 15.8,
+   "bb_pct": 7.7,
+   "k_bb": 8.1,
+   "hr9": 1.5,
+   "hr": 8,
+   "so": 35,
+   "bb": 17,
+   "hbp": 10,
+   "tbf": 221,
+   "opp_avg": 0.316,
+   "opp_ops": 0.87,
+   "babip": 0.345,
+   "lob_pct": 69.5,
+   "war_fip": -0.61,
+   "war_ra9": -0.42,
+   "war": -0.52,
+   "fb_velo": 143.9,
+   "fb_velo_max": 149.0,
+   "rel_g": 52,
+   "rel_ip": "48.0",
+   "st_ip": "0.0"
+  },
+  {
+   "season": 2025,
+   "team": "두산",
+   "g": 73,
+   "gs": 0,
+   "role": "불펜",
+   "w": 4,
+   "l": 4,
+   "sv": 2,
+   "hld": 16,
+   "ip": "62.1",
+   "outs": 187,
+   "era": 3.75,
+   "fip": 3.83,
+   "whip": 1.38,
+   "k_pct": 21.1,
+   "bb_pct": 7.4,
+   "k_bb": 13.7,
+   "hr9": 0.58,
+   "hr": 4,
+   "so": 57,
+   "bb": 20,
+   "hbp": 7,
+   "tbf": 270,
+   "opp_avg": 0.245,
+   "opp_ops": 0.679,
+   "babip": 0.305,
+   "lob_pct": 63.0,
+   "war_fip": 0.42,
+   "war_ra9": -0.15,
+   "war": 0.14,
+   "fb_velo": 147.0,
+   "fb_velo_max": 151.0,
+   "rel_g": 73,
+   "rel_ip": "62.1",
+   "st_ip": "0.0"
+  },
+  {
+   "season": 2026,
+   "team": "두산",
+   "g": 56,
+   "gs": 0,
+   "role": "불펜",
+   "w": 0,
+   "l": 2,
+   "sv": 0,
+   "hld": 8,
+   "ip": "48.1",
+   "outs": 145,
+   "era": 5.4,
+   "fip": 4.09,
+   "whip": 1.82,
+   "k_pct": 19.3,
+   "bb_pct": 5.6,
+   "k_bb": 13.7,
+   "hr9": 0.74,
+   "hr": 4,
+   "so": 45,
+   "bb": 13,
+   "hbp": 7,
+   "tbf": 233,
+   "opp_avg": 0.324,
+   "opp_ops": 0.834,
+   "babip": 0.394,
+   "lob_pct": 62.7,
+   "war_fip": 0.39,
+   "war_ra9": -0.77,
+   "war": -0.19,
+   "fb_velo": 145.9,
+   "fb_velo_max": 150.0,
+   "rel_g": 56,
+   "rel_ip": "48.1",
+   "st_ip": "0.0"
+  }
+ ],
+ "recent3": {
+  "seasons": "2024~2026",
+  "g": 181,
+  "ip": "158.2",
+  "era": 5.05,
+  "fip_ip_weighted": 4.64,
+  "k_pct": 18.9,
+  "bb_pct": 6.9,
+  "hr9": 0.91,
+  "sv": 3,
+  "hld": 27,
+  "war_sum": -0.57,
+  "war_by_season": {
+   "2024": -0.52,
+   "2025": 0.14,
+   "2026": -0.19
+  },
+  "ww": -0.14,
+  "note": "fip_ip_weighted = 시즌 FIP를 이닝으로 가중 평균(시즌 상수가 달라 합계 재계산 대신). ww = 가중 WAR(1:2:3)"
+ },
+ "career": {
+  "seasons": 10,
+  "first": 2017,
+  "last": 2026,
+  "g": 493,
+  "gs": 3,
+  "w": 22,
+  "l": 27,
+  "sv": 11,
+  "hld": 87,
+  "ip": "467.2",
+  "era": 4.37,
+  "k_pct": 19.3,
+  "bb_pct": 7.4,
+  "war_fip": 1.01,
+  "war_ra9": 0.06,
+  "war": 0.53,
+  "missing_seasons": [],
+  "missing_note": "빈 시즌 없음. 2021(23경기 22이닝)·2022(15경기 11.2이닝)는 짧음 — 사유는 web_facts"
+ },
+ "relief_2026": {
+  "entry": {
+   "inning_start": {
+    "g": 41,
+    "ip": "36.0",
+    "era": 5.75,
+    "ra9": 7.25,
+    "wpa": -0.17,
+    "avg_outs": 2.63
+   },
+   "mid_inning": {
+    "g": 15,
+    "ip": "12.1",
+    "era": 4.38,
+    "ra9": 5.11,
+    "wpa": 0.35,
+    "avg_outs": 2.47
+   },
+   "mid_with_runners": {
+    "g": 13,
+    "ip": "10.1",
+    "era": 5.23,
+    "ra9": 6.1,
+    "wpa": 0.31,
+    "avg_outs": 2.38
+   },
+   "inherited_runners": 24,
+   "inherited_scored": 11,
+   "inherited_apps": 13,
+   "inherited_apps_not_finished_half": 4,
+   "by_inning": {
+    "2회": 1,
+    "4회": 1,
+    "5회": 4,
+    "6회": 15,
+    "7회": 15,
+    "8회": 16,
+    "9회": 3,
+    "연장": 1
+   },
+   "by_margin": {
+    "리드 4점 이상": {
+     "g": 15,
+     "ip": "13.1",
+     "era": 8.1,
+     "ra9": 10.12,
+     "wpa": -0.03,
+     "avg_outs": 2.67
+    },
+    "리드 1~3점": {
+     "g": 9,
+     "ip": "7.2",
+     "era": 2.35,
+     "ra9": 2.35,
+     "wpa": -0.04,
+     "avg_outs": 2.56
+    },
+    "동점": {
+     "g": 9,
+     "ip": "8.0",
+     "era": 5.62,
+     "ra9": 7.88,
+     "wpa": 0.54,
+     "avg_outs": 2.67
+    },
+    "열세 1~3점": {
+     "g": 12,
+     "ip": "9.2",
+     "era": 5.59,
+     "ra9": 7.45,
+     "wpa": -0.33,
+     "avg_outs": 2.42
+    },
+    "열세 4점 이상": {
+     "g": 11,
+     "ip": "9.2",
+     "era": 3.72,
+     "ra9": 3.72,
+     "wpa": 0.03,
+     "avg_outs": 2.64
+    }
+   }
+  },
+  "usage": {
+   "apps": 56,
+   "multi_inning": 7,
+   "outs_dist": {
+    "1아웃 이하": 19,
+    "1이닝(3아웃)": 30,
+    "1이닝 초과~2이닝 미만": 7
+   },
+   "avg_outs": 2.59,
+   "avg_pitches": 15.8,
+   "max_pitches": 30,
+   "b2b": {
+    "g": 16,
+    "ip": "13.2",
+    "era": 3.95,
+    "ra9": 5.27,
+    "wpa": -0.1,
+    "avg_outs": 2.56
+   },
+   "three_in_row": 1,
+   "rest_days": {
+    "2~3일": 15,
+    "0일(연투)": 16,
+    "4일 이상": 13,
+    "1일": 11
+   },
+   "scoreless_apps": 35,
+   "apps_r2plus": 9
+  },
+  "month": {
+   "3월": {
+    "g": 1,
+    "ip": "0.1",
+    "tbf": 3,
+    "era": 0.0,
+    "whip": 6.0,
+    "k_pct": 33.3,
+    "bb_pct": 0.0,
+    "opp_avg": 0.667,
+    "opp_ops": 1.667,
+    "hr": 0
+   },
+   "4월": {
+    "g": 3,
+    "ip": "1.2",
+    "tbf": 9,
+    "era": 0.0,
+    "whip": 3.0,
+    "k_pct": 0.0,
+    "bb_pct": 11.1,
+    "opp_avg": 0.333,
+    "opp_ops": 0.889,
+    "hr": 0
+   },
+   "5월": {
+    "g": 13,
+    "ip": "11.1",
+    "tbf": 54,
+    "era": 3.18,
+    "whip": 1.41,
+    "k_pct": 18.5,
+    "bb_pct": 3.7,
+    "opp_avg": 0.271,
+    "opp_ops": 0.683,
+    "hr": 0
+   },
+   "6월": {
+    "g": 9,
+    "ip": "7.2",
+    "tbf": 35,
+    "era": 3.52,
+    "whip": 1.7,
+    "k_pct": 25.7,
+    "bb_pct": 11.4,
+    "opp_avg": 0.286,
+    "opp_ops": 0.704,
+    "hr": 0
+   },
+   "7월": {
+    "g": 9,
+    "ip": "7.2",
+    "tbf": 41,
+    "era": 5.87,
+    "whip": 2.35,
+    "k_pct": 14.6,
+    "bb_pct": 7.3,
+    "opp_avg": 0.378,
+    "opp_ops": 0.953,
+    "hr": 1
+   },
+   "8월": {
+    "g": 8,
+    "ip": "7.1",
+    "tbf": 30,
+    "era": 2.45,
+    "whip": 1.36,
+    "k_pct": 20.0,
+    "bb_pct": 3.3,
+    "opp_avg": 0.276,
+    "opp_ops": 0.61,
+    "hr": 0
+   },
+   "9월": {
+    "g": 11,
+    "ip": "11.0",
+    "tbf": 52,
+    "era": 9.82,
+    "whip": 1.82,
+    "k_pct": 21.2,
+    "bb_pct": 3.8,
+    "opp_avg": 0.34,
+    "opp_ops": 0.967,
+    "hr": 2
+   },
+   "10월": {
+    "g": 2,
+    "ip": "1.1",
+    "tbf": 9,
+    "era": 20.25,
+    "whip": 3.0,
+    "k_pct": 22.2,
+    "bb_pct": 0.0,
+    "opp_avg": 0.444,
+    "opp_ops": 1.222,
+    "hr": 1
+   }
+  },
+  "period": {
+   "to_aug": {
+    "g": 43,
+    "ip": "36.0",
+    "era": 3.5,
+    "ra9": 5.0,
+    "fip": 3.66,
+    "k_pct": 18.5,
+    "bbh_pct": 9.8
+   },
+   "sep_oct": {
+    "g": 13,
+    "ip": "12.1",
+    "era": 10.95,
+    "ra9": 11.68,
+    "fip": 5.36,
+    "k_pct": 21.3,
+    "bbh_pct": 6.6
+   },
+   "note": "pitcher_games 등판 단위 합. FIP는 2026 시즌 상수, 볼넷 항목은 bb_hbp"
+  },
+  "hand": {
+   "우타": {
+    "2023": {
+     "g": null,
+     "ip": null,
+     "tbf": 146,
+     "era": null,
+     "whip": null,
+     "k_pct": 21.2,
+     "bb_pct": 6.8,
+     "opp_avg": 0.241,
+     "opp_ops": 0.616,
+     "hr": 1
+    },
+    "2025": {
+     "g": null,
+     "ip": null,
+     "tbf": 160,
+     "era": null,
+     "whip": null,
+     "k_pct": 24.4,
+     "bb_pct": 6.9,
+     "opp_avg": 0.179,
+     "opp_ops": 0.497,
+     "hr": 1
+    },
+    "2026": {
+     "g": null,
+     "ip": null,
+     "tbf": 143,
+     "era": null,
+     "whip": null,
+     "k_pct": 22.4,
+     "bb_pct": 2.8,
+     "opp_avg": 0.313,
+     "opp_ops": 0.813,
+     "hr": 3
+    },
+    "2024": {
+     "g": null,
+     "ip": null,
+     "tbf": 144,
+     "era": null,
+     "whip": null,
+     "k_pct": 16.0,
+     "bb_pct": 4.9,
+     "opp_avg": 0.274,
+     "opp_ops": 0.764,
+     "hr": 5
+    }
+   },
+   "좌타": {
+    "2023": {
+     "g": null,
+     "ip": null,
+     "tbf": 89,
+     "era": null,
+     "whip": null,
+     "k_pct": 19.1,
+     "bb_pct": 11.2,
+     "opp_avg": 0.289,
+     "opp_ops": 0.847,
+     "hr": 2
+    },
+    "2025": {
+     "g": null,
+     "ip": null,
+     "tbf": 110,
+     "era": null,
+     "whip": null,
+     "k_pct": 16.4,
+     "bb_pct": 8.2,
+     "opp_avg": 0.34,
+     "opp_ops": 0.943,
+     "hr": 3
+    },
+    "2026": {
+     "g": null,
+     "ip": null,
+     "tbf": 90,
+     "era": null,
+     "whip": null,
+     "k_pct": 14.4,
+     "bb_pct": 10.0,
+     "opp_avg": 0.342,
+     "opp_ops": 0.868,
+     "hr": 1
+    },
+    "2024": {
+     "g": null,
+     "ip": null,
+     "tbf": 77,
+     "era": null,
+     "whip": null,
+     "k_pct": 15.6,
+     "bb_pct": 13.0,
+     "opp_avg": 0.397,
+     "opp_ops": 1.074,
+     "hr": 3
+    }
+   }
+  },
+  "runner": {
+   "득점권": {
+    "g": null,
+    "ip": null,
+    "tbf": 72,
+    "era": null,
+    "whip": null,
+    "k_pct": 18.1,
+    "bb_pct": 9.7,
+    "opp_avg": 0.333,
+    "opp_ops": 0.842,
+    "hr": 1
+   },
+   "만루": {
+    "g": null,
+    "ip": null,
+    "tbf": 10,
+    "era": null,
+    "whip": null,
+    "k_pct": 10.0,
+    "bb_pct": 10.0,
+    "opp_avg": 0.625,
+    "opp_ops": 1.325,
+    "hr": 0
+   },
+   "주자 없음": {
+    "g": null,
+    "ip": null,
+    "tbf": 111,
+    "era": null,
+    "whip": null,
+    "k_pct": 18.0,
+    "bb_pct": 3.6,
+    "opp_avg": 0.324,
+    "opp_ops": 0.818,
+    "hr": 2
+   },
+   "주자 있음": {
+    "g": null,
+    "ip": null,
+    "tbf": 122,
+    "era": null,
+    "whip": null,
+    "k_pct": 20.5,
+    "bb_pct": 7.4,
+    "opp_avg": 0.324,
+    "opp_ops": 0.849,
+    "hr": 2
+   }
+  },
+  "two_strike": {
+   "2스트라이크": {
+    "2024": {
+     "g": null,
+     "ip": null,
+     "tbf": 96,
+     "era": null,
+     "whip": null,
+     "k_pct": 36.5,
+     "bb_pct": 9.4,
+     "opp_avg": 0.179,
+     "opp_ops": 0.533,
+     "hr": 1
+    },
+    "2023": {
+     "g": null,
+     "ip": null,
+     "tbf": 127,
+     "era": null,
+     "whip": null,
+     "k_pct": 37.8,
+     "bb_pct": 7.1,
+     "opp_avg": 0.219,
+     "opp_ops": 0.58,
+     "hr": 1
+    },
+    "2025": {
+     "g": null,
+     "ip": null,
+     "tbf": 144,
+     "era": null,
+     "whip": null,
+     "k_pct": 39.6,
+     "bb_pct": 4.9,
+     "opp_avg": 0.163,
+     "opp_ops": 0.43,
+     "hr": 1
+    },
+    "2026": {
+     "g": null,
+     "ip": null,
+     "tbf": 121,
+     "era": null,
+     "whip": null,
+     "k_pct": 37.2,
+     "bb_pct": 5.8,
+     "opp_avg": 0.211,
+     "opp_ops": 0.556,
+     "hr": 1
+    }
+   }
+  },
+  "wpa": 0.18,
+  "wpa_pa_top5": [
+   {
+    "game_date": "2026-06-04",
+    "inning": 7,
+    "batter_name": "오재원",
+    "batter_team": "한화",
+    "result_text": "투수 플라이 아웃 (번트)",
+    "w": 23.3
+   },
+   {
+    "game_date": "2026-08-01",
+    "inning": 11,
+    "batter_name": "오지환",
+    "batter_team": "LG",
+    "result_text": "유격수 파울플라이 아웃",
+    "w": 20.2
+   },
+   {
+    "game_date": "2026-05-07",
+    "inning": 8,
+    "batter_name": "송찬의",
+    "batter_team": "LG",
+    "result_text": "삼진 아웃",
+    "w": 11.6
+   },
+   {
+    "game_date": "2026-05-07",
+    "inning": 8,
+    "batter_name": "구본혁",
+    "batter_team": "LG",
+    "result_text": "우익수 플라이 아웃",
+    "w": 11.3
+   },
+   {
+    "game_date": "2026-08-01",
+    "inning": 11,
+    "batter_name": "문정빈",
+    "batter_team": "LG",
+    "result_text": "우익수 플라이 아웃",
+    "w": 11.2
+   }
+  ],
+  "wpa_pa_low5": [
+   {
+    "game_date": "2026-06-04",
+    "inning": 7,
+    "batter_name": "이도윤",
+    "batter_team": "한화",
+    "result_text": "우익수 오른쪽 2루타",
+    "w": -17.1
+   },
+   {
+    "game_date": "2026-06-09",
+    "inning": 7,
+    "batter_name": "손호영",
+    "batter_team": "롯데",
+    "result_text": "우익수 앞 1루타",
+    "w": -16.5
+   },
+   {
+    "game_date": "2026-05-07",
+    "inning": 8,
+    "batter_name": "오스틴",
+    "batter_team": "LG",
+    "result_text": "우중간 3루타",
+    "w": -14.6
+   },
+   {
+    "game_date": "2026-05-07",
+    "inning": 8,
+    "batter_name": "박해민",
+    "batter_team": "LG",
+    "result_text": "1루수 앞 내야안타",
+    "w": -12.4
+   },
+   {
+    "game_date": "2026-06-04",
+    "inning": 7,
+    "batter_name": "황영묵",
+    "batter_team": "한화",
+    "result_text": "중견수 앞 1루타",
+    "w": -11.9
+   }
+  ],
+  "wpa_app_best3": [
+   {
+    "date": "2026-08-01",
+    "inning": 11,
+    "margin": 0,
+    "outs": 2,
+    "r": 0,
+    "wpa": 0.247
+   },
+   {
+    "date": "2026-08-27",
+    "inning": 8,
+    "margin": 0,
+    "outs": 5,
+    "r": 0,
+    "wpa": 0.227
+   },
+   {
+    "date": "2026-06-11",
+    "inning": 6,
+    "margin": 2,
+    "outs": 4,
+    "r": 0,
+    "wpa": 0.167
+   }
+  ],
+  "wpa_app_worst3": [
+   {
+    "date": "2026-10-12",
+    "inning": 2,
+    "margin": 0,
+    "outs": 1,
+    "r": 3,
+    "wpa": -0.217
+   },
+   {
+    "date": "2026-06-09",
+    "inning": 7,
+    "margin": 3,
+    "outs": 1,
+    "r": 0,
+    "wpa": -0.149
+   },
+   {
+    "date": "2026-05-07",
+    "inning": 8,
+    "margin": 2,
+    "outs": 2,
+    "r": 1,
+    "wpa": -0.146
+   }
+  ],
+  "abs_wpa_per_pa": 2.82,
+  "pa_wpa_null": 3,
+  "score_check": {
+   "games": 56,
+   "match": 56
+  },
+  "apps": [
+   {
+    "game_id": "20260328OBNC0",
+    "date": "2026-03-28",
+    "inning": 6,
+    "outs_entry": 2,
+    "bases_entry": 3,
+    "inning_start": false,
+    "inherited": 2,
+    "inherited_scored": 2,
+    "finished_entry_half": true,
+    "margin": -4,
+    "outs": 1,
+    "er": 0,
+    "r": 0,
+    "pitches": 7,
+    "bf": 3,
+    "wpa": -0.037,
+    "abs_wpa_per_pa": 1.53,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260401OBSS0",
+    "date": "2026-04-01",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -11,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 19,
+    "bf": 4,
+    "wpa": -0.0,
+    "abs_wpa_per_pa": 0.01,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260404HHOB0",
+    "date": "2026-04-04",
+    "inning": 5,
+    "outs_entry": 2,
+    "bases_entry": 7,
+    "inning_start": false,
+    "inherited": 3,
+    "inherited_scored": 1,
+    "finished_entry_half": true,
+    "margin": -5,
+    "outs": 1,
+    "er": 0,
+    "r": 0,
+    "pitches": 9,
+    "bf": 2,
+    "wpa": -0.012,
+    "abs_wpa_per_pa": 2.04,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260405HHOB0",
+    "date": "2026-04-05",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": false,
+    "margin": 3,
+    "outs": 1,
+    "er": 0,
+    "r": 0,
+    "pitches": 17,
+    "bf": 3,
+    "wpa": -0.061,
+    "abs_wpa_per_pa": 3.82,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260501OBWO0",
+    "date": "2026-05-01",
+    "inning": 6,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 5,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 16,
+    "bf": 3,
+    "wpa": 0.031,
+    "abs_wpa_per_pa": 1.03,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260503OBWO0",
+    "date": "2026-05-03",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 11,
+    "outs": 3,
+    "er": 0,
+    "r": 1,
+    "pitches": 24,
+    "bf": 6,
+    "wpa": 0.0,
+    "abs_wpa_per_pa": 0.1,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260506OBLG0",
+    "date": "2026-05-06",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -4,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 17,
+    "bf": 4,
+    "wpa": 0.009,
+    "abs_wpa_per_pa": 0.44,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260507OBLG0",
+    "date": "2026-05-07",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": false,
+    "margin": 2,
+    "outs": 2,
+    "er": 1,
+    "r": 1,
+    "pitches": 15,
+    "bf": 5,
+    "wpa": -0.146,
+    "abs_wpa_per_pa": 12.08,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260509SKOB0",
+    "date": "2026-05-09",
+    "inning": 7,
+    "outs_entry": 2,
+    "bases_entry": 2,
+    "inning_start": false,
+    "inherited": 1,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 3,
+    "outs": 4,
+    "er": 0,
+    "r": 0,
+    "pitches": 27,
+    "bf": 5,
+    "wpa": 0.046,
+    "abs_wpa_per_pa": 1.55,
+    "innings_span": 2
+   },
+   {
+    "game_id": "20260510SKOB0",
+    "date": "2026-05-10",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": false,
+    "margin": 2,
+    "outs": 1,
+    "er": 0,
+    "r": 0,
+    "pitches": 19,
+    "bf": 3,
+    "wpa": -0.092,
+    "abs_wpa_per_pa": 7.09,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260514OBHT0",
+    "date": "2026-05-14",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -1,
+    "outs": 3,
+    "er": 0,
+    "r": 1,
+    "pitches": 30,
+    "bf": 6,
+    "wpa": -0.068,
+    "abs_wpa_per_pa": 5.57,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260515LTOB0",
+    "date": "2026-05-15",
+    "inning": 6,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": false,
+    "margin": 0,
+    "outs": 2,
+    "er": 1,
+    "r": 1,
+    "pitches": 10,
+    "bf": 3,
+    "wpa": 0.024,
+    "abs_wpa_per_pa": 3.31,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260517LTOB0",
+    "date": "2026-05-17",
+    "inning": 9,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 6,
+    "outs": 3,
+    "er": 2,
+    "r": 2,
+    "pitches": 10,
+    "bf": 5,
+    "wpa": 0.004,
+    "abs_wpa_per_pa": 0.9,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260523OBHH0",
+    "date": "2026-05-23",
+    "inning": 6,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": false,
+    "margin": 0,
+    "outs": 1,
+    "er": 0,
+    "r": 2,
+    "pitches": 9,
+    "bf": 3,
+    "wpa": -0.13,
+    "abs_wpa_per_pa": 4.6,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260524OBHH0",
+    "date": "2026-05-24",
+    "inning": 6,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -4,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 10,
+    "bf": 3,
+    "wpa": 0.013,
+    "abs_wpa_per_pa": 0.43,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260529OBSS0",
+    "date": "2026-05-29",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -3,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 9,
+    "bf": 3,
+    "wpa": 0.016,
+    "abs_wpa_per_pa": 0.54,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260531OBSS0",
+    "date": "2026-05-31",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -4,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 18,
+    "bf": 5,
+    "wpa": 0.009,
+    "abs_wpa_per_pa": 0.54,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260603HHOB0",
+    "date": "2026-06-03",
+    "inning": 6,
+    "outs_entry": 2,
+    "bases_entry": 3,
+    "inning_start": false,
+    "inherited": 2,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 0,
+    "outs": 4,
+    "er": 0,
+    "r": 0,
+    "pitches": 13,
+    "bf": 4,
+    "wpa": 0.166,
+    "abs_wpa_per_pa": 4.15,
+    "innings_span": 2
+   },
+   {
+    "game_id": "20260604HHOB0",
+    "date": "2026-06-04",
+    "inning": 6,
+    "outs_entry": 2,
+    "bases_entry": 6,
+    "inning_start": false,
+    "inherited": 2,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 2,
+    "outs": 4,
+    "er": 1,
+    "r": 1,
+    "pitches": 14,
+    "bf": 6,
+    "wpa": 0.07,
+    "abs_wpa_per_pa": 12.78,
+    "innings_span": 2
+   },
+   {
+    "game_id": "20260605WOOB0",
+    "date": "2026-06-05",
+    "inning": 7,
+    "outs_entry": 2,
+    "bases_entry": 1,
+    "inning_start": false,
+    "inherited": 1,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 0,
+    "outs": 3,
+    "er": 1,
+    "r": 1,
+    "pitches": 16,
+    "bf": 4,
+    "wpa": 0.089,
+    "abs_wpa_per_pa": 5.58,
+    "innings_span": 2
+   },
+   {
+    "game_id": "20260609OBLT0",
+    "date": "2026-06-09",
+    "inning": 7,
+    "outs_entry": 1,
+    "bases_entry": 5,
+    "inning_start": false,
+    "inherited": 2,
+    "inherited_scored": 2,
+    "finished_entry_half": false,
+    "margin": 3,
+    "outs": 1,
+    "er": 0,
+    "r": 0,
+    "pitches": 13,
+    "bf": 3,
+    "wpa": -0.149,
+    "abs_wpa_per_pa": 7.92,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260611OBLT0",
+    "date": "2026-06-11",
+    "inning": 6,
+    "outs_entry": 2,
+    "bases_entry": 3,
+    "inning_start": false,
+    "inherited": 2,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 2,
+    "outs": 4,
+    "er": 0,
+    "r": 0,
+    "pitches": 18,
+    "bf": 4,
+    "wpa": 0.167,
+    "abs_wpa_per_pa": 4.18,
+    "innings_span": 2
+   },
+   {
+    "game_id": "20260612OBHT0",
+    "date": "2026-06-12",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 3,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 10,
+    "bf": 3,
+    "wpa": 0.063,
+    "abs_wpa_per_pa": 2.09,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260617KTOB0",
+    "date": "2026-06-17",
+    "inning": 5,
+    "outs_entry": 2,
+    "bases_entry": 3,
+    "inning_start": false,
+    "inherited": 2,
+    "inherited_scored": 2,
+    "finished_entry_half": false,
+    "margin": -3,
+    "outs": 0,
+    "er": 1,
+    "r": 1,
+    "pitches": 21,
+    "bf": 4,
+    "wpa": -0.141,
+    "abs_wpa_per_pa": 3.53,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260619OBLG0",
+    "date": "2026-06-19",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": false,
+    "margin": -1,
+    "outs": 2,
+    "er": 0,
+    "r": 0,
+    "pitches": 10,
+    "bf": 3,
+    "wpa": 0.009,
+    "abs_wpa_per_pa": 1.71,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260623OBHH0",
+    "date": "2026-06-23",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": false,
+    "margin": 0,
+    "outs": 2,
+    "er": 0,
+    "r": 0,
+    "pitches": 17,
+    "bf": 4,
+    "wpa": 0.011,
+    "abs_wpa_per_pa": 5.92,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260701LTOB0",
+    "date": "2026-07-01",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -1,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 16,
+    "bf": 4,
+    "wpa": 0.062,
+    "abs_wpa_per_pa": 2.31,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260702LTOB0",
+    "date": "2026-07-02",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 6,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 22,
+    "bf": 5,
+    "wpa": 0.013,
+    "abs_wpa_per_pa": 1.01,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260704OBWO0",
+    "date": "2026-07-04",
+    "inning": 6,
+    "outs_entry": 1,
+    "bases_entry": 6,
+    "inning_start": false,
+    "inherited": 2,
+    "inherited_scored": 2,
+    "finished_entry_half": false,
+    "margin": 7,
+    "outs": 1,
+    "er": 2,
+    "r": 2,
+    "pitches": 22,
+    "bf": 5,
+    "wpa": -0.14,
+    "abs_wpa_per_pa": 5.25,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260705OBWO0",
+    "date": "2026-07-05",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 3,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 11,
+    "bf": 4,
+    "wpa": 0.064,
+    "abs_wpa_per_pa": 2.84,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260708SKOB0",
+    "date": "2026-07-08",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 6,
+    "outs": 3,
+    "er": 2,
+    "r": 2,
+    "pitches": 12,
+    "bf": 6,
+    "wpa": -0.003,
+    "abs_wpa_per_pa": 0.67,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260718OBNC0",
+    "date": "2026-07-18",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 4,
+    "outs": 3,
+    "er": 0,
+    "r": 1,
+    "pitches": 11,
+    "bf": 5,
+    "wpa": 0.014,
+    "abs_wpa_per_pa": 2.58,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260721OBKT0",
+    "date": "2026-07-21",
+    "inning": 6,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -1,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 17,
+    "bf": 4,
+    "wpa": 0.053,
+    "abs_wpa_per_pa": 2.52,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260724SSOB0",
+    "date": "2026-07-24",
+    "inning": 5,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -9,
+    "outs": 3,
+    "er": 1,
+    "r": 1,
+    "pitches": 23,
+    "bf": 6,
+    "wpa": -0.003,
+    "abs_wpa_per_pa": 0.15,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260729OBSK0",
+    "date": "2026-07-29",
+    "inning": 8,
+    "outs_entry": 2,
+    "bases_entry": 0,
+    "inning_start": false,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -4,
+    "outs": 1,
+    "er": 0,
+    "r": 0,
+    "pitches": 6,
+    "bf": 2,
+    "wpa": 0.001,
+    "abs_wpa_per_pa": 0.14,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260801LGOB0",
+    "date": "2026-08-01",
+    "inning": 11,
+    "outs_entry": 1,
+    "bases_entry": 3,
+    "inning_start": false,
+    "inherited": 2,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 0,
+    "outs": 2,
+    "er": 0,
+    "r": 0,
+    "pitches": 12,
+    "bf": 4,
+    "wpa": 0.247,
+    "abs_wpa_per_pa": 12.69,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260802LGOB0",
+    "date": "2026-08-02",
+    "inning": 9,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 5,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 14,
+    "bf": 5,
+    "wpa": 0.009,
+    "abs_wpa_per_pa": 0.76,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260812HHOB0",
+    "date": "2026-08-12",
+    "inning": 6,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": false,
+    "margin": -1,
+    "outs": 1,
+    "er": 2,
+    "r": 2,
+    "pitches": 9,
+    "bf": 3,
+    "wpa": -0.048,
+    "abs_wpa_per_pa": 4.07,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260813HHOB0",
+    "date": "2026-08-13",
+    "inning": 6,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": false,
+    "margin": 6,
+    "outs": 2,
+    "er": 0,
+    "r": 1,
+    "pitches": 15,
+    "bf": 4,
+    "wpa": -0.012,
+    "abs_wpa_per_pa": 2.01,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260819OBNC0",
+    "date": "2026-08-19",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 5,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 7,
+    "bf": 3,
+    "wpa": 0.02,
+    "abs_wpa_per_pa": 0.67,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260820OBNC0",
+    "date": "2026-08-20",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -2,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 19,
+    "bf": 3,
+    "wpa": -0.0,
+    "abs_wpa_per_pa": 0.0,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260827OBKT0",
+    "date": "2026-08-27",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 0,
+    "outs": 5,
+    "er": 0,
+    "r": 0,
+    "pitches": 19,
+    "bf": 5,
+    "wpa": 0.227,
+    "abs_wpa_per_pa": 4.53,
+    "innings_span": 2
+   },
+   {
+    "game_id": "20260830WOOB0",
+    "date": "2026-08-30",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 10,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 18,
+    "bf": 4,
+    "wpa": 0.001,
+    "abs_wpa_per_pa": 0.04,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260901LGOB0",
+    "date": "2026-09-01",
+    "inning": 9,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -2,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 17,
+    "bf": 3,
+    "wpa": 0.022,
+    "abs_wpa_per_pa": 0.74,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260902LGOB0",
+    "date": "2026-09-02",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -3,
+    "outs": 3,
+    "er": 1,
+    "r": 1,
+    "pitches": 15,
+    "bf": 4,
+    "wpa": -0.029,
+    "abs_wpa_per_pa": 1.45,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260906OBSK0",
+    "date": "2026-09-06",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": false,
+    "margin": 15,
+    "outs": 1,
+    "er": 6,
+    "r": 6,
+    "pitches": 23,
+    "bf": 7,
+    "wpa": -0.001,
+    "abs_wpa_per_pa": 0.01,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260908OBHH0",
+    "date": "2026-09-08",
+    "inning": 4,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -4,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 24,
+    "bf": 4,
+    "wpa": 0.019,
+    "abs_wpa_per_pa": 0.71,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260910WOOB0",
+    "date": "2026-09-10",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 5,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 11,
+    "bf": 3,
+    "wpa": 0.016,
+    "abs_wpa_per_pa": 0.55,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260912NCOB0",
+    "date": "2026-09-12",
+    "inning": 6,
+    "outs_entry": 1,
+    "bases_entry": 0,
+    "inning_start": false,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -4,
+    "outs": 5,
+    "er": 0,
+    "r": 0,
+    "pitches": 17,
+    "bf": 5,
+    "wpa": 0.037,
+    "abs_wpa_per_pa": 1.21,
+    "innings_span": 2
+   },
+   {
+    "game_id": "20260913NCOB0",
+    "date": "2026-09-13",
+    "inning": 6,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 6,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 14,
+    "bf": 3,
+    "wpa": 0.017,
+    "abs_wpa_per_pa": 0.56,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260918WOOB0",
+    "date": "2026-09-18",
+    "inning": 5,
+    "outs_entry": 2,
+    "bases_entry": 2,
+    "inning_start": false,
+    "inherited": 1,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 0,
+    "outs": 4,
+    "er": 0,
+    "r": 0,
+    "pitches": 20,
+    "bf": 5,
+    "wpa": 0.126,
+    "abs_wpa_per_pa": 3.22,
+    "innings_span": 2
+   },
+   {
+    "game_id": "20260919OBKT0",
+    "date": "2026-09-19",
+    "inning": 6,
+    "outs_entry": 0,
+    "bases_entry": 5,
+    "inning_start": false,
+    "inherited": 2,
+    "inherited_scored": 2,
+    "finished_entry_half": false,
+    "margin": -1,
+    "outs": 2,
+    "er": 1,
+    "r": 2,
+    "pitches": 24,
+    "bf": 5,
+    "wpa": -0.12,
+    "abs_wpa_per_pa": 3.89,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260927KTOB0",
+    "date": "2026-09-27",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -9,
+    "outs": 3,
+    "er": 3,
+    "r": 3,
+    "pitches": 25,
+    "bf": 8,
+    "wpa": -0.003,
+    "abs_wpa_per_pa": 0.05,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20260930NCOB0",
+    "date": "2026-09-30",
+    "inning": 8,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": -1,
+    "outs": 3,
+    "er": 1,
+    "r": 1,
+    "pitches": 12,
+    "bf": 5,
+    "wpa": -0.082,
+    "abs_wpa_per_pa": 4.13,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20261004OBSS0",
+    "date": "2026-10-04",
+    "inning": 7,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": true,
+    "margin": 10,
+    "outs": 3,
+    "er": 0,
+    "r": 0,
+    "pitches": 18,
+    "bf": 4,
+    "wpa": 0.002,
+    "abs_wpa_per_pa": 0.05,
+    "innings_span": 1
+   },
+   {
+    "game_id": "20261012LTOB0",
+    "date": "2026-10-12",
+    "inning": 2,
+    "outs_entry": 0,
+    "bases_entry": 0,
+    "inning_start": true,
+    "inherited": 0,
+    "inherited_scored": 0,
+    "finished_entry_half": false,
+    "margin": 0,
+    "outs": 1,
+    "er": 3,
+    "r": 3,
+    "pitches": 14,
+    "bf": 5,
+    "wpa": -0.217,
+    "abs_wpa_per_pa": 5.23,
+    "innings_span": 1
+   }
+  ],
+  "bbh_pct_team_def": 9.0,
+  "gidp": {
+   "gidp": 1,
+   "gidp_opp": 52
+  },
+  "note": "margin = 등판 직전 두산 점수 − 상대 점수. inherited_scored는 방법 메모 참조. abs_wpa_per_pa는 LI 대신 쓰는 대리 지표(%p)"
+ },
+ "league_rp_2026": {
+  "n": 53,
+  "rule": "2026 40이닝 이상, 아웃의 90% 이상 구원",
+  "metrics": {
+   "era": {
+    "value": 5.4,
+    "rank": 41,
+    "n": 53,
+    "avg": 4.266,
+    "low_is_good": true
+   },
+   "fip": {
+    "value": 4.09,
+    "rank": 10,
+    "n": 53,
+    "avg": 4.778,
+    "low_is_good": true
+   },
+   "whip": {
+    "value": 1.82,
+    "rank": 49,
+    "n": 53,
+    "avg": 1.495,
+    "low_is_good": true
+   },
+   "k_pct": {
+    "value": 19.3,
+    "rank": 26,
+    "n": 53,
+    "avg": 19.723,
+    "low_is_good": false
+   },
+   "bb_pct": {
+    "value": 5.6,
+    "rank": 7,
+    "n": 53,
+    "avg": 9.906,
+    "low_is_good": true
+   },
+   "k_bb": {
+    "value": 13.7,
+    "rank": 12,
+    "n": 53,
+    "avg": 9.817,
+    "low_is_good": false
+   },
+   "hr9": {
+    "value": 0.745,
+    "rank": 19,
+    "n": 53,
+    "avg": 0.934,
+    "low_is_good": true
+   },
+   "war_fip": {
+    "value": 0.39,
+    "rank": 19,
+    "n": 53,
+    "avg": 0.228,
+    "low_is_good": false
+   },
+   "war_ra9": {
+    "value": -0.77,
+    "rank": 49,
+    "n": 53,
+    "avg": 0.451,
+    "low_is_good": false
+   },
+   "war": {
+    "value": -0.19,
+    "rank": 44,
+    "n": 53,
+    "avg": 0.34,
+    "low_is_good": false
+   },
+   "wpa": {
+    "value": 0.184,
+    "rank": 27,
+    "n": 53,
+    "avg": 0.311,
+    "low_is_good": false
+   },
+   "awpa": {
+    "value": 2.861,
+    "rank": 45,
+    "n": 53,
+    "avg": 4.337,
+    "low_is_good": false
+   },
+   "babip": {
+    "value": 0.394,
+    "rank": 52,
+    "n": 53,
+    "avg": 0.302,
+    "low_is_good": true
+   },
+   "lob_pct": {
+    "value": 62.7,
+    "rank": 44,
+    "n": 53,
+    "avg": 71.375,
+    "low_is_good": false
+   },
+   "outs": {
+    "value": 145.0,
+    "rank": 31,
+    "n": 53,
+    "avg": 157.396,
+    "low_is_good": false
+   },
+   "svhld": {
+    "value": 8.0,
+    "rank": 38,
+    "n": 53,
+    "avg": 14.321,
+    "low_is_good": false
+   },
+   "fb_velo": {
+    "value": 145.9,
+    "rank": 26,
+    "n": 52,
+    "avg": 146.156,
+    "low_is_good": false
+   }
+  },
+  "note": "babip는 낮은 쪽을 1위로, lob_pct는 높은 쪽을 1위로 셈. awpa = 타석당 |WPA| 평균(%p, LI 대리)",
+  "era_minus_fip_top": [
+   {
+    "name": "배찬승",
+    "team": "삼성",
+    "era": 2.25,
+    "fip": 5.98,
+    "gap": 3.73
+   },
+   {
+    "name": "김정우",
+    "team": "두산",
+    "era": 2.28,
+    "fip": 4.58,
+    "gap": 2.3
+   },
+   {
+    "name": "문승원",
+    "team": "SSG",
+    "era": 3.45,
+    "fip": 5.74,
+    "gap": 2.29
+   },
+   {
+    "name": "김태훈",
+    "team": "삼성",
+    "era": 2.48,
+    "fip": 4.67,
+    "gap": 2.19
+   },
+   {
+    "name": "박지성",
+    "team": "키움",
+    "era": 4.4,
+    "fip": 6.34,
+    "gap": 1.94
+   }
+  ],
+  "era_over_fip": {
+   "value": 1.31,
+   "rank": 4,
+   "n": 53,
+   "top5": [
+    {
+     "name": "원종현",
+     "team": "키움",
+     "era": 6.19,
+     "fip": 4.1,
+     "gap": 2.09
+    },
+    {
+     "name": "스기모토",
+     "team": "KT",
+     "era": 5.9,
+     "fip": 4.4,
+     "gap": 1.5
+    },
+    {
+     "name": "정해영",
+     "team": "KIA",
+     "era": 6.12,
+     "fip": 4.72,
+     "gap": 1.4
+    },
+    {
+     "name": "박치국",
+     "team": "두산",
+     "era": 5.4,
+     "fip": 4.09,
+     "gap": 1.31
+    },
+    {
+     "name": "유토",
+     "team": "키움",
+     "era": 5.19,
+     "fip": 3.93,
+     "gap": 1.26
+    }
+   ],
+   "note": "ERA − FIP가 큰 순(ERA가 FIP보다 나쁜 쪽 = 결과가 내용보다 나빴던 투수)"
+  },
+  "war_top10": [
+   {
+    "name": "이영하",
+    "team": "두산",
+    "ip": "68.0",
+    "era": 3.18,
+    "fip": 3.09,
+    "war": 1.46,
+    "wpa": 2.35
+   },
+   {
+    "name": "이승민",
+    "team": "삼성",
+    "ip": "68.0",
+    "era": 2.65,
+    "fip": 4.1,
+    "war": 1.38,
+    "wpa": 1.55
+   },
+   {
+    "name": "김재윤",
+    "team": "삼성",
+    "ip": "64.1",
+    "era": 3.22,
+    "fip": 3.74,
+    "war": 1.36,
+    "wpa": 3.39
+   },
+   {
+    "name": "박영현",
+    "team": "KT",
+    "ip": "61.2",
+    "era": 2.48,
+    "fip": 4.11,
+    "war": 1.31,
+    "wpa": 4.14
+   },
+   {
+    "name": "조병현",
+    "team": "SSG",
+    "ip": "54.0",
+    "era": 2.33,
+    "fip": 3.75,
+    "war": 1.2,
+    "wpa": 2.21
+   },
+   {
+    "name": "전상현",
+    "team": "KIA",
+    "ip": "46.1",
+    "era": 2.33,
+    "fip": 3.71,
+    "war": 1.08,
+    "wpa": 1.88
+   },
+   {
+    "name": "김정우",
+    "team": "두산",
+    "ip": "59.1",
+    "era": 2.28,
+    "fip": 4.58,
+    "war": 1.07,
+    "wpa": 1.28
+   },
+   {
+    "name": "김택연",
+    "team": "두산",
+    "ip": "56.2",
+    "era": 2.54,
+    "fip": 4.16,
+    "war": 1.02,
+    "wpa": 1.42
+   },
+   {
+    "name": "박정민",
+    "team": "롯데",
+    "ip": "59.0",
+    "era": 3.66,
+    "fip": 4.54,
+    "war": 1.01,
+    "wpa": 1.07
+   },
+   {
+    "name": "최준용",
+    "team": "롯데",
+    "ip": "60.2",
+    "era": 3.71,
+    "fip": 4.05,
+    "war": 0.95,
+    "wpa": 1.07
+   }
+  ],
+  "wpa_top10": [
+   {
+    "name": "박영현",
+    "team": "KT",
+    "wpa": 4.14,
+    "war": 1.31
+   },
+   {
+    "name": "김재윤",
+    "team": "삼성",
+    "wpa": 3.39,
+    "war": 1.36
+   },
+   {
+    "name": "이영하",
+    "team": "두산",
+    "wpa": 2.35,
+    "war": 1.46
+   },
+   {
+    "name": "손주영",
+    "team": "LG",
+    "wpa": 2.23,
+    "war": 0.71
+   },
+   {
+    "name": "조병현",
+    "team": "SSG",
+    "wpa": 2.21,
+    "war": 1.2
+   },
+   {
+    "name": "전상현",
+    "team": "KIA",
+    "wpa": 1.88,
+    "war": 1.08
+   },
+   {
+    "name": "이승민",
+    "team": "삼성",
+    "wpa": 1.55,
+    "war": 1.38
+   },
+   {
+    "name": "성영탁",
+    "team": "KIA",
+    "wpa": 1.49,
+    "war": 0.5
+   },
+   {
+    "name": "김택연",
+    "team": "두산",
+    "wpa": 1.42,
+    "war": 1.02
+   },
+   {
+    "name": "김정우",
+    "team": "두산",
+    "wpa": 1.28,
+    "war": 1.07
+   }
+  ],
+  "team_pool": [
+   {
+    "name": "이영하",
+    "ip": "68.0",
+    "era": 3.18,
+    "fip": 3.09,
+    "war": 1.46,
+    "wpa": 2.35,
+    "svhld": 26
+   },
+   {
+    "name": "김정우",
+    "ip": "59.1",
+    "era": 2.28,
+    "fip": 4.58,
+    "war": 1.07,
+    "wpa": 1.28,
+    "svhld": 12
+   },
+   {
+    "name": "김택연",
+    "ip": "56.2",
+    "era": 2.54,
+    "fip": 4.16,
+    "war": 1.02,
+    "wpa": 1.42,
+    "svhld": 17
+   },
+   {
+    "name": "이용찬",
+    "ip": "45.0",
+    "era": 4.2,
+    "fip": 5.56,
+    "war": 0.1,
+    "wpa": 0.78,
+    "svhld": 8
+   },
+   {
+    "name": "박치국",
+    "ip": "48.1",
+    "era": 5.4,
+    "fip": 4.09,
+    "war": -0.19,
+    "wpa": 0.18,
+    "svhld": 8
+   },
+   {
+    "name": "이병헌",
+    "ip": "44.2",
+    "era": 5.44,
+    "fip": 4.97,
+    "war": -0.58,
+    "wpa": -1.71,
+    "svhld": 8
+   }
+  ]
+ },
+ "team_share": {
+  "team_rel_ip": "532.2",
+  "my_rel_ip": "48.1",
+  "ip_share": 9.1,
+  "team_rel_war": 2.27,
+  "my_war": -0.19,
+  "rel_ip_rank": 4,
+  "rel_war_rank": 18,
+  "n_relievers": 23,
+  "team_sv": 34,
+  "team_hld": 59,
+  "my_sv": 0,
+  "my_hld": 8,
+  "top_rel": [
+   {
+    "name": "이영하",
+    "rel_ip": "65.0",
+    "rel_g": 60,
+    "era": 3.18,
+    "fip": 3.09,
+    "war_rel": 1.4,
+    "sv": 26,
+    "hld": 0
+   },
+   {
+    "name": "김정우",
+    "rel_ip": "59.1",
+    "rel_g": 61,
+    "era": 2.28,
+    "fip": 4.58,
+    "war_rel": 1.07,
+    "sv": 2,
+    "hld": 10
+   },
+   {
+    "name": "김택연",
+    "rel_ip": "56.2",
+    "rel_g": 55,
+    "era": 2.54,
+    "fip": 4.16,
+    "war_rel": 1.02,
+    "sv": 4,
+    "hld": 13
+   },
+   {
+    "name": "박치국",
+    "rel_ip": "48.1",
+    "rel_g": 56,
+    "era": 5.4,
+    "fip": 4.09,
+    "war_rel": -0.19,
+    "sv": 0,
+    "hld": 8
+   },
+   {
+    "name": "이병헌",
+    "rel_ip": "44.2",
+    "rel_g": 58,
+    "era": 5.44,
+    "fip": 4.97,
+    "war_rel": -0.58,
+    "sv": 0,
+    "hld": 8
+   },
+   {
+    "name": "이용찬",
+    "rel_ip": "44.0",
+    "rel_g": 48,
+    "era": 4.2,
+    "fip": 5.56,
+    "war_rel": 0.09,
+    "sv": 1,
+    "hld": 7
+   },
+   {
+    "name": "타카다",
+    "rel_ip": "41.0",
+    "rel_g": 36,
+    "era": 3.21,
+    "fip": 4.3,
+    "war_rel": 0.58,
+    "sv": 0,
+    "hld": 8
+   },
+   {
+    "name": "박신지",
+    "rel_ip": "27.0",
+    "rel_g": 18,
+    "era": 6.37,
+    "fip": 5.58,
+    "war_rel": -0.36,
+    "sv": 0,
+    "hld": 0
+   },
+   {
+    "name": "윤태호",
+    "rel_ip": "24.2",
+    "rel_g": 27,
+    "era": 3.65,
+    "fip": 4.01,
+    "war_rel": 0.13,
+    "sv": 1,
+    "hld": 1
+   },
+   {
+    "name": "양재훈",
+    "rel_ip": "24.1",
+    "rel_g": 26,
+    "era": 5.92,
+    "fip": 4.7,
+    "war_rel": -0.17,
+    "sv": 0,
+    "hld": 2
+   }
+  ],
+  "note": "두산 구원 등판 기준. war_rel = 시즌 WAR × 구원 아웃 비율(team_needs.py 방식). team_rel_war는 teams 표(team_needs.py) 값으로 통일(섹션 7에서 채움)"
+ },
+ "pitch_season": {
+  "me": [
+   {
+    "season": 2017,
+    "n": 594,
+    "swing": 43.6,
+    "whiff": 16.6,
+    "swstr": 7.2,
+    "csw": 25.6,
+    "zone_pct": 38.5,
+    "zcon": 87.3,
+    "chase": 26.8,
+    "rv100": -0.41,
+    "rv": -2.5
+   },
+   {
+    "season": 2018,
+    "n": 1026,
+    "swing": 45.7,
+    "whiff": 20.5,
+    "swstr": 9.4,
+    "csw": 27.8,
+    "zone_pct": 47.0,
+    "zcon": 82.1,
+    "chase": 24.5,
+    "rv100": 0.39,
+    "rv": 4.0
+   },
+   {
+    "season": 2019,
+    "n": 843,
+    "swing": 45.8,
+    "whiff": 14.8,
+    "swstr": 6.8,
+    "csw": 24.9,
+    "zone_pct": 43.6,
+    "zcon": 90.3,
+    "chase": 30.4,
+    "rv100": -0.85,
+    "rv": -7.1
+   },
+   {
+    "season": 2020,
+    "n": 1230,
+    "swing": 45.0,
+    "whiff": 21.5,
+    "swstr": 9.7,
+    "csw": 26.8,
+    "zone_pct": 45.3,
+    "zcon": 85.7,
+    "chase": 28.2,
+    "rv100": 0.66,
+    "rv": 8.2
+   },
+   {
+    "season": 2021,
+    "n": 345,
+    "swing": 41.2,
+    "whiff": 23.9,
+    "swstr": 9.9,
+    "csw": 29.3,
+    "zone_pct": 45.5,
+    "zcon": 81.9,
+    "chase": 25.5,
+    "rv100": -0.33,
+    "rv": -1.1
+   },
+   {
+    "season": 2022,
+    "n": 199,
+    "swing": 38.7,
+    "whiff": 23.4,
+    "swstr": 9.0,
+    "csw": 27.1,
+    "zone_pct": 46.7,
+    "zcon": 86.2,
+    "chase": 17.9,
+    "rv100": 0.97,
+    "rv": 1.9
+   },
+   {
+    "season": 2023,
+    "n": 923,
+    "swing": 47.3,
+    "whiff": 21.1,
+    "swstr": 10.0,
+    "csw": 26.7,
+    "zone_pct": 49.3,
+    "zcon": 86.0,
+    "chase": 29.4,
+    "rv100": 0.03,
+    "rv": 0.3
+   },
+   {
+    "season": 2024,
+    "n": 803,
+    "swing": 45.8,
+    "whiff": 18.5,
+    "swstr": 8.5,
+    "csw": 23.3,
+    "zone_pct": 44.3,
+    "zcon": 90.8,
+    "chase": 26.6,
+    "rv100": -0.97,
+    "rv": -7.8
+   },
+   {
+    "season": 2025,
+    "n": 1045,
+    "swing": 45.5,
+    "whiff": 21.7,
+    "swstr": 9.9,
+    "csw": 28.6,
+    "zone_pct": 47.2,
+    "zcon": 85.2,
+    "chase": 28.6,
+    "rv100": 0.36,
+    "rv": 3.8
+   },
+   {
+    "season": 2026,
+    "n": 885,
+    "swing": 47.5,
+    "whiff": 20.0,
+    "swstr": 9.5,
+    "csw": 27.6,
+    "zone_pct": 48.2,
+    "zcon": 87.6,
+    "chase": 28.2,
+    "rv100": -0.76,
+    "rv": -6.7
+   }
+  ],
+  "league_all": [
+   {
+    "season": 2017,
+    "n": 219438,
+    "swing": 45.7,
+    "whiff": 20.0,
+    "swstr": 9.1,
+    "csw": 26.7,
+    "zone_pct": 41.1,
+    "zcon": 87.2,
+    "chase": 29.2,
+    "rv100": 0.0,
+    "rv": 1.8
+   },
+   {
+    "season": 2018,
+    "n": 220439,
+    "swing": 46.1,
+    "whiff": 21.6,
+    "swstr": 10.0,
+    "csw": 26.9,
+    "zone_pct": 42.6,
+    "zcon": 85.8,
+    "chase": 29.0,
+    "rv100": 0.0,
+    "rv": 3.0
+   },
+   {
+    "season": 2019,
+    "n": 211628,
+    "swing": 45.5,
+    "whiff": 20.3,
+    "swstr": 9.3,
+    "csw": 26.6,
+    "zone_pct": 45.0,
+    "zcon": 86.8,
+    "chase": 28.0,
+    "rv100": 0.0,
+    "rv": 4.4
+   },
+   {
+    "season": 2020,
+    "n": 220863,
+    "swing": 45.4,
+    "whiff": 20.4,
+    "swstr": 9.3,
+    "csw": 26.2,
+    "zone_pct": 45.8,
+    "zcon": 86.2,
+    "chase": 27.8,
+    "rv100": 0.0,
+    "rv": 2.5
+   },
+   {
+    "season": 2021,
+    "n": 220832,
+    "swing": 44.0,
+    "whiff": 21.4,
+    "swstr": 9.4,
+    "csw": 26.9,
+    "zone_pct": 47.2,
+    "zcon": 85.8,
+    "chase": 26.2,
+    "rv100": 0.0,
+    "rv": 4.1
+   },
+   {
+    "season": 2022,
+    "n": 217025,
+    "swing": 45.9,
+    "whiff": 21.7,
+    "swstr": 10.0,
+    "csw": 27.3,
+    "zone_pct": 48.7,
+    "zcon": 85.5,
+    "chase": 27.1,
+    "rv100": 0.0,
+    "rv": 3.1
+   },
+   {
+    "season": 2023,
+    "n": 219839,
+    "swing": 44.9,
+    "whiff": 20.5,
+    "swstr": 9.2,
+    "csw": 26.8,
+    "zone_pct": 49.6,
+    "zcon": 86.4,
+    "chase": 26.1,
+    "rv100": 0.0,
+    "rv": 2.0
+   },
+   {
+    "season": 2024,
+    "n": 223216,
+    "swing": 45.5,
+    "whiff": 21.5,
+    "swstr": 9.8,
+    "csw": 27.3,
+    "zone_pct": 44.8,
+    "zcon": 86.4,
+    "chase": 28.7,
+    "rv100": 0.0,
+    "rv": 2.7
+   },
+   {
+    "season": 2025,
+    "n": 217857,
+    "swing": 45.1,
+    "whiff": 22.0,
+    "swstr": 9.9,
+    "csw": 27.9,
+    "zone_pct": 44.8,
+    "zcon": 86.5,
+    "chase": 29.1,
+    "rv100": 0.0,
+    "rv": 3.5
+   },
+   {
+    "season": 2026,
+    "n": 221527,
+    "swing": 44.8,
+    "whiff": 22.0,
+    "swstr": 9.9,
+    "csw": 27.9,
+    "zone_pct": 44.7,
+    "zcon": 86.7,
+    "chase": 28.5,
+    "rv100": 0.0,
+    "rv": 2.0
+   }
+  ],
+  "note": "league_all = 그 시즌 리그 전체 투구(선발 포함). rv/rv100 투수 기준(+가 투수에게 좋음)",
+  "pool_rank_2026": {
+   "whiff": {
+    "value": 20.0,
+    "rank": 38,
+    "n": 53,
+    "avg": 22.92,
+    "low_is_good": false
+   },
+   "swstr": {
+    "value": 9.5,
+    "rank": 34,
+    "n": 53,
+    "avg": 10.35,
+    "low_is_good": false
+   },
+   "csw": {
+    "value": 27.6,
+    "rank": 23,
+    "n": 53,
+    "avg": 27.54,
+    "low_is_good": false
+   },
+   "zcon": {
+    "value": 87.6,
+    "rank": 32,
+    "n": 53,
+    "avg": 86.03,
+    "low_is_good": true
+   },
+   "chase": {
+    "value": 28.2,
+    "rank": 32,
+    "n": 53,
+    "avg": 28.8,
+    "low_is_good": false
+   },
+   "zone_pct": {
+    "value": 48.2,
+    "rank": 5,
+    "n": 53,
+    "avg": 44.01,
+    "low_is_good": false
+   },
+   "rv100": {
+    "value": -0.76,
+    "rank": 49,
+    "n": 53,
+    "avg": 0.2,
+    "low_is_good": false
+   },
+   "fb4_velo": {
+    "value": 145.9,
+    "rank": 26,
+    "n": 52,
+    "avg": 146.16,
+    "low_is_good": false
+   }
+  }
+ },
+ "appear_span": {
+  "seasons": [
+   {
+    "season": 2017,
+    "g": 21,
+    "team_games_after_last": 8,
+    "team_games_before_first": 22,
+    "first": "2017-04-27",
+    "last": "2017-09-17"
+   },
+   {
+    "season": 2018,
+    "g": 67,
+    "team_games_after_last": 16,
+    "team_games_before_first": 0,
+    "first": "2018-03-24",
+    "last": "2018-09-20"
+   },
+   {
+    "season": 2019,
+    "g": 61,
+    "team_games_after_last": 4,
+    "team_games_before_first": 0,
+    "first": "2019-03-23",
+    "last": "2019-09-25"
+   },
+   {
+    "season": 2020,
+    "g": 63,
+    "team_games_after_last": 1,
+    "team_games_before_first": 2,
+    "first": "2020-05-07",
+    "last": "2020-10-29"
+   },
+   {
+    "season": 2021,
+    "g": 23,
+    "team_games_after_last": 78,
+    "team_games_before_first": 0,
+    "first": "2021-04-04",
+    "last": "2021-06-24"
+   },
+   {
+    "season": 2022,
+    "g": 15,
+    "team_games_after_last": 54,
+    "team_games_before_first": 60,
+    "first": "2022-06-15",
+    "last": "2022-07-29"
+   },
+   {
+    "season": 2023,
+    "g": 62,
+    "team_games_after_last": 2,
+    "team_games_before_first": 0,
+    "first": "2023-04-01",
+    "last": "2023-10-15"
+   },
+   {
+    "season": 2024,
+    "g": 52,
+    "team_games_after_last": 0,
+    "team_games_before_first": 0,
+    "first": "2024-03-23",
+    "last": "2024-09-28"
+   },
+   {
+    "season": 2025,
+    "g": 73,
+    "team_games_after_last": 0,
+    "team_games_before_first": 0,
+    "first": "2025-03-22",
+    "last": "2025-09-30"
+   },
+   {
+    "season": 2026,
+    "g": 56,
+    "team_games_after_last": 0,
+    "team_games_before_first": 0,
+    "first": "2026-03-28",
+    "last": "2026-10-12"
+   }
+  ],
+  "note": "team_games_* = 그 시즌 두산 정규시즌 경기 중 첫 등판 전·마지막 등판 뒤 경기 수(선발 투수 기록으로 셈). 이탈 사유는 DB에 없음"
+ },
+ "appear_gaps": [
+  {
+   "season": 2017,
+   "last_before": "2017-06-30",
+   "next_app": "2017-09-15",
+   "days": 77,
+   "team_games_missed": 59
+  },
+  {
+   "season": 2021,
+   "last_before": "2021-04-21",
+   "next_app": "2021-05-23",
+   "days": 32,
+   "team_games_missed": 24
+  },
+  {
+   "season": 2024,
+   "last_before": "2024-06-02",
+   "next_app": "2024-06-30",
+   "days": 28,
+   "team_games_missed": 23
+  },
+  {
+   "season": 2026,
+   "last_before": "2026-04-05",
+   "next_app": "2026-05-01",
+   "days": 26,
+   "team_games_missed": 20
+  },
+  {
+   "rule": "같은 시즌 연속 등판 사이 두산 경기 10경기 이상 빠진 구간(말소·부상·휴식 구분은 DB로 모름, web_facts와 맞춰 볼 것)"
+  }
+ ],
+ "pitch_type_season": {
+  "2017": [
+   {
+    "pitch": "포심",
+    "velo": 138.1,
+    "velo_max": 147.0,
+    "h_move": -33.2,
+    "v_move": 4.4,
+    "n": 401,
+    "swing": 44.1,
+    "whiff": 16.4,
+    "swstr": 7.2,
+    "csw": 27.7,
+    "zone_pct": 44.2,
+    "zcon": 85.8,
+    "chase": 25.0,
+    "rv100": -0.13,
+    "rv": -0.5,
+    "usage": 67.5
+   },
+   {
+    "pitch": "커브",
+    "velo": 118.0,
+    "velo_max": 135.0,
+    "h_move": 38.6,
+    "v_move": -4.0,
+    "n": 176,
+    "swing": 39.8,
+    "whiff": 20.0,
+    "swstr": 8.0,
+    "csw": 23.3,
+    "zone_pct": 26.3,
+    "zcon": 90.9,
+    "chase": 27.0,
+    "rv100": -0.46,
+    "rv": -0.8,
+    "usage": 29.6
+   }
+  ],
+  "2018": [
+   {
+    "pitch": "포심",
+    "velo": 140.6,
+    "velo_max": 146.0,
+    "h_move": -34.5,
+    "v_move": 4.2,
+    "n": 756,
+    "swing": 51.2,
+    "whiff": 19.9,
+    "swstr": 10.2,
+    "csw": 29.2,
+    "zone_pct": 53.9,
+    "zcon": 81.0,
+    "chase": 26.4,
+    "rv100": 0.94,
+    "rv": 7.1,
+    "usage": 73.7
+   },
+   {
+    "pitch": "커브",
+    "velo": 118.0,
+    "velo_max": 124.0,
+    "h_move": 43.6,
+    "v_move": 3.4,
+    "n": 181,
+    "swing": 29.3,
+    "whiff": 26.4,
+    "swstr": 7.7,
+    "csw": 24.3,
+    "zone_pct": 27.1,
+    "zcon": 88.5,
+    "chase": 20.5,
+    "rv100": -0.46,
+    "rv": -0.8,
+    "usage": 17.6
+   },
+   {
+    "pitch": "체인지업",
+    "velo": 129.6,
+    "velo_max": 137.0,
+    "h_move": -29.5,
+    "v_move": -10.1,
+    "n": 57,
+    "swing": 38.6,
+    "whiff": 13.6,
+    "swstr": 5.3,
+    "csw": 22.8,
+    "zone_pct": 29.8,
+    "zcon": 91.7,
+    "chase": 25.0,
+    "rv100": -3.06,
+    "rv": -1.7,
+    "usage": 5.6
+   },
+   {
+    "pitch": "슬라이더",
+    "velo": 121.1,
+    "velo_max": 136.0,
+    "h_move": 24.3,
+    "v_move": -3.7,
+    "n": 28,
+    "swing": 21.4,
+    "whiff": 33.3,
+    "swstr": 7.1,
+    "csw": 25.0,
+    "zone_pct": 25.0,
+    "zcon": 100.0,
+    "chase": 19.0,
+    "rv100": 0.19,
+    "rv": 0.1,
+    "usage": 2.7
+   }
+  ],
+  "2019": [
+   {
+    "pitch": "포심",
+    "velo": 141.6,
+    "velo_max": 148.0,
+    "h_move": -37.2,
+    "v_move": 7.9,
+    "n": 582,
+    "swing": 50.7,
+    "whiff": 11.2,
+    "swstr": 5.7,
+    "csw": 22.3,
+    "zone_pct": 48.8,
+    "zcon": 90.9,
+    "chase": 31.3,
+    "rv100": -1.03,
+    "rv": -6.0,
+    "usage": 69.0
+   },
+   {
+    "pitch": "커브",
+    "velo": 120.5,
+    "velo_max": 129.0,
+    "h_move": 42.2,
+    "v_move": -4.5,
+    "n": 154,
+    "swing": 32.5,
+    "whiff": 22.0,
+    "swstr": 7.1,
+    "csw": 33.8,
+    "zone_pct": 38.2,
+    "zcon": 96.3,
+    "chase": 24.5,
+    "rv100": -1.39,
+    "rv": -2.1,
+    "usage": 18.3
+   },
+   {
+    "pitch": "슬라이더",
+    "velo": 124.1,
+    "velo_max": 133.0,
+    "h_move": 37.9,
+    "v_move": -9.0,
+    "n": 84,
+    "swing": 38.1,
+    "whiff": 37.5,
+    "swstr": 14.3,
+    "csw": 27.4,
+    "zone_pct": 22.6,
+    "zcon": 60.0,
+    "chase": 33.8,
+    "rv100": 1.06,
+    "rv": 0.9,
+    "usage": 10.0
+   }
+  ],
+  "2020": [
+   {
+    "pitch": "포심",
+    "velo": 143.2,
+    "velo_max": 149.0,
+    "h_move": -47.7,
+    "v_move": 11.5,
+    "n": 749,
+    "swing": 46.5,
+    "whiff": 12.9,
+    "swstr": 6.0,
+    "csw": 25.1,
+    "zone_pct": 53.1,
+    "zcon": 87.6,
+    "chase": 23.1,
+    "rv100": 0.85,
+    "rv": 6.3,
+    "usage": 60.9
+   },
+   {
+    "pitch": "체인지업",
+    "velo": 129.1,
+    "velo_max": 135.0,
+    "h_move": -39.6,
+    "v_move": -5.7,
+    "n": 243,
+    "swing": 51.4,
+    "whiff": 44.0,
+    "swstr": 22.6,
+    "csw": 32.1,
+    "zone_pct": 27.2,
+    "zcon": 72.3,
+    "chase": 44.1,
+    "rv100": 1.59,
+    "rv": 3.9,
+    "usage": 19.8
+   },
+   {
+    "pitch": "슬라이더",
+    "velo": 127.0,
+    "velo_max": 133.0,
+    "h_move": 14.3,
+    "v_move": -6.7,
+    "n": 167,
+    "swing": 37.7,
+    "whiff": 23.8,
+    "swstr": 9.0,
+    "csw": 27.5,
+    "zone_pct": 40.1,
+    "zcon": 87.2,
+    "chase": 24.0,
+    "rv100": -0.1,
+    "rv": -0.2,
+    "usage": 13.6
+   },
+   {
+    "pitch": "커브",
+    "velo": 121.6,
+    "velo_max": 130.0,
+    "h_move": 27.1,
+    "v_move": -2.5,
+    "n": 70,
+    "swing": 25.7,
+    "whiff": 22.2,
+    "swstr": 5.7,
+    "csw": 25.7,
+    "zone_pct": 37.1,
+    "zcon": 90.9,
+    "chase": 15.9,
+    "rv100": -2.3,
+    "rv": -1.6,
+    "usage": 5.7
+   }
+  ],
+  "2021": [
+   {
+    "pitch": "포심",
+    "velo": 143.7,
+    "velo_max": 149.0,
+    "h_move": -46.8,
+    "v_move": 19.4,
+    "n": 193,
+    "swing": 36.8,
+    "whiff": 15.5,
+    "swstr": 5.7,
+    "csw": 28.5,
+    "zone_pct": 49.2,
+    "zcon": 82.7,
+    "chase": 19.4,
+    "rv100": -0.66,
+    "rv": -1.3,
+    "usage": 55.9
+   },
+   {
+    "pitch": "체인지업",
+    "velo": 127.0,
+    "velo_max": 131.0,
+    "h_move": -38.3,
+    "v_move": -4.5,
+    "n": 95,
+    "swing": 43.2,
+    "whiff": 41.5,
+    "swstr": 17.9,
+    "csw": 31.6,
+    "zone_pct": 34.7,
+    "zcon": 72.7,
+    "chase": 30.6,
+    "rv100": -1.25,
+    "rv": -1.2,
+    "usage": 27.5
+   },
+   {
+    "pitch": "슬라이더",
+    "velo": 128.8,
+    "velo_max": 133.0,
+    "h_move": 6.1,
+    "v_move": -7.1,
+    "n": 48,
+    "swing": 52.1,
+    "whiff": 20.0,
+    "swstr": 10.4,
+    "csw": 29.2,
+    "zone_pct": 52.1,
+    "zcon": 88.2,
+    "chase": 34.8,
+    "rv100": 4.1,
+    "rv": 2.0,
+    "usage": 13.9
+   }
+  ],
+  "2022": [
+   {
+    "pitch": "포심",
+    "velo": 144.2,
+    "velo_max": 149.0,
+    "h_move": -35.9,
+    "v_move": 15.5,
+    "n": 120,
+    "swing": 46.7,
+    "whiff": 17.9,
+    "swstr": 8.3,
+    "csw": 25.8,
+    "zone_pct": 55.0,
+    "zcon": 87.0,
+    "chase": 18.5,
+    "rv100": 1.24,
+    "rv": 1.5,
+    "usage": 60.3
+   },
+   {
+    "pitch": "커브",
+    "velo": 121.7,
+    "velo_max": 126.0,
+    "h_move": 33.2,
+    "v_move": -6.2,
+    "n": 30,
+    "swing": 16.7,
+    "whiff": 40.0,
+    "swstr": 6.7,
+    "csw": 33.3,
+    "zone_pct": 40.0,
+    "zcon": 100.0,
+    "chase": 11.1,
+    "rv100": 0.44,
+    "rv": 0.1,
+    "usage": 15.1
+   },
+   {
+    "pitch": "체인지업",
+    "velo": 131.0,
+    "velo_max": 136.0,
+    "h_move": -39.8,
+    "v_move": 1.8,
+    "n": 26,
+    "swing": 38.5,
+    "whiff": 30.0,
+    "swstr": 11.5,
+    "csw": 26.9,
+    "zone_pct": 34.6,
+    "zcon": 100.0,
+    "chase": 29.4,
+    "rv100": 1.79,
+    "rv": 0.5,
+    "usage": 13.1
+   },
+   {
+    "pitch": "슬라이더",
+    "velo": 129.5,
+    "velo_max": 135.0,
+    "h_move": 8.9,
+    "v_move": -7.8,
+    "n": 23,
+    "swing": 26.1,
+    "whiff": 50.0,
+    "swstr": 13.0,
+    "csw": 26.1,
+    "zone_pct": 26.1,
+    "zcon": 50.0,
+    "chase": 11.8,
+    "rv100": -0.64,
+    "rv": -0.1,
+    "usage": 11.6
+   }
+  ],
+  "2023": [
+   {
+    "pitch": "포심",
+    "velo": 143.6,
+    "velo_max": 149.0,
+    "h_move": -38.6,
+    "v_move": 14.7,
+    "n": 453,
+    "swing": 48.1,
+    "whiff": 14.2,
+    "swstr": 6.8,
+    "csw": 25.8,
+    "zone_pct": 54.4,
+    "zcon": 88.3,
+    "chase": 27.1,
+    "rv100": 0.25,
+    "rv": 1.1,
+    "usage": 49.1
+   },
+   {
+    "pitch": "체인지업",
+    "velo": 131.7,
+    "velo_max": 141.0,
+    "h_move": -37.7,
+    "v_move": -1.7,
+    "n": 255,
+    "swing": 49.8,
+    "whiff": 30.7,
+    "swstr": 15.3,
+    "csw": 25.1,
+    "zone_pct": 42.0,
+    "zcon": 75.9,
+    "chase": 30.5,
+    "rv100": -0.07,
+    "rv": -0.2,
+    "usage": 27.6
+   },
+   {
+    "pitch": "슬라이더",
+    "velo": 129.7,
+    "velo_max": 137.0,
+    "h_move": 7.5,
+    "v_move": -1.1,
+    "n": 142,
+    "swing": 47.2,
+    "whiff": 22.4,
+    "swstr": 10.6,
+    "csw": 30.3,
+    "zone_pct": 49.6,
+    "zcon": 95.2,
+    "chase": 32.9,
+    "rv100": -1.05,
+    "rv": -1.5,
+    "usage": 15.4
+   },
+   {
+    "pitch": "커브",
+    "velo": 122.4,
+    "velo_max": 127.0,
+    "h_move": 36.7,
+    "v_move": -4.4,
+    "n": 73,
+    "swing": 34.2,
+    "whiff": 28.0,
+    "swstr": 9.6,
+    "csw": 30.1,
+    "zone_pct": 41.9,
+    "zcon": 90.0,
+    "chase": 30.6,
+    "rv100": 1.1,
+    "rv": 0.8,
+    "usage": 7.9
+   }
+  ],
+  "2024": [
+   {
+    "pitch": "포심",
+    "velo": 143.9,
+    "velo_max": 149.0,
+    "h_move": -36.7,
+    "v_move": 12.6,
+    "n": 349,
+    "swing": 50.7,
+    "whiff": 13.6,
+    "swstr": 6.9,
+    "csw": 21.8,
+    "zone_pct": 50.7,
+    "zcon": 90.2,
+    "chase": 26.2,
+    "rv100": 0.7,
+    "rv": 2.4,
+    "usage": 43.5
+   },
+   {
+    "pitch": "슬라이더",
+    "velo": 127.2,
+    "velo_max": 136.0,
+    "h_move": 19.3,
+    "v_move": -3.1,
+    "n": 150,
+    "swing": 38.7,
+    "whiff": 25.9,
+    "swstr": 10.0,
+    "csw": 24.0,
+    "zone_pct": 36.0,
+    "zcon": 85.3,
+    "chase": 25.0,
+    "rv100": -0.24,
+    "rv": -0.4,
+    "usage": 18.7
+   },
+   {
+    "pitch": "투심",
+    "velo": 143.7,
+    "velo_max": 148.0,
+    "h_move": -40.7,
+    "v_move": 3.4,
+    "n": 125,
+    "swing": 52.0,
+    "whiff": 16.9,
+    "swstr": 8.8,
+    "csw": 27.2,
+    "zone_pct": 56.0,
+    "zcon": 95.8,
+    "chase": 30.9,
+    "rv100": -1.03,
+    "rv": -1.3,
+    "usage": 15.6
+   },
+   {
+    "pitch": "체인지업",
+    "velo": 131.8,
+    "velo_max": 138.0,
+    "h_move": -38.7,
+    "v_move": -3.4,
+    "n": 92,
+    "swing": 43.5,
+    "whiff": 22.5,
+    "swstr": 9.8,
+    "csw": 18.5,
+    "zone_pct": 28.3,
+    "zcon": 90.0,
+    "chase": 30.3,
+    "rv100": -5.57,
+    "rv": -5.1,
+    "usage": 11.5
+   },
+   {
+    "pitch": "커브",
+    "velo": 122.5,
+    "velo_max": 128.0,
+    "h_move": 35.9,
+    "v_move": -2.4,
+    "n": 87,
+    "swing": 32.2,
+    "whiff": 32.1,
+    "swstr": 10.3,
+    "csw": 27.6,
+    "zone_pct": 33.3,
+    "zcon": 93.3,
+    "chase": 22.4,
+    "rv100": -3.93,
+    "rv": -3.4,
+    "usage": 10.8
+   }
+  ],
+  "2025": [
+   {
+    "pitch": "포심",
+    "velo": 147.0,
+    "velo_max": 151.0,
+    "h_move": -38.4,
+    "v_move": 13.0,
+    "n": 505,
+    "swing": 51.5,
+    "whiff": 19.2,
+    "swstr": 9.9,
+    "csw": 28.9,
+    "zone_pct": 55.4,
+    "zcon": 84.2,
+    "chase": 31.1,
+    "rv100": 1.21,
+    "rv": 6.1,
+    "usage": 48.3
+   },
+   {
+    "pitch": "커브",
+    "velo": 127.6,
+    "velo_max": 133.0,
+    "h_move": 35.4,
+    "v_move": -10.6,
+    "n": 236,
+    "swing": 35.2,
+    "whiff": 38.6,
+    "swstr": 13.6,
+    "csw": 32.2,
+    "zone_pct": 36.0,
+    "zcon": 75.6,
+    "chase": 25.2,
+    "rv100": -0.24,
+    "rv": -0.6,
+    "usage": 22.6
+   },
+   {
+    "pitch": "투심",
+    "velo": 144.7,
+    "velo_max": 151.0,
+    "h_move": -42.0,
+    "v_move": -1.5,
+    "n": 220,
+    "swing": 44.5,
+    "whiff": 16.3,
+    "swstr": 7.3,
+    "csw": 26.8,
+    "zone_pct": 46.8,
+    "zcon": 90.9,
+    "chase": 27.4,
+    "rv100": -0.29,
+    "rv": -0.6,
+    "usage": 21.1
+   },
+   {
+    "pitch": "슬라이더",
+    "velo": 126.9,
+    "velo_max": 130.0,
+    "h_move": 37.9,
+    "v_move": -12.0,
+    "n": 48,
+    "swing": 37.5,
+    "whiff": 16.7,
+    "swstr": 6.3,
+    "csw": 29.2,
+    "zone_pct": 33.3,
+    "zcon": 100.0,
+    "chase": 28.1,
+    "rv100": -1.9,
+    "rv": -0.9,
+    "usage": 4.6
+   },
+   {
+    "pitch": "체인지업",
+    "velo": 134.5,
+    "velo_max": 138.0,
+    "h_move": -40.4,
+    "v_move": 1.3,
+    "n": 36,
+    "swing": 44.4,
+    "whiff": 12.5,
+    "swstr": 5.6,
+    "csw": 11.1,
+    "zone_pct": 25.0,
+    "zcon": 100.0,
+    "chase": 33.3,
+    "rv100": -0.67,
+    "rv": -0.2,
+    "usage": 3.4
+   }
+  ],
+  "2026": [
+   {
+    "pitch": "포심",
+    "velo": 145.9,
+    "velo_max": 150.0,
+    "h_move": -35.6,
+    "v_move": 20.0,
+    "n": 433,
+    "swing": 51.0,
+    "whiff": 16.7,
+    "swstr": 8.5,
+    "csw": 25.4,
+    "zone_pct": 52.9,
+    "zcon": 85.6,
+    "chase": 26.5,
+    "rv100": -1.21,
+    "rv": -5.2,
+    "usage": 48.9
+   },
+   {
+    "pitch": "커브",
+    "velo": 127.6,
+    "velo_max": 133.0,
+    "h_move": 38.4,
+    "v_move": 2.5,
+    "n": 271,
+    "swing": 40.2,
+    "whiff": 30.3,
+    "swstr": 12.2,
+    "csw": 34.3,
+    "zone_pct": 43.2,
+    "zcon": 85.9,
+    "chase": 29.2,
+    "rv100": 0.64,
+    "rv": 1.7,
+    "usage": 30.6
+   },
+   {
+    "pitch": "체인지업",
+    "velo": 134.4,
+    "velo_max": 140.0,
+    "h_move": -37.6,
+    "v_move": 9.4,
+    "n": 73,
+    "swing": 49.3,
+    "whiff": 30.6,
+    "swstr": 15.1,
+    "csw": 21.9,
+    "zone_pct": 32.9,
+    "zcon": 90.5,
+    "chase": 30.6,
+    "rv100": -3.26,
+    "rv": -2.4,
+    "usage": 8.2
+   },
+   {
+    "pitch": "커터",
+    "velo": 142.6,
+    "velo_max": 147.0,
+    "h_move": -15.5,
+    "v_move": 15.7,
+    "n": 59,
+    "swing": 54.2,
+    "whiff": 6.3,
+    "swstr": 3.4,
+    "csw": 28.8,
+    "zone_pct": 59.3,
+    "zcon": 100.0,
+    "chase": 37.5,
+    "rv100": -1.49,
+    "rv": -0.9,
+    "usage": 6.7
+   },
+   {
+    "pitch": "투심",
+    "velo": 144.3,
+    "velo_max": 148.0,
+    "h_move": -37.1,
+    "v_move": 1.5,
+    "n": 47,
+    "swing": 44.7,
+    "whiff": 4.8,
+    "swstr": 2.1,
+    "csw": 17.0,
+    "zone_pct": 46.8,
+    "zcon": 93.8,
+    "chase": 20.0,
+    "rv100": -0.17,
+    "rv": -0.1,
+    "usage": 5.3
+   }
+  ],
+  "league_2026": [
+   {
+    "pitch": "포심",
+    "velo": 146.4,
+    "n": 88334,
+    "swing": 44.6,
+    "whiff": 15.1,
+    "swstr": 6.7,
+    "csw": 25.9,
+    "zone_pct": 47.8,
+    "zcon": 89.1,
+    "chase": 25.5,
+    "rv100": -0.16,
+    "rv": -144.8
+   },
+   {
+    "pitch": "슬라이더",
+    "velo": 133.4,
+    "n": 36861,
+    "swing": 44.5,
+    "whiff": 29.9,
+    "swstr": 13.3,
+    "csw": 31.4,
+    "zone_pct": 42.9,
+    "zcon": 84.8,
+    "chase": 30.7,
+    "rv100": 0.11,
+    "rv": 39.7
+   },
+   {
+    "pitch": "투심",
+    "velo": 144.7,
+    "n": 18627,
+    "swing": 43.8,
+    "whiff": 12.2,
+    "swstr": 5.3,
+    "csw": 27.2,
+    "zone_pct": 51.2,
+    "zcon": 91.8,
+    "chase": 24.5,
+    "rv100": 0.21,
+    "rv": 39.5
+   },
+   {
+    "pitch": "체인지업",
+    "velo": 129.8,
+    "n": 18558,
+    "swing": 47.7,
+    "whiff": 30.7,
+    "swstr": 14.6,
+    "csw": 27.1,
+    "zone_pct": 38.1,
+    "zcon": 78.7,
+    "chase": 33.4,
+    "rv100": -0.0,
+    "rv": -0.5
+   },
+   {
+    "pitch": "커브",
+    "velo": 121.5,
+    "n": 16559,
+    "swing": 37.0,
+    "whiff": 26.6,
+    "swstr": 9.8,
+    "csw": 30.3,
+    "zone_pct": 39.7,
+    "zcon": 86.9,
+    "chase": 25.3,
+    "rv100": -0.31,
+    "rv": -51.2
+   },
+   {
+    "pitch": "커터",
+    "velo": 139.6,
+    "n": 14016,
+    "swing": 47.2,
+    "whiff": 21.6,
+    "swstr": 10.2,
+    "csw": 29.2,
+    "zone_pct": 48.2,
+    "zcon": 86.6,
+    "chase": 28.9,
+    "rv100": 0.49,
+    "rv": 69.1
+   }
+  ]
+ },
+ "age_curve": {
+  "rule": "기준 시즌: 30이닝 이상·아웃의 90% 이상 구원·국내 선수, 2010~2025. 나이 = 시즌 − 출생 연도(박치국 2026=28, 2027=29)",
+  "age_27_29": {
+   "n_base": 194,
+   "n_next_any": 175,
+   "n_next_rp30": 109,
+   "pct_next_rp30": 56.2,
+   "base_war": 0.47,
+   "pair_war_base": 0.5,
+   "pair_war_next": 0.33,
+   "pair_war_drop_pct": 58.9,
+   "rp30_fip_base": 4.25,
+   "rp30_fip_next": 4.35,
+   "rp30_k_base": 20.4,
+   "rp30_k_next": 20.48,
+   "rp30_velo_base": 143.15,
+   "rp30_velo_next": 143.18,
+   "n_velo": 106,
+   "two_yr_war_next2": 0.61,
+   "n_two_yr": 185
+  },
+  "age_32_34": {
+   "n_base": 143,
+   "n_next_any": 132,
+   "n_next_rp30": 85,
+   "pct_next_rp30": 59.4,
+   "base_war": 0.52,
+   "pair_war_base": 0.54,
+   "pair_war_next": 0.25,
+   "pair_war_drop_pct": 68.9,
+   "rp30_fip_base": 4.17,
+   "rp30_fip_next": 4.44,
+   "rp30_k_base": 19.9,
+   "rp30_k_next": 18.9,
+   "rp30_velo_base": 141.36,
+   "rp30_velo_next": 141.3,
+   "n_velo": 84,
+   "two_yr_war_next2": 0.39,
+   "n_two_yr": 136
+  },
+  "age_28": {
+   "n_base": 65,
+   "n_next_any": 61,
+   "n_next_rp30": 38,
+   "pct_next_rp30": 58.5,
+   "base_war": 0.43,
+   "pair_war_base": 0.47,
+   "pair_war_next": 0.38,
+   "pair_war_drop_pct": 54.1,
+   "rp30_fip_base": 4.41,
+   "rp30_fip_next": 4.35,
+   "rp30_k_base": 19.95,
+   "rp30_k_next": 20.85,
+   "rp30_velo_base": 142.95,
+   "rp30_velo_next": 142.76,
+   "n_velo": 36,
+   "two_yr_war_next2": 0.6,
+   "n_two_yr": 62
+  },
+  "age_29": {
+   "n_base": 65,
+   "n_next_any": 64,
+   "n_next_rp30": 42,
+   "pct_next_rp30": 64.6,
+   "base_war": 0.59,
+   "pair_war_base": 0.6,
+   "pair_war_next": 0.34,
+   "pair_war_drop_pct": 64.1,
+   "rp30_fip_base": 4.14,
+   "rp30_fip_next": 4.13,
+   "rp30_k_base": 21.35,
+   "rp30_k_next": 20.96,
+   "rp30_velo_base": 142.97,
+   "rp30_velo_next": 143.38,
+   "n_velo": 41,
+   "two_yr_war_next2": 0.67,
+   "n_two_yr": 62
+  },
+  "age_27_29_war_le0": {
+   "n_base": 53,
+   "n_next_any": 46,
+   "n_next_rp30": 22,
+   "pct_next_rp30": 41.5,
+   "base_war": -0.29,
+   "pair_war_base": -0.3,
+   "pair_war_next": 0.15,
+   "pair_war_drop_pct": 21.7,
+   "rp30_fip_base": 5.24,
+   "rp30_fip_next": 4.59,
+   "rp30_k_base": 17.14,
+   "rp30_k_next": 18.4,
+   "rp30_velo_base": 142.19,
+   "rp30_velo_next": 142.8,
+   "n_velo": 21,
+   "two_yr_war_next2": 0.25,
+   "n_two_yr": 52
+  },
+  "age_27_29_war03": {
+   "n_base": 109,
+   "n_next_any": 102,
+   "n_next_rp30": 72,
+   "pct_next_rp30": 66.1,
+   "base_war": 0.93,
+   "pair_war_base": 0.95,
+   "pair_war_next": 0.46,
+   "pair_war_drop_pct": 75.5,
+   "rp30_fip_base": 3.85,
+   "rp30_fip_next": 4.23,
+   "rp30_k_base": 21.59,
+   "rp30_k_next": 20.96,
+   "rp30_velo_base": 143.24,
+   "rp30_velo_next": 143.1,
+   "n_velo": 70,
+   "two_yr_war_next2": 0.87,
+   "n_two_yr": 105
+  },
+  "note": "pair_* = 다음 시즌 1군 기록이 있는 쌍(1이닝이라도). rp30_* = 다음 시즌도 같은 구원 기준을 넘긴 쌍. two_yr_war_next2 = 다음 두 시즌 WAR 합(기록 없으면 0, 기준 시즌 ≤2024). _war03 = 기준 시즌 WAR 0.3 이상만(참고용). _war_le0 = 기준 시즌 WAR 0 이하(박치국 2026 WAR −0.19와 비슷한 처지)만. 평균 회귀가 섞여 있어 '나이 효과'만 따로 떼어낸 값이 아님"
+ },
+ "hand_pitch_2026": [
+  {
+   "side": "L",
+   "pitch": "포심",
+   "n": 170,
+   "swing": 50.0,
+   "whiff": 12.9,
+   "swstr": 6.5,
+   "csw": 21.2,
+   "zone_pct": 51.2,
+   "zcon": 89.7,
+   "chase": 20.5,
+   "rv100": -0.22,
+   "rv": -0.4
+  },
+  {
+   "side": "L",
+   "pitch": "커브",
+   "n": 62,
+   "swing": 25.8,
+   "whiff": 18.8,
+   "swstr": 4.8,
+   "csw": 37.1,
+   "zone_pct": 46.8,
+   "zcon": 91.7,
+   "chase": 12.1,
+   "rv100": 0.2,
+   "rv": 0.1
+  },
+  {
+   "side": "L",
+   "pitch": "체인지업",
+   "n": 57,
+   "swing": 50.9,
+   "whiff": 27.6,
+   "swstr": 14.0,
+   "csw": 19.3,
+   "zone_pct": 35.1,
+   "zcon": 88.9,
+   "chase": 29.7,
+   "rv100": -5.05,
+   "rv": -2.9
+  },
+  {
+   "side": "L",
+   "pitch": "투심",
+   "n": 26,
+   "swing": 42.3,
+   "whiff": 0.0,
+   "swstr": 0.0,
+   "csw": 11.5,
+   "zone_pct": 42.3,
+   "zcon": 100.0,
+   "chase": 13.3,
+   "rv100": -3.67,
+   "rv": -1.0
+  },
+  {
+   "side": "R",
+   "pitch": "포심",
+   "n": 263,
+   "swing": 51.7,
+   "whiff": 19.1,
+   "swstr": 9.9,
+   "csw": 28.1,
+   "zone_pct": 54.0,
+   "zcon": 82.8,
+   "chase": 30.6,
+   "rv100": -1.85,
+   "rv": -4.9
+  },
+  {
+   "side": "R",
+   "pitch": "커브",
+   "n": 209,
+   "swing": 44.5,
+   "whiff": 32.3,
+   "swstr": 14.4,
+   "csw": 33.5,
+   "zone_pct": 42.1,
+   "zcon": 84.6,
+   "chase": 33.9,
+   "rv100": 0.77,
+   "rv": 1.6
+  },
+  {
+   "side": "R",
+   "pitch": "커터",
+   "n": 48,
+   "swing": 54.2,
+   "whiff": 7.7,
+   "swstr": 4.2,
+   "csw": 29.2,
+   "zone_pct": 60.4,
+   "zcon": 100.0,
+   "chase": 42.1,
+   "rv100": -2.01,
+   "rv": -1.0
+  },
+  {
+   "side": "R",
+   "pitch": "투심",
+   "n": 21,
+   "swing": 47.6,
+   "whiff": 10.0,
+   "swstr": 4.8,
+   "csw": 23.8,
+   "zone_pct": 52.4,
+   "zcon": 85.7,
+   "chase": 30.0,
+   "rv100": 4.17,
+   "rv": 0.9
+  },
+  {
+   "side": "R",
+   "pitch": "체인지업",
+   "n": 16,
+   "swing": 43.8,
+   "whiff": 42.9,
+   "swstr": 18.8,
+   "csw": 31.3,
+   "zone_pct": 25.0,
+   "zcon": 100.0,
+   "chase": 33.3,
+   "rv100": 3.12,
+   "rv": 0.5
+  },
+  {
+   "side": "L",
+   "pitch": "전체",
+   "n": 326,
+   "swing": 45.1,
+   "whiff": 15.0,
+   "swstr": 6.7,
+   "csw": 23.3,
+   "zone_pct": 46.9,
+   "zcon": 91.1,
+   "chase": 20.2,
+   "rv100": -1.23,
+   "rv": -4.0
+  },
+  {
+   "side": "R",
+   "pitch": "전체",
+   "n": 559,
+   "swing": 48.8,
+   "whiff": 22.7,
+   "swstr": 11.1,
+   "csw": 30.1,
+   "zone_pct": 49.0,
+   "zcon": 85.5,
+   "chase": 33.0,
+   "rv100": -0.48,
+   "rv": -2.7
+  }
+ ],
+ "sidearm": {
+  "rule": "2026 우투수 중 전체 투구 평균 릴리스 높이가 박치국(125.9cm) ±15cm 안, 투구 300개 이상",
+  "my_release": {
+   "h": 125.9,
+   "x": -68.15
+  },
+  "n": 5,
+  "pitchers": [
+   {
+    "name": "박치국",
+    "h": 125.9,
+    "n": 885
+   },
+   {
+    "name": "김정운",
+    "h": 129.0,
+    "n": 463
+   },
+   {
+    "name": "강재민",
+    "h": 129.8,
+    "n": 507
+   },
+   {
+    "name": "원종해",
+    "h": 130.4,
+    "n": 527
+   },
+   {
+    "name": "우강훈",
+    "h": 138.9,
+    "n": 911
+   }
+  ],
+  "my_rank_low": {
+   "n_pitchers_300": 197,
+   "at_or_below_me": 2,
+   "note": "투구 300개 이상 모든 투수 중 릴리스가 박치국 이하로 낮은 투수 수(본인 포함)"
+  },
+  "side_results": [
+   {
+    "side": "L",
+    "pa": 255,
+    "avg": 0.302,
+    "obp": 0.402,
+    "slg": 0.434,
+    "k_pct": 15.7,
+    "bb_pct": 12.2,
+    "hr": 5,
+    "woba": 0.386,
+    "ops": 0.836,
+    "small": false
+   },
+   {
+    "side": "R",
+    "pa": 362,
+    "avg": 0.228,
+    "obp": 0.342,
+    "slg": 0.329,
+    "k_pct": 21.0,
+    "bb_pct": 10.2,
+    "hr": 6,
+    "woba": 0.322,
+    "ops": 0.671,
+    "small": false
+   }
+  ],
+  "release_by_season": [
+   {
+    "season": 2017,
+    "h": 99.5,
+    "x": -97.85,
+    "n": 594
+   },
+   {
+    "season": 2018,
+    "h": 101.0,
+    "x": -97.28,
+    "n": 1026
+   },
+   {
+    "season": 2019,
+    "h": 104.2,
+    "x": -94.5,
+    "n": 843
+   },
+   {
+    "season": 2020,
+    "h": 117.0,
+    "x": -74.87,
+    "n": 1230
+   },
+   {
+    "season": 2021,
+    "h": 131.9,
+    "x": -56.45,
+    "n": 345
+   },
+   {
+    "season": 2022,
+    "h": 120.6,
+    "x": -81.99,
+    "n": 199
+   },
+   {
+    "season": 2023,
+    "h": 122.3,
+    "x": -52.97,
+    "n": 923
+   },
+   {
+    "season": 2024,
+    "h": 123.9,
+    "x": -63.16,
+    "n": 803
+   },
+   {
+    "season": 2025,
+    "h": 129.9,
+    "x": -66.99,
+    "n": 1045
+   },
+   {
+    "season": 2026,
+    "h": 125.9,
+    "x": -68.15,
+    "n": 885
+   }
+  ],
+  "note": "side_results = 비교군(박치국 제외) 좌우 타자 상대 합계. 릴리스 높이는 시즌별 측정 체계 차이 가능성이 있어(2017~2019 값이 비현실적으로 낮음) 시즌 간 비교는 참고만"
+ },
+ "arsenal": {
+  "2017": [
+   {
+    "pitch": "포심",
+    "n": 401,
+    "usage": 67.5,
+    "velo": 138.1,
+    "max_velo": 147.0,
+    "whiff": 16.4,
+    "opp_avg": 0.31,
+    "opp_slg": 0.488
+   },
+   {
+    "pitch": "커브",
+    "n": 176,
+    "usage": 29.6,
+    "velo": 118.0,
+    "max_velo": 135.0,
+    "whiff": 20.0,
+    "opp_avg": 0.237,
+    "opp_slg": 0.263
+   },
+   {
+    "pitch": "체인지업",
+    "n": 16,
+    "usage": 2.7,
+    "velo": 130.9,
+    "max_velo": 138.0,
+    "whiff": 0.0,
+    "opp_avg": 0.5,
+    "opp_slg": 1.0
+   },
+   {
+    "pitch": "슬라이더",
+    "n": 1,
+    "usage": 0.2,
+    "velo": 118.0,
+    "max_velo": 118.0,
+    "whiff": 0.0,
+    "opp_avg": 0.0,
+    "opp_slg": 0.0
+   }
+  ],
+  "2018": [
+   {
+    "pitch": "포심",
+    "n": 756,
+    "usage": 73.7,
+    "velo": 140.6,
+    "max_velo": 146.0,
+    "whiff": 19.9,
+    "opp_avg": 0.308,
+    "opp_slg": 0.411
+   },
+   {
+    "pitch": "커브",
+    "n": 181,
+    "usage": 17.6,
+    "velo": 118.0,
+    "max_velo": 124.0,
+    "whiff": 26.4,
+    "opp_avg": 0.172,
+    "opp_slg": 0.31
+   },
+   {
+    "pitch": "체인지업",
+    "n": 57,
+    "usage": 5.6,
+    "velo": 129.6,
+    "max_velo": 137.0,
+    "whiff": 13.6,
+    "opp_avg": 0.5,
+    "opp_slg": 0.6
+   },
+   {
+    "pitch": "슬라이더",
+    "n": 28,
+    "usage": 2.7,
+    "velo": 121.1,
+    "max_velo": 136.0,
+    "whiff": 33.3,
+    "opp_avg": 0.0,
+    "opp_slg": 0.0
+   },
+   {
+    "pitch": "투심",
+    "n": 4,
+    "usage": 0.4,
+    "velo": 136.0,
+    "max_velo": 137.0,
+    "whiff": 0.0,
+    "opp_avg": 1.0,
+    "opp_slg": 1.0
+   }
+  ],
+  "2019": [
+   {
+    "pitch": "포심",
+    "n": 582,
+    "usage": 69.0,
+    "velo": 141.6,
+    "max_velo": 148.0,
+    "whiff": 11.2,
+    "opp_avg": 0.347,
+    "opp_slg": 0.52
+   },
+   {
+    "pitch": "커브",
+    "n": 154,
+    "usage": 18.3,
+    "velo": 120.5,
+    "max_velo": 129.0,
+    "whiff": 22.0,
+    "opp_avg": 0.276,
+    "opp_slg": 0.448
+   },
+   {
+    "pitch": "슬라이더",
+    "n": 84,
+    "usage": 10.0,
+    "velo": 124.1,
+    "max_velo": 133.0,
+    "whiff": 37.5,
+    "opp_avg": 0.136,
+    "opp_slg": 0.136
+   },
+   {
+    "pitch": "체인지업",
+    "n": 12,
+    "usage": 1.4,
+    "velo": 132.9,
+    "max_velo": 136.0,
+    "whiff": 0.0,
+    "opp_avg": 0.0,
+    "opp_slg": 0.0
+   },
+   {
+    "pitch": "투심",
+    "n": 10,
+    "usage": 1.2,
+    "velo": 135.3,
+    "max_velo": 140.0,
+    "whiff": 16.7,
+    "opp_avg": 0.333,
+    "opp_slg": 0.333
+   },
+   {
+    "pitch": "포크",
+    "n": 1,
+    "usage": 0.1,
+    "velo": 123.0,
+    "max_velo": 123.0,
+    "whiff": null,
+    "opp_avg": null,
+    "opp_slg": null
+   }
+  ],
+  "2020": [
+   {
+    "pitch": "포심",
+    "n": 749,
+    "usage": 60.9,
+    "velo": 143.2,
+    "max_velo": 149.0,
+    "whiff": 12.9,
+    "opp_avg": 0.276,
+    "opp_slg": 0.359
+   },
+   {
+    "pitch": "체인지업",
+    "n": 243,
+    "usage": 19.8,
+    "velo": 129.1,
+    "max_velo": 135.0,
+    "whiff": 44.0,
+    "opp_avg": 0.098,
+    "opp_slg": 0.216
+   },
+   {
+    "pitch": "슬라이더",
+    "n": 167,
+    "usage": 13.6,
+    "velo": 127.0,
+    "max_velo": 133.0,
+    "whiff": 23.8,
+    "opp_avg": 0.206,
+    "opp_slg": 0.471
+   },
+   {
+    "pitch": "커브",
+    "n": 70,
+    "usage": 5.7,
+    "velo": 121.6,
+    "max_velo": 130.0,
+    "whiff": 22.2,
+    "opp_avg": 0.429,
+    "opp_slg": 0.571
+   },
+   {
+    "pitch": "투심",
+    "n": 1,
+    "usage": 0.1,
+    "velo": 139.0,
+    "max_velo": 139.0,
+    "whiff": null,
+    "opp_avg": null,
+    "opp_slg": null
+   }
+  ],
+  "2021": [
+   {
+    "pitch": "포심",
+    "n": 193,
+    "usage": 55.9,
+    "velo": 143.7,
+    "max_velo": 149.0,
+    "whiff": 15.5,
+    "opp_avg": 0.302,
+    "opp_slg": 0.419
+   },
+   {
+    "pitch": "체인지업",
+    "n": 95,
+    "usage": 27.5,
+    "velo": 127.0,
+    "max_velo": 131.0,
+    "whiff": 41.5,
+    "opp_avg": 0.263,
+    "opp_slg": 0.526
+   },
+   {
+    "pitch": "슬라이더",
+    "n": 48,
+    "usage": 13.9,
+    "velo": 128.8,
+    "max_velo": 133.0,
+    "whiff": 20.0,
+    "opp_avg": 0.091,
+    "opp_slg": 0.091
+   },
+   {
+    "pitch": "투심",
+    "n": 5,
+    "usage": 1.4,
+    "velo": 142.8,
+    "max_velo": 144.0,
+    "whiff": 0.0,
+    "opp_avg": 1.0,
+    "opp_slg": 1.5
+   },
+   {
+    "pitch": "커브",
+    "n": 4,
+    "usage": 1.2,
+    "velo": 125.3,
+    "max_velo": 130.0,
+    "whiff": 50.0,
+    "opp_avg": 0.0,
+    "opp_slg": 0.0
+   }
+  ],
+  "2022": [
+   {
+    "pitch": "포심",
+    "n": 120,
+    "usage": 60.3,
+    "velo": 144.2,
+    "max_velo": 149.0,
+    "whiff": 17.9,
+    "opp_avg": 0.208,
+    "opp_slg": 0.208
+   },
+   {
+    "pitch": "커브",
+    "n": 30,
+    "usage": 15.1,
+    "velo": 121.7,
+    "max_velo": 126.0,
+    "whiff": 40.0,
+    "opp_avg": 0.0,
+    "opp_slg": 0.0
+   },
+   {
+    "pitch": "체인지업",
+    "n": 26,
+    "usage": 13.1,
+    "velo": 131.0,
+    "max_velo": 136.0,
+    "whiff": 30.0,
+    "opp_avg": 0.143,
+    "opp_slg": 0.143
+   },
+   {
+    "pitch": "슬라이더",
+    "n": 23,
+    "usage": 11.6,
+    "velo": 129.5,
+    "max_velo": 135.0,
+    "whiff": 50.0,
+    "opp_avg": 0.0,
+    "opp_slg": 0.0
+   }
+  ],
+  "2023": [
+   {
+    "pitch": "포심",
+    "n": 453,
+    "usage": 49.1,
+    "velo": 143.6,
+    "max_velo": 149.0,
+    "whiff": 14.2,
+    "opp_avg": 0.265,
+    "opp_slg": 0.382
+   },
+   {
+    "pitch": "체인지업",
+    "n": 255,
+    "usage": 27.6,
+    "velo": 131.7,
+    "max_velo": 141.0,
+    "whiff": 30.7,
+    "opp_avg": 0.241,
+    "opp_slg": 0.328
+   },
+   {
+    "pitch": "슬라이더",
+    "n": 142,
+    "usage": 15.4,
+    "velo": 129.7,
+    "max_velo": 137.0,
+    "whiff": 22.4,
+    "opp_avg": 0.308,
+    "opp_slg": 0.436
+   },
+   {
+    "pitch": "커브",
+    "n": 73,
+    "usage": 7.9,
+    "velo": 122.4,
+    "max_velo": 127.0,
+    "whiff": 28.0,
+    "opp_avg": 0.1,
+    "opp_slg": 0.1
+   }
+  ],
+  "2024": [
+   {
+    "pitch": "포심",
+    "n": 349,
+    "usage": 43.5,
+    "velo": 143.9,
+    "max_velo": 149.0,
+    "whiff": 13.6,
+    "opp_avg": 0.289,
+    "opp_slg": 0.367
+   },
+   {
+    "pitch": "슬라이더",
+    "n": 150,
+    "usage": 18.7,
+    "velo": 127.2,
+    "max_velo": 136.0,
+    "whiff": 25.9,
+    "opp_avg": 0.276,
+    "opp_slg": 0.345
+   },
+   {
+    "pitch": "투심",
+    "n": 125,
+    "usage": 15.6,
+    "velo": 143.7,
+    "max_velo": 148.0,
+    "whiff": 16.9,
+    "opp_avg": 0.343,
+    "opp_slg": 0.6
+   },
+   {
+    "pitch": "체인지업",
+    "n": 92,
+    "usage": 11.5,
+    "velo": 131.8,
+    "max_velo": 138.0,
+    "whiff": 22.5,
+    "opp_avg": 0.444,
+    "opp_slg": 0.778
+   },
+   {
+    "pitch": "커브",
+    "n": 87,
+    "usage": 10.8,
+    "velo": 122.5,
+    "max_velo": 128.0,
+    "whiff": 32.1,
+    "opp_avg": 0.333,
+    "opp_slg": 0.733
+   }
+  ],
+  "2025": [
+   {
+    "pitch": "포심",
+    "n": 505,
+    "usage": 48.3,
+    "velo": 147.0,
+    "max_velo": 151.0,
+    "whiff": 19.2,
+    "opp_avg": 0.221,
+    "opp_slg": 0.389
+   },
+   {
+    "pitch": "커브",
+    "n": 236,
+    "usage": 22.6,
+    "velo": 127.6,
+    "max_velo": 133.0,
+    "whiff": 38.6,
+    "opp_avg": 0.222,
+    "opp_slg": 0.241
+   },
+   {
+    "pitch": "투심",
+    "n": 220,
+    "usage": 21.1,
+    "velo": 144.7,
+    "max_velo": 151.0,
+    "whiff": 16.3,
+    "opp_avg": 0.314,
+    "opp_slg": 0.412
+   },
+   {
+    "pitch": "슬라이더",
+    "n": 48,
+    "usage": 4.6,
+    "velo": 126.9,
+    "max_velo": 130.0,
+    "whiff": 16.7,
+    "opp_avg": 0.364,
+    "opp_slg": 0.455
+   },
+   {
+    "pitch": "체인지업",
+    "n": 36,
+    "usage": 3.4,
+    "velo": 134.5,
+    "max_velo": 138.0,
+    "whiff": 12.5,
+    "opp_avg": 0.125,
+    "opp_slg": 0.25
+   }
+  ],
+  "2026": [
+   {
+    "pitch": "포심",
+    "n": 433,
+    "usage": 48.9,
+    "velo": 145.9,
+    "max_velo": 150.0,
+    "whiff": 16.7,
+    "opp_avg": 0.356,
+    "opp_slg": 0.495
+   },
+   {
+    "pitch": "커브",
+    "n": 271,
+    "usage": 30.6,
+    "velo": 127.6,
+    "max_velo": 133.0,
+    "whiff": 30.3,
+    "opp_avg": 0.241,
+    "opp_slg": 0.31
+   },
+   {
+    "pitch": "체인지업",
+    "n": 73,
+    "usage": 8.2,
+    "velo": 134.4,
+    "max_velo": 140.0,
+    "whiff": 30.6,
+    "opp_avg": 0.444,
+    "opp_slg": 0.5
+   },
+   {
+    "pitch": "커터",
+    "n": 59,
+    "usage": 6.7,
+    "velo": 142.6,
+    "max_velo": 147.0,
+    "whiff": 6.3,
+    "opp_avg": 0.316,
+    "opp_slg": 0.684
+   },
+   {
+    "pitch": "투심",
+    "n": 47,
+    "usage": 5.3,
+    "velo": 144.3,
+    "max_velo": 148.0,
+    "whiff": 4.8,
+    "opp_avg": 0.3,
+    "opp_slg": 0.4
+   },
+   {
+    "pitch": "슬라이더",
+    "n": 2,
+    "usage": 0.2,
+    "velo": 131.0,
+    "max_velo": 131.0,
+    "whiff": 0.0,
+    "opp_avg": 0.0,
+    "opp_slg": 0.0
+   }
+  ]
+ },
+ "postseason": {
+  "team_rank": 5,
+  "team_record": "73승 66패 5무",
+  "team_ps_games": 1,
+  "ps_files": [
+   "2026-10-14-ps-wc-1.json"
+  ],
+  "note": "두산 2026 정규시즌 5위 → 와일드카드 결정전 1경기(10-14 LG 원정 1대4 패, 탈락). 그 경기 JSON에 박치국 이름 없음(등판 여부 DB·JSON으로 미확인)"
+ },
+ "teams": {
+  "KT": {
+   "rank_2026": 1,
+   "rp_ip": "507.2",
+   "rp_outs": 1523,
+   "rp_ip_share": 39.3,
+   "rp_era": 4.68,
+   "rp_ra9": 5.23,
+   "rp_fip": 4.78,
+   "rp_k_pct": 19.5,
+   "rp_bb_pct": 11.6,
+   "rp_kbb_pct": 9.4,
+   "rp_war_fip": 2.4,
+   "rp_war_ra9": 2.24,
+   "rp_war": 2.32,
+   "rp_wpa": 4.19,
+   "sv": 33,
+   "hld": 86,
+   "cap_room": 42.8,
+   "cap_room_franchise": 53.5,
+   "rp_era_rank": 4,
+   "rp_fip_rank": 3,
+   "rp_war_rank": 3,
+   "rp_wpa_rank": 3,
+   "rp_k_pct_rank": 3,
+   "rp_bb_pct_rank": 2,
+   "rp_war_fip_rank": 2,
+   "rp_war_ra9_rank": 4,
+   "rp_ip_share_rank": 9,
+   "rp_kbb_pct_rank": 2,
+   "rp_outs_rank": 9,
+   "weak_score": 3.25,
+   "rp_pool_vs_me": {
+    "n_pool": 7,
+    "war_better": 7,
+    "wpa_better": 5,
+    "era_better": 5
+   },
+   "cap_note": "한승혁·김민수·김민혁·배정대 등 원소속 FA 재계약 미포함",
+   "ext_fa_3y": [
+    4,
+    148
+   ]
+  },
+  "삼성": {
+   "rank_2026": 2,
+   "rp_ip": "517.1",
+   "rp_outs": 1552,
+   "rp_ip_share": 40.4,
+   "rp_era": 4.23,
+   "rp_ra9": 4.63,
+   "rp_fip": 5.17,
+   "rp_k_pct": 19.5,
+   "rp_bb_pct": 12.1,
+   "rp_kbb_pct": 9.0,
+   "rp_war_fip": 2.03,
+   "rp_war_ra9": 6.71,
+   "rp_war": 4.37,
+   "rp_wpa": 4.66,
+   "sv": 42,
+   "hld": 75,
+   "cap_room": 3.3,
+   "cap_room_franchise": 18.2,
+   "rp_era_rank": 2,
+   "rp_fip_rank": 6,
+   "rp_war_rank": 1,
+   "rp_wpa_rank": 2,
+   "rp_k_pct_rank": 4,
+   "rp_bb_pct_rank": 4,
+   "rp_war_fip_rank": 3,
+   "rp_war_ra9_rank": 1,
+   "rp_ip_share_rank": 8,
+   "rp_kbb_pct_rank": 3,
+   "rp_outs_rank": 8,
+   "weak_score": 2.75,
+   "rp_pool_vs_me": {
+    "n_pool": 6,
+    "war_better": 6,
+    "wpa_better": 4,
+    "era_better": 5
+   },
+   "cap_note": null,
+   "ext_fa_3y": [
+    4,
+    162
+   ]
+  },
+  "KIA": {
+   "rank_2026": 3,
+   "rp_ip": "547.0",
+   "rp_outs": 1641,
+   "rp_ip_share": 42.7,
+   "rp_era": 4.43,
+   "rp_ra9": 4.9,
+   "rp_fip": 5.01,
+   "rp_k_pct": 17.9,
+   "rp_bb_pct": 11.4,
+   "rp_kbb_pct": 7.9,
+   "rp_war_fip": 0.25,
+   "rp_war_ra9": 2.22,
+   "rp_war": 1.23,
+   "rp_wpa": -0.02,
+   "sv": 29,
+   "hld": 91,
+   "cap_room": 40.2,
+   "cap_room_franchise": 47.7,
+   "rp_era_rank": 3,
+   "rp_fip_rank": 5,
+   "rp_war_rank": 5,
+   "rp_wpa_rank": 5,
+   "rp_k_pct_rank": 9,
+   "rp_bb_pct_rank": 1,
+   "rp_war_fip_rank": 6,
+   "rp_war_ra9_rank": 5,
+   "rp_ip_share_rank": 5,
+   "rp_kbb_pct_rank": 4,
+   "rp_outs_rank": 4,
+   "weak_score": 4.5,
+   "rp_pool_vs_me": {
+    "n_pool": 6,
+    "war_better": 4,
+    "wpa_better": 2,
+    "era_better": 4
+   },
+   "cap_note": null,
+   "ext_fa_3y": [
+    1,
+    20
+   ]
+  },
+  "LG": {
+   "rank_2026": 4,
+   "rp_ip": "572.1",
+   "rp_outs": 1717,
+   "rp_ip_share": 45.0,
+   "rp_era": 5.05,
+   "rp_ra9": 5.43,
+   "rp_fip": 4.86,
+   "rp_k_pct": 18.4,
+   "rp_bb_pct": 12.4,
+   "rp_kbb_pct": 7.9,
+   "rp_war_fip": 0.05,
+   "rp_war_ra9": 0.08,
+   "rp_war": 0.07,
+   "rp_wpa": 2.47,
+   "sv": 50,
+   "hld": 104,
+   "cap_room": 29.1,
+   "cap_room_franchise": 39.4,
+   "rp_era_rank": 5,
+   "rp_fip_rank": 4,
+   "rp_war_rank": 6,
+   "rp_wpa_rank": 4,
+   "rp_k_pct_rank": 7,
+   "rp_bb_pct_rank": 5,
+   "rp_war_fip_rank": 7,
+   "rp_war_ra9_rank": 7,
+   "rp_ip_share_rank": 2,
+   "rp_kbb_pct_rank": 5,
+   "rp_outs_rank": 2,
+   "weak_score": 4.75,
+   "rp_pool_vs_me": {
+    "n_pool": 5,
+    "war_better": 5,
+    "wpa_better": 2,
+    "era_better": 5
+   },
+   "cap_note": null,
+   "ext_fa_3y": [
+    2,
+    66
+   ]
+  },
+  "두산": {
+   "rank_2026": 5,
+   "rp_ip": "532.2",
+   "rp_outs": 1598,
+   "rp_ip_share": 41.5,
+   "rp_era": 3.97,
+   "rp_ra9": 4.56,
+   "rp_fip": 4.4,
+   "rp_k_pct": 22.7,
+   "rp_bb_pct": 12.0,
+   "rp_kbb_pct": 12.5,
+   "rp_war_fip": 1.77,
+   "rp_war_ra9": 2.77,
+   "rp_war": 2.27,
+   "rp_wpa": 4.91,
+   "sv": 34,
+   "hld": 59,
+   "cap_room": 38.6,
+   "cap_room_franchise": 49.1,
+   "rp_era_rank": 1,
+   "rp_fip_rank": 1,
+   "rp_war_rank": 4,
+   "rp_wpa_rank": 1,
+   "rp_k_pct_rank": 1,
+   "rp_bb_pct_rank": 3,
+   "rp_war_fip_rank": 4,
+   "rp_war_ra9_rank": 2,
+   "rp_ip_share_rank": 7,
+   "rp_kbb_pct_rank": 1,
+   "rp_outs_rank": 7,
+   "weak_score": 1.75,
+   "rp_pool_vs_me": {
+    "n_pool": 6,
+    "war_better": 4,
+    "wpa_better": 4,
+    "era_better": 4
+   },
+   "cap_note": "박치국 재계약 미포함(양의지·정수빈만 반영)",
+   "ext_fa_3y": [
+    1,
+    80
+   ]
+  },
+  "SSG": {
+   "rank_2026": 6,
+   "rp_ip": "566.1",
+   "rp_outs": 1699,
+   "rp_ip_share": 44.6,
+   "rp_era": 5.16,
+   "rp_ra9": 5.75,
+   "rp_fip": 5.53,
+   "rp_k_pct": 19.3,
+   "rp_bb_pct": 14.3,
+   "rp_kbb_pct": 7.1,
+   "rp_war_fip": -0.97,
+   "rp_war_ra9": 0.15,
+   "rp_war": -0.41,
+   "rp_wpa": -2.11,
+   "sv": 29,
+   "hld": 65,
+   "cap_room": 51.3,
+   "cap_room_franchise": 65.0,
+   "rp_era_rank": 7,
+   "rp_fip_rank": 9,
+   "rp_war_rank": 7,
+   "rp_wpa_rank": 7,
+   "rp_k_pct_rank": 5,
+   "rp_bb_pct_rank": 9,
+   "rp_war_fip_rank": 8,
+   "rp_war_ra9_rank": 6,
+   "rp_ip_share_rank": 3,
+   "rp_kbb_pct_rank": 6,
+   "rp_outs_rank": 3,
+   "weak_score": 7.5,
+   "rp_pool_vs_me": {
+    "n_pool": 7,
+    "war_better": 5,
+    "wpa_better": 3,
+    "era_better": 5
+   },
+   "cap_note": "문승원 재계약 미포함(최지훈만 반영)",
+   "ext_fa_3y": [
+    0,
+    0
+   ]
+  },
+  "롯데": {
+   "rank_2026": 7,
+   "rp_ip": "486.1",
+   "rp_outs": 1459,
+   "rp_ip_share": 38.1,
+   "rp_era": 5.07,
+   "rp_ra9": 5.68,
+   "rp_fip": 4.76,
+   "rp_k_pct": 18.4,
+   "rp_bb_pct": 12.5,
+   "rp_kbb_pct": 7.1,
+   "rp_war_fip": 4.68,
+   "rp_war_ra9": 2.5,
+   "rp_war": 3.59,
+   "rp_wpa": -0.26,
+   "sv": 27,
+   "hld": 71,
+   "cap_room": 77.0,
+   "cap_room_franchise": 86.0,
+   "rp_era_rank": 6,
+   "rp_fip_rank": 2,
+   "rp_war_rank": 2,
+   "rp_wpa_rank": 6,
+   "rp_k_pct_rank": 8,
+   "rp_bb_pct_rank": 6,
+   "rp_war_fip_rank": 1,
+   "rp_war_ra9_rank": 3,
+   "rp_ip_share_rank": 10,
+   "rp_kbb_pct_rank": 7,
+   "rp_outs_rank": 10,
+   "weak_score": 4.0,
+   "rp_pool_vs_me": {
+    "n_pool": 4,
+    "war_better": 4,
+    "wpa_better": 2,
+    "era_better": 4
+   },
+   "cap_note": null,
+   "ext_fa_3y": [
+    0,
+    0
+   ]
+  },
+  "NC": {
+   "rank_2026": 8,
+   "rp_ip": "543.0",
+   "rp_outs": 1629,
+   "rp_ip_share": 42.7,
+   "rp_era": 5.22,
+   "rp_ra9": 6.02,
+   "rp_fip": 5.34,
+   "rp_k_pct": 20.4,
+   "rp_bb_pct": 16.3,
+   "rp_kbb_pct": 6.3,
+   "rp_war_fip": -1.46,
+   "rp_war_ra9": -3.26,
+   "rp_war": -2.36,
+   "rp_wpa": -8.28,
+   "sv": 28,
+   "hld": 79,
+   "cap_room": 87.1,
+   "cap_room_franchise": 96.6,
+   "rp_era_rank": 8,
+   "rp_fip_rank": 8,
+   "rp_war_rank": 9,
+   "rp_wpa_rank": 9,
+   "rp_k_pct_rank": 2,
+   "rp_bb_pct_rank": 10,
+   "rp_war_fip_rank": 9,
+   "rp_war_ra9_rank": 9,
+   "rp_ip_share_rank": 6,
+   "rp_kbb_pct_rank": 9,
+   "rp_outs_rank": 5,
+   "weak_score": 8.5,
+   "rp_pool_vs_me": {
+    "n_pool": 4,
+    "war_better": 2,
+    "wpa_better": 0,
+    "era_better": 1
+   },
+   "cap_note": null,
+   "ext_fa_3y": [
+    0,
+    0
+   ]
+  },
+  "한화": {
+   "rank_2026": 9,
+   "rp_ip": "606.2",
+   "rp_outs": 1820,
+   "rp_ip_share": 47.7,
+   "rp_era": 5.41,
+   "rp_ra9": 6.13,
+   "rp_fip": 5.25,
+   "rp_k_pct": 18.5,
+   "rp_bb_pct": 13.8,
+   "rp_kbb_pct": 6.9,
+   "rp_war_fip": 0.76,
+   "rp_war_ra9": -2.78,
+   "rp_war": -1.01,
+   "rp_wpa": -10.72,
+   "sv": 16,
+   "hld": 56,
+   "cap_room": 32.0,
+   "cap_room_franchise": 42.6,
+   "rp_era_rank": 9,
+   "rp_fip_rank": 7,
+   "rp_war_rank": 8,
+   "rp_wpa_rank": 10,
+   "rp_k_pct_rank": 6,
+   "rp_bb_pct_rank": 8,
+   "rp_war_fip_rank": 5,
+   "rp_war_ra9_rank": 8,
+   "rp_ip_share_rank": 1,
+   "rp_kbb_pct_rank": 8,
+   "rp_outs_rank": 1,
+   "weak_score": 8.5,
+   "rp_pool_vs_me": {
+    "n_pool": 4,
+    "war_better": 4,
+    "wpa_better": 2,
+    "era_better": 4
+   },
+   "cap_note": "박상원·최재훈 재계약 미포함, 노시환 MLB 진출 가정(잔류 시 여유 약 4억, team_needs.md 4장)",
+   "ext_fa_3y": [
+    4,
+    300
+   ]
+  },
+  "키움": {
+   "rank_2026": 10,
+   "rp_ip": "542.2",
+   "rp_outs": 1628,
+   "rp_ip_share": 42.8,
+   "rp_era": 6.14,
+   "rp_ra9": 6.62,
+   "rp_fip": 5.55,
+   "rp_k_pct": 16.4,
+   "rp_bb_pct": 12.7,
+   "rp_kbb_pct": 5.6,
+   "rp_war_fip": -4.82,
+   "rp_war_ra9": -8.93,
+   "rp_war": -6.88,
+   "rp_wpa": -3.81,
+   "sv": 29,
+   "hld": 60,
+   "cap_room": 100.5,
+   "cap_room_franchise": 105.5,
+   "rp_era_rank": 10,
+   "rp_fip_rank": 10,
+   "rp_war_rank": 10,
+   "rp_wpa_rank": 8,
+   "rp_k_pct_rank": 10,
+   "rp_bb_pct_rank": 7,
+   "rp_war_fip_rank": 10,
+   "rp_war_ra9_rank": 10,
+   "rp_ip_share_rank": 4,
+   "rp_kbb_pct_rank": 10,
+   "rp_outs_rank": 6,
+   "weak_score": 9.5,
+   "rp_pool_vs_me": {
+    "n_pool": 4,
+    "war_better": 2,
+    "wpa_better": 2,
+    "era_better": 3
+   },
+   "cap_note": null,
+   "ext_fa_3y": [
+    0,
+    0
+   ]
+  }
+ },
+ "weak_bullpen_order": [
+  "키움",
+  "NC",
+  "한화",
+  "SSG",
+  "LG",
+  "KIA",
+  "롯데",
+  "KT",
+  "삼성",
+  "두산"
+ ],
+ "rivals_pitchers": [
+  {
+   "name": "박상원",
+   "team": "한화",
+   "grade": "A",
+   "entry": "FA 승인",
+   "age": 33,
+   "war": [
+    0.94,
+    0.62,
+    0.57
+   ],
+   "ww": 0.65,
+   "last": {
+    "g": 56,
+    "gs": 0,
+    "ip": "50.2",
+    "era": 4.8,
+    "fip": 3.75,
+    "k_pct": 23.1,
+    "bb_pct": 8.0,
+    "war": 0.57
+   },
+   "pool_2026": {
+    "era": 4.8,
+    "fip": 3.75,
+    "era_minus_fip": 1.05,
+    "k_bb": 15.1,
+    "babip": 0.338,
+    "lob_pct": 64.3,
+    "war": 0.57,
+    "wpa": 0.63,
+    "svhld": 13,
+    "fb_velo": 148.4,
+    "whiff": 22.9,
+    "rv100": 0.27,
+    "era_rank": 35,
+    "fip_rank": 5
+   },
+   "salary_2026": "26300만원"
+  },
+  {
+   "name": "문승원",
+   "team": "SSG",
+   "grade": "C",
+   "entry": "FA 승인",
+   "age": 38,
+   "war": [
+    0.56,
+    0.69,
+    0.37
+   ],
+   "ww": 0.51,
+   "last": {
+    "g": 62,
+    "gs": 0,
+    "ip": "62.2",
+    "era": 3.45,
+    "fip": 5.74,
+    "k_pct": 13.0,
+    "bb_pct": 10.5,
+    "war": 0.37
+   },
+   "pool_2026": {
+    "era": 3.45,
+    "fip": 5.74,
+    "era_minus_fip": -2.29,
+    "k_bb": 2.5,
+    "babip": 0.266,
+    "lob_pct": 76.8,
+    "war": 0.36,
+    "wpa": 1.08,
+    "svhld": 19,
+    "fb_velo": 146.6,
+    "whiff": 18.0,
+    "rv100": 0.28,
+    "era_rank": 16,
+    "fip_rank": 46
+   },
+   "salary_2026": "80000만원"
+  },
+  {
+   "name": "한승혁",
+   "team": "KT",
+   "grade": "B",
+   "entry": "FA 승인",
+   "age": 34,
+   "war": [
+    0.51,
+    1.32,
+    -0.18
+   ],
+   "ww": 0.44,
+   "last": {
+    "g": 35,
+    "gs": 0,
+    "ip": "32.1",
+    "era": 6.68,
+    "fip": 4.84,
+    "k_pct": 23.6,
+    "bb_pct": 14.0,
+    "war": -0.18
+   },
+   "pool_2026": null,
+   "salary_2026": null
+  },
+  {
+   "name": "김민수",
+   "team": "KT",
+   "grade": "B",
+   "entry": "FA 승인",
+   "age": 35,
+   "war": [
+    0.49,
+    0.21,
+    -0.06
+   ],
+   "ww": 0.12,
+   "last": {
+    "g": 39,
+    "gs": 0,
+    "ip": "42.2",
+    "era": 5.7,
+    "fip": 4.76,
+    "k_pct": 18.6,
+    "bb_pct": 8.8,
+    "war": -0.06
+   },
+   "pool_2026": {
+    "era": 5.7,
+    "fip": 4.76,
+    "era_minus_fip": 0.94,
+    "k_bb": 9.8,
+    "babip": 0.336,
+    "lob_pct": 60.7,
+    "war": -0.06,
+    "wpa": -0.48,
+    "svhld": 4,
+    "fb_velo": 143.2,
+    "whiff": 19.1,
+    "rv100": -0.21,
+    "era_rank": 47,
+    "fip_rank": 30
+   },
+   "salary_2026": "20000만원"
+  },
+  {
+   "name": "박치국",
+   "team": "두산",
+   "grade": "B",
+   "entry": "FA 승인",
+   "age": 29,
+   "war": [
+    -0.52,
+    0.14,
+    -0.19
+   ],
+   "ww": -0.14,
+   "last": {
+    "g": 56,
+    "gs": 0,
+    "ip": "48.1",
+    "era": 5.4,
+    "fip": 4.09,
+    "k_pct": 19.3,
+    "bb_pct": 5.6,
+    "war": -0.19
+   },
+   "pool_2026": {
+    "era": 5.4,
+    "fip": 4.09,
+    "era_minus_fip": 1.31,
+    "k_bb": 13.7,
+    "babip": 0.394,
+    "lob_pct": 62.7,
+    "war": -0.19,
+    "wpa": 0.18,
+    "svhld": 8,
+    "fb_velo": 145.9,
+    "whiff": 20.0,
+    "rv100": -0.76,
+    "era_rank": 41,
+    "fip_rank": 10
+   },
+   "salary_2026": "18700만원"
+  },
+  {
+   "name": "함덕주",
+   "team": "LG",
+   "grade": null,
+   "entry": "옵트아웃",
+   "age": 32,
+   "war": [
+    -0.1,
+    -0.19,
+    -0.29
+   ],
+   "ww": -0.22,
+   "last": {
+    "g": 37,
+    "gs": 1,
+    "ip": "32.0",
+    "era": 6.19,
+    "fip": 5.58,
+    "k_pct": 14.1,
+    "bb_pct": 9.2,
+    "war": -0.29
+   },
+   "pool_2026": null,
+   "salary_2026": null
+  }
+ ],
+ "candidates": {
+  "KT": {
+   "rank_2026": 1,
+   "weak_rank": 8,
+   "weak_score": 3.25,
+   "rp": {
+    "era": 4.68,
+    "era_rank": 4,
+    "fip": 4.78,
+    "fip_rank": 3,
+    "kbb": 9.4,
+    "kbb_rank": 2,
+    "war": 2.32,
+    "war_rank": 3,
+    "wpa": 4.19,
+    "wpa_rank": 3
+   },
+   "better_than_me": {
+    "rule": "2026 이 팀 구원 20이닝 이상 중 구원 FIP·WAR이 박치국 구원 값보다 좋은 투수 수",
+    "n_rel20": 10,
+    "fip_better": 0,
+    "war_better": 9
+   },
+   "cap": {
+    "room": 42.8,
+    "room_franchise": 53.5,
+    "after_me": 35.2,
+    "ext_fa_3y": 4,
+    "ext_fa_3y_total": 148,
+    "note": "한승혁·김민수·김민혁·배정대 등 원소속 FA 재계약 미포함"
+   },
+   "comp_cash_100": 1.87,
+   "comp_cash_200": 3.74,
+   "swap": {
+    "fip_delta": -0.15,
+    "war_delta": 0.11,
+    "runs_fip": 8.7,
+    "fip_rank_after": 2
+   },
+   "moves": {
+    "out_rel_ip": "75.0",
+    "out_rel_war": -0.23,
+    "out": [
+     "한승혁",
+     "김민수"
+    ],
+    "in_": []
+   }
+  },
+  "삼성": {
+   "rank_2026": 2,
+   "weak_rank": 9,
+   "weak_score": 2.75,
+   "rp": {
+    "era": 4.23,
+    "era_rank": 2,
+    "fip": 5.17,
+    "fip_rank": 6,
+    "kbb": 9.0,
+    "kbb_rank": 3,
+    "war": 4.37,
+    "war_rank": 1,
+    "wpa": 4.66,
+    "wpa_rank": 2
+   },
+   "better_than_me": {
+    "rule": "2026 이 팀 구원 20이닝 이상 중 구원 FIP·WAR이 박치국 구원 값보다 좋은 투수 수",
+    "n_rel20": 11,
+    "fip_better": 3,
+    "war_better": 10
+   },
+   "cap": {
+    "room": 3.3,
+    "room_franchise": 18.2,
+    "after_me": -4.3,
+    "ext_fa_3y": 4,
+    "ext_fa_3y_total": 162,
+    "note": null
+   },
+   "comp_cash_100": 1.87,
+   "comp_cash_200": 3.74,
+   "swap": {
+    "fip_delta": -0.34,
+    "war_delta": 0.2,
+    "runs_fip": 19.3,
+    "fip_rank_after": 4
+   },
+   "moves": {
+    "out_rel_ip": "43.1",
+    "out_rel_war": -0.06,
+    "out": [
+     "이승현"
+    ],
+    "in_": []
+   }
+  },
+  "KIA": {
+   "rank_2026": 3,
+   "weak_rank": 6,
+   "weak_score": 4.5,
+   "rp": {
+    "era": 4.43,
+    "era_rank": 3,
+    "fip": 5.01,
+    "fip_rank": 5,
+    "kbb": 7.9,
+    "kbb_rank": 4,
+    "war": 1.23,
+    "war_rank": 5,
+    "wpa": -0.02,
+    "wpa_rank": 5
+   },
+   "better_than_me": {
+    "rule": "2026 이 팀 구원 20이닝 이상 중 구원 FIP·WAR이 박치국 구원 값보다 좋은 투수 수",
+    "n_rel20": 13,
+    "fip_better": 3,
+    "war_better": 8
+   },
+   "cap": {
+    "room": 40.2,
+    "room_franchise": 47.7,
+    "after_me": 32.6,
+    "ext_fa_3y": 1,
+    "ext_fa_3y_total": 20,
+    "note": null
+   },
+   "comp_cash_100": 1.87,
+   "comp_cash_200": 3.74,
+   "swap": {
+    "fip_delta": -0.27,
+    "war_delta": 0.52,
+    "runs_fip": 16.4,
+    "fip_rank_after": 2
+   },
+   "moves": {
+    "out_rel_ip": "92.0",
+    "out_rel_war": -0.44,
+    "out": [
+     "정해영",
+     "한재승"
+    ],
+    "in_": []
+   }
+  },
+  "LG": {
+   "rank_2026": 4,
+   "weak_rank": 5,
+   "weak_score": 4.75,
+   "rp": {
+    "era": 5.05,
+    "era_rank": 5,
+    "fip": 4.86,
+    "fip_rank": 4,
+    "kbb": 7.9,
+    "kbb_rank": 5,
+    "war": 0.07,
+    "war_rank": 6,
+    "wpa": 2.47,
+    "wpa_rank": 4
+   },
+   "better_than_me": {
+    "rule": "2026 이 팀 구원 20이닝 이상 중 구원 FIP·WAR이 박치국 구원 값보다 좋은 투수 수",
+    "n_rel20": 14,
+    "fip_better": 5,
+    "war_better": 10
+   },
+   "cap": {
+    "room": 29.1,
+    "room_franchise": 39.4,
+    "after_me": 21.5,
+    "ext_fa_3y": 2,
+    "ext_fa_3y_total": 66,
+    "note": null
+   },
+   "comp_cash_100": 1.87,
+   "comp_cash_200": 3.74,
+   "swap": {
+    "fip_delta": -0.17,
+    "war_delta": 1.29,
+    "runs_fip": 10.7,
+    "fip_rank_after": 2
+   },
+   "moves": {
+    "out_rel_ip": "30.0",
+    "out_rel_war": -0.27,
+    "out": [
+     "함덕주"
+    ],
+    "in_": [
+     "정지헌"
+    ]
+   }
+  },
+  "SSG": {
+   "rank_2026": 6,
+   "weak_rank": 4,
+   "weak_score": 7.5,
+   "rp": {
+    "era": 5.16,
+    "era_rank": 7,
+    "fip": 5.53,
+    "fip_rank": 9,
+    "kbb": 7.1,
+    "kbb_rank": 6,
+    "war": -0.41,
+    "war_rank": 7,
+    "wpa": -2.11,
+    "wpa_rank": 7
+   },
+   "better_than_me": {
+    "rule": "2026 이 팀 구원 20이닝 이상 중 구원 FIP·WAR이 박치국 구원 값보다 좋은 투수 수",
+    "n_rel20": 9,
+    "fip_better": 2,
+    "war_better": 7
+   },
+   "cap": {
+    "room": 51.3,
+    "room_franchise": 65.0,
+    "after_me": 43.7,
+    "ext_fa_3y": 0,
+    "ext_fa_3y_total": 0,
+    "note": "문승원 재계약 미포함(최지훈만 반영)"
+   },
+   "comp_cash_100": 1.87,
+   "comp_cash_200": 3.74,
+   "swap": {
+    "fip_delta": -0.24,
+    "war_delta": 0.48,
+    "runs_fip": 15.3,
+    "fip_rank_after": 8
+   },
+   "moves": {
+    "out_rel_ip": "62.2",
+    "out_rel_war": 0.37,
+    "out": [
+     "문승원"
+    ],
+    "in_": []
+   }
+  },
+  "롯데": {
+   "rank_2026": 7,
+   "weak_rank": 7,
+   "weak_score": 4.0,
+   "rp": {
+    "era": 5.07,
+    "era_rank": 6,
+    "fip": 4.76,
+    "fip_rank": 2,
+    "kbb": 7.1,
+    "kbb_rank": 7,
+    "war": 3.59,
+    "war_rank": 2,
+    "wpa": -0.26,
+    "wpa_rank": 6
+   },
+   "better_than_me": {
+    "rule": "2026 이 팀 구원 20이닝 이상 중 구원 FIP·WAR이 박치국 구원 값보다 좋은 투수 수",
+    "n_rel20": 9,
+    "fip_better": 3,
+    "war_better": 9
+   },
+   "cap": {
+    "room": 77.0,
+    "room_franchise": 86.0,
+    "after_me": 69.4,
+    "ext_fa_3y": 0,
+    "ext_fa_3y_total": 0,
+    "note": null
+   },
+   "comp_cash_100": 1.87,
+   "comp_cash_200": 3.74,
+   "swap": {
+    "fip_delta": -0.21,
+    "war_delta": 0.15,
+    "runs_fip": 11.2,
+    "fip_rank_after": 2
+   },
+   "moves": {
+    "out_rel_ip": "85.2",
+    "out_rel_war": 0.99,
+    "out": [
+     "최준용",
+     "이민석"
+    ],
+    "in_": [
+     "전미르",
+     "진승현"
+    ]
+   }
+  },
+  "NC": {
+   "rank_2026": 8,
+   "weak_rank": 2,
+   "weak_score": 8.5,
+   "rp": {
+    "era": 5.22,
+    "era_rank": 8,
+    "fip": 5.34,
+    "fip_rank": 8,
+    "kbb": 6.3,
+    "kbb_rank": 9,
+    "war": -2.36,
+    "war_rank": 9,
+    "wpa": -8.28,
+    "wpa_rank": 9
+   },
+   "better_than_me": {
+    "rule": "2026 이 팀 구원 20이닝 이상 중 구원 FIP·WAR이 박치국 구원 값보다 좋은 투수 수",
+    "n_rel20": 12,
+    "fip_better": 0,
+    "war_better": 7
+   },
+   "cap": {
+    "room": 87.1,
+    "room_franchise": 96.6,
+    "after_me": 79.5,
+    "ext_fa_3y": 0,
+    "ext_fa_3y_total": 0,
+    "note": null
+   },
+   "comp_cash_100": 1.87,
+   "comp_cash_200": 3.74,
+   "swap": {
+    "fip_delta": -0.25,
+    "war_delta": 0.64,
+    "runs_fip": 14.9,
+    "fip_rank_after": 6
+   },
+   "moves": {
+    "out_rel_ip": "0.0",
+    "out_rel_war": 0,
+    "out": [],
+    "in_": []
+   }
+  },
+  "한화": {
+   "rank_2026": 9,
+   "weak_rank": 3,
+   "weak_score": 8.5,
+   "rp": {
+    "era": 5.41,
+    "era_rank": 9,
+    "fip": 5.25,
+    "fip_rank": 7,
+    "kbb": 6.9,
+    "kbb_rank": 8,
+    "war": -1.01,
+    "war_rank": 8,
+    "wpa": -10.72,
+    "wpa_rank": 10
+   },
+   "better_than_me": {
+    "rule": "2026 이 팀 구원 20이닝 이상 중 구원 FIP·WAR이 박치국 구원 값보다 좋은 투수 수",
+    "n_rel20": 14,
+    "fip_better": 2,
+    "war_better": 10
+   },
+   "cap": {
+    "room": 32.0,
+    "room_franchise": 42.6,
+    "after_me": 24.4,
+    "ext_fa_3y": 4,
+    "ext_fa_3y_total": 300,
+    "note": "박상원·최재훈 재계약 미포함, 노시환 MLB 진출 가정(잔류 시 여유 약 4억, team_needs.md 4장)"
+   },
+   "comp_cash_100": 1.87,
+   "comp_cash_200": 3.74,
+   "swap": {
+    "fip_delta": -0.22,
+    "war_delta": 0.79,
+    "runs_fip": 15.0,
+    "fip_rank_after": 6
+   },
+   "moves": {
+    "out_rel_ip": "50.2",
+    "out_rel_war": 0.57,
+    "out": [
+     "박상원"
+    ],
+    "in_": [
+     "김규연"
+    ]
+   }
+  },
+  "키움": {
+   "rank_2026": 10,
+   "weak_rank": 1,
+   "weak_score": 9.5,
+   "rp": {
+    "era": 6.14,
+    "era_rank": 10,
+    "fip": 5.55,
+    "fip_rank": 10,
+    "kbb": 5.6,
+    "kbb_rank": 10,
+    "war": -6.88,
+    "war_rank": 10,
+    "wpa": -3.81,
+    "wpa_rank": 8
+   },
+   "better_than_me": {
+    "rule": "2026 이 팀 구원 20이닝 이상 중 구원 FIP·WAR이 박치국 구원 값보다 좋은 투수 수",
+    "n_rel20": 11,
+    "fip_better": 2,
+    "war_better": 4
+   },
+   "cap": {
+    "room": 100.5,
+    "room_franchise": 105.5,
+    "after_me": 92.9,
+    "ext_fa_3y": 0,
+    "ext_fa_3y_total": 0,
+    "note": null
+   },
+   "comp_cash_100": 1.87,
+   "comp_cash_200": 3.74,
+   "swap": {
+    "fip_delta": -0.29,
+    "war_delta": 1.43,
+    "runs_fip": 17.7,
+    "fip_rank_after": 8
+   },
+   "moves": {
+    "out_rel_ip": "0.0",
+    "out_rel_war": 0,
+    "out": [],
+    "in_": []
+   }
+  }
+ },
+ "candidates_order": [
+  "키움",
+  "NC",
+  "한화",
+  "SSG",
+  "LG",
+  "KIA",
+  "롯데",
+  "KT",
+  "삼성"
+ ],
+ "candidates_note": "두산 제외 9개 구단. weak_rank = ERA·FIP·WAR·WPA 순위 평균이 나쁜 순(두산 포함 10개 중). after_me = 샐캡 여유 − 모델 연평균. 보상금은 원소속 구단에 주는 돈이라 샐캡 계산에 넣지 않았다(산입 여부 미확인). 영입 후보 팀은 사용자 결정 전",
+ "detail": {
+  "side_results": [
+   {
+    "season": 2023,
+    "side": "L",
+    "pa": 89,
+    "avg": 0.289,
+    "obp": 0.386,
+    "slg": 0.461,
+    "k_pct": 19.1,
+    "bb_pct": 11.2,
+    "hr": 2,
+    "woba": 0.396,
+    "ops": 0.847,
+    "small": false
+   },
+   {
+    "season": 2023,
+    "side": "R",
+    "pa": 146,
+    "avg": 0.241,
+    "obp": 0.308,
+    "slg": 0.308,
+    "k_pct": 21.2,
+    "bb_pct": 6.8,
+    "hr": 1,
+    "woba": 0.298,
+    "ops": 0.616,
+    "small": false
+   },
+   {
+    "season": 2024,
+    "side": "L",
+    "pa": 77,
+    "avg": 0.397,
+    "obp": 0.487,
+    "slg": 0.587,
+    "k_pct": 15.6,
+    "bb_pct": 13.0,
+    "hr": 3,
+    "woba": 0.479,
+    "ops": 1.074,
+    "small": false
+   },
+   {
+    "season": 2024,
+    "side": "R",
+    "pa": 144,
+    "avg": 0.274,
+    "obp": 0.345,
+    "slg": 0.419,
+    "k_pct": 16.0,
+    "bb_pct": 4.9,
+    "hr": 5,
+    "woba": 0.347,
+    "ops": 0.764,
+    "small": false
+   },
+   {
+    "season": 2025,
+    "side": "L",
+    "pa": 110,
+    "avg": 0.34,
+    "obp": 0.407,
+    "slg": 0.536,
+    "k_pct": 16.4,
+    "bb_pct": 8.2,
+    "hr": 3,
+    "woba": 0.428,
+    "ops": 0.943,
+    "small": false
+   },
+   {
+    "season": 2025,
+    "side": "R",
+    "pa": 160,
+    "avg": 0.179,
+    "obp": 0.261,
+    "slg": 0.236,
+    "k_pct": 24.4,
+    "bb_pct": 6.9,
+    "hr": 1,
+    "woba": 0.243,
+    "ops": 0.497,
+    "small": false
+   },
+   {
+    "season": 2026,
+    "side": "L",
+    "pa": 90,
+    "avg": 0.342,
+    "obp": 0.42,
+    "slg": 0.447,
+    "k_pct": 14.4,
+    "bb_pct": 10.0,
+    "hr": 1,
+    "woba": 0.401,
+    "ops": 0.867,
+    "small": false
+   },
+   {
+    "season": 2026,
+    "side": "R",
+    "pa": 143,
+    "avg": 0.313,
+    "obp": 0.355,
+    "slg": 0.458,
+    "k_pct": 22.4,
+    "bb_pct": 2.8,
+    "hr": 3,
+    "woba": 0.368,
+    "ops": 0.813,
+    "small": false
+   }
+  ],
+  "side_results_lg_rhp": [
+   {
+    "season": 2023,
+    "side": "L",
+    "pa": 20391,
+    "avg": 0.265,
+    "obp": 0.342,
+    "slg": 0.375,
+    "k_pct": 17.1,
+    "bb_pct": 9.5,
+    "hr": 296,
+    "woba": 0.339,
+    "ops": 0.717,
+    "small": false
+   },
+   {
+    "season": 2023,
+    "side": "R",
+    "pa": 20095,
+    "avg": 0.26,
+    "obp": 0.33,
+    "slg": 0.373,
+    "k_pct": 18.3,
+    "bb_pct": 8.1,
+    "hr": 369,
+    "woba": 0.332,
+    "ops": 0.703,
+    "small": false
+   },
+   {
+    "season": 2024,
+    "side": "L",
+    "pa": 20413,
+    "avg": 0.288,
+    "obp": 0.362,
+    "slg": 0.429,
+    "k_pct": 18.1,
+    "bb_pct": 9.8,
+    "hr": 448,
+    "woba": 0.359,
+    "ops": 0.791,
+    "small": false
+   },
+   {
+    "season": 2024,
+    "side": "R",
+    "pa": 19948,
+    "avg": 0.27,
+    "obp": 0.341,
+    "slg": 0.417,
+    "k_pct": 18.9,
+    "bb_pct": 8.3,
+    "hr": 560,
+    "woba": 0.344,
+    "ops": 0.758,
+    "small": false
+   },
+   {
+    "season": 2025,
+    "side": "L",
+    "pa": 20394,
+    "avg": 0.269,
+    "obp": 0.344,
+    "slg": 0.4,
+    "k_pct": 18.9,
+    "bb_pct": 9.3,
+    "hr": 425,
+    "woba": 0.344,
+    "ops": 0.744,
+    "small": false
+   },
+   {
+    "season": 2025,
+    "side": "R",
+    "pa": 20079,
+    "avg": 0.253,
+    "obp": 0.326,
+    "slg": 0.383,
+    "k_pct": 20.7,
+    "bb_pct": 8.1,
+    "hr": 485,
+    "woba": 0.328,
+    "ops": 0.709,
+    "small": false
+   },
+   {
+    "season": 2026,
+    "side": "L",
+    "pa": 22128,
+    "avg": 0.276,
+    "obp": 0.352,
+    "slg": 0.406,
+    "k_pct": 18.0,
+    "bb_pct": 9.8,
+    "hr": 463,
+    "woba": 0.349,
+    "ops": 0.758,
+    "small": false
+   },
+   {
+    "season": 2026,
+    "side": "R",
+    "pa": 20715,
+    "avg": 0.254,
+    "obp": 0.33,
+    "slg": 0.394,
+    "k_pct": 21.3,
+    "bb_pct": 8.4,
+    "hr": 550,
+    "woba": 0.333,
+    "ops": 0.724,
+    "small": false
+   },
+   {
+    "season": 2026,
+    "side": null,
+    "pa": 2,
+    "avg": 0.5,
+    "obp": 0.5,
+    "slg": 0.5,
+    "k_pct": 0.0,
+    "bb_pct": 0.0,
+    "hr": 0,
+    "woba": 0.464,
+    "ops": 1.0,
+    "small": true
+   }
+  ],
+  "side_mix": {
+   "2023_L": {
+    "포심": {
+     "n": 179,
+     "usage": 51.6,
+     "rv100": -1.29,
+     "whiff": 18.8,
+     "small": false
+    },
+    "체인지업": {
+     "n": 125,
+     "usage": 36.0,
+     "rv100": -0.83,
+     "whiff": 25.4,
+     "small": false
+    },
+    "슬라이더": {
+     "n": 41,
+     "usage": 11.8,
+     "rv100": -1.6,
+     "whiff": 9.1,
+     "small": true
+    },
+    "커브": {
+     "n": 2,
+     "usage": 0.6,
+     "rv100": 6.45,
+     "whiff": 0.0,
+     "small": true
+    },
+    "_total": 347
+   },
+   "2023_R": {
+    "포심": {
+     "n": 274,
+     "usage": 47.6,
+     "rv100": 1.26,
+     "whiff": 11.3,
+     "small": false
+    },
+    "체인지업": {
+     "n": 130,
+     "usage": 22.6,
+     "rv100": 0.66,
+     "whiff": 35.3,
+     "small": false
+    },
+    "슬라이더": {
+     "n": 101,
+     "usage": 17.5,
+     "rv100": -0.83,
+     "whiff": 25.0,
+     "small": false
+    },
+    "커브": {
+     "n": 71,
+     "usage": 12.3,
+     "rv100": 0.95,
+     "whiff": 29.2,
+     "small": true
+    },
+    "_total": 576
+   },
+   "2024_L": {
+    "포심": {
+     "n": 146,
+     "usage": 47.1,
+     "rv100": -1.13,
+     "whiff": 8.6,
+     "small": false
+    },
+    "체인지업": {
+     "n": 72,
+     "usage": 23.2,
+     "rv100": -5.62,
+     "whiff": 25.0,
+     "small": true
+    },
+    "투심": {
+     "n": 50,
+     "usage": 16.1,
+     "rv100": -1.27,
+     "whiff": 27.3,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 30,
+     "usage": 9.7,
+     "rv100": -1.76,
+     "whiff": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 12,
+     "usage": 3.9,
+     "rv100": -10.61,
+     "whiff": 0.0,
+     "small": true
+    },
+    "_total": 310
+   },
+   "2024_R": {
+    "포심": {
+     "n": 203,
+     "usage": 41.2,
+     "rv100": 2.01,
+     "whiff": 16.8,
+     "small": false
+    },
+    "슬라이더": {
+     "n": 120,
+     "usage": 24.3,
+     "rv100": 0.13,
+     "whiff": 31.3,
+     "small": false
+    },
+    "투심": {
+     "n": 75,
+     "usage": 15.2,
+     "rv100": -0.88,
+     "whiff": 11.6,
+     "small": true
+    },
+    "커브": {
+     "n": 75,
+     "usage": 15.2,
+     "rv100": -2.86,
+     "whiff": 33.3,
+     "small": true
+    },
+    "체인지업": {
+     "n": 20,
+     "usage": 4.1,
+     "rv100": -5.39,
+     "whiff": 12.5,
+     "small": true
+    },
+    "_total": 493
+   },
+   "2025_L": {
+    "포심": {
+     "n": 243,
+     "usage": 54.5,
+     "rv100": -0.74,
+     "whiff": 20.2,
+     "small": false
+    },
+    "투심": {
+     "n": 91,
+     "usage": 20.4,
+     "rv100": -2.37,
+     "whiff": 9.1,
+     "small": true
+    },
+    "커브": {
+     "n": 61,
+     "usage": 13.7,
+     "rv100": -4.01,
+     "whiff": 23.5,
+     "small": true
+    },
+    "체인지업": {
+     "n": 32,
+     "usage": 7.2,
+     "rv100": 0.02,
+     "whiff": 6.7,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 19,
+     "usage": 4.3,
+     "rv100": -6.69,
+     "whiff": 0.0,
+     "small": true
+    },
+    "_total": 446
+   },
+   "2025_R": {
+    "포심": {
+     "n": 262,
+     "usage": 43.7,
+     "rv100": 3.02,
+     "whiff": 18.4,
+     "small": false
+    },
+    "커브": {
+     "n": 175,
+     "usage": 29.2,
+     "rv100": 1.08,
+     "whiff": 42.4,
+     "small": false
+    },
+    "투심": {
+     "n": 129,
+     "usage": 21.5,
+     "rv100": 1.18,
+     "whiff": 20.0,
+     "small": false
+    },
+    "슬라이더": {
+     "n": 29,
+     "usage": 4.8,
+     "rv100": 1.24,
+     "whiff": 23.1,
+     "small": true
+    },
+    "체인지업": {
+     "n": 4,
+     "usage": 0.7,
+     "rv100": -6.19,
+     "whiff": 100.0,
+     "small": true
+    },
+    "_total": 599
+   },
+   "2026_L": {
+    "포심": {
+     "n": 170,
+     "usage": 52.1,
+     "rv100": -0.22,
+     "whiff": 12.9,
+     "small": false
+    },
+    "커브": {
+     "n": 62,
+     "usage": 19.0,
+     "rv100": 0.2,
+     "whiff": 18.8,
+     "small": true
+    },
+    "체인지업": {
+     "n": 57,
+     "usage": 17.5,
+     "rv100": -5.05,
+     "whiff": 27.6,
+     "small": true
+    },
+    "투심": {
+     "n": 26,
+     "usage": 8.0,
+     "rv100": -3.67,
+     "whiff": 0.0,
+     "small": true
+    },
+    "커터": {
+     "n": 11,
+     "usage": 3.4,
+     "rv100": 0.81,
+     "whiff": 0.0,
+     "small": true
+    },
+    "_total": 326
+   },
+   "2026_R": {
+    "포심": {
+     "n": 263,
+     "usage": 47.0,
+     "rv100": -1.85,
+     "whiff": 19.1,
+     "small": false
+    },
+    "커브": {
+     "n": 209,
+     "usage": 37.4,
+     "rv100": 0.77,
+     "whiff": 32.3,
+     "small": false
+    },
+    "커터": {
+     "n": 48,
+     "usage": 8.6,
+     "rv100": -2.01,
+     "whiff": 7.7,
+     "small": true
+    },
+    "투심": {
+     "n": 21,
+     "usage": 3.8,
+     "rv100": 4.17,
+     "whiff": 10.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 16,
+     "usage": 2.9,
+     "rv100": 3.12,
+     "whiff": 42.9,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 2,
+     "usage": 0.4,
+     "rv100": 7.17,
+     "whiff": 0.0,
+     "small": true
+    },
+    "_total": 559
+   }
+  },
+  "sinker_check": [
+   {
+    "season": 2022,
+    "pitch": "포심",
+    "n": 120,
+    "velo": 144.2,
+    "h_move": -35.9,
+    "v_move": 15.5,
+    "rel_h": 119.6,
+    "rel_x": -80.52,
+    "h_sd": 6.6,
+    "v_sd": 9.2
+   },
+   {
+    "season": 2023,
+    "pitch": "포심",
+    "n": 453,
+    "velo": 143.6,
+    "h_move": -38.6,
+    "v_move": 14.7,
+    "rel_h": 120.0,
+    "rel_x": -54.41,
+    "h_sd": 8.2,
+    "v_sd": 7.2
+   },
+   {
+    "season": 2024,
+    "pitch": "투심",
+    "n": 125,
+    "velo": 143.7,
+    "h_move": -40.7,
+    "v_move": 3.4,
+    "rel_h": 128.2,
+    "rel_x": -43.07,
+    "h_sd": 10.6,
+    "v_sd": 10.5
+   },
+   {
+    "season": 2024,
+    "pitch": "포심",
+    "n": 349,
+    "velo": 143.9,
+    "h_move": -36.7,
+    "v_move": 12.6,
+    "rel_h": 120.8,
+    "rel_x": -70.24,
+    "h_sd": 7.6,
+    "v_sd": 10.1
+   },
+   {
+    "season": 2025,
+    "pitch": "투심",
+    "n": 220,
+    "velo": 144.7,
+    "h_move": -42.0,
+    "v_move": -1.5,
+    "rel_h": 125.5,
+    "rel_x": -67.57,
+    "h_sd": 8.2,
+    "v_sd": 10.6
+   },
+   {
+    "season": 2025,
+    "pitch": "포심",
+    "n": 505,
+    "velo": 147.0,
+    "h_move": -38.4,
+    "v_move": 13.0,
+    "rel_h": 130.1,
+    "rel_x": -63.9,
+    "h_sd": 8.2,
+    "v_sd": 10.6
+   },
+   {
+    "season": 2026,
+    "pitch": "커터",
+    "n": 59,
+    "velo": 142.6,
+    "h_move": -15.5,
+    "v_move": 15.7,
+    "rel_h": 129.5,
+    "rel_x": -62.05,
+    "h_sd": 11.0,
+    "v_sd": 5.4
+   },
+   {
+    "season": 2026,
+    "pitch": "투심",
+    "n": 47,
+    "velo": 144.3,
+    "h_move": -37.1,
+    "v_move": 1.5,
+    "rel_h": 115.9,
+    "rel_x": -71.57,
+    "h_sd": 8.0,
+    "v_sd": 10.6
+   },
+   {
+    "season": 2026,
+    "pitch": "포심",
+    "n": 433,
+    "velo": 145.9,
+    "h_move": -35.6,
+    "v_move": 20.0,
+    "rel_h": 125.8,
+    "rel_x": -65.87,
+    "h_sd": 8.6,
+    "v_sd": 8.6
+   }
+  ],
+  "sinker_by_month_2026": [
+   {
+    "m": 3,
+    "sinker": 0,
+    "four": 4,
+    "cutter": 0,
+    "curve": 3,
+    "n": 7
+   },
+   {
+    "m": 4,
+    "sinker": 0,
+    "four": 34,
+    "cutter": 0,
+    "curve": 7,
+    "n": 45
+   },
+   {
+    "m": 5,
+    "sinker": 34,
+    "four": 108,
+    "cutter": 1,
+    "curve": 65,
+    "n": 214
+   },
+   {
+    "m": 6,
+    "sinker": 0,
+    "four": 56,
+    "cutter": 12,
+    "curve": 56,
+    "n": 132
+   },
+   {
+    "m": 7,
+    "sinker": 2,
+    "four": 74,
+    "cutter": 0,
+    "curve": 50,
+    "n": 140
+   },
+   {
+    "m": 8,
+    "sinker": 8,
+    "four": 53,
+    "cutter": 13,
+    "curve": 31,
+    "n": 113
+   },
+   {
+    "m": 9,
+    "sinker": 3,
+    "four": 85,
+    "cutter": 27,
+    "curve": 55,
+    "n": 202
+   },
+   {
+    "m": 10,
+    "sinker": 0,
+    "four": 19,
+    "cutter": 6,
+    "curve": 4,
+    "n": 32
+   }
+  ],
+  "count_mix": {
+   "2023_2스트라이크": {
+    "포심": {
+     "n": 132,
+     "usage": 45.8,
+     "whiff": 17.5,
+     "k": 20,
+     "k_per_pitch": 15.2,
+     "small": false
+    },
+    "체인지업": {
+     "n": 90,
+     "usage": 31.2,
+     "whiff": 28.6,
+     "k": 15,
+     "k_per_pitch": 16.7,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 50,
+     "usage": 17.4,
+     "whiff": 24.3,
+     "k": 10,
+     "k_per_pitch": 20.0,
+     "small": true
+    },
+    "커브": {
+     "n": 16,
+     "usage": 5.6,
+     "whiff": 22.2,
+     "k": 3,
+     "k_per_pitch": 18.8,
+     "small": true
+    },
+    "_total": 288
+   },
+   "2023_동률(1-1)": {
+    "포심": {
+     "n": 38,
+     "usage": 45.2,
+     "whiff": 9.5,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 20,
+     "usage": 23.8,
+     "whiff": 37.5,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 13,
+     "usage": 15.5,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 13,
+     "usage": 15.5,
+     "whiff": 33.3,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 84
+   },
+   "2023_불리(볼 많음)": {
+    "포심": {
+     "n": 96,
+     "usage": 50.5,
+     "whiff": 17.1,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 60,
+     "usage": 31.6,
+     "whiff": 34.4,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 23,
+     "usage": 12.1,
+     "whiff": 20.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 11,
+     "usage": 5.8,
+     "whiff": 50.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 190
+   },
+   "2023_유리(스트 많음, 2S 전)": {
+    "포심": {
+     "n": 54,
+     "usage": 42.5,
+     "whiff": 13.8,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 34,
+     "usage": 26.8,
+     "whiff": 31.2,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 25,
+     "usage": 19.7,
+     "whiff": 25.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 14,
+     "usage": 11.0,
+     "whiff": 33.3,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 127
+   },
+   "2023_초구": {
+    "포심": {
+     "n": 133,
+     "usage": 56.8,
+     "whiff": 8.5,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": false
+    },
+    "체인지업": {
+     "n": 51,
+     "usage": 21.8,
+     "whiff": 27.3,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 31,
+     "usage": 13.2,
+     "whiff": 20.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 19,
+     "usage": 8.1,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 234
+   },
+   "2024_2스트라이크": {
+    "포심": {
+     "n": 90,
+     "usage": 39.0,
+     "whiff": 23.1,
+     "k": 15,
+     "k_per_pitch": 16.7,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 48,
+     "usage": 20.8,
+     "whiff": 14.8,
+     "k": 5,
+     "k_per_pitch": 10.4,
+     "small": true
+    },
+    "체인지업": {
+     "n": 34,
+     "usage": 14.7,
+     "whiff": 12.5,
+     "k": 2,
+     "k_per_pitch": 5.9,
+     "small": true
+    },
+    "커브": {
+     "n": 30,
+     "usage": 13.0,
+     "whiff": 23.1,
+     "k": 7,
+     "k_per_pitch": 23.3,
+     "small": true
+    },
+    "투심": {
+     "n": 29,
+     "usage": 12.6,
+     "whiff": 31.2,
+     "k": 6,
+     "k_per_pitch": 20.7,
+     "small": true
+    },
+    "_total": 231
+   },
+   "2024_동률(1-1)": {
+    "포심": {
+     "n": 29,
+     "usage": 33.3,
+     "whiff": 9.1,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 23,
+     "usage": 26.4,
+     "whiff": 30.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "투심": {
+     "n": 14,
+     "usage": 16.1,
+     "whiff": 28.6,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 12,
+     "usage": 13.8,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 9,
+     "usage": 10.3,
+     "whiff": 25.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 87
+   },
+   "2024_불리(볼 많음)": {
+    "포심": {
+     "n": 86,
+     "usage": 51.2,
+     "whiff": 10.2,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "투심": {
+     "n": 34,
+     "usage": 20.2,
+     "whiff": 5.3,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 25,
+     "usage": 14.9,
+     "whiff": 38.5,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 13,
+     "usage": 7.7,
+     "whiff": 16.7,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 10,
+     "usage": 6.0,
+     "whiff": 66.7,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 168
+   },
+   "2024_유리(스트 많음, 2S 전)": {
+    "포심": {
+     "n": 37,
+     "usage": 38.5,
+     "whiff": 12.5,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 20,
+     "usage": 20.8,
+     "whiff": 50.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 18,
+     "usage": 18.8,
+     "whiff": 20.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 15,
+     "usage": 15.6,
+     "whiff": 66.7,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "투심": {
+     "n": 6,
+     "usage": 6.2,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 96
+   },
+   "2024_초구": {
+    "포심": {
+     "n": 107,
+     "usage": 48.4,
+     "whiff": 6.7,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": false
+    },
+    "투심": {
+     "n": 42,
+     "usage": 19.0,
+     "whiff": 14.3,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 34,
+     "usage": 15.4,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 20,
+     "usage": 9.0,
+     "whiff": 66.7,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 18,
+     "usage": 8.1,
+     "whiff": 22.2,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 221
+   },
+   "2025_2스트라이크": {
+    "포심": {
+     "n": 138,
+     "usage": 43.0,
+     "whiff": 20.7,
+     "k": 24,
+     "k_per_pitch": 17.4,
+     "small": false
+    },
+    "커브": {
+     "n": 96,
+     "usage": 29.9,
+     "whiff": 32.0,
+     "k": 23,
+     "k_per_pitch": 24.0,
+     "small": true
+    },
+    "투심": {
+     "n": 45,
+     "usage": 14.0,
+     "whiff": 18.5,
+     "k": 6,
+     "k_per_pitch": 13.3,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 25,
+     "usage": 7.8,
+     "whiff": 7.7,
+     "k": 3,
+     "k_per_pitch": 12.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 17,
+     "usage": 5.3,
+     "whiff": 9.1,
+     "k": 1,
+     "k_per_pitch": 5.9,
+     "small": true
+    },
+    "_total": 321
+   },
+   "2025_동률(1-1)": {
+    "포심": {
+     "n": 47,
+     "usage": 43.5,
+     "whiff": 19.4,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 27,
+     "usage": 25.0,
+     "whiff": 62.5,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "투심": {
+     "n": 24,
+     "usage": 22.2,
+     "whiff": 21.4,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 7,
+     "usage": 6.5,
+     "whiff": 100.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 3,
+     "usage": 2.8,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 108
+   },
+   "2025_불리(볼 많음)": {
+    "포심": {
+     "n": 109,
+     "usage": 55.1,
+     "whiff": 18.4,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": false
+    },
+    "투심": {
+     "n": 62,
+     "usage": 31.3,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 19,
+     "usage": 9.6,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 6,
+     "usage": 3.0,
+     "whiff": 100.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 2,
+     "usage": 1.0,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 198
+   },
+   "2025_유리(스트 많음, 2S 전)": {
+    "포심": {
+     "n": 59,
+     "usage": 39.6,
+     "whiff": 24.2,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 48,
+     "usage": 32.2,
+     "whiff": 43.8,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "투심": {
+     "n": 24,
+     "usage": 16.1,
+     "whiff": 11.1,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 10,
+     "usage": 6.7,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 8,
+     "usage": 5.4,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 149
+   },
+   "2025_초구": {
+    "포심": {
+     "n": 152,
+     "usage": 56.5,
+     "whiff": 14.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": false
+    },
+    "투심": {
+     "n": 65,
+     "usage": 24.2,
+     "whiff": 31.8,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 46,
+     "usage": 17.1,
+     "whiff": 66.7,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 4,
+     "usage": 1.5,
+     "whiff": null,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 2,
+     "usage": 0.7,
+     "whiff": null,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 269
+   },
+   "2026_2스트라이크": {
+    "포심": {
+     "n": 132,
+     "usage": 49.4,
+     "whiff": 16.9,
+     "k": 19,
+     "k_per_pitch": 14.4,
+     "small": false
+    },
+    "커브": {
+     "n": 93,
+     "usage": 34.8,
+     "whiff": 24.5,
+     "k": 20,
+     "k_per_pitch": 21.5,
+     "small": true
+    },
+    "체인지업": {
+     "n": 16,
+     "usage": 6.0,
+     "whiff": 20.0,
+     "k": 3,
+     "k_per_pitch": 18.8,
+     "small": true
+    },
+    "투심": {
+     "n": 14,
+     "usage": 5.2,
+     "whiff": 0.0,
+     "k": 2,
+     "k_per_pitch": 14.3,
+     "small": true
+    },
+    "커터": {
+     "n": 11,
+     "usage": 4.1,
+     "whiff": 0.0,
+     "k": 1,
+     "k_per_pitch": 9.1,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 1,
+     "usage": 0.4,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 267
+   },
+   "2026_동률(1-1)": {
+    "포심": {
+     "n": 41,
+     "usage": 36.6,
+     "whiff": 15.4,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 36,
+     "usage": 32.1,
+     "whiff": 33.3,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커터": {
+     "n": 14,
+     "usage": 12.5,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 13,
+     "usage": 11.6,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "투심": {
+     "n": 8,
+     "usage": 7.1,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 112
+   },
+   "2026_불리(볼 많음)": {
+    "포심": {
+     "n": 91,
+     "usage": 58.7,
+     "whiff": 9.1,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커브": {
+     "n": 29,
+     "usage": 18.7,
+     "whiff": 14.3,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 15,
+     "usage": 9.7,
+     "whiff": 50.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커터": {
+     "n": 12,
+     "usage": 7.7,
+     "whiff": 12.5,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "투심": {
+     "n": 8,
+     "usage": 5.2,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 155
+   },
+   "2026_유리(스트 많음, 2S 전)": {
+    "커브": {
+     "n": 53,
+     "usage": 44.9,
+     "whiff": 38.9,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "포심": {
+     "n": 41,
+     "usage": 34.7,
+     "whiff": 11.1,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 12,
+     "usage": 10.2,
+     "whiff": 66.7,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커터": {
+     "n": 9,
+     "usage": 7.6,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "투심": {
+     "n": 2,
+     "usage": 1.7,
+     "whiff": 100.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "슬라이더": {
+     "n": 1,
+     "usage": 0.8,
+     "whiff": null,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 118
+   },
+   "2026_초구": {
+    "포심": {
+     "n": 128,
+     "usage": 54.9,
+     "whiff": 28.9,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": false
+    },
+    "커브": {
+     "n": 60,
+     "usage": 25.8,
+     "whiff": 46.2,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "체인지업": {
+     "n": 17,
+     "usage": 7.3,
+     "whiff": 16.7,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "투심": {
+     "n": 15,
+     "usage": 6.4,
+     "whiff": 0.0,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "커터": {
+     "n": 13,
+     "usage": 5.6,
+     "whiff": 33.3,
+     "k": 0,
+     "k_per_pitch": 0.0,
+     "small": true
+    },
+    "_total": 233
+   }
+  },
+  "two_strike": {
+   "2023": {
+    "pitches": 288,
+    "k": 48,
+    "k_per_pitch": 16.7,
+    "main_breaking": "체인지업",
+    "main_n": 90,
+    "main_pct": 31.2,
+    "main_k": 15,
+    "main_k_per_pitch": 16.7,
+    "main_whiff": 28.6
+   },
+   "2024": {
+    "pitches": 231,
+    "k": 35,
+    "k_per_pitch": 15.2,
+    "main_breaking": "슬라이더",
+    "main_n": 48,
+    "main_pct": 20.8,
+    "main_k": 5,
+    "main_k_per_pitch": 10.4,
+    "main_whiff": 14.8
+   },
+   "2025": {
+    "pitches": 321,
+    "k": 57,
+    "k_per_pitch": 17.8,
+    "main_breaking": "커브",
+    "main_n": 96,
+    "main_pct": 29.9,
+    "main_k": 23,
+    "main_k_per_pitch": 24.0,
+    "main_whiff": 32.0
+   },
+   "2026": {
+    "pitches": 267,
+    "k": 45,
+    "k_per_pitch": 16.9,
+    "main_breaking": "커브",
+    "main_n": 93,
+    "main_pct": 34.8,
+    "main_k": 20,
+    "main_k_per_pitch": 21.5,
+    "main_whiff": 24.5
+   }
+  },
+  "two_strike_pa": [
+   {
+    "season": 2023,
+    "pa2s": 127,
+    "k": 48,
+    "k_rate": 37.8,
+    "pool_k_rate": 37.3
+   },
+   {
+    "season": 2024,
+    "pa2s": 96,
+    "k": 35,
+    "k_rate": 36.5,
+    "pool_k_rate": 39.1
+   },
+   {
+    "season": 2025,
+    "pa2s": 144,
+    "k": 57,
+    "k_rate": 39.6,
+    "pool_k_rate": 39.6
+   },
+   {
+    "season": 2026,
+    "pa2s": 121,
+    "k": 45,
+    "k_rate": 37.2,
+    "pool_k_rate": 38.4
+   }
+  ],
+  "runner_seasons": [
+   {
+    "season": 2023,
+    "sit": "주자 없음",
+    "pa": 110,
+    "avg": 0.252,
+    "obp": 0.3,
+    "slg": 0.359,
+    "k_pct": 21.8,
+    "bb_pct": 5.5,
+    "hr": 2,
+    "woba": 0.311,
+    "ops": 0.659,
+    "small": false
+   },
+   {
+    "season": 2023,
+    "sit": "주자 있음",
+    "pa": 125,
+    "avg": 0.264,
+    "obp": 0.371,
+    "slg": 0.368,
+    "k_pct": 19.2,
+    "bb_pct": 11.2,
+    "hr": 1,
+    "woba": 0.356,
+    "ops": 0.739,
+    "small": false
+   },
+   {
+    "season": 2024,
+    "sit": "주자 없음",
+    "pa": 108,
+    "avg": 0.274,
+    "obp": 0.361,
+    "slg": 0.421,
+    "k_pct": 15.7,
+    "bb_pct": 8.3,
+    "hr": 4,
+    "woba": 0.36,
+    "ops": 0.782,
+    "small": false
+   },
+   {
+    "season": 2024,
+    "sit": "주자 있음",
+    "pa": 113,
+    "avg": 0.359,
+    "obp": 0.427,
+    "slg": 0.533,
+    "k_pct": 15.9,
+    "bb_pct": 7.1,
+    "hr": 4,
+    "woba": 0.426,
+    "ops": 0.96,
+    "small": false
+   },
+   {
+    "season": 2025,
+    "sit": "주자 없음",
+    "pa": 132,
+    "avg": 0.202,
+    "obp": 0.28,
+    "slg": 0.336,
+    "k_pct": 22.7,
+    "bb_pct": 9.1,
+    "hr": 3,
+    "woba": 0.289,
+    "ops": 0.616,
+    "small": false
+   },
+   {
+    "season": 2025,
+    "sit": "주자 있음",
+    "pa": 138,
+    "avg": 0.288,
+    "obp": 0.361,
+    "slg": 0.381,
+    "k_pct": 19.6,
+    "bb_pct": 5.8,
+    "hr": 1,
+    "woba": 0.347,
+    "ops": 0.742,
+    "small": false
+   },
+   {
+    "season": 2026,
+    "sit": "주자 없음",
+    "pa": 111,
+    "avg": 0.324,
+    "obp": 0.36,
+    "slg": 0.457,
+    "k_pct": 18.0,
+    "bb_pct": 3.6,
+    "hr": 2,
+    "woba": 0.371,
+    "ops": 0.817,
+    "small": false
+   },
+   {
+    "season": 2026,
+    "sit": "주자 있음",
+    "pa": 122,
+    "avg": 0.324,
+    "obp": 0.398,
+    "slg": 0.451,
+    "k_pct": 20.5,
+    "bb_pct": 7.4,
+    "hr": 2,
+    "woba": 0.389,
+    "ops": 0.849,
+    "small": false
+   },
+   {
+    "season": 2023,
+    "sit": "득점권",
+    "pa": 81,
+    "avg": 0.215,
+    "obp": 0.37,
+    "slg": 0.308,
+    "k_pct": 22.2,
+    "bb_pct": 14.8,
+    "hr": 0,
+    "woba": 0.338,
+    "ops": 0.678,
+    "small": false
+   },
+   {
+    "season": 2024,
+    "sit": "득점권",
+    "pa": 62,
+    "avg": 0.347,
+    "obp": 0.419,
+    "slg": 0.449,
+    "k_pct": 19.4,
+    "bb_pct": 8.1,
+    "hr": 1,
+    "woba": 0.391,
+    "ops": 0.868,
+    "small": false
+   },
+   {
+    "season": 2025,
+    "sit": "득점권",
+    "pa": 93,
+    "avg": 0.309,
+    "obp": 0.374,
+    "slg": 0.432,
+    "k_pct": 22.6,
+    "bb_pct": 4.3,
+    "hr": 1,
+    "woba": 0.372,
+    "ops": 0.806,
+    "small": false
+   },
+   {
+    "season": 2026,
+    "sit": "득점권",
+    "pa": 72,
+    "avg": 0.333,
+    "obp": 0.408,
+    "slg": 0.433,
+    "k_pct": 18.1,
+    "bb_pct": 9.7,
+    "hr": 1,
+    "woba": 0.387,
+    "ops": 0.841,
+    "small": false
+   }
+  ],
+  "runner_pool": [
+   {
+    "season": 2023,
+    "sit": "득점권",
+    "pa": 3934,
+    "avg": 0.258,
+    "obp": 0.352,
+    "slg": 0.352,
+    "k_pct": 18.6,
+    "bb_pct": 12.0,
+    "hr": 44,
+    "woba": 0.332,
+    "ops": 0.704,
+    "small": false
+   },
+   {
+    "season": 2023,
+    "sit": "주자 1루만",
+    "pa": 2569,
+    "avg": 0.249,
+    "obp": 0.316,
+    "slg": 0.352,
+    "k_pct": 18.0,
+    "bb_pct": 7.1,
+    "hr": 41,
+    "woba": 0.318,
+    "ops": 0.668,
+    "small": false
+   },
+   {
+    "season": 2023,
+    "sit": "주자 없음",
+    "pa": 6574,
+    "avg": 0.247,
+    "obp": 0.316,
+    "slg": 0.352,
+    "k_pct": 20.3,
+    "bb_pct": 8.4,
+    "hr": 113,
+    "woba": 0.318,
+    "ops": 0.668,
+    "small": false
+   },
+   {
+    "season": 2024,
+    "sit": "득점권",
+    "pa": 3965,
+    "avg": 0.267,
+    "obp": 0.353,
+    "slg": 0.384,
+    "k_pct": 20.4,
+    "bb_pct": 11.2,
+    "hr": 70,
+    "woba": 0.335,
+    "ops": 0.737,
+    "small": false
+   },
+   {
+    "season": 2024,
+    "sit": "주자 1루만",
+    "pa": 2364,
+    "avg": 0.272,
+    "obp": 0.338,
+    "slg": 0.391,
+    "k_pct": 17.8,
+    "bb_pct": 7.8,
+    "hr": 46,
+    "woba": 0.335,
+    "ops": 0.729,
+    "small": false
+   },
+   {
+    "season": 2024,
+    "sit": "주자 없음",
+    "pa": 6307,
+    "avg": 0.254,
+    "obp": 0.327,
+    "slg": 0.385,
+    "k_pct": 22.1,
+    "bb_pct": 8.8,
+    "hr": 148,
+    "woba": 0.327,
+    "ops": 0.712,
+    "small": false
+   },
+   {
+    "season": 2025,
+    "sit": "득점권",
+    "pa": 3902,
+    "avg": 0.246,
+    "obp": 0.339,
+    "slg": 0.365,
+    "k_pct": 19.7,
+    "bb_pct": 11.1,
+    "hr": 61,
+    "woba": 0.325,
+    "ops": 0.704,
+    "small": false
+   },
+   {
+    "season": 2025,
+    "sit": "주자 1루만",
+    "pa": 2498,
+    "avg": 0.258,
+    "obp": 0.326,
+    "slg": 0.368,
+    "k_pct": 19.0,
+    "bb_pct": 7.6,
+    "hr": 48,
+    "woba": 0.324,
+    "ops": 0.694,
+    "small": false
+   },
+   {
+    "season": 2025,
+    "sit": "주자 없음",
+    "pa": 6748,
+    "avg": 0.244,
+    "obp": 0.32,
+    "slg": 0.362,
+    "k_pct": 21.5,
+    "bb_pct": 8.5,
+    "hr": 144,
+    "woba": 0.319,
+    "ops": 0.682,
+    "small": false
+   },
+   {
+    "season": 2026,
+    "sit": "득점권",
+    "pa": 3752,
+    "avg": 0.26,
+    "obp": 0.355,
+    "slg": 0.406,
+    "k_pct": 19.8,
+    "bb_pct": 11.8,
+    "hr": 98,
+    "woba": 0.346,
+    "ops": 0.761,
+    "small": false
+   },
+   {
+    "season": 2026,
+    "sit": "주자 1루만",
+    "pa": 2361,
+    "avg": 0.27,
+    "obp": 0.343,
+    "slg": 0.393,
+    "k_pct": 18.3,
+    "bb_pct": 8.0,
+    "hr": 49,
+    "woba": 0.34,
+    "ops": 0.736,
+    "small": false
+   },
+   {
+    "season": 2026,
+    "sit": "주자 없음",
+    "pa": 6123,
+    "avg": 0.247,
+    "obp": 0.328,
+    "slg": 0.371,
+    "k_pct": 20.5,
+    "bb_pct": 9.6,
+    "hr": 136,
+    "woba": 0.326,
+    "ops": 0.699,
+    "small": false
+   }
+  ],
+  "lob_seasons": {
+   "2023": {
+    "lob_pct": 76.2,
+    "babip": 0.323,
+    "era": 3.59,
+    "fip": 3.79
+   },
+   "2024": {
+    "lob_pct": 69.5,
+    "babip": 0.345,
+    "era": 6.38,
+    "fip": 6.24
+   },
+   "2025": {
+    "lob_pct": 63.0,
+    "babip": 0.305,
+    "era": 3.75,
+    "fip": 3.83
+   },
+   "2026": {
+    "lob_pct": 62.7,
+    "babip": 0.394,
+    "era": 5.4,
+    "fip": 4.09
+   }
+  },
+  "inherited": {
+   "2025": {
+    "unavailable": true,
+    "reason": "DB pa·pitches의 2025 runs_charged가 전부 비어 있음(2025 승계 주자 득점 계산 불가)"
+   },
+   "2023": {
+    "me_inherited": 45,
+    "me_scored": 16,
+    "me_rate": 35.6,
+    "pool_n": 53,
+    "pool_inherited": 1540,
+    "pool_scored": 536,
+    "pool_rate": 34.8,
+    "n_inh10": 52,
+    "rank_inh10": 25,
+    "in_pool": true
+   },
+   "2024": {
+    "me_inherited": 32,
+    "me_scored": 13,
+    "me_rate": 40.6,
+    "pool_n": 49,
+    "pool_inherited": 1570,
+    "pool_scored": 565,
+    "pool_rate": 36.0,
+    "n_inh10": 49,
+    "rank_inh10": 33,
+    "in_pool": true
+   },
+   "2026": {
+    "me_inherited": 24,
+    "me_scored": 11,
+    "me_rate": 45.8,
+    "pool_n": 53,
+    "pool_inherited": 1535,
+    "pool_scored": 555,
+    "pool_rate": 36.2,
+    "n_inh10": 53,
+    "rank_inh10": 39,
+    "in_pool": true
+   },
+   "note": "승계 주자 = 등판 첫 타석 직전 주자 수(같은 반 이닝 중간 등판). 득점 = 같은 반 이닝 앞 타석들의 runs_charged 합 − 그 타석들에서 이미 난 득점(타석 단위 근사, 0~승계 주자 수로 자름). 비교군 = 그 시즌 40이닝·구원 90% 이상. rank_inh10 = 승계 주자 10명 이상 비교군 중 낮은 비율 순위(1=가장 적게 들여보냄). relief_2026.entry(투구 단위 계산, 7/21)와 방법이 약간 달라 숫자가 다를 수 있음"
+  },
+  "note": "small = 타석 50 미만 또는 투구 100 미만. 카운트 구분: 초구 0-0 / 2스트라이크(볼 무관) / 불리 = 볼>스트(2S 제외) / 유리 = 스트>볼(2S 전) / 동률 1-1. k_per_pitch = 그 구종으로 삼진이 끝난 비율(투구당). side_results_lg_rhp = 리그 우투수 전체 상대 좌우 결과(참고)"
+ },
+ "roster_moves": {
+  "KT": {
+   "out_fa": [
+    {
+     "name": "한승혁",
+     "rel_g": 35,
+     "rel_ip": "32.1",
+     "rel_era": 6.68,
+     "rel_fip": 4.84,
+     "rel_war": -0.17,
+     "sv": 0,
+     "hld": 10
+    },
+    {
+     "name": "김민수",
+     "rel_g": 39,
+     "rel_ip": "42.2",
+     "rel_era": 5.7,
+     "rel_fip": 4.76,
+     "rel_war": -0.06,
+     "sv": 1,
+     "hld": 3
+    }
+   ],
+   "out_military": [],
+   "in_military": [],
+   "out_rel_ip": "75.0",
+   "out_rel_war": -0.23
+  },
+  "삼성": {
+   "out_fa": [],
+   "out_military": [
+    {
+     "name": "이승현",
+     "rel_g": 60,
+     "rel_ip": "43.1",
+     "rel_era": 6.02,
+     "rel_fip": 4.96,
+     "rel_war": -0.06,
+     "sv": 1,
+     "hld": 11
+    }
+   ],
+   "in_military": [],
+   "out_rel_ip": "43.1",
+   "out_rel_war": -0.06
+  },
+  "KIA": {
+   "out_fa": [],
+   "out_military": [
+    {
+     "name": "정해영",
+     "rel_g": 55,
+     "rel_ip": "50.0",
+     "rel_era": 6.12,
+     "rel_fip": 4.72,
+     "rel_war": -0.39,
+     "sv": 2,
+     "hld": 11
+    },
+    {
+     "name": "한재승",
+     "rel_g": 45,
+     "rel_ip": "42.0",
+     "rel_era": 4.5,
+     "rel_fip": 5.82,
+     "rel_war": -0.05,
+     "sv": 0,
+     "hld": 1
+    }
+   ],
+   "in_military": [],
+   "out_rel_ip": "92.0",
+   "out_rel_war": -0.44
+  },
+  "LG": {
+   "out_fa": [
+    {
+     "name": "함덕주",
+     "rel_g": 36,
+     "rel_ip": "30.0",
+     "rel_era": 6.6,
+     "rel_fip": 5.46,
+     "rel_war": -0.27,
+     "sv": 1,
+     "hld": 6
+    }
+   ],
+   "out_military": [],
+   "in_military": [
+    {
+     "name": "정지헌"
+    }
+   ],
+   "out_rel_ip": "30.0",
+   "out_rel_war": -0.27
+  },
+  "두산": {
+   "out_fa": [
+    {
+     "name": "박치국",
+     "rel_g": 56,
+     "rel_ip": "48.1",
+     "rel_era": 5.4,
+     "rel_fip": 4.09,
+     "rel_war": -0.19,
+     "sv": 0,
+     "hld": 8
+    }
+   ],
+   "out_military": [
+    {
+     "name": "최지강",
+     "rel_g": 16,
+     "rel_ip": "13.1",
+     "rel_era": 9.45,
+     "rel_fip": 4.0,
+     "rel_war": -0.4,
+     "sv": 0,
+     "hld": 0
+    }
+   ],
+   "in_military": [],
+   "out_rel_ip": "61.2",
+   "out_rel_war": -0.59
+  },
+  "SSG": {
+   "out_fa": [
+    {
+     "name": "문승원",
+     "rel_g": 62,
+     "rel_ip": "62.2",
+     "rel_era": 3.45,
+     "rel_fip": 5.74,
+     "rel_war": 0.37,
+     "sv": 2,
+     "hld": 17
+    }
+   ],
+   "out_military": [],
+   "in_military": [],
+   "out_rel_ip": "62.2",
+   "out_rel_war": 0.37
+  },
+  "롯데": {
+   "out_fa": [],
+   "out_military": [
+    {
+     "name": "최준용",
+     "rel_g": 61,
+     "rel_ip": "60.2",
+     "rel_era": 3.71,
+     "rel_fip": 4.05,
+     "rel_war": 0.95,
+     "sv": 15,
+     "hld": 10
+    },
+    {
+     "name": "이민석",
+     "rel_g": 16,
+     "rel_ip": "25.0",
+     "rel_era": 7.2,
+     "rel_fip": 6.52,
+     "rel_war": 0.04,
+     "sv": 0,
+     "hld": 1
+    }
+   ],
+   "in_military": [
+    {
+     "name": "전미르"
+    },
+    {
+     "name": "진승현"
+    }
+   ],
+   "out_rel_ip": "85.2",
+   "out_rel_war": 0.99
+  },
+  "NC": {
+   "out_fa": [],
+   "out_military": [],
+   "in_military": [],
+   "out_rel_ip": "0.0",
+   "out_rel_war": 0
+  },
+  "한화": {
+   "out_fa": [
+    {
+     "name": "박상원",
+     "rel_g": 56,
+     "rel_ip": "50.2",
+     "rel_era": 4.8,
+     "rel_fip": 3.75,
+     "rel_war": 0.57,
+     "sv": 2,
+     "hld": 11
+    }
+   ],
+   "out_military": [],
+   "in_military": [
+    {
+     "name": "김규연"
+    }
+   ],
+   "out_rel_ip": "50.2",
+   "out_rel_war": 0.57
+  },
+  "키움": {
+   "out_fa": [],
+   "out_military": [],
+   "in_military": [],
+   "out_rel_ip": "0.0",
+   "out_rel_war": 0
+  }
+ },
+ "roster_moves_note": "out_fa = 2027 FA 승인 구원 투수(재계약하면 빠지지 않음) + LG 함덕주 옵트아웃. out_military = 상무 최종 합격 투수(12-07 입대 예정, 최준용은 아시안게임 금메달 시 취소 조건 — 결과 미확인). in_military = 2026-11-11 상무 전역 투수 중 기사에 이름이 나온 4명(15명 전체 명단 미확인). 현역·사회복무 입대·소집해제, 방출·트레이드, 외국인·아시아쿼터 교체는 미반영",
+ "swap_impact": {
+  "KT": {
+   "replaced": [
+    {
+     "name": "이상동",
+     "rel_ip": "23.2",
+     "rel_fip": 6.61,
+     "take_ip": "23.2"
+    },
+    {
+     "name": "주권",
+     "rel_ip": "53.0",
+     "rel_fip": 5.31,
+     "take_ip": "26.1"
+    }
+   ],
+   "low_fip": 5.92,
+   "low_war": -0.23,
+   "low_war_fip": -0.32,
+   "park_fip": 4.36,
+   "park_war": -0.13,
+   "park_war_fip": 0.22,
+   "rp_fip_before": 4.78,
+   "rp_fip_after": 4.63,
+   "rp_fip_delta": -0.15,
+   "rp_war_before": 2.32,
+   "rp_war_after": 2.43,
+   "rp_war_delta": 0.11,
+   "runs_fip": 8.7,
+   "mode": "영입 시(하위 50이닝 → 박치국 가중 몫)",
+   "rp_fip_rank_after": 2,
+   "rp_war_rank_after": 3
+  },
+  "삼성": {
+   "replaced": [
+    {
+     "name": "양창섭",
+     "rel_ip": "12.1",
+     "rel_fip": 9.15,
+     "take_ip": "12.1"
+    },
+    {
+     "name": "사토시",
+     "rel_ip": "16.2",
+     "rel_fip": 7.87,
+     "take_ip": "16.2"
+    },
+    {
+     "name": "백정현",
+     "rel_ip": "24.2",
+     "rel_fip": 7.02,
+     "take_ip": "21.0"
+    }
+   ],
+   "low_fip": 7.83,
+   "low_war": -0.33,
+   "low_war_fip": -0.53,
+   "park_fip": 4.36,
+   "park_war": -0.13,
+   "park_war_fip": 0.22,
+   "rp_fip_before": 5.17,
+   "rp_fip_after": 4.83,
+   "rp_fip_delta": -0.34,
+   "rp_war_before": 4.37,
+   "rp_war_after": 4.57,
+   "rp_war_delta": 0.2,
+   "runs_fip": 19.3,
+   "mode": "영입 시(하위 50이닝 → 박치국 가중 몫)",
+   "rp_fip_rank_after": 4,
+   "rp_war_rank_after": 1
+  },
+  "KIA": {
+   "replaced": [
+    {
+     "name": "황동하",
+     "rel_ip": "15.2",
+     "rel_fip": 9.82,
+     "take_ip": "15.2"
+    },
+    {
+     "name": "최지민",
+     "rel_ip": "36.2",
+     "rel_fip": 6.18,
+     "take_ip": "34.1"
+    }
+   ],
+   "low_fip": 7.32,
+   "low_war": -0.65,
+   "low_war_fip": -0.56,
+   "park_fip": 4.36,
+   "park_war": -0.13,
+   "park_war_fip": 0.22,
+   "rp_fip_before": 5.01,
+   "rp_fip_after": 4.74,
+   "rp_fip_delta": -0.27,
+   "rp_war_before": 1.23,
+   "rp_war_after": 1.75,
+   "rp_war_delta": 0.52,
+   "runs_fip": 16.4,
+   "mode": "영입 시(하위 50이닝 → 박치국 가중 몫)",
+   "rp_fip_rank_after": 2,
+   "rp_war_rank_after": 5
+  },
+  "LG": {
+   "replaced": [
+    {
+     "name": "배재준",
+     "rel_ip": "27.1",
+     "rel_fip": 6.44,
+     "take_ip": "27.1"
+    },
+    {
+     "name": "이정용",
+     "rel_ip": "22.2",
+     "rel_fip": 6.11,
+     "take_ip": "22.2"
+    }
+   ],
+   "low_fip": 6.29,
+   "low_war": -1.42,
+   "low_war_fip": -0.58,
+   "park_fip": 4.36,
+   "park_war": -0.13,
+   "park_war_fip": 0.22,
+   "rp_fip_before": 4.86,
+   "rp_fip_after": 4.69,
+   "rp_fip_delta": -0.17,
+   "rp_war_before": 0.07,
+   "rp_war_after": 1.36,
+   "rp_war_delta": 1.29,
+   "runs_fip": 10.7,
+   "mode": "영입 시(하위 50이닝 → 박치국 가중 몫)",
+   "rp_fip_rank_after": 2,
+   "rp_war_rank_after": 5
+  },
+  "두산": {
+   "replaced": [
+    {
+     "name": "김동주",
+     "rel_ip": "13.2",
+     "rel_fip": 6.86,
+     "take_ip": "13.2"
+    },
+    {
+     "name": "이용찬",
+     "rel_ip": "44.0",
+     "rel_fip": 5.38,
+     "take_ip": "36.1"
+    }
+   ],
+   "low_fip": 5.79,
+   "low_war": -0.13,
+   "low_war_fip": -0.6,
+   "park_fip": 4.09,
+   "park_war": -0.19,
+   "park_war_fip": null,
+   "rp_fip_before": 4.4,
+   "rp_fip_after": 4.55,
+   "rp_fip_delta": 0.15,
+   "rp_war_before": 2.27,
+   "rp_war_after": 2.34,
+   "rp_war_delta": 0.07,
+   "runs_fip": 9.1,
+   "mode": "이탈 시(박치국 2026 실제 구원 몫 → 하위 투수 비율)",
+   "rp_fip_rank_after": 1,
+   "rp_war_rank_after": 3
+  },
+  "SSG": {
+   "replaced": [
+    {
+     "name": "최용준",
+     "rel_ip": "15.0",
+     "rel_fip": 8.94,
+     "take_ip": "15.0"
+    },
+    {
+     "name": "노경은",
+     "rel_ip": "47.2",
+     "rel_fip": 6.33,
+     "take_ip": "35.0"
+    }
+   ],
+   "low_fip": 7.11,
+   "low_war": -0.6,
+   "low_war_fip": -0.98,
+   "park_fip": 4.36,
+   "park_war": -0.13,
+   "park_war_fip": 0.22,
+   "rp_fip_before": 5.53,
+   "rp_fip_after": 5.29,
+   "rp_fip_delta": -0.24,
+   "rp_war_before": -0.41,
+   "rp_war_after": 0.07,
+   "rp_war_delta": 0.48,
+   "runs_fip": 15.3,
+   "mode": "영입 시(하위 50이닝 → 박치국 가중 몫)",
+   "rp_fip_rank_after": 8,
+   "rp_war_rank_after": 6
+  },
+  "롯데": {
+   "replaced": [
+    {
+     "name": "최이준",
+     "rel_ip": "13.0",
+     "rel_fip": 6.86,
+     "take_ip": "13.0"
+    },
+    {
+     "name": "이민석",
+     "rel_ip": "25.0",
+     "rel_fip": 6.52,
+     "take_ip": "25.0"
+    },
+    {
+     "name": "박준우",
+     "rel_ip": "16.0",
+     "rel_fip": 5.58,
+     "take_ip": "12.0"
+    }
+   ],
+   "low_fip": 6.38,
+   "low_war": -0.28,
+   "low_war_fip": 0.02,
+   "park_fip": 4.36,
+   "park_war": -0.13,
+   "park_war_fip": 0.22,
+   "rp_fip_before": 4.76,
+   "rp_fip_after": 4.55,
+   "rp_fip_delta": -0.21,
+   "rp_war_before": 3.59,
+   "rp_war_after": 3.74,
+   "rp_war_delta": 0.15,
+   "runs_fip": 11.2,
+   "mode": "영입 시(하위 50이닝 → 박치국 가중 몫)",
+   "rp_fip_rank_after": 2,
+   "rp_war_rank_after": 2
+  },
+  "NC": {
+   "replaced": [
+    {
+     "name": "김진호",
+     "rel_ip": "45.1",
+     "rel_fip": 7.09,
+     "take_ip": "45.1"
+    },
+    {
+     "name": "류진욱",
+     "rel_ip": "32.0",
+     "rel_fip": 6.65,
+     "take_ip": "4.2"
+    }
+   ],
+   "low_fip": 7.05,
+   "low_war": -0.77,
+   "low_war_fip": -0.96,
+   "park_fip": 4.36,
+   "park_war": -0.13,
+   "park_war_fip": 0.22,
+   "rp_fip_before": 5.34,
+   "rp_fip_after": 5.09,
+   "rp_fip_delta": -0.25,
+   "rp_war_before": -2.36,
+   "rp_war_after": -1.72,
+   "rp_war_delta": 0.64,
+   "runs_fip": 14.9,
+   "mode": "영입 시(하위 50이닝 → 박치국 가중 몫)",
+   "rp_fip_rank_after": 6,
+   "rp_war_rank_after": 9
+  },
+  "한화": {
+   "replaced": [
+    {
+     "name": "김서현",
+     "rel_ip": "26.0",
+     "rel_fip": 7.16,
+     "take_ip": "26.0"
+    },
+    {
+     "name": "김종수",
+     "rel_ip": "36.2",
+     "rel_fip": 6.97,
+     "take_ip": "24.0"
+    }
+   ],
+   "low_fip": 7.07,
+   "low_war": -0.91,
+   "low_war_fip": -0.8,
+   "park_fip": 4.36,
+   "park_war": -0.13,
+   "park_war_fip": 0.22,
+   "rp_fip_before": 5.25,
+   "rp_fip_after": 5.03,
+   "rp_fip_delta": -0.22,
+   "rp_war_before": -1.01,
+   "rp_war_after": -0.22,
+   "rp_war_delta": 0.79,
+   "runs_fip": 15.0,
+   "mode": "영입 시(하위 50이닝 → 박치국 가중 몫)",
+   "rp_fip_rank_after": 6,
+   "rp_war_rank_after": 7
+  },
+  "키움": {
+   "replaced": [
+    {
+     "name": "정현우",
+     "rel_ip": "15.0",
+     "rel_fip": 7.99,
+     "take_ip": "15.0"
+    },
+    {
+     "name": "정다훈",
+     "rel_ip": "28.0",
+     "rel_fip": 7.47,
+     "take_ip": "28.0"
+    },
+    {
+     "name": "김재웅",
+     "rel_ip": "20.1",
+     "rel_fip": 6.95,
+     "take_ip": "7.0"
+    }
+   ],
+   "low_fip": 7.55,
+   "low_war": -1.56,
+   "low_war_fip": -1.58,
+   "park_fip": 4.36,
+   "park_war": -0.13,
+   "park_war_fip": 0.22,
+   "rp_fip_before": 5.55,
+   "rp_fip_after": 5.26,
+   "rp_fip_delta": -0.29,
+   "rp_war_before": -6.88,
+   "rp_war_after": -5.45,
+   "rp_war_delta": 1.43,
+   "runs_fip": 17.7,
+   "mode": "영입 시(하위 50이닝 → 박치국 가중 몫)",
+   "rp_fip_rank_after": 8,
+   "rp_war_rank_after": 10
+  }
+ },
+ "swap_impact_note": "각 팀 2026 구원 10이닝 이상 투수(박치국 제외)를 구원 FIP 나쁜 순으로 50이닝(150아웃)까지 모아(마지막 투수는 비율로) 박치국 2024~2026 가중(1:2:3) FIP·WAR 50이닝 몫으로 바꿨다. FIP는 아웃 가중 평균이라 같은 시즌 상수에서 정확히 더하고 뺄 수 있다. WAR = (war_fip+war_ra9)/2 × 구원 아웃 비율(team_needs.py). runs_fip = (하위 FIP − 박치국 FIP) × 50/9 점. 한계: 2026 한 시즌 팀 구성 기준, 다른 팀 변화·박치국 나이 변화(age_curve)·구장·수비·레버리지 미반영, 하위 투수가 실제로 50이닝을 비켜 준다는 가정. 두산만 mode가 다르다: 2026 팀 수치에 박치국이 이미 있으므로 그의 실제 2026 구원 48.1이닝(FIP·WAR)을 하위 투수 비율로 바꾼 '이탈 시' 값이다(delta가 +면 나빠짐)",
+ "cap_lookup": {
+  "source": "2027-fa-preview.json cap27(room=원소속 FA 잔류 뒤 2027 상한 151.2억 대비 여유, room_franchise=프랜차이즈 예외 적용)",
+  "floor2027": 60.6538
+ },
+ "sp_fa": [
+  {
+   "name": "원태인",
+   "team": "삼성",
+   "grade": "A",
+   "age": 27,
+   "ww": 4.01
+  }
+ ],
+ "price": {
+  "age": 29,
+  "ww": -0.14,
+  "war_3y": [
+   -0.52,
+   0.14,
+   -0.19
+  ],
+  "clip": 0.3,
+  "aav": 7.6,
+  "total1": 7.6,
+  "total2": 15.1,
+  "total3": 22.7,
+  "n_comps_all": 8,
+  "n_comps_pitcher": 5,
+  "comps_model": [
+   {
+    "player": "주권",
+    "fa_year": 2024,
+    "age": 29,
+    "ww": 0.49,
+    "years": 4,
+    "total": 16.0,
+    "from_team": "KT",
+    "to_team": "KT"
+   },
+   {
+    "player": "함덕주",
+    "fa_year": 2024,
+    "age": 29,
+    "ww": 0.73,
+    "years": 4,
+    "total": 38.0,
+    "from_team": "LG",
+    "to_team": "LG"
+   },
+   {
+    "player": "장현식",
+    "fa_year": 2025,
+    "age": 30,
+    "ww": 0.42,
+    "years": 4,
+    "total": 52.0,
+    "from_team": "KIA",
+    "to_team": "LG"
+   },
+   {
+    "player": "김범수",
+    "fa_year": 2026,
+    "age": 31,
+    "ww": 0.45,
+    "years": 3,
+    "total": 20.0,
+    "from_team": "한화",
+    "to_team": "KIA"
+   },
+   {
+    "player": "이영하",
+    "fa_year": 2026,
+    "age": 29,
+    "ww": 0.21,
+    "years": 4,
+    "total": 52.0,
+    "from_team": "두산",
+    "to_team": "두산"
+   }
+  ],
+  "total4": 30.3,
+  "total4_lo": 24.5,
+  "total4_hi": 39.3,
+  "stay_med_pct": -2.3,
+  "move_med_pct": 11.4,
+  "with_comp": {
+   "1년": {
+    "contract": 7.6,
+    "plus_100": 9.4,
+    "plus_200": 11.3
+   },
+   "2년": {
+    "contract": 15.1,
+    "plus_100": 17.0,
+    "plus_200": 18.9
+   },
+   "3년": {
+    "contract": 22.7,
+    "plus_100": 24.6,
+    "plus_200": 26.4
+   },
+   "4년": {
+    "contract": 30.3,
+    "plus_100": 32.1,
+    "plus_200": 34.0
+   }
+  },
+  "note": "v6 채택 모델(2027-fa-preview와 같음). 등급·보상은 모델에 없음. total4_lo/hi = LOO log 잔차 25~75%(preview의 lo/hi와 같은 방식). with_comp = 이적 시 B등급 보상금(100%안은 보상선수 1명 별도)을 더한 총비용(억). stay/move_med_pct = 표본 잔류·이적 계약의 모델 대비 중앙 잔차(%)",
+  "sample_max_age": 43,
+  "sample_n_age_ge_36": 23,
+  "sample_pitchers_age_31_35": [
+   {
+    "player": "백정현",
+    "fa_year": 2022,
+    "age": 35,
+    "ww": 2.79,
+    "years": 4,
+    "total": 38.0,
+    "from_team": "삼성",
+    "to_team": "삼성"
+   },
+   {
+    "player": "이재학",
+    "fa_year": 2023,
+    "age": 33,
+    "ww": 0.52,
+    "years": 3,
+    "total": 9.0,
+    "from_team": "NC",
+    "to_team": "NC"
+   },
+   {
+    "player": "이태양",
+    "fa_year": 2023,
+    "age": 33,
+    "ww": 0.76,
+    "years": 4,
+    "total": 25.0,
+    "from_team": "SSG",
+    "to_team": "한화"
+   },
+   {
+    "player": "정찬헌",
+    "fa_year": 2023,
+    "age": 33,
+    "ww": 0.82,
+    "years": 2,
+    "total": 8.6,
+    "from_team": "키움",
+    "to_team": "키움"
+   },
+   {
+    "player": "김재윤",
+    "fa_year": 2024,
+    "age": 34,
+    "ww": 1.61,
+    "years": 4,
+    "total": 58.0,
+    "from_team": "KT",
+    "to_team": "삼성"
+   },
+   {
+    "player": "임찬규",
+    "fa_year": 2024,
+    "age": 32,
+    "ww": 1.14,
+    "years": 4,
+    "total": 50.0,
+    "from_team": "LG",
+    "to_team": "LG"
+   },
+   {
+    "player": "장민재",
+    "fa_year": 2024,
+    "age": 34,
+    "ww": 0.47,
+    "years": 3,
+    "total": 8.0,
+    "from_team": "한화",
+    "to_team": "한화"
+   },
+   {
+    "player": "홍건희",
+    "fa_year": 2024,
+    "age": 32,
+    "ww": 0.6,
+    "years": 4,
+    "total": 24.5,
+    "from_team": "두산",
+    "to_team": "두산"
+   },
+   {
+    "player": "구승민",
+    "fa_year": 2025,
+    "age": 35,
+    "ww": 0.65,
+    "years": 4,
+    "total": 21.0,
+    "from_team": "롯데",
+    "to_team": "롯데"
+   },
+   {
+    "player": "김원중",
+    "fa_year": 2025,
+    "age": 32,
+    "ww": 1.28,
+    "years": 4,
+    "total": 54.0,
+    "from_team": "롯데",
+    "to_team": "롯데"
+   },
+   {
+    "player": "임기영",
+    "fa_year": 2025,
+    "age": 32,
+    "ww": 0.43,
+    "years": 3,
+    "total": 15.0,
+    "from_team": "KIA",
+    "to_team": "KIA"
+   },
+   {
+    "player": "임정호",
+    "fa_year": 2025,
+    "age": 35,
+    "ww": 0.33,
+    "years": 3,
+    "total": 12.0,
+    "from_team": "NC",
+    "to_team": "NC"
+   },
+   {
+    "player": "김범수",
+    "fa_year": 2026,
+    "age": 31,
+    "ww": 0.45,
+    "years": 3,
+    "total": 20.0,
+    "from_team": "한화",
+    "to_team": "KIA"
+   },
+   {
+    "player": "김태훈",
+    "fa_year": 2026,
+    "age": 34,
+    "ww": 0.43,
+    "years": 4,
+    "total": 20.0,
+    "from_team": "삼성",
+    "to_team": "삼성"
+   },
+   {
+    "player": "이승현",
+    "fa_year": 2026,
+    "age": 35,
+    "ww": 0.23,
+    "years": 2,
+    "total": 6.0,
+    "from_team": "삼성",
+    "to_team": "삼성"
+   },
+   {
+    "player": "이준영",
+    "fa_year": 2026,
+    "age": 34,
+    "ww": 0.14,
+    "years": 3,
+    "total": 12.0,
+    "from_team": "KIA",
+    "to_team": "KIA"
+   },
+   {
+    "player": "조상우",
+    "fa_year": 2026,
+    "age": 32,
+    "ww": 0.35,
+    "years": 2,
+    "total": 15.0,
+    "from_team": "KIA",
+    "to_team": "KIA"
+   },
+   {
+    "player": "최원준",
+    "fa_year": 2026,
+    "age": 32,
+    "ww": -0.25,
+    "years": 4,
+    "total": 38.0,
+    "from_team": "두산",
+    "to_team": "두산"
+   }
+  ]
+ },
+ "destination": {
+  "teams": {
+   "KT": {
+    "rank_2026": 1,
+    "weak_rank": 8,
+    "rp_fip": 4.78,
+    "rp_fip_rank": 3,
+    "rp_war": 2.32,
+    "rp_war_rank": 3,
+    "rp_era": 4.68,
+    "lhp_all": {
+     "n": 3,
+     "ip": "60.0",
+     "outs": 180,
+     "fip": 4.3,
+     "era": 3.9,
+     "war": 0.61
+    },
+    "lhp10": {
+     "n": 2,
+     "ip": "59.0",
+     "outs": 177,
+     "fip": 4.35,
+     "era": 3.66,
+     "war": 0.65
+    },
+    "lhp_share_pct": 11.8,
+    "lhp10_list": [
+     {
+      "name": "전용주",
+      "rel_ip": "45.1",
+      "fip": 4.57,
+      "war": 0.48,
+      "vs_l_ops": 0.687,
+      "vs_l_pa": 152,
+      "leaving": false
+     },
+     {
+      "name": "오원석",
+      "rel_ip": "13.2",
+      "fip": 3.61,
+      "war": 0.17,
+      "vs_l_ops": 0.334,
+      "vs_l_pa": 28,
+      "leaving": false
+     }
+    ],
+    "lhp_vs_l": {
+     "pa": 186,
+     "ops": 0.672,
+     "woba": 0.324
+    },
+    "bullpen_vs_l": {
+     "pa": 1144,
+     "ops": 0.767
+    },
+    "bullpen_vs_r": {
+     "ops": 0.729
+    },
+    "rhp10": {
+     "n": 10,
+     "ip": "421.0",
+     "outs": 1263,
+     "fip": 4.78,
+     "era": 4.47,
+     "war": 2.68
+    },
+    "rhp_low_slot": {
+     "n": 2,
+     "ip": "66.1",
+     "names": [
+      {
+       "name": "우규민",
+       "rel_ip": "40.1",
+       "fip": 4.92,
+       "rel_h": 110.6
+      },
+      {
+       "name": "김정운",
+       "rel_ip": "26.0",
+       "fip": 4.58,
+       "rel_h": 129.0
+      }
+     ]
+    },
+    "rhp20_n": 9,
+    "rhp20_better_fip": 0,
+    "rhp20_better_names": [],
+    "rhp20_worse_ip": "409.1",
+    "cap_room": 42.8,
+    "cap_after_me": 35.2,
+    "ext_fa_3y": [
+     4,
+     148
+    ],
+    "out_2027": [
+     "한승혁",
+     "김민수"
+    ],
+    "in_2027": [],
+    "lhp10_ip_rank": 8,
+    "lhp_vs_l_rank": 3,
+    "rhp20_better_rank": 1
+   },
+   "삼성": {
+    "rank_2026": 2,
+    "weak_rank": 9,
+    "rp_fip": 5.17,
+    "rp_fip_rank": 6,
+    "rp_war": 4.37,
+    "rp_war_rank": 1,
+    "rp_era": 4.23,
+    "lhp_all": {
+     "n": 5,
+     "ip": "163.2",
+     "outs": 491,
+     "fip": 4.76,
+     "era": 3.19,
+     "war": 1.82
+    },
+    "lhp10": {
+     "n": 4,
+     "ip": "159.1",
+     "outs": 478,
+     "fip": 4.84,
+     "era": 3.28,
+     "war": 1.62
+    },
+    "lhp_share_pct": 31.6,
+    "lhp10_list": [
+     {
+      "name": "이승민",
+      "rel_ip": "68.0",
+      "fip": 4.1,
+      "war": 1.38,
+      "vs_l_ops": 0.581,
+      "vs_l_pa": 121,
+      "leaving": false
+     },
+     {
+      "name": "배찬승",
+      "rel_ip": "44.0",
+      "fip": 5.98,
+      "war": 0.55,
+      "vs_l_ops": 0.713,
+      "vs_l_pa": 98,
+      "leaving": false
+     },
+     {
+      "name": "백정현",
+      "rel_ip": "24.2",
+      "fip": 7.02,
+      "war": -0.36,
+      "vs_l_ops": 0.782,
+      "vs_l_pa": 54,
+      "leaving": false
+     },
+     {
+      "name": "이승현",
+      "rel_ip": "22.2",
+      "fip": 2.44,
+      "war": 0.06,
+      "vs_l_ops": 0.53,
+      "vs_l_pa": 41,
+      "leaving": false
+     }
+    ],
+    "lhp_vs_l": {
+     "pa": 318,
+     "ops": 0.647,
+     "woba": 0.317
+    },
+    "bullpen_vs_l": {
+     "pa": 1030,
+     "ops": 0.793
+    },
+    "bullpen_vs_r": {
+     "ops": 0.709
+    },
+    "rhp10": {
+     "n": 10,
+     "ip": "339.0",
+     "outs": 1017,
+     "fip": 5.11,
+     "era": 4.35,
+     "war": 3.06
+    },
+    "rhp_low_slot": {
+     "n": 1,
+     "ip": "57.0",
+     "names": [
+      {
+       "name": "임기영",
+       "rel_ip": "57.0",
+       "fip": 4.8,
+       "rel_h": 143.5
+      }
+     ]
+    },
+    "rhp20_n": 7,
+    "rhp20_better_fip": 2,
+    "rhp20_better_names": [
+     "최지광",
+     "김재윤"
+    ],
+    "rhp20_worse_ip": "207.2",
+    "cap_room": 3.3,
+    "cap_after_me": -4.3,
+    "ext_fa_3y": [
+     4,
+     162
+    ],
+    "out_2027": [
+     "이승현"
+    ],
+    "in_2027": [],
+    "lhp10_ip_rank": 1,
+    "lhp_vs_l_rank": 2,
+    "rhp20_better_rank": 4
+   },
+   "KIA": {
+    "rank_2026": 3,
+    "weak_rank": 6,
+    "rp_fip": 5.01,
+    "rp_fip_rank": 5,
+    "rp_war": 1.23,
+    "rp_war_rank": 5,
+    "rp_era": 4.43,
+    "lhp_all": {
+     "n": 5,
+     "ip": "138.1",
+     "outs": 415,
+     "fip": 5.14,
+     "era": 4.94,
+     "war": -0.56
+    },
+    "lhp10": {
+     "n": 4,
+     "ip": "136.2",
+     "outs": 410,
+     "fip": 5.08,
+     "era": 4.94,
+     "war": -0.51
+    },
+    "lhp_share_pct": 25.3,
+    "lhp10_list": [
+     {
+      "name": "김범수",
+      "rel_ip": "40.0",
+      "fip": 5.39,
+      "war": -0.2,
+      "vs_l_ops": 0.762,
+      "vs_l_pa": 123,
+      "leaving": false
+     },
+     {
+      "name": "최지민",
+      "rel_ip": "36.2",
+      "fip": 6.18,
+      "war": -0.69,
+      "vs_l_ops": 0.961,
+      "vs_l_pa": 100,
+      "leaving": false
+     },
+     {
+      "name": "곽도규",
+      "rel_ip": "32.0",
+      "fip": 3.78,
+      "war": 0.66,
+      "vs_l_ops": 0.646,
+      "vs_l_pa": 87,
+      "leaving": false
+     },
+     {
+      "name": "이의리",
+      "rel_ip": "28.0",
+      "fip": 4.7,
+      "war": -0.29,
+      "vs_l_ops": 0.478,
+      "vs_l_pa": 56,
+      "leaving": false
+     }
+    ],
+    "lhp_vs_l": {
+     "pa": 369,
+     "ops": 0.744,
+     "woba": 0.353
+    },
+    "bullpen_vs_l": {
+     "pa": 1162,
+     "ops": 0.749
+    },
+    "bullpen_vs_r": {
+     "ops": 0.747
+    },
+    "rhp10": {
+     "n": 10,
+     "ip": "379.0",
+     "outs": 1137,
+     "fip": 4.88,
+     "era": 4.13,
+     "war": 2.12
+    },
+    "rhp_low_slot": {
+     "n": 0,
+     "ip": "0.0",
+     "names": []
+    },
+    "rhp20_n": 9,
+    "rhp20_better_fip": 2,
+    "rhp20_better_names": [
+     "전상현",
+     "이태양"
+    ],
+    "rhp20_worse_ip": "281.2",
+    "cap_room": 40.2,
+    "cap_after_me": 32.6,
+    "ext_fa_3y": [
+     1,
+     20
+    ],
+    "out_2027": [
+     "정해영",
+     "한재승"
+    ],
+    "in_2027": [],
+    "lhp10_ip_rank": 3,
+    "lhp_vs_l_rank": 7,
+    "rhp20_better_rank": 5
+   },
+   "LG": {
+    "rank_2026": 4,
+    "weak_rank": 5,
+    "rp_fip": 4.86,
+    "rp_fip_rank": 4,
+    "rp_war": 0.07,
+    "rp_war_rank": 6,
+    "rp_era": 5.05,
+    "lhp_all": {
+     "n": 9,
+     "ip": "180.1",
+     "outs": 541,
+     "fip": 4.93,
+     "era": 4.74,
+     "war": 0.03
+    },
+    "lhp10": {
+     "n": 5,
+     "ip": "158.1",
+     "outs": 475,
+     "fip": 4.68,
+     "era": 4.43,
+     "war": 0.62
+    },
+    "lhp_share_pct": 31.5,
+    "lhp10_list": [
+     {
+      "name": "손주영",
+      "rel_ip": "50.1",
+      "fip": 4.32,
+      "war": 0.71,
+      "vs_l_ops": 0.973,
+      "vs_l_pa": 86,
+      "leaving": false
+     },
+     {
+      "name": "함덕주",
+      "rel_ip": "30.0",
+      "fip": 5.46,
+      "war": -0.27,
+      "vs_l_ops": 0.664,
+      "vs_l_pa": 59,
+      "leaving": true
+     },
+     {
+      "name": "이우찬",
+      "rel_ip": "27.1",
+      "fip": 4.04,
+      "war": 0.37,
+      "vs_l_ops": 0.659,
+      "vs_l_pa": 63,
+      "leaving": false
+     },
+     {
+      "name": "김윤식",
+      "rel_ip": "27.0",
+      "fip": 5.7,
+      "war": -0.35,
+      "vs_l_ops": 0.733,
+      "vs_l_pa": 60,
+      "leaving": false
+     },
+     {
+      "name": "케네디",
+      "rel_ip": "23.2",
+      "fip": 4.01,
+      "war": 0.15,
+      "vs_l_ops": 0.424,
+      "vs_l_pa": 47,
+      "leaving": false
+     }
+    ],
+    "lhp_vs_l": {
+     "pa": 367,
+     "ops": 0.759,
+     "woba": 0.364
+    },
+    "bullpen_vs_l": {
+     "pa": 1252,
+     "ops": 0.781
+    },
+    "bullpen_vs_r": {
+     "ops": 0.725
+    },
+    "rhp10": {
+     "n": 11,
+     "ip": "363.0",
+     "outs": 1089,
+     "fip": 4.65,
+     "era": 4.81,
+     "war": 1.1
+    },
+    "rhp_low_slot": {
+     "n": 1,
+     "ip": "52.2",
+     "names": [
+      {
+       "name": "우강훈",
+       "rel_ip": "52.2",
+       "fip": 4.66,
+       "rel_h": 138.9
+      }
+     ]
+    },
+    "rhp20_n": 9,
+    "rhp20_better_fip": 3,
+    "rhp20_better_names": [
+     "고우석",
+     "박시원",
+     "김영우"
+    ],
+    "rhp20_worse_ip": "241.1",
+    "cap_room": 29.1,
+    "cap_after_me": 21.5,
+    "ext_fa_3y": [
+     2,
+     66
+    ],
+    "out_2027": [
+     "함덕주"
+    ],
+    "in_2027": [
+     "정지헌"
+    ],
+    "lhp10_ip_rank": 2,
+    "lhp_vs_l_rank": 8,
+    "rhp20_better_rank": 9
+   },
+   "두산": {
+    "rank_2026": 5,
+    "weak_rank": 10,
+    "rp_fip": 4.4,
+    "rp_fip_rank": 1,
+    "rp_war": 2.27,
+    "rp_war_rank": 4,
+    "rp_era": 3.97,
+    "lhp_all": {
+     "n": 5,
+     "ip": "94.2",
+     "outs": 284,
+     "fip": 4.34,
+     "era": 3.33,
+     "war": 0.24
+    },
+    "lhp10": {
+     "n": 2,
+     "ip": "85.2",
+     "outs": 257,
+     "fip": 4.27,
+     "era": 3.57,
+     "war": 0.0
+    },
+    "lhp_share_pct": 17.8,
+    "lhp10_list": [
+     {
+      "name": "이병헌",
+      "rel_ip": "44.2",
+      "fip": 4.97,
+      "war": -0.58,
+      "vs_l_ops": 0.753,
+      "vs_l_pa": 121,
+      "leaving": false
+     },
+     {
+      "name": "타카다",
+      "rel_ip": "41.0",
+      "fip": 3.49,
+      "war": 0.58,
+      "vs_l_ops": 0.441,
+      "vs_l_pa": 76,
+      "leaving": false
+     }
+    ],
+    "lhp_vs_l": {
+     "pa": 216,
+     "ops": 0.601,
+     "woba": 0.289
+    },
+    "bullpen_vs_l": {
+     "pa": 1166,
+     "ops": 0.734
+    },
+    "bullpen_vs_r": {
+     "ops": 0.687
+    },
+    "rhp10": {
+     "n": 12,
+     "ip": "412.1",
+     "outs": 1237,
+     "fip": 4.37,
+     "era": 4.08,
+     "war": 2.06
+    },
+    "rhp_low_slot": {
+     "n": 1,
+     "ip": "48.1",
+     "names": [
+      {
+       "name": "박치국",
+       "rel_ip": "48.1",
+       "fip": 4.09,
+       "rel_h": 125.9
+      }
+     ]
+    },
+    "rhp20_n": 8,
+    "rhp20_better_fip": 2,
+    "rhp20_better_names": [
+     "이영하",
+     "윤태호"
+    ],
+    "rhp20_worse_ip": "231.1",
+    "cap_room": 38.6,
+    "cap_after_me": 31.0,
+    "ext_fa_3y": [
+     1,
+     80
+    ],
+    "out_2027": [
+     "박치국",
+     "최지강"
+    ],
+    "in_2027": [],
+    "lhp10_ip_rank": 6,
+    "lhp_vs_l_rank": 1,
+    "rhp20_better_rank": 6
+   },
+   "SSG": {
+    "rank_2026": 6,
+    "weak_rank": 4,
+    "rp_fip": 5.53,
+    "rp_fip_rank": 9,
+    "rp_war": -0.41,
+    "rp_war_rank": 7,
+    "rp_era": 5.16,
+    "lhp_all": {
+     "n": 5,
+     "ip": "99.1",
+     "outs": 298,
+     "fip": 5.98,
+     "era": 6.8,
+     "war": -1.06
+    },
+    "lhp10": {
+     "n": 2,
+     "ip": "83.2",
+     "outs": 251,
+     "fip": 5.31,
+     "era": 5.92,
+     "war": -0.43
+    },
+    "lhp_share_pct": 17.5,
+    "lhp10_list": [
+     {
+      "name": "박시후",
+      "rel_ip": "46.2",
+      "fip": 6.1,
+      "war": -0.57,
+      "vs_l_ops": 0.735,
+      "vs_l_pa": 118,
+      "leaving": false
+     },
+     {
+      "name": "한두솔",
+      "rel_ip": "37.0",
+      "fip": 4.31,
+      "war": 0.14,
+      "vs_l_ops": 0.683,
+      "vs_l_pa": 102,
+      "leaving": false
+     }
+    ],
+    "lhp_vs_l": {
+     "pa": 259,
+     "ops": 0.734,
+     "woba": 0.342
+    },
+    "bullpen_vs_l": {
+     "pa": 1242,
+     "ops": 0.774
+    },
+    "bullpen_vs_r": {
+     "ops": 0.761
+    },
+    "rhp10": {
+     "n": 11,
+     "ip": "431.2",
+     "outs": 1295,
+     "fip": 5.17,
+     "era": 4.46,
+     "war": 1.99
+    },
+    "rhp_low_slot": {
+     "n": 1,
+     "ip": "17.1",
+     "names": [
+      {
+       "name": "장지훈",
+       "rel_ip": "17.1",
+       "fip": 6.29,
+       "rel_h": 149.3
+      }
+     ]
+    },
+    "rhp20_n": 7,
+    "rhp20_better_fip": 2,
+    "rhp20_better_names": [
+     "김민",
+     "조병현"
+    ],
+    "rhp20_worse_ip": "252.0",
+    "cap_room": 51.3,
+    "cap_after_me": 43.7,
+    "ext_fa_3y": [
+     0,
+     0
+    ],
+    "out_2027": [
+     "문승원"
+    ],
+    "in_2027": [],
+    "lhp10_ip_rank": 7,
+    "lhp_vs_l_rank": 4,
+    "rhp20_better_rank": 7
+   },
+   "롯데": {
+    "rank_2026": 7,
+    "weak_rank": 7,
+    "rp_fip": 4.76,
+    "rp_fip_rank": 2,
+    "rp_war": 3.59,
+    "rp_war_rank": 2,
+    "rp_era": 5.07,
+    "lhp_all": {
+     "n": 5,
+     "ip": "29.1",
+     "outs": 88,
+     "fip": 5.09,
+     "era": 6.14,
+     "war": 0.08
+    },
+    "lhp10": {
+     "n": 1,
+     "ip": "13.0",
+     "outs": 39,
+     "fip": 2.74,
+     "era": 4.85,
+     "war": 0.27
+    },
+    "lhp_share_pct": 6.0,
+    "lhp10_list": [
+     {
+      "name": "이영재",
+      "rel_ip": "13.0",
+      "fip": 2.74,
+      "war": 0.27,
+      "vs_l_ops": 0.708,
+      "vs_l_pa": 48,
+      "leaving": false
+     }
+    ],
+    "lhp_vs_l": {
+     "pa": 118,
+     "ops": 0.891,
+     "woba": 0.416
+    },
+    "bullpen_vs_l": {
+     "pa": 1141,
+     "ops": 0.716
+    },
+    "bullpen_vs_r": {
+     "ops": 0.803
+    },
+    "rhp10": {
+     "n": 13,
+     "ip": "414.1",
+     "outs": 1243,
+     "fip": 4.7,
+     "era": 4.84,
+     "war": 3.49
+    },
+    "rhp_low_slot": {
+     "n": 0,
+     "ip": "0.0",
+     "names": []
+    },
+    "rhp20_n": 9,
+    "rhp20_better_fip": 3,
+    "rhp20_better_names": [
+     "이이무라",
+     "이진하",
+     "최준용"
+    ],
+    "rhp20_worse_ip": "244.2",
+    "cap_room": 77.0,
+    "cap_after_me": 69.4,
+    "ext_fa_3y": [
+     0,
+     0
+    ],
+    "out_2027": [
+     "최준용",
+     "이민석"
+    ],
+    "in_2027": [
+     "전미르",
+     "진승현"
+    ],
+    "lhp10_ip_rank": 10,
+    "lhp_vs_l_rank": 9,
+    "rhp20_better_rank": 10
+   },
+   "NC": {
+    "rank_2026": 8,
+    "weak_rank": 2,
+    "rp_fip": 5.34,
+    "rp_fip_rank": 8,
+    "rp_war": -2.36,
+    "rp_war_rank": 9,
+    "rp_era": 5.22,
+    "lhp_all": {
+     "n": 6,
+     "ip": "64.2",
+     "outs": 194,
+     "fip": 5.36,
+     "era": 5.29,
+     "war": -0.21
+    },
+    "lhp10": {
+     "n": 4,
+     "ip": "55.0",
+     "outs": 165,
+     "fip": 5.38,
+     "era": 5.89,
+     "war": -0.17
+    },
+    "lhp_share_pct": 11.9,
+    "lhp10_list": [
+     {
+      "name": "김영규",
+      "rel_ip": "20.2",
+      "fip": 5.69,
+      "war": 0.13,
+      "vs_l_ops": 0.824,
+      "vs_l_pa": 61,
+      "leaving": false
+     },
+     {
+      "name": "임정호",
+      "rel_ip": "13.0",
+      "fip": 4.18,
+      "war": -0.07,
+      "vs_l_ops": 0.868,
+      "vs_l_pa": 44,
+      "leaving": false
+     },
+     {
+      "name": "최요한",
+      "rel_ip": "11.1",
+      "fip": 5.15,
+      "war": 0.06,
+      "vs_l_ops": 0.443,
+      "vs_l_pa": 27,
+      "leaving": false
+     },
+     {
+      "name": "하준영",
+      "rel_ip": "10.0",
+      "fip": 6.57,
+      "war": -0.29,
+      "vs_l_ops": 0.515,
+      "vs_l_pa": 28,
+      "leaving": false
+     }
+    ],
+    "lhp_vs_l": {
+     "pa": 184,
+     "ops": 0.734,
+     "woba": 0.348
+    },
+    "bullpen_vs_l": {
+     "pa": 1333,
+     "ops": 0.812
+    },
+    "bullpen_vs_r": {
+     "ops": 0.711
+    },
+    "rhp10": {
+     "n": 15,
+     "ip": "463.1",
+     "outs": 1390,
+     "fip": 5.29,
+     "era": 5.11,
+     "war": -1.73
+    },
+    "rhp_low_slot": {
+     "n": 2,
+     "ip": "32.2",
+     "names": [
+      {
+       "name": "송명기",
+       "rel_ip": "21.0",
+       "fip": 6.61,
+       "rel_h": 146.8
+      },
+      {
+       "name": "원종해",
+       "rel_ip": "11.2",
+       "fip": 5.76,
+       "rel_h": 130.4
+      }
+     ]
+    },
+    "rhp20_n": 11,
+    "rhp20_better_fip": 0,
+    "rhp20_better_names": [],
+    "rhp20_worse_ip": "411.0",
+    "cap_room": 87.1,
+    "cap_after_me": 79.5,
+    "ext_fa_3y": [
+     0,
+     0
+    ],
+    "out_2027": [],
+    "in_2027": [],
+    "lhp10_ip_rank": 9,
+    "lhp_vs_l_rank": 5,
+    "rhp20_better_rank": 2
+   },
+   "한화": {
+    "rank_2026": 9,
+    "weak_rank": 3,
+    "rp_fip": 5.25,
+    "rp_fip_rank": 7,
+    "rp_war": -1.01,
+    "rp_war_rank": 8,
+    "rp_era": 5.41,
+    "lhp_all": {
+     "n": 7,
+     "ip": "140.0",
+     "outs": 420,
+     "fip": 4.42,
+     "era": 4.76,
+     "war": 0.1
+    },
+    "lhp10": {
+     "n": 5,
+     "ip": "136.0",
+     "outs": 408,
+     "fip": 4.28,
+     "era": 4.57,
+     "war": 0.37
+    },
+    "lhp_share_pct": 23.1,
+    "lhp10_list": [
+     {
+      "name": "조동욱",
+      "rel_ip": "56.1",
+      "fip": 4.11,
+      "war": 0.78,
+      "vs_l_ops": 0.701,
+      "vs_l_pa": 154,
+      "leaving": false
+     },
+     {
+      "name": "황준서",
+      "rel_ip": "26.0",
+      "fip": 3.5,
+      "war": 0.07,
+      "vs_l_ops": 0.625,
+      "vs_l_pa": 55,
+      "leaving": false
+     },
+     {
+      "name": "권민규",
+      "rel_ip": "20.1",
+      "fip": 4.82,
+      "war": 0.21,
+      "vs_l_ops": 0.923,
+      "vs_l_pa": 44,
+      "leaving": false
+     },
+     {
+      "name": "강건우",
+      "rel_ip": "17.2",
+      "fip": 5.67,
+      "war": -0.4,
+      "vs_l_ops": 0.843,
+      "vs_l_pa": 58,
+      "leaving": false
+     },
+     {
+      "name": "짐머맨",
+      "rel_ip": "15.2",
+      "fip": 3.88,
+      "war": -0.29,
+      "vs_l_ops": 0.534,
+      "vs_l_pa": 39,
+      "leaving": false
+     }
+    ],
+    "lhp_vs_l": {
+     "pa": 366,
+     "ops": 0.739,
+     "woba": 0.344
+    },
+    "bullpen_vs_l": {
+     "pa": 1354,
+     "ops": 0.823
+    },
+    "bullpen_vs_r": {
+     "ops": 0.808
+    },
+    "rhp10": {
+     "n": 13,
+     "ip": "442.0",
+     "outs": 1326,
+     "fip": 5.34,
+     "era": 5.21,
+     "war": -0.33
+    },
+    "rhp_low_slot": {
+     "n": 1,
+     "ip": "26.1",
+     "names": [
+      {
+       "name": "강재민",
+       "rel_ip": "26.1",
+       "fip": 4.7,
+       "rel_h": 129.8
+      }
+     ]
+    },
+    "rhp20_n": 11,
+    "rhp20_better_fip": 1,
+    "rhp20_better_names": [
+     "박상원"
+    ],
+    "rhp20_worse_ip": "356.2",
+    "cap_room": 32.0,
+    "cap_after_me": 24.4,
+    "ext_fa_3y": [
+     4,
+     300
+    ],
+    "out_2027": [
+     "박상원"
+    ],
+    "in_2027": [
+     "김규연"
+    ],
+    "lhp10_ip_rank": 4,
+    "lhp_vs_l_rank": 6,
+    "rhp20_better_rank": 3
+   },
+   "키움": {
+    "rank_2026": 10,
+    "weak_rank": 1,
+    "rp_fip": 5.55,
+    "rp_fip_rank": 10,
+    "rp_war": -6.88,
+    "rp_war_rank": 10,
+    "rp_era": 6.14,
+    "lhp_all": {
+     "n": 6,
+     "ip": "112.2",
+     "outs": 338,
+     "fip": 5.62,
+     "era": 7.19,
+     "war": -2.34
+    },
+    "lhp10": {
+     "n": 5,
+     "ip": "105.0",
+     "outs": 315,
+     "fip": 5.49,
+     "era": 7.03,
+     "war": -1.96
+    },
+    "lhp_share_pct": 20.8,
+    "lhp10_list": [
+     {
+      "name": "박정훈",
+      "rel_ip": "40.2",
+      "fip": 4.68,
+      "war": -0.25,
+      "vs_l_ops": 0.649,
+      "vs_l_pa": 95,
+      "leaving": false
+     },
+     {
+      "name": "김재웅",
+      "rel_ip": "20.1",
+      "fip": 6.95,
+      "war": -0.75,
+      "vs_l_ops": 1.335,
+      "vs_l_pa": 38,
+      "leaving": false
+     },
+     {
+      "name": "윤석원",
+      "rel_ip": "19.0",
+      "fip": 4.24,
+      "war": -0.32,
+      "vs_l_ops": 0.884,
+      "vs_l_pa": 46,
+      "leaving": false
+     },
+     {
+      "name": "정현우",
+      "rel_ip": "15.0",
+      "fip": 7.99,
+      "war": -0.7,
+      "vs_l_ops": 1.206,
+      "vs_l_pa": 42,
+      "leaving": false
+     },
+     {
+      "name": "김성민",
+      "rel_ip": "10.0",
+      "fip": 4.42,
+      "war": 0.05,
+      "vs_l_ops": 0.662,
+      "vs_l_pa": 39,
+      "leaving": false
+     }
+    ],
+    "lhp_vs_l": {
+     "pa": 276,
+     "ops": 0.899,
+     "woba": 0.41
+    },
+    "bullpen_vs_l": {
+     "pa": 1308,
+     "ops": 0.894
+    },
+    "bullpen_vs_r": {
+     "ops": 0.793
+    },
+    "rhp10": {
+     "n": 12,
+     "ip": "371.0",
+     "outs": 1113,
+     "fip": 5.23,
+     "era": 5.31,
+     "war": -2.53
+    },
+    "rhp_low_slot": {
+     "n": 1,
+     "ip": "10.2",
+     "names": [
+      {
+       "name": "이강준",
+       "rel_ip": "10.2",
+       "fip": 6.42,
+       "rel_h": 145.5
+      }
+     ]
+    },
+    "rhp20_n": 9,
+    "rhp20_better_fip": 2,
+    "rhp20_better_names": [
+     "유토",
+     "배동현"
+    ],
+    "rhp20_worse_ip": "258.2",
+    "cap_room": 100.5,
+    "cap_after_me": 92.9,
+    "ext_fa_3y": [
+     0,
+     0
+    ],
+    "out_2027": [],
+    "in_2027": [],
+    "lhp10_ip_rank": 5,
+    "lhp_vs_l_rank": 10,
+    "rhp20_better_rank": 8
+   }
+  },
+  "me_rel_fip": 4.09,
+  "league_rel_vs_side": {
+   "L": {
+    "side": "L",
+    "pa": 12132,
+    "avg": 0.283,
+    "obp": 0.375,
+    "slg": 0.411,
+    "k_pct": 17.6,
+    "bb_pct": 11.6,
+    "hr": 244,
+    "woba": 0.363,
+    "ops": 0.786,
+    "small": false
+   },
+   "R": {
+    "side": "R",
+    "pa": 12463,
+    "avg": 0.254,
+    "obp": 0.345,
+    "slg": 0.403,
+    "k_pct": 20.6,
+    "bb_pct": 10.2,
+    "hr": 352,
+    "woba": 0.345,
+    "ops": 0.748,
+    "small": false
+   }
+  },
+  "rule": "좌완 = pa.pitcher_throws 'L'. lhp10 = 2026 구원 10이닝 이상 좌완. 낮은 팔 각도 = 우투 평균 릴리스 150cm 미만(투구 100개 이상, 사이드암·언더 근사). rhp20_better_fip = 구원 20이닝 이상 우완(박치국 제외) 중 구원 FIP가 박치국 구원 FIP보다 좋은 투수 수(적을수록 자리 있음). rhp20_worse_ip = 그보다 나쁜 우완 20이닝+ 구원 이닝 합(박치국이 가져갈 수 있는 이닝 감각). lhp_vs_l = 좌완 구원이 좌타 상대한 결과. lhp10_ip_rank 1 = 좌완 구원 이닝 최다, lhp_vs_l_rank 1 = 좌완 구원 좌타 피OPS 최저, rhp20_better_rank 1 = 박치국보다 좋은 우완 최소. 2027 이동은 roster_moves(웹 확인분)만 반영, 이번 겨울 FA·트레이드·2차 드래프트는 facts.md 웹 조사"
+ },
+ "price_alt": {
+  "rule": "contracts.csv 투수, 계약 첫 시즌 2022~2026, 나이 28~33, 직전 3년 평균 WAR 0.6 이하(총액 10억 미만 포함)",
+  "comps": [
+   {
+    "player": "이재학",
+    "fa_year": 2023,
+    "age": 33,
+    "from_team": "NC",
+    "to_team": "NC",
+    "years": "2+1년",
+    "total": 9.0,
+    "option": 3.5,
+    "guaranteed": 5.5,
+    "aav": 3.0,
+    "war3": [
+     "0.64",
+     "0.61",
+     "0.41"
+    ],
+    "war_avg3": 0.55,
+    "war_last": 0.41,
+    "rel_share3": 6.5,
+    "era3": 5.51,
+    "fip3": 5.45,
+    "last": {
+     "season": 2022,
+     "g": 26,
+     "gs": 17,
+     "ip": "91.0",
+     "outs": 273,
+     "era": 4.75,
+     "fip": 4.59,
+     "war": 0.41
+    },
+    "moved": false
+   },
+   {
+    "player": "이태양",
+    "fa_year": 2023,
+    "age": 33,
+    "from_team": "SSG",
+    "to_team": "한화",
+    "years": "4년",
+    "total": 25.0,
+    "option": 0.0,
+    "guaranteed": 25.0,
+    "aav": 6.25,
+    "war3": [
+     "0.39",
+     "-0.12",
+     "1.46"
+    ],
+    "war_avg3": 0.575,
+    "war_last": 1.46,
+    "rel_share3": 37.9,
+    "era3": 4.8,
+    "fip3": 5.27,
+    "last": {
+     "season": 2022,
+     "g": 30,
+     "gs": 17,
+     "ip": "112.0",
+     "outs": 336,
+     "era": 3.62,
+     "fip": 4.8,
+     "war": 1.46
+    },
+    "moved": true
+   },
+   {
+    "player": "주권",
+    "fa_year": 2024,
+    "age": 29,
+    "from_team": "KT",
+    "to_team": "KT",
+    "years": "2+2년",
+    "total": 16.0,
+    "option": 2.0,
+    "guaranteed": 7.0,
+    "aav": 4.0,
+    "war3": [
+     "0.66",
+     "0.79",
+     "0.23"
+    ],
+    "war_avg3": 0.557,
+    "war_last": 0.23,
+    "rel_share3": 95.7,
+    "era3": 3.87,
+    "fip3": 4.49,
+    "last": {
+     "season": 2023,
+     "g": 42,
+     "gs": 3,
+     "ip": "47.0",
+     "outs": 141,
+     "era": 4.4,
+     "fip": 5.35,
+     "war": 0.23
+    },
+    "moved": false
+   },
+   {
+    "player": "함덕주",
+    "fa_year": 2024,
+    "age": 29,
+    "from_team": "LG",
+    "to_team": "LG",
+    "years": "3+1년",
+    "total": 38.0,
+    "option": 18.0,
+    "guaranteed": 20.0,
+    "aav": 9.5,
+    "war3": [
+     "-0.06",
+     "0.17",
+     "1.36"
+    ],
+    "war_avg3": 0.493,
+    "war_last": 1.36,
+    "rel_share3": 90.7,
+    "era3": 2.32,
+    "fip3": 3.52,
+    "last": {
+     "season": 2023,
+     "g": 57,
+     "gs": 0,
+     "ip": "55.2",
+     "outs": 167,
+     "era": 1.62,
+     "fip": 2.75,
+     "war": 1.37
+    },
+    "moved": false
+   },
+   {
+    "player": "장현식",
+    "fa_year": 2025,
+    "age": 30,
+    "from_team": "KIA",
+    "to_team": "LG",
+    "years": "4년",
+    "total": 52.0,
+    "option": 0.0,
+    "guaranteed": 52.0,
+    "aav": 13.0,
+    "war3": [
+     "0.41",
+     "0.0",
+     "0.7"
+    ],
+    "war_avg3": 0.372,
+    "war_last": 0.7,
+    "rel_share3": 100.0,
+    "era3": 3.74,
+    "fip3": 4.55,
+    "last": {
+     "season": 2024,
+     "g": 75,
+     "gs": 0,
+     "ip": "75.1",
+     "outs": 226,
+     "era": 3.94,
+     "fip": 4.51,
+     "war": 0.7
+    },
+    "moved": true
+   },
+   {
+    "player": "김범수",
+    "fa_year": 2026,
+    "age": 31,
+    "from_team": "한화",
+    "to_team": "KIA",
+    "years": "3년",
+    "total": 20.0,
+    "option": 3.0,
+    "guaranteed": 17.0,
+    "aav": 6.67,
+    "war3": [
+     "0.28",
+     "-0.24",
+     "0.97"
+    ],
+    "war_avg3": 0.335,
+    "war_last": 0.97,
+    "rel_share3": 100.0,
+    "era3": 3.8,
+    "fip3": 4.76,
+    "last": {
+     "season": 2025,
+     "g": 73,
+     "gs": 0,
+     "ip": "48.0",
+     "outs": 144,
+     "era": 2.25,
+     "fip": 3.51,
+     "war": 0.97
+    },
+    "moved": true
+   },
+   {
+    "player": "이영하",
+    "fa_year": 2026,
+    "age": 29,
+    "from_team": "두산",
+    "to_team": "두산",
+    "years": "4년",
+    "total": 52.0,
+    "option": 6.0,
+    "guaranteed": 46.0,
+    "aav": 13.0,
+    "war3": [
+     "-0.53",
+     "0.49",
+     "0.28"
+    ],
+    "war_avg3": 0.083,
+    "war_last": 0.28,
+    "rel_share3": 98.1,
+    "era3": 4.36,
+    "fip3": 4.39,
+    "last": {
+     "season": 2025,
+     "g": 73,
+     "gs": 0,
+     "ip": "66.2",
+     "outs": 200,
+     "era": 4.05,
+     "fip": 4.09,
+     "war": 0.28
+    },
+    "moved": false
+   },
+   {
+    "player": "조상우",
+    "fa_year": 2026,
+    "age": 32,
+    "from_team": "KIA",
+    "to_team": "KIA",
+    "years": "2년",
+    "total": 15.0,
+    "option": 2.0,
+    "guaranteed": 13.0,
+    "aav": 7.5,
+    "war3": [
+     "",
+     "0.52",
+     "0.35"
+    ],
+    "war_avg3": 0.292,
+    "war_last": 0.35,
+    "rel_share3": 100.0,
+    "era3": 3.61,
+    "fip3": 4.29,
+    "last": {
+     "season": 2025,
+     "g": 72,
+     "gs": 0,
+     "ip": "60.0",
+     "outs": 180,
+     "era": 3.9,
+     "fip": 4.38,
+     "war": 0.36
+    },
+    "moved": false
+   },
+   {
+    "player": "최원준",
+    "fa_year": 2026,
+    "age": 32,
+    "from_team": "두산",
+    "to_team": "두산",
+    "years": "4년",
+    "total": 38.0,
+    "option": 4.0,
+    "guaranteed": 34.0,
+    "aav": 9.5,
+    "war3": [
+     "0.23",
+     "-0.06",
+     "-0.54"
+    ],
+    "war_avg3": -0.125,
+    "war_last": -0.54,
+    "rel_share3": 11.3,
+    "era3": 5.38,
+    "fip3": 5.48,
+    "last": {
+     "season": 2025,
+     "g": 47,
+     "gs": 16,
+     "ip": "107.0",
+     "outs": 321,
+     "era": 4.71,
+     "fip": 5.73,
+     "war": -0.54
+    },
+    "moved": false
+   }
+  ],
+  "me": {
+   "player": "박치국",
+   "fa_year": 2027,
+   "age": 29,
+   "war3": [
+    "-0.52",
+    "0.14",
+    "-0.19"
+   ],
+   "war_avg3": -0.19,
+   "war_last": -0.19,
+   "era3": 5.05,
+   "fip3": 4.64,
+   "rel_share3": 100.0
+  },
+  "note": "era3·fip3 = 직전 3시즌 이닝 가중. rel_share3 = 직전 3시즌 아웃 중 구원 비율(최원준처럼 선발 겸업이면 낮음). WAR 정의는 contracts.csv(preview와 같음). 단일 제안 금액은 facts.md '예상 금액'에 근거와 함께 적음"
+ },
+ "preview_copy": {
+  "others_me": {
+   "name": "박치국",
+   "role": "P",
+   "team": "두산",
+   "pos": "투수",
+   "age": 29,
+   "grade": null,
+   "war": [
+    -0.52,
+    0.14,
+    -0.19
+   ],
+   "ww": -0.14,
+   "seasons": [
+    {
+     "season": 2024,
+     "team": "두산",
+     "g": 52,
+     "gs": 0,
+     "ip": "48.0",
+     "era": 6.38,
+     "fip": 6.24,
+     "k_pct": 15.8,
+     "bb_pct": 7.7,
+     "war_fip": -0.61,
+     "war_ra9": -0.42,
+     "war": -0.52
+    },
+    {
+     "season": 2025,
+     "team": "두산",
+     "g": 73,
+     "gs": 0,
+     "ip": "62.1",
+     "era": 3.75,
+     "fip": 3.83,
+     "k_pct": 21.1,
+     "bb_pct": 7.4,
+     "war_fip": 0.42,
+     "war_ra9": -0.15,
+     "war": 0.14
+    },
+    {
+     "season": 2026,
+     "team": "두산",
+     "g": 56,
+     "gs": 0,
+     "ip": "48.1",
+     "era": 5.4,
+     "fip": 4.09,
+     "k_pct": 19.3,
+     "bb_pct": 5.6,
+     "war_fip": 0.39,
+     "war_ra9": -0.77,
+     "war": -0.19
+    }
+   ],
+   "last": {
+    "season": 2026,
+    "team": "두산",
+    "g": 56,
+    "gs": 0,
+    "ip": "48.1",
+    "era": 5.4,
+    "fip": 4.09,
+    "k_pct": 19.3,
+    "bb_pct": 5.6,
+    "war_fip": 0.39,
+    "war_ra9": -0.77,
+    "war": -0.19
+   }
+  },
+  "grade_rule": {
+   "A": {
+    "protect": 20,
+    "pct_with": 200,
+    "pct_only": 300
+   },
+   "B": {
+    "protect": 25,
+    "pct_with": 100,
+    "pct_only": 200
+   },
+   "C": {
+    "pct_only": 150
+   }
+  },
+  "cap2027": 151.17
+ }
+}

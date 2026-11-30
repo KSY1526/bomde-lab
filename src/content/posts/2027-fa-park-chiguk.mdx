@@ -1,0 +1,190 @@
+---
+title: "박치국, 타팀 이적이 가능할까"
+description: "두산 박치국은 2026년 평균자책점 5.40에 FIP 4.09를 기록했고 2027년 29세로 이번 시장 구원 FA 가운데 가장 젊은 B등급이다."
+date: 2026-11-30T14:10:00+09:00
+category: player
+tags: ["박치국", "두산", "FA", "2027", "B등급", "불펜", "사이드암"]
+related: ["2026-war-pwar", "2027-fa-park-sangwon", "2027-fa-preview"]
+stat: { value: "4.09", label: "박치국 2026 FIP, 40이닝 이상 구원 53명 중 10위(평균자책점은 5.40)", short: "구원 FIP 10위" }
+thumb: { player: "박치국" }
+dataUntil: "2026 정규시즌(크봇 DB)"
+draft: false
+---
+import { url as siteUrl } from '../../lib/site';
+import d from '../../data/posts/2027-fa-park-chiguk.json';
+
+export const f1 = (v) => v.toFixed(1).replace('-', '−');
+export const f2 = (v) => v.toFixed(2).replace('-', '−');
+export const f3 = (v) => v.toFixed(3).replace(/^(-?)0(?=\.)/, '$1').replace('-', '−');
+export const sg = (v) => (v > 0 ? '+' : '') + f2(v);
+export const one = (arr, o) => arr.find((r) => Object.entries(o).every(([k, v]) => r[k] === v));
+export const c = d.career;
+export const p = d.price;
+export const lg = d.league_rp_2026.metrics;
+export const det = d.detail;
+export const dest = d.destination.teams;
+export const SMALL_N = 100;
+export const YEARS = [2023, 2024, 2025, 2026];
+export const side = (y, s) => one(det.side_results, { season: y, side: s });
+export const lgSide = (y, s) => one(det.side_results_lg_rhp, { season: y, side: s });
+export const mix = (s, pitch) => (det.side_mix[`2026_${s}`] || {})[pitch];
+export const hpAll = (s) => one(d.hand_pitch_2026, { side: s, pitch: '전체' });
+export const PITCHES = ['포심', '커브', '체인지업', '투심', '커터'];
+// gap > 0 = 타자 우세(붉은색), gap < 0 = 투수 우세(파란색). step만큼 멀어질 때마다 한 단계 진해진다
+export const heat = (gap, step) => (gap === 0 ? null : { cls: gap > 0 ? 'up' : 'down', pct: [12, 24, 38, 52][Math.min(3, Math.floor((Math.abs(gap) - 1e-9) / step))] });
+export const td = (text, gap, step, small = false) => { if (small) return <td class="small">{text}</td>; const h = heat(gap, step); return h ? <td class={h.cls} style={`--heat:${h.pct}%`}>{text}</td> : <td>{text}</td>; };
+// 구종 가치는 투수 기준(+가 투수 이득)이라 색은 부호를 뒤집어 칠한다
+export const rvTd = (r) => (r ? td(sg(r.rv100), -Math.round(r.rv100 * 10), 10, r.n < SMALL_N) : <td>-</td>);
+export const man = (s) => { if (!s) return '-'; const n = parseInt(s, 10); const eok = Math.floor(n / 10000); const rest = n % 10000; return `${eok ? `${eok}억 ` : ''}${rest ? `${rest.toLocaleString()}만` : ''}원`.replace(' 원', '원'); };
+export const DEST = ['한화', 'NC', 'KT'];
+export const DEST_ROWS = [
+  ['불펜 약한 순위', (t) => `${dest[t].weak_rank}위`],
+  ['구원 FIP', (t) => `${f2(dest[t].rp_fip)} (${dest[t].rp_fip_rank}위)`],
+  ['구원 WAR*', (t) => `${f2(dest[t].rp_war)} (${dest[t].rp_war_rank}위)`],
+  ['10이닝 이상 좌완 구원', (t) => `${dest[t].lhp10.n}명 ${dest[t].lhp10.ip}이닝 FIP ${f2(dest[t].lhp10.fip)}`],
+  ['좌완 구원의 좌타 피OPS', (t) => `${f3(dest[t].lhp_vs_l.ops)} (${dest[t].lhp_vs_l_rank}위)`],
+  ['박치국보다 FIP 낮은 우완 구원', (t) => `${dest[t].rhp20_better_fip}/${dest[t].rhp20_n}명`],
+  ['상한까지 남은 금액', (t) => `${f1(dest[t].cap_room)}억`],
+  ['박치국 넣은 뒤 구원 FIP', (t) => `${f2(d.swap_impact[t].rp_fip_after)} (${d.swap_impact[t].rp_fip_rank_after}위)`],
+  ['FA로 나온 구원 투수', (t) => (dest[t].out_2027.length ? dest[t].out_2027.join(', ') : '없음')],
+];
+// 등급은 웹 확인 결과(_workspace/fa-2027/park_chiguk_web.md). 이재학·이태양은 선발 비중이 커서 뺀다
+export const GRADE = { 주권: 'A', 함덕주: 'B', 장현식: 'B', 김범수: 'B', 이영하: 'B', 조상우: 'A', 최원준: 'A' };
+export const comps = d.price_alt.comps.filter((x) => GRADE[x.player]);
+
+두산 박치국은 2026년 56경기에 나와 48.1이닝을 던졌고 평균자책점 5.40, 2패 8홀드를 남겼다. 2017년 데뷔 뒤 10시즌 통산 {c.g}경기 {c.hld}홀드를 쌓았고 11월 16일 공시된 FA 승인 명단에 B등급으로 올랐다. 생애 첫 FA다.
+
+평균자책점 5.40은 40이닝 이상 던진 리그 구원 투수 53명 가운데 {lg.era.rank}위였지만 같은 해 FIP 4.09는 {lg.fip.rank}위로 상위권이다.
+
+<table>
+  <thead><tr><th>시즌</th><th>경기</th><th>이닝</th><th>평균자책점</th><th>FIP</th><th>삼진율</th><th>볼넷률</th><th>세이브/홀드</th><th>포심 평균(최고)</th><th>WAR*</th></tr></thead>
+  <tbody>
+    {d.seasons.map((s) => { const sm = s.outs < 90; return (
+      <tr class={s.season === 2026 ? 'cur' : undefined}><td>{s.season}</td><td>{s.g}</td><td>{s.ip}</td><td class={sm ? 'small' : undefined}>{f2(s.era)}</td><td class={sm ? 'small' : undefined}>{f2(s.fip)}</td><td>{f1(s.k_pct)}%</td><td>{f1(s.bb_pct)}%</td><td>{s.sv}/{s.hld}</td><td>{f1(s.fb_velo)}({s.fb_velo_max})</td><td>{f2(s.war)}</td></tr>
+    ); })}
+    <tr class="total"><td>통산</td><td>{c.g}</td><td>{c.ip}</td><td>{f2(c.era)}</td><td>-</td><td>{f1(c.k_pct)}%</td><td>{f1(c.bb_pct)}%</td><td>{c.sv}/{c.hld}</td><td>-</td><td>{f2(c.war)}</td></tr>
+  </tbody>
+</table>
+
+<p class="table-note">통산 {c.g}경기 가운데 선발은 2017년 {c.gs}경기. 노란 칸은 30이닝 미만 시즌. 포심 구속은 km/h. WAR*은 FIP 기준과 실점 기준의 평균이다.</p>
+
+## 평균자책점 5.40에는 인플레이 타구의 불운이 섞였다
+
+<a href={siteUrl('posts/2026-war-pwar')}>FIP</a>는 홈런, 볼넷과 사구, 삼진만으로 투수를 평가하는 지표다. 수비와 인플레이 타구의 운이 빠지고 평균자책점과 같은 눈금으로 읽는다.
+
+<table>
+  <thead><tr><th>시즌</th><th>평균자책점</th><th>FIP</th><th>차이</th><th>BABIP</th><th>잔루율</th><th>볼넷률</th></tr></thead>
+  <tbody>
+    {YEARS.map((y) => { const l = det.lob_seasons[String(y)]; const s = d.seasons.find((x) => x.season === y); return (
+      <tr class={y === 2026 ? 'cur' : undefined}><td>{y}</td><td>{f2(l.era)}</td><td>{f2(l.fip)}</td><td>{sg(l.era - l.fip)}</td><td>{f3(l.babip)}</td><td>{f1(l.lob_pct)}%</td><td>{f1(s.bb_pct)}%</td></tr>
+    ); })}
+    <tr><td>2026 비교군 평균</td><td>{f2(lg.era.avg)}</td><td>{f2(lg.fip.avg)}</td><td>-</td><td>{f3(lg.babip.avg)}</td><td>{f1(lg.lob_pct.avg)}%</td><td>{f1(lg.bb_pct.avg)}%</td></tr>
+  </tbody>
+</table>
+
+<p class="table-note">BABIP는 홈런을 뺀 인플레이 타구의 피안타율, 잔루율은 내보낸 주자를 득점 없이 남긴 비율. 비교군은 2026년 40이닝 이상 던지고 아웃의 90% 이상을 구원으로 잡은 투수 53명이다.</p>
+
+2026년 평균자책점에서 FIP를 뺀 +1.31은 비교군 53명 가운데 네 번째로 컸다. 차이는 인플레이 타구에서 났다. BABIP .394는 53명 가운데 {lg.babip.rank}위로 비교군 평균 .302보다 9푼 넘게 높았고 박치국 통산에서도 가장 높았다. 잔루율 62.7%는 {lg.lob_pct.rank}위(평균 71.4%)였다. 볼넷률이 5.6%인데 WHIP이 1.82(49위)까지 오른 것도 안타 때문이다. 2026년 피안타율은 .324였다.
+
+타자와 싸운 방식은 리그 상위였다. 볼넷률 5.6%는 53명 가운데 {lg.bb_pct.rank}위(평균 9.9%)였고 삼진율에서 볼넷률을 뺀 13.7%p는 {lg.k_bb.rank}위였다. 던진 공 가운데 스트라이크 존에 들어간 비율은 48.2%로 {d.pitch_season.pool_rank_2026.zone_pct.rank}위(평균 44.0%)였다. FIP로 계산한 WAR\*은 0.39승으로 {lg.war_fip.rank}위였지만 실점으로 계산한 WAR\*이 −0.77승({lg.war_ra9.rank}위)이어서 두 값의 평균은 −0.19승이 됐다.
+
+모든 해가 그렇지는 않았다. 2024년에는 평균자책점 6.38에 FIP도 6.24여서 투구 내용까지 나빴다. 2024년부터 2026년까지 이닝으로 가중한 FIP는 4.64다. 최근 3시즌 가운데 FIP가 좋았던 해는 2025년(3.83)과 2026년이다.
+
+## 시장에서 가장 젊은 구원 FA, 보상은 B등급
+
+<table>
+  <thead><tr><th>투수(팀)</th><th>등급</th><th>2027 나이</th><th>2026 이닝</th><th>평균자책점</th><th>FIP</th><th>볼넷률</th><th>2026 연봉</th></tr></thead>
+  <tbody>
+    {d.rivals_pitchers.map((r) => (
+      <tr class={r.name === '박치국' ? 'cur' : undefined}><td>{r.name}({r.team})</td><td>{r.grade || '-'}</td><td>{r.age}세</td><td>{r.last.ip}</td><td>{f2(r.last.era)}</td><td>{f2(r.last.fip)}</td><td>{f1(r.last.bb_pct)}%</td><td>{man(r.salary_2026)}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+<p class="table-note">11월 16일 FA 승인 선수 가운데 구원 투수 5명과 옵트아웃으로 LG와의 남은 계약을 포기한 함덕주. 함덕주는 승인 공시 대상이 아니라 등급이 없다. 나이는 2027년에서 출생 연도를 뺀 값. 연봉 칸의 줄표는 확인하지 못한 값.</p>
+
+1998년생 박치국은 2027년에 29세가 된다. 이번 시장에 나온 구원 투수 여섯 명 가운데 가장 젊고 다음이 함덕주(32세)와 박상원(33세)이다. 2026년 FIP 4.09는 박상원(3.75) 다음으로 낮았다.
+
+B등급 FA를 데려가는 구단은 원소속 구단에 직전 연봉의 100%와 보호선수 25인 외 1명을 주거나 연봉의 200%를 준다. 박치국의 2026년 연봉은 1억 8,700만원이라 보상금은 1억 8,700만원에 선수 1명, 또는 3억 7,400만원이다. 같은 시장의 A등급 박상원을 데려가려면 5억 2,600만원에 보호선수 20인 외 1명, 또는 7억 8,900만원이 든다.
+
+## 좌타자에게는 4년 내내 약했다
+
+<table>
+  <thead><tr><th>시즌</th><th>좌타 타석</th><th>좌타 피OPS(리그 우투수)</th><th>우타 타석</th><th>우타 피OPS(리그 우투수)</th></tr></thead>
+  <tbody>
+    {YEARS.map((y) => { const L = side(y, 'L'), R = side(y, 'R'), lL = lgSide(y, 'L'), lR = lgSide(y, 'R'); return (
+      <tr class={y === 2026 ? 'cur' : undefined}><td>{y}</td><td>{L.pa}</td>{td(`${f3(L.ops)} (${f3(lL.ops)})`, Math.round((L.ops - lL.ops) * 1000), 40)}<td>{R.pa}</td>{td(`${f3(R.ops)} (${f3(lR.ops)})`, Math.round((R.ops - lR.ops) * 1000), 40)}</tr>
+    ); })}
+  </tbody>
+</table>
+
+<p class="table-note">괄호는 그 시즌 리그 우투수 전체가 같은 손 타자에게 맞은 피OPS. 붉은 칸은 리그 우투수보다 많이 맞은 것, 파란 칸은 덜 맞은 것이고 차이가 클수록 진하다.</p>
+
+박치국의 좌타자 상대 피OPS는 2023년 .847, 2024년 1.074, 2025년 .943, 2026년 .867이었다. 같은 해 리그 우투수가 좌타자에게 맞은 피OPS는 .717, .791, .744, .758로 네 시즌 모두 박치국이 1할 넘게 더 맞았다. 우타자에게는 2023년 .616, 2025년 .497로 리그 우투수보다 강했다. 2026년에는 우타자 상대도 .813으로 나빴다.
+
+팔을 낮게 던지는 우투수는 원래 좌타자에게 약한 편이다. 2026년 릴리스 높이가 박치국과 비슷한 우투수 4명은 좌타자에게 피OPS .836, 우타자에게 .671을 맞았다. 박치국의 2026년 좌타 .867은 이 투수들보다도 높다. 다만 비교한 투수가 4명뿐이다.
+
+<table>
+  <thead><tr><th rowspan="2">2026 구종</th><th colspan="3">좌타 상대</th><th colspan="3">우타 상대</th></tr><tr><th>투구 수(비율)</th><th>헛스윙률</th><th>100구당 득점가치</th><th>투구 수(비율)</th><th>헛스윙률</th><th>100구당 득점가치</th></tr></thead>
+  <tbody>
+    {PITCHES.map((pi) => { const L = mix('L', pi), R = mix('R', pi); return (
+      <tr><td>{pi}</td><td>{L ? `${L.n}(${f1(L.usage)}%)` : '-'}</td><td>{L ? `${f1(L.whiff)}%` : '-'}</td>{rvTd(L)}<td>{R ? `${R.n}(${f1(R.usage)}%)` : '-'}</td><td>{R ? `${f1(R.whiff)}%` : '-'}</td>{rvTd(R)}</tr>
+    ); })}
+    <tr class="total"><td>전체</td><td>{hpAll('L').n}</td><td>{f1(hpAll('L').whiff)}%</td><td>{sg(hpAll('L').rv100)}</td><td>{hpAll('R').n}</td><td>{f1(hpAll('R').whiff)}%</td><td>{sg(hpAll('R').rv100)}</td></tr>
+  </tbody>
+</table>
+
+<p class="table-note">100구당 득점가치는 공 하나마다 볼카운트와 타석 결과가 바뀌며 생긴 기대 득점의 변화를 투수 쪽에서 더한 값이고 리그 평균은 0이다. 파란 칸이 투수 이득, 붉은 칸이 타자 이득이고 0에서 멀수록 진하다. 노란 칸은 100구 미만. 헛스윙률은 스윙 가운데 헛스윙 비율.</p>
+
+2026년 좌타자에게 가장 많이 던진 포심(170구)은 100구당 −0.22로 리그 평균에 가까웠다. 크게 밀린 공은 체인지업이다. 57구에서 100구당 −5.05였고 투심도 26구에서 −3.67이었다. 우타자에게 37.4%를 던진 커브는 좌타자에게 19.0%만 갔다. 우타자 상대 커브는 헛스윙률 32.3%, 100구당 +0.77로 박치국의 공 가운데 가장 좋았다. 좌타자 상대 전체 헛스윙률은 15.0%로 우타자 상대(22.7%)보다 낮았다. 체인지업과 투심은 표본이 작다.
+
+## 리그에서 불펜이 가장 강한 두산, 박치국이 빠져도 1위
+
+두산 불펜은 2026년 리그에서 가장 강했다. 구원 평균자책점 3.97과 FIP 4.40이 모두 10개 구단 1위였고 평균자책점, FIP, WAR\*, WPA 순위를 평균해도 10개 구단 가운데 가장 좋았다. 구원 WAR\* 2.27은 4위다. 좌완 구원이 좌타자에게 맞은 피OPS는 .601로 10개 구단 가운데 가장 낮았다. 타카다가 좌타자를 .441로 막았다. 구원으로 20이닝 이상 던진 우완 가운데 FIP가 박치국보다 낮은 투수도 이영하와 윤태호 두 명이 있다.
+
+박치국이 2026년 맡은 구원 48.1이닝을 두산의 FIP 하위 투수들 기록으로 바꾸면 두산 불펜 FIP는 4.40에서 4.55로 오른다. 그래도 10개 구단 1위다. 두산은 박치국을 놓쳐도 잃는 몫이 작다. 필자는 이 점에서 박치국이 다른 팀으로 옮길 가능성이 높다고 본다.
+
+## 좌완이 받쳐 주고 우완 자리가 빈 한화와 NC
+
+박치국을 데려갈 팀으로는 좌타자 약점을 좌완 구원이 메워 주면서 불펜이 약한 팀이 맞다. 2026년 리그 구원 투수 전체가 좌타자에게 맞은 피OPS는 .786이었다.
+
+<table>
+  <thead><tr><th>2026</th>{DEST.map((t) => <th>{t}</th>)}</tr></thead>
+  <tbody>
+    {DEST_ROWS.map(([label, fn]) => (
+      <tr><td>{label}</td>{DEST.map((t) => <td>{fn(t)}</td>)}</tr>
+    ))}
+  </tbody>
+</table>
+
+<p class="table-note">불펜 약한 순위는 평균자책점, FIP, WAR*, WPA 순위의 평균으로 10개 구단을 줄 세운 것(1위가 가장 약함). 다른 순위는 좋은 쪽이 1위. 박치국보다 FIP 낮은 우완 구원은 그 팀에서 구원 20이닝 이상 던진 우완 가운데 수. 상한까지 남은 금액은 2027 FA 시장 글의 2027년 예상. 박치국 넣은 뒤는 그 팀 구원 FIP가 가장 나쁜 투수들의 50이닝을 박치국의 최근 3시즌 가중 FIP(4.36)로 바꾼 단순 계산이다.</p>
+
+한화는 불펜이 약한 팀 가운데 좌완 구원이 가장 탄탄하다. 10이닝 이상 던진 좌완 구원 5명이 136.0이닝 FIP 4.28을 냈고 조동욱(56.1이닝, 좌타 피OPS .701), 황준서(26.0이닝, .625), 짐머맨(15.2이닝, .534)이 좌타자를 막았다. 우완 쪽은 구원 20이닝 이상 11명 가운데 FIP가 박치국보다 낮은 투수가 박상원 한 명인데 박상원은 FA로 나왔다. 불펜 약한 순위는 3위다. 걸리는 것은 돈이다. 상한까지 32.0억이 남아 박치국 연평균 7.6억을 넣으면 24.4억으로 줄어든다.
+
+NC는 우완 자리가 가장 넓다. 구원 20이닝 이상 우완 11명 가운데 FIP가 박치국보다 낮은 투수가 없었고 그보다 FIP가 높은 우완들이 411.0이닝을 던졌다. 상한까지 87.1억이 남아 돈 걱정도 적다. 대신 좌완이 약하다. 10이닝 이상 던진 좌완 구원은 4명 55.0이닝, FIP 5.38이었다.
+
+박치국의 최근 3시즌 가중 FIP로 하위 50이닝을 바꾸면 한화 불펜 FIP는 5.25에서 5.03, NC는 5.34에서 5.09로 내려가 두 팀 모두 6위가 된다.
+
+KT는 의외의 후보가 될 수 있다. 2026년 정규시즌 1위 팀이고 불펜 약한 순위도 8위로 높지 않다. 그래도 좌완 구원이 좌타자에게 맞은 피OPS가 .672로 3위였고 구원 20이닝 이상 우완 9명 가운데 FIP가 박치국보다 낮은 투수가 없었다. 한승혁과 김민수가 FA로 나와 둘이 2026년 던진 구원 75.0이닝이 빈다. 박치국을 넣으면 KT 불펜 FIP는 4.78에서 4.63으로 내려가 2위가 된다.
+
+## 모델 예상 4년 30.3억
+
+몸값은 <a href={siteUrl('posts/2027-fa-preview')}>2027 FA 시장 글</a>과 같은 방식으로 셈했다. 최근 5년 FA 계약에 계약 직전 3시즌 WAR\*을 1:2:3으로 가중한 값과 나이를 붙여 연평균 금액을 맞춘 계산이다. 29세 박치국의 모델 예상은 연평균 {f1(p.aav)}억, 4년 {f1(p.total4)}억이다. 다른 구단이 4년 {f1(p.total4)}억에 데려가면 두산에 주는 보상금까지 {f1(p.with_comp['4년'].plus_100)}억에 선수 1명, 또는 {f1(p.with_comp['4년'].plus_200)}억이 든다.
+
+<table>
+  <thead><tr><th>투수</th><th>FA 연도</th><th>계약 때 나이</th><th>원소속 → 계약 구단</th><th>등급</th><th>계약(보장)</th><th>직전 3시즌 평균자책점/FIP</th></tr></thead>
+  <tbody>
+    {comps.map((x) => (
+      <tr><td>{x.player}</td><td>{x.fa_year}</td><td>{x.age}세</td><td>{x.from_team} → {x.to_team}</td><td>{GRADE[x.player]}</td><td>{x.years} {x.total}억({x.guaranteed}억)</td><td>{f2(x.era3)}/{f2(x.fip3)}</td></tr>
+    ))}
+    <tr class="total"><td>박치국</td><td>2027</td><td>{p.age}세</td><td>두산 → ?</td><td>B</td><td>모델 예상 4년 {f1(p.total4)}억</td><td>{f2(d.price_alt.me.era3)}/{f2(d.price_alt.me.fip3)}</td></tr>
+  </tbody>
+</table>
+
+<p class="table-note">2022\~2026년 투수 FA 계약 가운데 계약 때 28\~33세, 직전 3시즌 평균 WAR* 0.6 이하이고 주로 구원으로 던진 투수. 최원준은 선발과 구원을 오가 직전 3시즌 이닝의 11%만 구원이었다.</p>
+
+같은 29세에 원소속 팀에 남은 주권은 2+2년 16억, 함덕주는 3+1년 38억, 이영하는 4년 52억에 계약했다. 다른 팀으로 옮긴 장현식과 김범수는 B등급으로 각각 4년 52억, 3년 20억을 받았다. 모델 예상 30.3억은 김범수와 최원준(4년 38억) 사이에 놓인다.
+
+## 젊은 B등급 구원, 두산 밖으로 갈 가능성이 높다
+
+박치국의 2026년은 평균자책점 5.40보다 FIP 4.09(구원 53명 중 10위)에 가까웠다. BABIP .394가 52위였고 볼넷률 5.6%는 7위였다. 2027년 29세로 이번 시장 구원 FA 가운데 가장 젊고 B등급이라 데려가는 구단이 두산에 줄 보상도 1억 8,700만원과 선수 1명, 또는 3억 7,400만원으로 가볍다. 걸리는 것은 좌타자 상대 피OPS가 4년 내내 .847 이상이었다는 점이다. 그래서 좌완 불펜이 받쳐 주는 팀이 어울리고 한화와 NC가 그렇다. KT도 의외의 후보가 될 수 있다. 원소속 두산은 리그에서 불펜이 가장 강해 박치국이 빠져도 불펜 FIP 1위를 지킨다. 필자는 박치국이 모델 예상 4년 30.3억 수준의 계약으로 두산이 아닌 팀에서 뛸 가능성이 높다고 본다.
