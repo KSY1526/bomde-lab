@@ -293,6 +293,18 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   }
   document.querySelectorAll('[data-chat-toggle]').forEach((b) =>
     b.addEventListener('click', () => setOpen(!panel.classList.contains('open'))));
+  // 휴대폰 떠 있는 버튼: 아래로 내리는 동안엔 숨겨 숫자를 가리지 않게, 위로 올리거나 멈추면 다시(2026-12-01 사용자 53 A)
+  if (fab) {
+    let lastY = scrollY, idle = 0;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (y > lastY + 4) fab.classList.add('away');
+      else if (y < lastY - 4) fab.classList.remove('away');
+      lastY = y;
+      clearTimeout(idle);
+      idle = window.setTimeout(() => fab.classList.remove('away'), 600);
+    }, { passive: true });
+  }
 
   // 헤더 검색에서 넘어온 질문: 창을 열고(모바일) 질문을 넣어 바로 보낸다. 크봇이 쉬는 중이면 넣어 두기만
   window.addEventListener('kbot:ask', (e) => {
@@ -373,6 +385,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   .foot { margin: 0; padding: 0 0 12px; }
 
   .chat-fab { display: none; }
+  @media (prefers-reduced-motion: reduce) { .chat-fab { transition: none !important; } }
   /* inline: 본문 맨 아래 */
   .chat.inline { margin-top: 40px; }
   .chat.inline .log { max-height: 460px; }
@@ -400,5 +413,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     .chat.popup .close { display: block; }
     .chat.popup.open .log { max-height: none; }
     :global(body.chat-open) .chat-fab { display: none; }
+    .chat-fab { transition: transform .2s ease, opacity .2s ease; }
+    .chat-fab.away { transform: translateY(80px); opacity: 0; pointer-events: none; }
   }
 </style>

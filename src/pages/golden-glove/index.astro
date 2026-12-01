@@ -32,6 +32,9 @@ const rows = POS.map((p) => {
   return { ...p, winR: win, rivR: riv, gap, lv: level(gap), topRiv: riv.find((r) => r.war === top)! };
 });
 const byClose = [...rows].sort((a, b) => a.gap - b.gap);
+// 차이 숫자 앞에 누구와의 차이인지(2026-12-01 사용자 47): 한 자리는 '2위와', 외야는 가장 강한 경쟁자 이름('최원준과')
+const josa = (n: string) => { const c = n.charCodeAt(n.length - 1) - 0xac00; return c >= 0 && c < 11172 && c % 28 ? '과' : '와'; };
+const vsOf = (r: (typeof rows)[number]) => (r.key === 'of' ? `${r.topRiv.name}${josa(r.topRiv.name)}` : '2위와');
 
 // 필드 명찰 자리(시안 A 좌표, %). 외야는 선수마다 하나씩, 치열한 정도는 그 선수 WAR − 외야 경쟁자 최고 WAR
 const of = rows.find((r) => r.key === 'of')!;
@@ -60,7 +63,9 @@ const desc = `2026 KBO 골든글러브 포지션별 예상 수상자와 경쟁�
 <Base wide title={title} description={desc} breadcrumbs={[{ name: '홈', path: '/' }, { name: '2026 골든글러브', path: '/golden-glove/' }]}>
   <section class="gg">
     <h1>2026 골든글러브 열 자리 예측</h1>
-    <p class="sub"><span class="k">발표 전</span>봄데연구소 예측</p>
+    <p class="sub"><span class="k">발표 전</span>12월 8일 시상식 · 봄데연구소 예측<button type="button" class="warq" data-warq aria-expanded="false" aria-controls="warhelp">WAR<span aria-hidden="true">?</span></button></p>
+    {/* WAR 뜻은 눌렀을 때만 한 줄(2026-12-01 사용자 47 안A: 늘 보이는 긴 설명 금지) */}
+    <p class="warhelp" id="warhelp" hidden>WAR = 대체 선수보다 팀에 더 보탠 승리 수(명찰 숫자)</p>
 
     <div class="board">
       <div class="field-card">
@@ -112,8 +117,8 @@ const desc = `2026 KBO 골든글러브 포지션별 예상 수상자와 경쟁�
         <details id={`gg-${r.key}`} open={i === 0}>
           <summary class={`lv-${r.lv.k}`}>
             <span class="p">{r.short}</span>
-            <span class="w"><b>{r.winR.map((x) => x.name).join(' · ')}</b><small>vs {r.rivR.map((x) => x.name).join(' · ')}</small></span>
-            <span class="gap"><b class="tag">{r.lv.t}</b><span>WAR {sgn(r.gap)}</span></span>
+            <span class="w"><b>{r.winR.map((x, j) => <>{j ? ' · ' : ''}<a href={url(`players/${x.id}`)}>{x.name}</a></>)}</b><small>vs {r.rivR.map((x) => x.name).join(' · ')}</small></span>
+            <span class="gap"><b class="tag">{r.lv.t}</b><span>{vsOf(r)} {sgn(r.gap)}</span></span>
             <i class="ch" aria-hidden="true"></i>
           </summary>
           <div class="panel">
@@ -126,7 +131,7 @@ const desc = `2026 KBO 골든글러브 포지션별 예상 수상자와 경쟁�
                     <div class="mh"><b>{m.t}</b>{'note' in m && <span>{m.note}</span>}{'low' in m && <span>낮을수록 좋음</span>}</div>
                     {ppl.map((x, j) => (
                       <div class={`bar${j < r.winR.length ? ' win' : ''}`}>
-                        <a class="n" href={url(`players/${x.id}`)}>{x.name}</a>
+                        <a class="n" href={url(`players/${x.id}`)}>{x.name}<span aria-hidden="true"> ›</span></a>
                         <span class="t"><i style={`width:${width(vals, vals[j], 'low' in m)}%`}></i></span>
                         <span class="val">{m.f(vals[j])}</span>
                       </div>
@@ -153,6 +158,15 @@ const desc = `2026 KBO 골든글러브 포지션별 예상 수상자와 경쟁�
     const el = document.getElementById(`gg-${a.dataset.open}`) as HTMLDetailsElement | null;
     if (el) el.open = true;
   }));
+  // 비교는 하나만 열리게(2026-12-01 사용자 55②): 하나를 열면 나머지는 접는다
+  const accs = [...document.querySelectorAll<HTMLDetailsElement>('.gg .acc details')];
+  accs.forEach((d) => d.addEventListener('toggle', () => { if (d.open) accs.forEach((x) => { if (x !== d) x.open = false; }); }));
+  const wq = document.querySelector<HTMLButtonElement>('[data-warq]');
+  wq?.addEventListener('click', () => {
+    const open = wq.getAttribute('aria-expanded') !== 'true';
+    wq.setAttribute('aria-expanded', String(open));
+    document.getElementById('warhelp')!.hidden = !open;
+  });
 </script>
 
 <style>
@@ -160,6 +174,11 @@ const desc = `2026 KBO 골든글러브 포지션별 예상 수상자와 경쟁�
   .gg h1 { margin: 8px 0 4px; font-size: 24px; letter-spacing: -.02em; line-height: 1.25; }
   .sub { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
   .sub .k { display: inline-block; padding: 1px 6px; margin-right: 6px; background: var(--chip-bg); border-radius: var(--radius); color: var(--text); font-size: 12px; font-weight: 600; }
+  .sub .warq { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin-left: 8px; padding: 0 2px; background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; vertical-align: middle; }
+  .sub .warq span { display: inline-block; width: 18px; height: 18px; border: 1px solid var(--muted); border-radius: 50%; font: 700 11.5px/16px var(--font); text-align: center; }
+  .sub .warq[aria-expanded='true'] span { background: var(--navy); border-color: var(--navy); color: var(--bg); }
+  .warhelp { margin: -10px 0 14px; font-size: 13px; color: var(--text); }
+  .warhelp[hidden] { display: none; }
   .gg :is(.v, .val, .gap, .lvs) { font-variant-numeric: tabular-nums; }
 
   /* 치열한 정도 표: 박빙 = 노랑, 우세 = 연한 파랑, 확실 = 남색 */
@@ -168,6 +187,8 @@ const desc = `2026 KBO 골든글러브 포지션별 예상 수상자와 경쟁�
   .lv-lead .tag { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent); }
   .lv-sure .tag { background: var(--rank-bg); color: var(--rank-ink); }
 
+  /* 판 자체는 바탕 없이(2026-12-01 사용자 45): 전역 .board(글 목록 숫자판) 면이 이 페이지 판 전체에 깔리던 것 */
+  .gg .board { background: none; color: inherit; border-radius: 0; }
   .board { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "field field" "dh sum"; gap: 12px; }
   .field-card { grid-area: field; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
   .dh { grid-area: dh; } .sum { grid-area: sum; }
@@ -212,8 +233,10 @@ const desc = `2026 KBO 골든글러브 포지션별 예상 수상자와 경쟁�
   .mets { display: grid; gap: 14px; }
   .mh { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
   .mh b { color: var(--text); font-size: 13px; }
-  .bar { display: grid; grid-template-columns: 62px 1fr 48px; align-items: center; gap: 8px; font-size: 13px; margin: 3px 0; }
-  .bar .n { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar { display: grid; grid-template-columns: 74px 1fr 48px; align-items: center; gap: 8px; font-size: 13px; margin: 3px 0; }
+  /* 이름은 선수 페이지 링크로 보이게(2026-12-01 사용자 48): 점선 밑줄 + › */
+  .bar .n { color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: underline dotted; text-underline-offset: 3px; }
+  summary .w b a { color: var(--accent); text-decoration: underline dotted; text-underline-offset: 3px; }
   .bar .t { height: 12px; background: var(--chip-bg); border-radius: 2px; overflow: hidden; }
   .bar .t i { display: block; height: 100%; background: color-mix(in srgb, var(--muted) 55%, var(--surface)); }
   .bar.win .t i { background: var(--accent); }

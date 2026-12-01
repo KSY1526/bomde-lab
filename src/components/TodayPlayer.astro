@@ -95,6 +95,28 @@ const items = cands.map((c) => {
     const day = Math.floor((Date.now() + 9 * 3600e3) / 86400e3);
     const pick = day % all.length;
     all.forEach((el, i) => { el.hidden = i !== pick; });
+    // PC는 AI 요약 줄 수를 카드 높이에 맞춰 늘린다(2026-12-01 사용자 55③: 빈 면을 요약으로). 넘치면 말줄임, 휴대폰은 2줄 그대로
+    const wide = matchMedia('(min-width: 1024px)');
+    const fit = () => {
+      const tp = all[pick];
+      const t = tp?.querySelector<HTMLElement>('.aitext');
+      const card = tp?.querySelector<HTMLElement>('.card');
+      const info = tp?.querySelector<HTMLElement>('.info');
+      const more = tp?.querySelector<HTMLElement>('.more');
+      if (!t || !card || !info || !more) return;
+      t.style.removeProperty('-webkit-line-clamp'); t.style.removeProperty('line-clamp');
+      if (!wide.matches) return;
+      const lh = parseFloat(getComputedStyle(t).lineHeight);
+      const gap = parseFloat(getComputedStyle(tp.querySelector('.grid')!).rowGap) || 0;
+      // 카드 바닥까지 남는 높이 = 카드 바닥 − 이름 칸 바닥 − 줄 사이 − (요약 글을 뺀 아래 칸 높이)
+      const free = card.getBoundingClientRect().bottom - info.getBoundingClientRect().bottom - gap - (more.offsetHeight - t.offsetHeight);
+      const n = Math.max(2, Math.floor(free / lh));
+      t.style.setProperty('-webkit-line-clamp', String(n)); t.style.setProperty('line-clamp', String(n));
+    };
+    fit();
+    wide.addEventListener('change', fit);
+    addEventListener('resize', fit, { passive: true });
+    document.fonts?.ready.then(fit);
   }
 </script>
 

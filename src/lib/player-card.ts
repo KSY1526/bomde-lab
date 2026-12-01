@@ -152,7 +152,8 @@ ${t(992, 122, p.team, 60, { f: BIG, w: 400, a: 'end' })}
 ${t(992, 172, `${p.no ? `#${p.no} · ` : ''}${p.pos}`, 34, { a: 'end' })}
 
 <!-- 이름 -->
-${t(76, 728, p.type, 50, { c: th.hiTxt, ...([...p.type].length > 13 ? { len: 590 } : {}) })}
+<!-- 유형: 실루엣 발과 겹쳐도 읽히게 카드 바탕색 테두리(2026-12-01 사용자 55①) -->
+${t(76, 728, p.type, 50, { c: th.hiTxt, x: ` stroke="${th.panel}" stroke-width="14" stroke-linejoin="round" paint-order="stroke"`, ...([...p.type].length > 13 ? { len: 590 } : {}) })}
 ${t(72, 884, p.name, nameSize, { w: 600, ...(nameW ? { len: nameW } : {}) })}
 ${rank ? `<path d="${cut(696, 736, 312, 176, 22)}" fill="${L ? 'url(#pastel)' : 'url(#foil2)'}"${L ? ` stroke="${LINE}" stroke-width="2"` : ''}/>`
     + t(852, 784, `${best[0]} ${best[2]}`, 30, { a: 'middle', c: F.ink, ...(`${best[0]} ${best[2]}`.length > 11 ? { len: 270 } : {}) })
