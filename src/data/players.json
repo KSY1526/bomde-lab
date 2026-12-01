@@ -119,6 +119,14 @@
   "pitcher": false,
   "left": true
  },
+ "함덕주": {
+  "team": "LG",
+  "no": "11",
+  "height": 181,
+  "weight": 78,
+  "pitcher": true,
+  "left": true
+ },
  "박동원": {
   "team": "LG",
   "no": "27",
