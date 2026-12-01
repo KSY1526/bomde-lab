@@ -1,0 +1,132 @@
+---
+title: "LG가 김민식을 데려왔다, 박동원은 어느 팀으로 갈까"
+description: "LG가 11월 26일 포수 김민식을 영입했다. 주전 포수 박동원은 B등급 FA로 아직 계약하지 않았다."
+date: 2026-12-01T15:17:19+09:00
+category: player
+tags: ["박동원", "LG", "FA", "2027", "B등급", "포수"]
+related: ["2027-fa-preview", "2027-fa-choi-jaehoon", "2026-war-owar"]
+stat: { value: "5억", label: "박동원을 데려갈 때 LG에 주는 보상금, 보상선수 1명 별도(B등급)", short: "B등급 보상금" }
+thumb: { player: "박동원" }
+dataUntil: "2026 정규시즌(크봇 DB)"
+draft: false
+youtube:
+  - { id: "ue2ymgNBFA4", type: short }
+---
+import { url as siteUrl } from '../../lib/site';
+import d from '../../data/posts/2027-fa-park-dongwon.json';
+
+export const f1 = (v) => v.toFixed(1);
+export const f2 = (v) => v.toFixed(2).replace('-', '−');
+export const f3 = (v) => v.toFixed(3).replace(/^0(?=\.)/, '');
+export const wrcTd = (v) => { const g = Math.round(v - 100); const pc = [12, 24, 38, 52][Math.min(3, Math.floor((Math.abs(g) - 1e-9) / 20))]; if (!g) return <td>{f1(v)}</td>; return <td class={g > 0 ? 'up' : 'down'} style={`--heat:${pc}%`}>{f1(v)}</td>; };
+export const c = d.career;
+export const S = d.seasons.filter((s) => s.season >= 2023);
+export const s25 = S.find((s) => s.season === 2025);
+export const s26 = S.find((s) => s.season === 2026);
+export const t = d.teams;
+export const LIST = ['KT', '롯데', 'SSG', '삼성', 'LG'];
+export const rankTd = (r) => <td class={r >= 8 ? 'down' : undefined} style={r >= 8 ? `--heat:${[0, 0, 0, 0, 0, 0, 0, 0, 18, 30, 42][r]}%` : undefined}>{r}위</td>;
+export const st = (k) => t[k].catchers[0];
+export const p = d.price;
+export const g = d.grade_b;
+export const P33 = p.catchers_33plus_in_sample.filter((x) => x.player !== '양의지');
+export const lee = d.lg_alt.lee.seasons.find((s) => s.season === 2026);
+export const kim = d.lg_alt.kim;
+
+LG는 11월 26일 포수 김민식을 영입했다. 김민식은 SSG에서 재계약 불가 통보를 받은 상태였다. 구단은 김민식 영입과 박동원 협상이 별개라는 입장이다. 차명석 단장은 영입 전인 11월 중순에 박동원 잔류가 우선이고 외부 FA 포수는 데려오지 않겠다는 방침을 밝혔다. 다만 시즌 전 LG의 다년계약 제안을 박동원 측이 받지 않았다는 보도도 있다.
+
+같은 시장에서 양의지는 두산과 2년 최대 55억에 잔류했다. 11월 29일까지 박동원, 김태군, 최재훈은 계약하지 않았다. 박동원은 1990년생으로 2027년에 37세가 된다. FA 등급은 B라서 데려가는 구단이 LG에 보상선수 1명과 보상금을 줘야 한다.
+
+## 4년 연속 900이닝을 넘긴 포수
+
+2023년 LG로 옮긴 뒤 박동원의 성적이다.
+
+<table>
+  <thead><tr><th>시즌</th><th>경기</th><th>타석</th><th>타율/출루율/장타율</th><th>홈런</th><th>우르크</th><th>WAR*</th><th>포수 이닝(리그 순위)</th></tr></thead>
+  <tbody>
+    {S.map((s) => (
+      <tr class={s.season === 2026 ? 'cur' : undefined}><td>{s.season}</td><td>{s.g}</td><td>{s.pa}</td><td>{f3(s.avg)}/{f3(s.obp)}/{f3(s.slg)}</td><td>{s.hr}</td>{wrcTd(s.wrc_plus)}<td>{f2(s.war)}</td><td>{s.c_inn}({s.c_inn_rank}위)</td></tr>
+    ))}
+    <tr class="total"><td>통산</td><td>{c.g.toLocaleString('ko-KR')}</td><td>{c.pa.toLocaleString('ko-KR')}</td><td>{f3(c.avg)}/{f3(c.obp)}/{f3(c.slg)}</td><td>{c.hr}</td><td></td><td>{f2(c.war)}</td><td>{c.c_inn}</td></tr>
+  </tbody>
+</table>
+
+<p class="table-note">우르크는 100이 리그 평균 타자이고 붉을수록 높고 파랄수록 낮다. 통산은 {c.first}\~{c.last}년 {c.seasons}시즌. 포수 이닝 순위는 그 시즌 포수로 뛴 모든 선수 가운데 순위.</p>
+
+<a href={siteUrl('posts/2026-wrc-basics')}>우르크(wRC+)</a>는 타자가 만든 득점을 리그 평균 타자 100에 견준 값이다. WAR\*은 타격으로 대체 선수보다 몇 승을 더 보탰는지 잰 값이다. 포수처럼 수비 부담이 큰 자리는 점수를 더 받는다. 수비와 주루는 넣지 않았다. 자세한 내용은 <a href={siteUrl('posts/2026-war-owar')}>WAR\* 글</a>에 있다.
+
+박동원은 2023년 982이닝부터 2026년 917.2이닝까지 4년 내리 포수로 900이닝을 넘겼다. 2026년에는 LG 포수 이닝의 {t['LG'].starter_share}%를 혼자 맡았다. 2024년부터 3년 합계는 {d.c_inn_3y.me}이닝으로 리그 포수 가운데 가장 많고 2위 김형준({d.c_inn_3y.top5[1].inn}이닝)보다 132.2이닝 많다. 이 3년 동안 매 시즌 900이닝을 넘긴 포수는 박동원뿐이다.
+
+## 타격은 2025년보다 내려왔다
+
+2025년 박동원은 타율 {f3(s25.avg)}에 홈런 {s25.hr}개, 우르크 {f1(s25.wrc_plus)}을 기록했다. 2026년에는 타율 {f3(s26.avg)}, 홈런 {s26.hr}개로 우르크가 99.1까지 내려와 리그 평균 타자에 조금 못 미쳤다. WAR\*도 {f2(s25.war)}에서 2.07로 줄었다.
+
+그래도 2026년 200타석 넘게 선 포수 {s26.rank_among_catchers.n}명 중 WAR\*은 {s26.rank_among_catchers.war}위, 홈런은 {s26.rank_among_catchers.hr}위였다.
+
+## 도루는 가장 많이 내줬다
+
+WAR\*에 들어가지 않는 <a href={siteUrl('posts/2026-war-dwar')}>수비</a> 가운데 도루 저지 기록이다.
+
+<table>
+  <thead><tr><th>시즌</th><th>도루 허용/저지</th><th>도루 저지율(순위)</th></tr></thead>
+  <tbody>
+    {S.map((s) => { const x = s.catcher_def; return (
+      <tr class={s.season === 2026 ? 'cur' : undefined}><td>{s.season}</td><td>{x.sb_allowed}/{x.cs}</td><td>{f1(x.cs_pct)}% ({x.n}명 중 {x.cs_pct_rank}위)</td></tr>
+    ); })}
+  </tbody>
+</table>
+
+<p class="table-note">도루 저지율은 포수 송구로 잡은 도루 ÷ 도루 시도. 순위는 그 시즌 볼 판정과 스트라이크 판정을 받은 공이 2,000개 넘는 포수끼리 매겼다.</p>
+
+박동원의 통산 도루 저지율은 {f1(c.cs_pct)}%이고 2024년에는 {f1(S[1].catcher_def.cs_pct)}%로 {S[1].catcher_def.n}명 중 {S[1].catcher_def.cs_pct_rank}위였다. 2026년에는 도루 {s26.catcher_def.sb_allowed}개를 내주고 {s26.catcher_def.cs}개만 잡아 저지율이 {f1(s26.catcher_def.cs_pct)}%로 떨어졌다. {s26.catcher_def.n}명 중 저지율은 가장 낮았고 허용한 도루는 가장 많았다.
+
+## 2026년 포수가 약했던 팀은 KT, 롯데, SSG, 삼성 순이다
+
+2026년 구단 포수 WAR\* 하위 4개 구단과 LG다.
+
+<table>
+  <thead><tr><th>구단</th><th>2026 포수 WAR*</th><th>2026 순위</th><th>주전 포수(이닝 점유)</th><th>주전 WAR*</th><th>팀 도루 저지율(순위)</th><th>샐러리캡 상한까지 남은 금액</th></tr></thead>
+  <tbody>
+    {LIST.map((k) => { const x = t[k]; return (
+      <tr class={k === 'LG' ? 'cur' : undefined}><td>{k}</td><td>{f2(x.c_war_2026)}</td>{rankTd(x.c_rank_2026)}<td>{x.starter}({x.starter_share}%)</td><td>{f2(x.starter_war)}</td><td>{f1(x.team_cs_pct)}% ({x.team_cs_rank}위)</td><td>{f1(x.cap_room)}억</td></tr>
+    ); })}
+  </tbody>
+</table>
+
+<p class="table-note">순위는 모두 10개 구단 중. 파란 칸은 포수 WAR* 8\~10위로 순위가 낮을수록 진하다. 구단 포수 WAR*은 그 구단 포수들의 WAR*을 포수로 뛴 몫만큼 더한 값이고, 2026년 리그 평균은 {f2(t['KT'].lg_avg)}. 샐러리캡 상한까지 남은 금액은 자기 팀 FA를 모두 잡았다고 보고 계산한 2027년 예상이다. LG는 박동원·홍창기 잔류를 넣은 값.</p>
+
+KT는 2026년 정규시즌 1위 팀인데 구단 포수 WAR\*은 0.62로 최하위였다. 리그 평균 {f2(t['KT'].lg_avg)}의 3분의 1 수준이다. 주전 한승택은 {st('KT').inn}이닝을 맡았지만 WAR\* 0.07로 200타석 넘게 선 포수 11명 가운데 가장 낮았다. 기존 주전 장성우는 2024년 856.1이닝에서 2026년 {t['KT'].catchers[2].inn}이닝으로 포수 출전이 줄었고 2027년에 37세가 된다. 샐러리캡 상한까지 {f1(t['KT'].cap_room)}억이 남아 박동원의 예상 몸값(연평균 {f1(p.aav)}억)을 넣을 수 있다.
+
+롯데는 2026년 구단 포수 WAR\* 9위였고 2024년부터 3년 합계는 1.08로 10개 구단 중 가장 낮다. 다만 2026년에는 2027년에 25세가 되는 손성빈이 {st('롯데').inn}이닝을 맡아 WAR\* {f2(st('롯데').war)}를 냈다. 샐러리캡 상한까지 {f1(t['롯데'].cap_room)}억이 남아 돈은 넉넉하지만 주전 포수 자리가 비어 있지는 않다.
+
+SSG는 구단 포수 WAR\* 8위였다. 2027년에 25세가 되는 조형우가 2025년 696.1이닝에서 2026년 {st('SSG').inn}이닝으로 출전을 늘리며 WAR\* {f2(st('SSG').war)}를 냈다. 김민식이 떠났고 이지영은 2027년에 41세가 된다. 주전은 조형우로 정해졌고 비는 자리는 백업 포수다.
+
+삼성은 구단 포수 WAR\* 7위였다. 주전 강민호가 2027년에 42세가 돼 뒤를 이을 포수가 필요하지만 내부 FA 원태인과 구자욱을 잡으면 샐러리캡 상한까지 {f1(t['삼성'].cap_room)}억만 남는다. 박동원의 연평균 예상 몸값 {f1(p.aav)}억을 넣기 어렵다.
+
+## 박동원이 떠나면 LG 포수가 가장 약해진다
+
+LG의 2026년 구단 포수 WAR\*은 1.93으로 5위였다. 박동원이 없다고 가정하면 −0.14로 10개 구단 중 가장 낮아진다. 포수 이닝의 {f1(t['LG'].catchers[1].share)}%를 맡은 이주헌은 2027년에 24세가 된다. 2026년 우르크는 {f1(lee.wrc_plus)}으로 리그 평균 타자의 절반 남짓이었고 WAR\*은 {f2(lee.war)}였다.
+
+새로 온 김민식은 2027년에 38세가 된다. 2025년에는 1군 기록이 없고 2026년 SSG에서는 포수로 {kim.seasons[kim.seasons.length - 1].c_inn}이닝, 타석은 {kim.seasons[kim.seasons.length - 1].pa}번만 나왔다. 박동원이 떠나면 그가 매년 맡아 온 900이닝을 이주헌과 김민식이 나눠 메워야 한다.
+
+## 보상금은 5억, 봄데연구소 예상 몸값은 4년 61억
+
+박동원의 2026년 연봉은 5억이다. B등급이라 다른 구단이 데려가면 LG에 보호선수 {g.rule.protect}명 밖의 선수 1명과 직전 연봉과 같은 5억을 준다.
+
+최근 5년 FA 계약에서 나이와 직전 3년 성적이 비슷한 선수들이 받은 금액으로 따지면 박동원은 {p.years}년 {p.total}억(연평균 {f1(p.aav)}억)이다. 봄데연구소는 포수가 약하면서 샐러리캡에 여유가 있는 구단이 있어 영입 경쟁이 붙는다고 보고 여기에 {Math.round((p.level_mult - 1) * 100)}%를 더한 {p.years}년 {p.bomde}억으로 예측한다. 계산 방법은 <a href={siteUrl('posts/2027-fa-preview')}>2027 FA 시장 글</a>에 있다.
+
+<table>
+  <thead><tr><th>포수</th><th>FA 연도</th><th>계약 때 나이</th><th>원소속 → 계약 구단</th><th>직전 3년 WAR*</th><th>계약</th></tr></thead>
+  <tbody>
+    {P33.map((x) => (
+      <tr class={x.player === '박동원' ? 'cur' : undefined}><td>{x.player}</td><td>{x.fa_year}</td><td>{x.age}세</td><td>{x.from_team} → {x.to_team}</td><td>{f2(x.ww)}</td><td>{x.years}년 {x.total}억</td></tr>
+    ))}
+    <tr class="total"><td>박동원</td><td>2027</td><td>{p.age}세</td><td>LG → ?</td><td>{f2(p.ww)}</td><td>예상 {p.years}년 {p.total}억 / 봄데연구소 {p.years}년 {p.bomde}억</td></tr>
+  </tbody>
+</table>
+
+<p class="table-note">33세 이상 포수의 FA 계약(양의지 2023년 6년 152억 제외). 직전 3년 WAR*은 계약 직전 3시즌 WAR*을 최근 시즌일수록 크게 반영한 평균. 나이는 FA 연도 기준.</p>
+
+박동원은 33세였던 2023년에 KIA에서 LG로 옮기며 4년 65억을 받았다. 당시 직전 3년 WAR\*은 2.84였고 이번은 2.80으로 거의 같다. 달라진 것은 네 살 많아진 나이다. 같은 37세였던 2022년 강민호는 2.64로 삼성과 4년 36억에 계약했다.
+
+봄데연구소는 박동원이 가장 급하게 필요한 팀은 KT이고 현실적으로는 LG에 남는다고 본다. KT는 주전 포수 WAR\*이 0.07이었고 샐러리캡 상한에 박동원 몸값을 넣을 여유도 있다. 다만 LG는 박동원이 빠지면 구단 포수가 10개 구단 중 가장 약해지고 단장도 박동원 잔류가 우선이라고 밝혔다. LG가 끝내 조건을 내놓지 않거나 KT 같은 구단이 먼저 큰 금액을 제시하면 봄데연구소도 이적 쪽으로 판단을 바꾼다.
