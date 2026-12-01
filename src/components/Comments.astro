@@ -1,6 +1,8 @@
 ---
 // 자체 닉네임 댓글(사용자 결정 2026-10-10). 서버는 챗봇과 같은 곳(2단계에서 구현).
-//   GET    {API}/comments?post=<slug>          → { comments: [{ id, nickname, body, created_at, likes, liked }] }
+//   GET    {API}/comments?post=<slug>          → { comments: [{ id, no, nickname, body, created_at, likes, liked, replies }] }
+//          replies: 봄데연구소 공식 답글 [{ id, no, nickname, body, created_at, official }] (2026-12-01, 디스코드 #댓글알림 '/번호 내용').
+//          목록·댓글 수에는 부모 댓글만 들어 있다. 부모를 지우면 서버가 답글도 뺀다.
 //   POST   {API}/comments/<id>/like            → { likes, liked }  (추천만, 다시 누르면 취소. 2026-11-29)
 //   POST   {API}/comments { post, nickname, body } → { comment(+token) } | 4xx { error }
 //   DELETE {API}/comments/<id> { password: token 또는 관리자 비밀번호 } → { ok }
@@ -28,7 +30,8 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 </section>
 
 <script>
-  type C = { id: string; nickname: string; body: string; created_at: string; likes?: number; liked?: boolean };
+  type R = { id: string; nickname: string; body: string; created_at: string };
+  type C = { id: string; nickname: string; body: string; created_at: string; likes?: number; liked?: boolean; replies?: R[] };
   document.querySelectorAll<HTMLElement>('[data-comments]').forEach((root) => {
     const api = root.dataset.api ?? '';
     const slug = root.dataset.slug ?? '';
@@ -72,6 +75,38 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
       return b;
     }
 
+    // 봄데연구소 공식 답글: 부모 바로 아래 한 단계 들여쓰기, 이름 + '연구소장' 배지
+    function replyList(replies: R[]) {
+      const ul = document.createElement('ul');
+      ul.className = 'replies';
+      ul.append(...replies.map((r) => {
+        const li = document.createElement('li');
+        li.className = 'reply';
+        const head = document.createElement('div');
+        head.className = 'head';
+        const who = document.createElement('strong');
+        who.textContent = '봄데연구소';
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = '연구소장';
+        const when = document.createElement('span');
+        when.className = 'muted small';
+        when.textContent = new Date(r.created_at).toLocaleString('ko-KR', { dateStyle: 'short', timeStyle: 'short' });
+        head.append(who, badge, when);
+        if (admin) {
+          const del = document.createElement('button');
+          del.type = 'button'; del.className = 'del'; del.textContent = '삭제';
+          del.addEventListener('click', () => remove(r.id));
+          head.append(del);
+        }
+        const body = document.createElement('p');
+        body.textContent = r.body;
+        li.append(head, body);
+        return li;
+      }));
+      return ul;
+    }
+
     function render(comments: C[]) {
       total.textContent = comments.length ? String(comments.length) : '';
       if (!comments.length) { empty('첫 댓글을 남겨 주세요.'); return; }
@@ -93,6 +128,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
         body.textContent = c.body;
         li.append(head, body);
         if (typeof c.likes === 'number') li.append(likeButton(c));
+        if (c.replies?.length) li.append(replyList(c.replies));
         return li;
       }));
     }
@@ -156,6 +192,10 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   .list :global(.del) { margin-left: auto; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; }
   .list :global(p) { margin: 4px 0 0; white-space: pre-wrap; }
   .list :global(.up) { margin-top: 6px; min-width: 52px; min-height: 28px; padding: 1px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: none; color: var(--muted); font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .list :global(.replies) { list-style: none; margin: 10px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); }
+  .list :global(li.reply) { padding: 2px 0 4px; border: 0; }
+  .list :global(li.reply + li.reply) { margin-top: 8px; }
+  .list :global(.badge) { align-self: center; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: 11.5px; font-weight: 700; line-height: 1.5; }
   .list :global(.up[aria-pressed='true']) { color: var(--accent); border-color: var(--accent); font-weight: 600; }
   .form { display: grid; gap: 8px; }
   .row { display: grid; grid-template-columns: minmax(0, 240px); }
