@@ -5,6 +5,7 @@ import PlayerSearch from '../components/PlayerSearch.astro';
 import TodayPlayer from '../components/TodayPlayer.astro';
 import Bingo from '../components/Bingo.astro';
 import WarBoard from '../components/WarBoard.astro';
+import GoldenGloveBoard from '../components/GoldenGloveBoard.astro';
 import { publishedPosts } from '../lib/posts';
 import { CATEGORIES, url } from '../lib/site';
 import { SEASON } from '../lib/home';
@@ -50,11 +51,13 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
     )}
   </div>
 
-  {/* 기간 한정 바로가기(2026-12-01 사용자: 골든글러브 페이지를 메인에서 쉽게). 발표가 끝나고 한동안 뒤 뺀다 */}
+  {/* 기간 한정 바로가기(2026-12-01 사용자: 골든글러브 페이지를 메인에서 쉽게, 시안 A-1 판 그대로). 판은 골든글러브 페이지와 같은 컴포넌트·계산.
+      판 전체가 골든글러브 페이지 링크. 발표가 끝나고 한동안 뒤 뺀다 */}
   <a class="feature" href={url('golden-glove')}>
-    <span class="f-k">발표 전</span>
-    <b>2026 골든글러브 열 자리 예측</b>
-    <span class="f-go">어디가 박빙일까</span>
+    <GoldenGloveBoard variant="home">
+      <span class="f-hd"><span class="f-k">발표 전</span>12월 8일 시상식<span class="f-go">자세히 ›</span></span>
+      <b class="f-t">2026 골든글러브 열 자리 예측</b>
+    </GoldenGloveBoard>
   </a>
 
   <TodayPlayer posts={posts} />
@@ -95,12 +98,18 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
   .ex-label { color: var(--muted); font-size: 13px; }
   .examples a { color: var(--text); white-space: nowrap; }
   .examples a:hover { color: var(--accent); text-decoration: none; }
-  /* 기간 한정 바로가기: 한 줄 상자. 휴대폰에선 '어디가 박빙일까'가 아래 줄로 */
-  .feature { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: -14px 0 32px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font-size: 15.5px; }
+  /* 기간 한정 바로가기: 골든글러브 판 상자(머리 '발표 전 · 12월 8일 시상식 … 자세히 ›' + 제목 + 판) */
+  .feature { display: block; margin: -14px 0 32px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
   .feature:hover { text-decoration: none; border-color: var(--accent); }
   .feature:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .f-hd { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   .f-k { padding: 0 6px; border-radius: 2px; background: var(--warn-bg); color: var(--warn-text); font-size: 12px; font-weight: 700; line-height: 1.7; }
-  .f-go { margin-left: auto; color: var(--accent); font-size: 14px; font-weight: 600; }
+  .f-go { margin-left: auto; color: var(--accent); font-size: 15px; font-weight: 700; white-space: nowrap; }
+  .f-t { display: block; margin-top: 4px; font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+  @media (min-width: 700px) {
+    .feature { padding: 16px 18px; }
+    .f-t { margin-top: 8px; font-size: 22px; }
+  }
   .examples small { margin-left: 5px; font-size: 12.5px; color: var(--muted); }
   .cat + .cat, :global(.war-board) + .cat { margin-top: 40px; }
   :global(.war-board) { margin-top: 40px; }
