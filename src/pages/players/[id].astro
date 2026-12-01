@@ -81,6 +81,11 @@ const grade = (h: Hex) => gradeOf(h); // 구원투수는 WAR 기반 + WPA 보너
 const cardData = cardDataOf(p);
 // 표본 충족: 규정 충족(q) 또는 구원투수 30이닝 이상(rq, scripts/export_patch.py). 구원은 '미달' 대신 중간·마무리로 표시
 const ok = (h: Hex) => h.q || !!h.rq;
+// 리그 백분위(scripts/export_pctl.py): {시즌: {q, rows: [라벨, 백분위, 값]}}. 막대 색은 상황별 칸과 같은 방식(50에서 멀수록 진하게)
+const pctlPath = join(process.cwd(), 'src/data/players-pctl', `${p.id}.json`);
+const pctl: Record<string, { q: boolean; rows: [string, number, string][] }> = existsSync(pctlPath) ? JSON.parse(readFileSync(pctlPath, 'utf8')) : {};
+const hasPctl = Object.keys(pctl).length > 0;
+const tint = (v: number) => `color-mix(in srgb, var(${v >= 50 ? '--good' : '--bad'}) ${Math.round((Math.abs(v - 50) / 50) * 85)}%, var(--mid))`;
 const missingNote = p.missing.length ? `${p.missing.join('·')}년은 1군 기록 없음.` : '';
 // 상황별 탭: 기본 시즌(지금 시즌, 없으면 마지막 시즌)만 미리 그리고, 다른 시즌은 버튼을 누를 때 situ.json을 받아 같은 함수로 그린다
 const situPath = join(process.cwd(), 'src/data/players-situ', `${p.id}.json`);
@@ -192,6 +197,38 @@ const ld = {
             <a class="cmplink" data-cmplink href={`${url('players/compare')}?p=${p.id}:${first}`}>다른 선수와 육각형 비교</a>
           </div>
         </div>
+        {/* 리그 백분위(2026-12-01, scripts/export_pctl.py): 접어 두고 펼치면 지표마다 막대. 연도 버튼과 같은 data-y 숨김 전환 */}
+        {hasPctl && (
+          <details class="pctl" data-pctl>
+            <summary>리그 백분위 전체 보기</summary>
+            {shown.map((k) => {
+              const e = pctl[k];
+              return (
+                <div class="pyr" data-y={k} hidden={k !== first}>
+                  {!e ? <p class="pnote">{k === 'career' ? '시즌을 고르면 보입니다.' : '이 시즌은 백분위가 없습니다.'}</p> : (
+                    <>
+                      <p class="pnote">{k}년 {bat ? '규정타석' : '규정이닝'} 선수 중 위치 · 100에 가까울수록 상위{e.q ? '' : p.hex[k]?.rq ? ' · 구원(규정이닝 미달)' : ' · 표본 적음'}</p>
+                      {/* 실제 기록이 먼저 보이게 표로(2026-12-01 사용자: 백분위 말고 실제 값이 눈에 안 띈다) */}
+                      <table class="ptab">
+                        <thead><tr><th class="pl">지표</th><th class="pv">기록</th><th class="pp">리그 백분위</th></tr></thead>
+                        <tbody>
+                          {e.rows.map(([lab, v, val]) => (
+                            <tr>
+                              <th class="pl" scope="row">{lab}</th>
+                              <td class="pv">{val}</td>
+                              <td class="pp"><span class="ppw"><span class="pbar" role="img" aria-label={`${lab} 백분위 ${v}`}><i style={`width:${v}%;background:${tint(v)}`}></i><em></em><b style={`left:${v}%;background:${tint(v)}`}></b></span><span class="pn">{v}</span></span></td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                      {e.rows.some(([lab]) => lab === '헛스윙률') && <p class="pnote pfoot">{bat ? '헛스윙률 = 방망이를 낸 공 중 헛스윙, 존 밖 스윙률 = 스트라이크존 밖 공에 방망이를 낸 비율. 둘 다 낮을수록 상위' : '헛스윙률 = 타자가 방망이를 낸 공 중 헛스윙, 존 밖 스윙률 = 스트라이크존 밖 공에 타자가 방망이를 낸 비율. 둘 다 높을수록 상위'}</p>}
+                    </>
+                  )}
+                </div>
+              );
+            })}
+          </details>
+        )}
       </div>
     </div>
 
@@ -392,6 +429,11 @@ const ld = {
     grp.querySelectorAll<HTMLButtonElement>('[data-side]').forEach((y) => y.setAttribute('aria-pressed', String(y === b)));
     grp.querySelectorAll<HTMLElement>('[data-side-body]').forEach((y) => { y.hidden = y.dataset.sideBody !== b.dataset.side; });
   });
+  // 리그 백분위: 펼칠 때 그때 보던 시즌으로 로그
+  const pd = root.querySelector<HTMLDetailsElement>('[data-pctl]');
+  pd?.addEventListener('toggle', (x) => {
+    if ((x.currentTarget as HTMLDetailsElement).open) ev('pctl_open', root.querySelector<HTMLElement>('.years [aria-pressed="true"]')?.dataset.pick);
+  });
   root.querySelectorAll('[data-cmplink], [data-cmpend]').forEach((a) => a.addEventListener('click', () => ev('player_compare')));
   const q = root.querySelector<HTMLButtonElement>('[data-hexq]')!;
   q.addEventListener('click', () => {
@@ -554,6 +596,31 @@ const ld = {
   .hexq[aria-expanded='true'] span { background: var(--navy); border-color: var(--navy); color: var(--bg); }
   .hexq:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .hexhelp { margin: 0 0 2px; font-size: 13px; color: var(--muted); }
+
+  /* 리그 백분위(접힘). 접힌 상태는 글자 한 줄 */
+  .pctl { grid-column: 1 / -1; min-width: 0; }
+  .pctl summary { display: flex; justify-content: center; align-items: center; min-height: 36px; font-size: 14px; color: var(--accent); cursor: pointer; list-style: none; }
+  .pctl summary::-webkit-details-marker { display: none; }
+  .pctl summary::after { content: ''; width: 6px; height: 6px; margin: -3px 0 0 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .pctl[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+  .pctl summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pyr { max-width: 560px; margin: 0 auto; }
+  .pnote { margin: 4px 0 6px; font-size: 13px; color: var(--muted); }
+  .pfoot { margin-top: 8px; }
+  .ptab { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .ptab th, .ptab td { padding: 5px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: middle; }
+  .ptab thead th { padding-top: 0; font-size: 12px; color: var(--muted); }
+  .ptab .pl { width: 6.2em; font-size: 14px; white-space: nowrap; }
+  .ptab thead .pl { font-size: 12px; }
+  .ptab .pv { width: 4.6em; padding-right: 14px; text-align: right; white-space: nowrap; }
+  .ptab tbody .pv { font-size: 16px; font-weight: 700; color: var(--text); }
+  .ppw { display: flex; align-items: center; gap: 10px; }
+  .ppw .pbar { flex: 1; }
+  .pn { width: 2em; text-align: right; font-size: 12.5px; color: var(--muted); }
+  .pbar { position: relative; height: 6px; margin: 0 7px; border-radius: 3px; background: var(--line); }
+  .pbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+  .pbar em { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--muted); }
+  .pbar b { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 1.5px solid var(--text); box-sizing: border-box; }
 
   .side { grid-area: side; }
   .type { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.35; }
