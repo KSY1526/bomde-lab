@@ -197,41 +197,42 @@ const ld = {
             <a class="cmplink" data-cmplink href={`${url('players/compare')}?p=${p.id}:${first}`}>다른 선수와 육각형 비교</a>
           </div>
         </div>
-        {/* 리그 백분위(2026-12-01, scripts/export_pctl.py): 접어 두고 펼치면 지표마다 막대. 연도 버튼과 같은 data-y 숨김 전환 */}
-        {hasPctl && (
-          <details class="pctl" data-pctl>
-            <summary>리그 백분위 전체 보기</summary>
-            {shown.map((k) => {
-              const e = pctl[k];
-              return (
-                <div class="pyr" data-y={k} hidden={k !== first}>
-                  {!e ? <p class="pnote">{k === 'career' ? '시즌을 고르면 보입니다.' : '이 시즌은 백분위가 없습니다.'}</p> : (
-                    <>
-                      <p class="pnote">{k}년 {bat ? '규정타석' : '규정이닝'} 선수 중 위치 · 100에 가까울수록 상위{e.q ? '' : p.hex[k]?.rq ? ' · 구원(규정이닝 미달)' : ' · 표본 적음'}</p>
-                      {/* 실제 기록이 먼저 보이게 표로(2026-12-01 사용자: 백분위 말고 실제 값이 눈에 안 띈다) */}
-                      <table class="ptab">
-                        <thead><tr><th class="pl">지표</th><th class="pv">기록</th><th class="pp">리그 백분위</th></tr></thead>
-                        <tbody>
-                          {e.rows.map(([lab, v, val]) => (
-                            <tr>
-                              <th class="pl" scope="row">{lab}</th>
-                              <td class="pv">{val}</td>
-                              <td class="pp"><span class="ppw"><span class="pbar" role="img" aria-label={`${lab} 백분위 ${v}`}><i style={`width:${v}%;background:${tint(v)}`}></i><em></em><b style={`left:${v}%;background:${tint(v)}`}></b></span><span class="pn">{v}</span></span></td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                      {e.rows.some(([lab]) => lab === '헛스윙률') && <p class="pnote pfoot">{bat ? '헛스윙률 = 방망이를 낸 공 중 헛스윙, 존 밖 스윙률 = 스트라이크존 밖 공에 방망이를 낸 비율. 둘 다 낮을수록 상위' : '헛스윙률 = 타자가 방망이를 낸 공 중 헛스윙, 존 밖 스윙률 = 스트라이크존 밖 공에 타자가 방망이를 낸 비율. 둘 다 높을수록 상위'}</p>}
-                    </>
-                  )}
-                </div>
-              );
-            })}
-          </details>
-        )}
       </div>
     </div>
 
+    {/* 리그 백분위(2026-12-01, scripts/export_pctl.py): 접어 두고 펼치면 지표마다 표. 연도 버튼과 같은 data-y 숨김 전환.
+        휴대폰은 시즌 요약 아래, PC는 오른쪽 칸 AI 요약 아래(2026-12-01 사용자) */}
+    {hasPctl && (
+      <details class="pctl" data-pctl>
+        <summary>지표 상세 보기</summary>
+        {shown.map((k) => {
+          const e = pctl[k];
+          return (
+            <div class="pyr" data-y={k} hidden={k !== first}>
+              {!e ? <p class="pnote">{k === 'career' ? '시즌을 고르면 보입니다.' : '이 시즌은 백분위가 없습니다.'}</p> : (
+                <>
+                  <p class="pnote">{k}년 {bat ? '규정타석' : '규정이닝'} 선수 중 위치 · 100에 가까울수록 상위{e.q ? '' : p.hex[k]?.rq ? ' · 구원(규정이닝 미달)' : ' · 표본 적음'}</p>
+                  {/* 실제 기록이 먼저 보이게 표로(2026-12-01 사용자: 백분위 말고 실제 값이 눈에 안 띈다) */}
+                  <table class="ptab">
+                    <thead><tr><th class="pl">지표</th><th class="pv">기록</th><th class="pp">리그 백분위</th></tr></thead>
+                    <tbody>
+                      {e.rows.map(([lab, v, val]) => (
+                        <tr>
+                          <th class="pl" scope="row">{lab}</th>
+                          <td class="pv">{val}</td>
+                          <td class="pp"><span class="ppw"><span class="pbar" role="img" aria-label={`${lab} 백분위 ${v}`}><i style={`width:${v}%;background:${tint(v)}`}></i><em></em><b style={`left:${v}%;background:${tint(v)}`}></b></span><span class="pn">{v}</span></span></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {e.rows.some(([lab]) => lab === '헛스윙률') && <p class="pnote pfoot">{bat ? '헛스윙률 = 방망이를 낸 공 중 헛스윙, 존 밖 스윙률 = 스트라이크존 밖 공에 방망이를 낸 비율. 둘 다 낮을수록 상위' : '헛스윙률 = 타자가 방망이를 낸 공 중 헛스윙, 존 밖 스윙률 = 스트라이크존 밖 공에 타자가 방망이를 낸 비율. 둘 다 높을수록 상위'}</p>}
+                </>
+              )}
+            </div>
+          );
+        })}
+      </details>
+    )}
     <nav class="jump" aria-label="구역 바로가기" data-jump hidden>
       <button type="button" data-to="top">요약</button>
       {p.years.length > 1 && <button type="button" data-to="shape">연도별 모양</button>}
@@ -598,7 +599,7 @@ const ld = {
   .hexhelp { margin: 0 0 2px; font-size: 13px; color: var(--muted); }
 
   /* 리그 백분위(접힘). 접힌 상태는 글자 한 줄 */
-  .pctl { grid-column: 1 / -1; min-width: 0; }
+  .pctl { min-width: 0; margin-top: 6px; }
   .pctl summary { display: flex; justify-content: center; align-items: center; min-height: 36px; font-size: 14px; color: var(--accent); cursor: pointer; list-style: none; }
   .pctl summary::-webkit-details-marker { display: none; }
   .pctl summary::after { content: ''; width: 6px; height: 6px; margin: -3px 0 0 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
@@ -746,6 +747,11 @@ const ld = {
     .pcard .pc-top, .pcard .pc-band { display: none; }
     .rpanel { grid-column: 2; min-width: 0; padding: 0 16px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
     .rpanel .ai { margin: 0; padding: 16px 0 4px; border: 0; background: none; }
+    /* 리그 백분위는 오른쪽 칸 AI 요약 아래(카드·육각형 상자가 두 줄을 차지) */
+    .upper { grid-template-rows: auto auto 1fr; } /* 카드·육각형 상자 남는 높이는 백분위 줄(셋째 줄)이 받는다: 접혀도 AI 요약 바로 아래 붙게 */
+    .shape { grid-row: 2 / span 2; }
+    .rpanel { grid-row: 2; }
+    .pctl { grid-column: 2; grid-row: 3; margin: 0; padding: 4px 16px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
     /* 연도별 모양: 두 단 아래 온 폭 상자 */
     .yshape { margin-top: 16px; padding: 0 16px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
     .yshape h2 { margin-top: 14px; }
