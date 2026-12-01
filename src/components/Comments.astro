@@ -1,10 +1,12 @@
 ---
 // 자체 닉네임 댓글(사용자 결정 2026-10-10). 서버는 챗봇과 같은 곳(2단계에서 구현).
 //   GET    {API}/comments?post=<slug>          → { comments: [{ id, no, nickname, body, created_at, likes, liked, replies }] }
-//          replies: 봄데연구소 공식 답글 [{ id, no, nickname, body, created_at, official }] (2026-12-01, 디스코드 #댓글알림 '/번호 내용').
+//          replies: 답글 [{ id, no, nickname, body, created_at, official, likes, liked }] 시간순(2026-12-01).
+//          방문자 답글과 봄데연구소 공식 답글(디스코드 #댓글알림 '/번호 내용', '연구소장' 배지)이 섞여 있다.
 //          목록·댓글 수에는 부모 댓글만 들어 있다. 부모를 지우면 서버가 답글도 뺀다.
-//   POST   {API}/comments/<id>/like            → { likes, liked }  (추천만, 다시 누르면 취소. 2026-11-29)
-//   POST   {API}/comments { post, nickname, body } → { comment(+token) } | 4xx { error }
+//   POST   {API}/comments/<id>/like            → { likes, liked }  (추천만, 다시 누르면 취소. 답글도 같다)
+//   POST   {API}/comments { post, nickname, body, parent? } → { comment(+token) } | 4xx { error }
+//          parent(부모 댓글 id)를 주면 그 스레드 끝에 답글. '답글' 버튼은 부모 댓글에만 있고 들여쓰기는 한 단계.
 //   DELETE {API}/comments/<id> { password: token 또는 관리자 비밀번호 } → { ok }
 // 비밀번호 칸 없음(사용자 결정 2026-11-29). 삭제 버튼은 쓴 기기에만 보이고, 관리자는 주소 끝에 #admin.
 interface Props { slug: string }
@@ -30,8 +32,9 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 </section>
 
 <script>
-  type R = { id: string; nickname: string; body: string; created_at: string };
+  type R = { id: string; nickname: string; body: string; created_at: string; official?: boolean; likes?: number; liked?: boolean };
   type C = { id: string; nickname: string; body: string; created_at: string; likes?: number; liked?: boolean; replies?: R[] };
+  const ev = (n: string, d?: string) => (window as unknown as { bomdeEvent?: (n: string, d?: string) => void }).bomdeEvent?.(n, d);
   document.querySelectorAll<HTMLElement>('[data-comments]').forEach((root) => {
     const api = root.dataset.api ?? '';
     const slug = root.dataset.slug ?? '';
@@ -41,13 +44,30 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     const msg = root.querySelector<HTMLElement>('[data-msg]')!;
     const submit = root.querySelector<HTMLButtonElement>('[data-submit]')!;
     const nick = form.querySelector<HTMLInputElement>('input[name=nickname]')!;
-    try { nick.value = localStorage.getItem('kbot.nickname') ?? ''; } catch { /* 무시 */ }
+    const savedNick = () => { try { return localStorage.getItem('kbot.nickname') ?? ''; } catch { return ''; } };
+    nick.value = savedNick();
 
-    // 이 기기에서 쓴 댓글의 삭제 열쇠 { 댓글 id: 열쇠 }
+    // 이 기기에서 쓴 댓글·답글의 삭제 열쇠 { 댓글 id: 열쇠 }
     const mine = (): Record<string, string> => {
       try { return JSON.parse(localStorage.getItem('kbot.mycomments') ?? '{}') ?? {}; } catch { return {}; }
     };
+    const keep = (c: { id?: string; token?: string }) => {
+      if (!c?.id || !c.token) return;
+      try { localStorage.setItem('kbot.mycomments', JSON.stringify({ ...mine(), [c.id]: c.token })); } catch { /* 무시 */ }
+    };
     const admin = location.hash === '#admin';
+    const when = (t: string) => {
+      const s = document.createElement('span');
+      s.className = 'muted small';
+      s.textContent = new Date(t).toLocaleString('ko-KR', { dateStyle: 'short', timeStyle: 'short' });
+      return s;
+    };
+    const delButton = (id: string) => {
+      const del = document.createElement('button');
+      del.type = 'button'; del.className = 'del'; del.textContent = '삭제';
+      del.addEventListener('click', () => remove(id));
+      return del;
+    };
 
     const empty = (text: string) => {
       list.replaceChildren();
@@ -58,7 +78,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     };
     const offline = () => { empty('댓글 서버가 지금은 쉬는 중이에요. 잠시 후 다시 들러 주세요.'); submit.disabled = true; };
 
-    function likeButton(c: C) {
+    function likeButton(c: C | R) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'up';
       const show = () => {
@@ -75,7 +95,60 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
       return b;
     }
 
-    // 봄데연구소 공식 답글: 부모 바로 아래 한 단계 들여쓰기, 이름 + '연구소장' 배지
+    // 답글 입력: 누를 때만 열리고 한 번에 하나만(휴대폰에서 화면이 길어지지 않게). 쓰던 내용은 다시 그려도 남긴다
+    let openFor = '';
+    let draft = '';
+    function replyForm(c: C): HTMLFormElement {
+      const f = document.createElement('form');
+      f.className = 'rform';
+      const n = document.createElement('input');
+      n.name = 'nickname'; n.maxLength = 20; n.placeholder = '닉네임'; n.required = true; n.value = nick.value || savedNick();
+      n.setAttribute('aria-label', '닉네임');
+      const t = document.createElement('textarea');
+      t.name = 'body'; t.rows = 2; t.maxLength = 1000; t.placeholder = `${c.nickname}님에게 답글`; t.required = true; t.value = draft;
+      t.setAttribute('aria-label', '답글');
+      t.addEventListener('input', () => { draft = t.value; });
+      const row = document.createElement('div');
+      row.className = 'actions';
+      const m = document.createElement('span');
+      m.className = 'muted small';
+      const btns = document.createElement('span');
+      btns.className = 'rbtns';
+      const cancel = document.createElement('button');
+      cancel.type = 'button'; cancel.className = 'rcancel'; cancel.textContent = '취소';
+      cancel.addEventListener('click', () => { openFor = ''; draft = ''; f.remove(); });
+      const go = document.createElement('button');
+      go.type = 'submit'; go.textContent = '답글 남기기';
+      btns.append(cancel, go);
+      row.append(m, btns);
+      f.append(n, t, row);
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nickname = n.value.trim(), body = t.value.trim();
+        if (!nickname || !body) return;
+        go.disabled = true; m.textContent = '';
+        try {
+          const r = await fetch(`${api}/comments`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ post: slug, nickname, body, parent: c.id }),
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) { m.textContent = j.error ?? '답글을 남기지 못했어요.'; return; }
+          keep(j.comment);
+          try { localStorage.setItem('kbot.nickname', nickname); } catch { /* 무시 */ }
+          openFor = ''; draft = '';
+          ev('comment_reply', c.id);
+          load();
+        } catch {
+          m.textContent = '서버와 연결이 끊겼어요.';
+        } finally {
+          go.disabled = false;
+        }
+      });
+      return f;
+    }
+
+    // 답글: 부모 아래 한 단계 들여쓰기, 시간순. 공식 답글만 '봄데연구소' + '연구소장' 배지
     function replyList(replies: R[]) {
       const ul = document.createElement('ul');
       ul.className = 'replies';
@@ -85,23 +158,20 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
         const head = document.createElement('div');
         head.className = 'head';
         const who = document.createElement('strong');
-        who.textContent = '봄데연구소';
-        const badge = document.createElement('span');
-        badge.className = 'badge';
-        badge.textContent = '연구소장';
-        const when = document.createElement('span');
-        when.className = 'muted small';
-        when.textContent = new Date(r.created_at).toLocaleString('ko-KR', { dateStyle: 'short', timeStyle: 'short' });
-        head.append(who, badge, when);
-        if (admin) {
-          const del = document.createElement('button');
-          del.type = 'button'; del.className = 'del'; del.textContent = '삭제';
-          del.addEventListener('click', () => remove(r.id));
-          head.append(del);
+        who.textContent = r.official ? '봄데연구소' : r.nickname;
+        head.append(who);
+        if (r.official) {
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = '연구소장';
+          head.append(badge);
         }
+        head.append(when(r.created_at));
+        if (admin || mine()[r.id]) head.append(delButton(r.id));
         const body = document.createElement('p');
         body.textContent = r.body;
         li.append(head, body);
+        if (typeof r.likes === 'number') { const b = likeButton(r); b.classList.add('sm'); li.append(b); }
         return li;
       }));
       return ul;
@@ -110,25 +180,41 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     function render(comments: C[]) {
       total.textContent = comments.length ? String(comments.length) : '';
       if (!comments.length) { empty('첫 댓글을 남겨 주세요.'); return; }
+      if (!comments.some((c) => c.id === openFor)) { openFor = ''; draft = ''; }
       list.replaceChildren(...comments.map((c) => {
         const li = document.createElement('li');
         const head = document.createElement('div');
         head.className = 'head';
         const who = document.createElement('strong');
         who.textContent = c.nickname;
-        const when = document.createElement('span');
-        when.className = 'muted small';
-        when.textContent = new Date(c.created_at).toLocaleString('ko-KR', { dateStyle: 'short', timeStyle: 'short' });
-        const del = document.createElement('button');
-        del.type = 'button'; del.className = 'del'; del.textContent = '삭제';
-        del.addEventListener('click', () => remove(c.id));
-        head.append(who, when);
-        if (admin || mine()[c.id]) head.append(del);
+        head.append(who, when(c.created_at));
+        if (admin || mine()[c.id]) head.append(delButton(c.id));
         const body = document.createElement('p');
         body.textContent = c.body;
-        li.append(head, body);
-        if (typeof c.likes === 'number') li.append(likeButton(c));
-        if (c.replies?.length) li.append(replyList(c.replies));
+        const tools = document.createElement('div');
+        tools.className = 'tools';
+        if (typeof c.likes === 'number') tools.append(likeButton(c));
+        const rb = document.createElement('button');
+        rb.type = 'button'; rb.className = 'rbtn'; rb.textContent = '답글';
+        rb.setAttribute('aria-expanded', String(openFor === c.id));
+        tools.append(rb);
+        li.append(head, body, tools);
+        const thread = document.createElement('div');
+        if (c.replies?.length) thread.append(replyList(c.replies));
+        if (openFor === c.id) thread.append(replyForm(c));
+        li.append(thread);
+        rb.addEventListener('click', () => {
+          const was = openFor === c.id;
+          list.querySelectorAll('.rform').forEach((x) => x.remove());
+          list.querySelectorAll('.rbtn').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+          if (openFor !== c.id) draft = '';
+          openFor = was ? '' : c.id;
+          if (was) return;
+          rb.setAttribute('aria-expanded', 'true');
+          const f = replyForm(c);
+          thread.append(f);
+          f.querySelector<HTMLTextAreaElement>('textarea')!.focus();
+        });
         return li;
       }));
     }
@@ -165,9 +251,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) { msg.textContent = j.error ?? '댓글을 남기지 못했어요.'; return; }
-        if (j.comment?.token) {
-          try { localStorage.setItem('kbot.mycomments', JSON.stringify({ ...mine(), [j.comment.id]: j.comment.token })); } catch { /* 무시 */ }
-        }
+        keep(j.comment);
         try { localStorage.setItem('kbot.nickname', data.nickname); } catch { /* 무시 */ }
         (form.elements.namedItem('body') as HTMLTextAreaElement).value = '';
         load();
@@ -196,6 +280,17 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   .list :global(li.reply) { padding: 2px 0 4px; border: 0; }
   .list :global(li.reply + li.reply) { margin-top: 8px; }
   .list :global(.badge) { align-self: center; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: 11.5px; font-weight: 700; line-height: 1.5; }
+  .list :global(.tools) { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .list :global(.tools .up) { margin-top: 0; }
+  .list :global(.up.sm) { margin-top: 4px; min-width: 0; min-height: 24px; padding: 0 8px; font-size: 12.5px; }
+  .list :global(.rbtn) { min-height: 28px; padding: 1px 8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+  .list :global(.rbtn[aria-expanded='true']) { color: var(--accent); font-weight: 600; }
+  .list :global(.rform) { display: grid; gap: 6px; margin: 10px 0 0 16px; }
+  .list :global(.rform input) { max-width: 200px; }
+  .list :global(.rform input), .list :global(.rform textarea) { font-size: 15px; padding: 6px 8px; }
+  .list :global(.rbtns) { display: flex; gap: 6px; }
+  .list :global(.rcancel) { padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: none; color: var(--muted); font: inherit; font-size: 13.5px; cursor: pointer; }
+  .list :global(.rform button[type='submit']) { padding: 6px 14px; font-size: 13.5px; }
   .list :global(.up[aria-pressed='true']) { color: var(--accent); border-color: var(--accent); font-weight: 600; }
   .form { display: grid; gap: 8px; }
   .row { display: grid; grid-template-columns: minmax(0, 240px); }
