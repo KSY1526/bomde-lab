@@ -36,6 +36,8 @@ const posts = defineCollection({
     // 영상을 올리면 shortform-video 스킬 마지막 단계에서 적는다. 영상↔글 대응 전체는 docs/유튜브/영상-글-대응.md
     youtube: z.array(z.object({ id: z.string(), type: z.enum(['long', 'short']) })).default([]),
     // 데이터 기준일 — 스냅샷 관리용. 화면에는 표시하지 않는다(데이터 공개 원칙 4)
+    // 동명이인 선수 지정(2026-12-01). 이름 → 선수 id(src/data/player-index.json). 그해 뛴 같은 이름이 여럿이라 자동 연결이 보류될 때 글쓴이가 고른다
+    playerIds: z.record(z.string(), z.string()).default({}),
     dataUntil: z.string(),
     draft: z.boolean().default(false),
   }),

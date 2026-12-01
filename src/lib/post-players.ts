@@ -1,5 +1,6 @@
 // 글 ↔ 선수 연결(2026-11-03, 요청 K). 글 frontmatter tags 중 선수 이름과 같은 것을 빌드 때 찾는다(하드코딩 없음).
 // 동명이인은 글 날짜 연도에 뛴 선수만 남기고, 그래도 여럿이거나 0명이면 연결하지 않는다(heldBack에 남김).
+// 글 frontmatter playerIds(이름 → id)가 있으면 그 선수로 정한다(2026-12-01).
 // 글 화면(bodyPlayers)은 태그에 더해 본문에 이름이 나온 선수도 연결한다(2026-11-29). 선수 페이지 '관련 글'은 태그만.
 import type { CollectionEntry } from 'astro:content';
 import playerIndex from '../data/player-index.json';
@@ -16,6 +17,12 @@ for (const r of playerIndex as unknown as Row[]) {
 }
 
 const postYear = (post: CollectionEntry<'posts'>) => new Date(post.data.date.getTime() + 9 * 3600 * 1000).getUTCFullYear();
+/** 이름의 후보 행: 글이 지정한 id가 있으면 그 하나, 없으면 그해 뛴 선수(이름이 하나뿐이면 그대로) */
+const candidates = (post: CollectionEntry<'posts'>, name: string, rows: Row[], year: number): Row[] => {
+  const pick = post.data.playerIds[name];
+  if (pick) return rows.filter((r) => r[0] === pick);
+  return rows.length === 1 ? rows : rows.filter((r) => r[5] <= year && year <= r[6]);
+};
 
 /** 본문 HTML까지 본 '이 글의 선수'. 많이 나온 순(같으면 태그 선수, 그다음 먼저 나온 순).
  *  본문에만 나온 이름은 그해 뛴 선수가 정확히 한 명일 때만 */
@@ -27,7 +34,7 @@ export function bodyPlayers(post: CollectionEntry<'posts'>, html: string): PostP
   const tags = new Set(post.data.tags);
   for (const [name, rows] of byName) {
     if (found.has(name) || tags.has(name) || name.length < 2 || !html.includes(name)) continue; // 태그인데 확정 못 한 이름은 본문에서도 보류
-    const ok = rows.filter((r) => r[5] <= year && year <= r[6]);
+    const ok = post.data.playerIds[name] ? candidates(post, name, rows, year) : rows.filter((r) => r[5] <= year && year <= r[6]);
     if (ok.length === 1) found.set(name, { id: ok[0][0], name });
   }
   const seen = countNames(html, [...found.keys()]);
@@ -48,7 +55,7 @@ export function playersOfPost(post: CollectionEntry<'posts'>): { players: PostPl
   for (const t of post.data.tags) {
     const c = byName.get(t);
     if (!c) continue;
-    const ok = c.length === 1 ? c : c.filter((r) => r[5] <= year && year <= r[6]);
+    const ok = candidates(post, t, c, year);
     if (ok.length === 1) { if (!players.some((q) => q.id === ok[0][0])) players.push({ id: ok[0][0], name: t }); }
     else held.push(`${t}(${c.map((r) => r[0]).join('·')})`);
   }
