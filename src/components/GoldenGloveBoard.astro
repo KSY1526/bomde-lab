@@ -10,6 +10,7 @@ const { variant = 'page' } = Astro.props;
 const link = variant === 'page';
 const P = link ? 'a' : 'span';
 const dhW = dh.winR[0];
+const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 ---
 <div class={`ggb ${variant}`}>
   {!link && <div class="hd"><slot /></div>}
@@ -65,10 +66,27 @@ const dhW = dh.winR[0];
       <li class="lv-lead"><b class="tag">우세</b><span>{count('lead')}자리</span></li>
       <li class="lv-sure"><b class="tag">확실</b><span>{count('sure')}자리</span></li>
     </ul>
+    {!link && <p class="poll-total" data-gg-total data-api={api} hidden></p>}
   </div>
 </div>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gg-total]').forEach(async (el) => {
+    if (!el.dataset.api) return;
+    try {
+      const r = await fetch(`${el.dataset.api}/polls`, { signal: AbortSignal.timeout(5000) });
+      if (!r.ok) return;
+      const { polls } = await r.json();
+      const total = Object.entries(polls as Record<string, { total: number }>).filter(([key]) => key.startsWith('gg-2026-')).reduce((n, [, p]) => n + p.total, 0);
+      el.textContent = `팬 투표 ${total}표`;
+      el.hidden = false;
+    } catch {}
+  });
+</script>
 <style>
+  .poll-total { margin: 0; font-size: 13px; color: var(--muted); }
+  .home .sum { flex-wrap: wrap; }
+
   .ggb { --grass: color-mix(in srgb, var(--ok) 16%, var(--surface)); --grass2: color-mix(in srgb, var(--ok) 24%, var(--surface)); --dirt: color-mix(in srgb, var(--warn-bg) 75%, var(--surface)); --chalk: color-mix(in srgb, var(--text) 4%, var(--surface)); }
   .ggb :is(.v, .lvs) { font-variant-numeric: tabular-nums; }
 

@@ -1,0 +1,93 @@
+---
+interface Props {
+  target: string;
+  options: { key: string; label: string }[];
+  prediction?: string | null;
+  actual?: string | null;
+}
+const { target, options, prediction, actual } = Astro.props;
+const name = (key?: string | null) => options.find((o) => o.key === key)?.label ?? '발표 전';
+const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
+---
+<div class="fan-poll" data-poll data-target={target} data-api={api}>
+  <div class="poll-compare">
+    <p>봄데 예측 <b>{prediction ? name(prediction) : '—'}</b></p>
+    <p>팬 투표 <b data-leader>—</b></p>
+    <p>실제 수상자 <b>{name(actual)}</b></p>
+  </div>
+  <div class="poll-options" role="group" aria-label="팬 투표">
+    {options.map((o) => <button type="button" data-choice={o.key} aria-pressed="false" disabled>
+      <span>{o.label}</span><span data-percent>—</span>
+      <span class="poll-track" aria-hidden="true"><span data-bar></span></span>
+    </button>)}
+  </div>
+  <p class="poll-status"><span data-count>—</span>표 · 다시 누르면 바꿀 수 있어요.</p>
+  <p class="poll-message" data-message role="status" aria-live="polite"></p>
+</div>
+<script>
+  type PollState = { total: number; counts: Record<string, number>; mine: string | null };
+  let vid = '';
+  try { vid = localStorage.getItem('bomde.vid') ?? ''; } catch {}
+  if (!/^[0-9a-z]{8,24}$/.test(vid)) {
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    vid = Array.from(bytes, (b) => (b % 36).toString(36)).join('');
+    try { localStorage.setItem('bomde.vid', vid); } catch {}
+  }
+  document.querySelectorAll<HTMLElement>('[data-poll]').forEach((root) => {
+    const api = root.dataset.api ?? '';
+    const target = root.dataset.target!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+    const message = root.querySelector<HTMLElement>('[data-message]')!;
+    let busy = false;
+    const show = (state: PollState) => {
+      root.querySelector<HTMLElement>('[data-count]')!.textContent = String(state.total);
+      const top = Math.max(0, ...Object.values(state.counts));
+      root.querySelector<HTMLElement>('[data-leader]')!.textContent = top ? buttons.filter((b) => state.counts[b.dataset.choice!] === top).map((b) => b.firstElementChild!.textContent).join(' · ') : '—';
+      buttons.forEach((b) => {
+        const pct = state.total ? (state.counts[b.dataset.choice!] ?? 0) / state.total * 100 : 0;
+        b.setAttribute('aria-pressed', String(b.dataset.choice === state.mine));
+        b.querySelector<HTMLElement>('[data-percent]')!.textContent = `${pct.toFixed(1)}%`;
+        b.querySelector<HTMLElement>('[data-bar]')!.style.width = `${pct}%`;
+      });
+    };
+    const load = async () => {
+      if (!api) throw new Error();
+      const r = await fetch(`${api}/polls?target=${encodeURIComponent(target)}&vid=${vid}`, { signal: AbortSignal.timeout(5000) });
+      if (!r.ok) throw new Error();
+      show((await r.json()).polls[target]);
+    };
+    buttons.forEach((button) => button.addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      buttons.forEach((b) => b.disabled = true);
+      message.textContent = '';
+      try {
+        const r = await fetch(`${api}/polls/vote`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target, choice: button.dataset.choice, vid }), signal: AbortSignal.timeout(5000),
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || '투표하지 못했어요.');
+        show(j.poll);
+        (window as unknown as { bomdeEvent?: (n: string, d: string) => void }).bomdeEvent?.('poll_vote', `${target}|${button.dataset.choice}`);
+      } catch (e) { message.textContent = (e as Error).message || '투표하지 못했어요.'; }
+      finally { busy = false; buttons.forEach((b) => b.disabled = false); }
+    }));
+    load().then(() => buttons.forEach((b) => b.disabled = false)).catch(() => { message.textContent = '투표를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'; });
+  });
+</script>
+<style>
+  .fan-poll { padding: 12px 0; border-top: 1px solid var(--line); }
+  .poll-compare { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .poll-compare p { margin: 0 0 12px; font-size: 16px; color: var(--muted); }
+  .poll-compare b { display: block; color: var(--text); }
+  .poll-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .poll-options button { flex: 1 1 130px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 8px; text-align: left; font-variant-numeric: tabular-nums; }
+  .poll-options button[aria-pressed='true'] { border-color: var(--accent); outline: 1px solid var(--accent); font-weight: 700; }
+  .poll-options button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .poll-options button:disabled { opacity: .6; cursor: default; }
+  .poll-track { display: block; grid-column: 1 / -1; height: 5px; background: var(--line); }
+  .poll-track span { display: block; height: 100%; width: 0; background: var(--accent); }
+  .poll-status, .poll-message { margin: 8px 0 0; font-size: 16px; color: var(--muted); }
+  .poll-message:empty { display: none; }
+</style>

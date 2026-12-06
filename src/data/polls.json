@@ -1,0 +1,218 @@
+{
+  "gg-2026-p": {
+    "label": "투수",
+    "prediction": "68220",
+    "actual": null,
+    "group": null,
+    "options": [
+      {
+        "key": "68220",
+        "label": "곽빈"
+      },
+      {
+        "key": "64001",
+        "label": "고영표"
+      },
+      {
+        "key": "55633",
+        "label": "올러"
+      },
+      {
+        "key": "54640",
+        "label": "네일"
+      }
+    ]
+  },
+  "gg-2026-c": {
+    "label": "포수",
+    "prediction": "52764",
+    "actual": null,
+    "group": null,
+    "options": [
+      {
+        "key": "52764",
+        "label": "허인서"
+      },
+      {
+        "key": "68912",
+        "label": "김형준"
+      }
+    ]
+  },
+  "gg-2026-1b": {
+    "label": "1루수",
+    "prediction": "53123",
+    "actual": null,
+    "group": null,
+    "options": [
+      {
+        "key": "53123",
+        "label": "오스틴"
+      },
+      {
+        "key": "54944",
+        "label": "데이비슨"
+      },
+      {
+        "key": "54400",
+        "label": "디아즈"
+      }
+    ]
+  },
+  "gg-2026-2b": {
+    "label": "2루수",
+    "prediction": "62907",
+    "actual": null,
+    "group": null,
+    "options": [
+      {
+        "key": "62907",
+        "label": "박민우"
+      },
+      {
+        "key": "62234",
+        "label": "류지혁"
+      }
+    ]
+  },
+  "gg-2026-ss": {
+    "label": "유격수",
+    "prediction": "67893",
+    "actual": null,
+    "group": null,
+    "options": [
+      {
+        "key": "67893",
+        "label": "박성한"
+      },
+      {
+        "key": "51907",
+        "label": "김주원"
+      },
+      {
+        "key": "64646",
+        "label": "박찬호"
+      }
+    ]
+  },
+  "gg-2026-3b": {
+    "label": "3루수",
+    "prediction": "52605",
+    "actual": null,
+    "group": null,
+    "options": [
+      {
+        "key": "52605",
+        "label": "김도영"
+      },
+      {
+        "key": "69737",
+        "label": "노시환"
+      },
+      {
+        "key": "79240",
+        "label": "허경민"
+      }
+    ]
+  },
+  "gg-2026-dh": {
+    "label": "지명타자",
+    "prediction": "68050",
+    "actual": null,
+    "group": null,
+    "options": [
+      {
+        "key": "68050",
+        "label": "강백호"
+      },
+      {
+        "key": "72443",
+        "label": "최형우"
+      }
+    ]
+  },
+  "gg-2026-of1": {
+    "label": "외야 1",
+    "prediction": "62404",
+    "actual": null,
+    "group": "gg-2026-of",
+    "options": [
+      {
+        "key": "62404",
+        "label": "구자욱"
+      },
+      {
+        "key": "56034",
+        "label": "힐리어드"
+      },
+      {
+        "key": "54529",
+        "label": "레이예스"
+      },
+      {
+        "key": "66606",
+        "label": "최원준"
+      },
+      {
+        "key": "62947",
+        "label": "나성범"
+      }
+    ]
+  },
+  "gg-2026-of2": {
+    "label": "외야 2",
+    "prediction": "56034",
+    "actual": null,
+    "group": "gg-2026-of",
+    "options": [
+      {
+        "key": "62404",
+        "label": "구자욱"
+      },
+      {
+        "key": "56034",
+        "label": "힐리어드"
+      },
+      {
+        "key": "54529",
+        "label": "레이예스"
+      },
+      {
+        "key": "66606",
+        "label": "최원준"
+      },
+      {
+        "key": "62947",
+        "label": "나성범"
+      }
+    ]
+  },
+  "gg-2026-of3": {
+    "label": "외야 3",
+    "prediction": "54529",
+    "actual": null,
+    "group": "gg-2026-of",
+    "options": [
+      {
+        "key": "62404",
+        "label": "구자욱"
+      },
+      {
+        "key": "56034",
+        "label": "힐리어드"
+      },
+      {
+        "key": "54529",
+        "label": "레이예스"
+      },
+      {
+        "key": "66606",
+        "label": "최원준"
+      },
+      {
+        "key": "62947",
+        "label": "나성범"
+      }
+    ]
+  }
+}

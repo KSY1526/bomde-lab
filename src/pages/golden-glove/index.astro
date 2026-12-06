@@ -2,6 +2,9 @@
 // 2026 골든글러브 예측 페이지(2026-12-01 사용자: 시안 A안 필드형 뼈대 + 치열한 정도 표기). 발표 뒤에는 실제 수상자 표시를 더한다.
 // 계산(예상 수상자·경쟁자·치열한 정도, 외야 '우세' 고정 예외 2026-12-01 사용자 결정)은 src/lib/golden-glove.ts,
 // 명찰 판은 src/components/GoldenGloveBoard.astro — 홈 바로가기 판과 같이 쓴다.
+import FanPoll from '../../components/FanPoll.astro';
+import Comments from '../../components/Comments.astro';
+import polls from '../../data/polls.json';
 import Base from '../../layouts/Base.astro';
 import GoldenGloveBoard from '../../components/GoldenGloveBoard.astro';
 import { gg as d, rows, byClose, count } from '../../lib/golden-glove';
@@ -43,6 +46,12 @@ const desc = `2026 KBO 골든글러브 포지션별 예상 수상자와 경쟁�
             <i class="ch" aria-hidden="true"></i>
           </summary>
           <div class="panel">
+            {Object.entries(polls).filter(([key]) => r.key === 'of' ? key.startsWith('gg-2026-of') : key === `gg-2026-${r.key}`).map(([target, poll]) => (
+              <section aria-label={poll.label}>
+                {r.key === 'of' && <h3>{poll.label}</h3>}
+                <FanPoll target={target} {...poll} />
+              </section>
+            ))}
             <div class="mets">
               {mets(r.kind).map((m) => {
                 const ppl = [...r.winR, ...r.rivR];
@@ -65,6 +74,8 @@ const desc = `2026 KBO 골든글러브 포지션별 예상 수상자와 경쟁�
         </details>
       ))}
     </div>
+
+    <Comments slug="golden-glove-2026" title="한마디" />
 
     <a class="more" href={url('posts/2026-golden-glove')}>
       <span><span class="lab">자세한 분석은 칼럼에서</span><b>2026 골든글러브, 열 자리의 주인은 누구일까</b></span>

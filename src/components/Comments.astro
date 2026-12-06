@@ -9,12 +9,12 @@
 //          parent(부모 댓글 id)를 주면 그 스레드 끝에 답글. '답글' 버튼은 부모 댓글에만 있고 들여쓰기는 한 단계.
 //   DELETE {API}/comments/<id> { password: token 또는 관리자 비밀번호 } → { ok }
 // 비밀번호 칸 없음(사용자 결정 2026-11-29). 삭제 버튼은 쓴 기기에만 보이고, 관리자는 주소 끝에 #admin.
-interface Props { slug: string }
-const { slug } = Astro.props;
+interface Props { slug: string; title?: string }
+const { slug, title = '댓글' } = Astro.props;
 const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 ---
 <section class="comments" data-comments data-api={api} data-slug={slug} aria-labelledby="comments-title">
-  <h2 id="comments-title">댓글 <span class="muted" data-total></span></h2>
+  <h2 id="comments-title">{title} <span class="muted" data-total></span></h2>
   <ul class="list" data-list><li class="muted empty" data-empty>댓글을 불러오는 중…</li></ul>
 
   <form class="form" data-form>
