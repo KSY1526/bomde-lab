@@ -4,7 +4,7 @@ import { SEASON } from './home';
 // 팀 순위 페이지(/teams/, /teams/<시즌>/)와 "기록 기준일" 데이터. 원본은 scripts/export_teams.py가 만든 src/data/teams.json
 export type TeamRow = {
   team: string; rank: number; g: number; w: number; l: number; d: number; pct: number; rs: number; ra: number; diff: number;
-  pyth: number; luck: number; hr: number; sb: number; avg: number; obp: number; slg: number; ops: number; wrc: number;
+  pyth: number; luck: number; hr: number; sb: number; avg: number; obp: number; slg: number; ops: number; wrc: number; bwar: number; pwar: number;
   era: number; whip: number; k: number; bb: number;
 };
 const data = teams as unknown as Record<string, { until: string; teams: TeamRow[] }>;

@@ -1,6 +1,6 @@
 ---
 // 팀 순위 본문. 일반 표, 숫자판 면 칠하지 않음. 선수 순위(RankingTable)와 같은 시즌 링크·표 모양.
-// 표 둘: 순위·득실(승패, 득점, 실점, 득실 기대승률) / 타격·투구(팀 타격·팀 투구 기록).
+// 표 셋: 순위·득실 / 팀 타격 / 팀 투수(타격·투수는 WAR순으로 시작, 2026-12-07 사용자).
 import { TEAM_SEASONS, seasonTeams, RECORD_DATE } from '../lib/team-records';
 import { SEASON } from '../lib/home';
 import { url } from '../lib/site';
@@ -16,7 +16,9 @@ const sign = (v: number, d = 0) => (v > 0 ? '+' : '') + v.toFixed(d);
 // 열: 이름, 설명(title), 낮을수록 좋음, 좋고 나쁨 없음(1~3위 강조 안 함), 정렬값, 표시
 type Row = (typeof rows)[number];
 type Col = { label: string; tip?: string; low?: boolean; flat?: boolean; v: (r: Row) => number; t: (r: Row) => string | number };
-const tables: { cls: string; title: string; cols: Col[] }[] = [
+const war = (v: number) => v.toFixed(1);
+// def: 처음 줄 세울 열(2026-12-07 사용자: 타격·투수 기본은 WAR)
+const tables: { cls: string; title: string; def?: number; cols: Col[] }[] = [
   { cls: 't1', title: '순위·득실', cols: [
     { label: '경기', tip: '경기', flat: true, v: (r) => r.g, t: (r) => r.g },
     { label: '승', v: (r) => r.w, t: (r) => r.w },
@@ -29,7 +31,8 @@ const tables: { cls: string; title: string; cols: Col[] }[] = [
     { label: '기대승률', tip: '득점·실점으로 계산한 기대 승률(피타고리안, 지수 1.83)', v: (r) => r.pyth, t: (r) => rate(r.pyth) },
     { label: '운(승)', tip: '실제 승수 − 득실 기준 기대 승수. 플러스면 득실차보다 더 많이 이긴 팀', flat: true, v: (r) => r.luck, t: (r) => sign(r.luck, 1) },
   ] },
-  { cls: 't2', title: '팀 타격·투구', cols: [
+  { cls: 't2', title: '팀 타격', def: 0, cols: [
+    { label: 'WAR', tip: '팀 타자 WAR 합', v: (r) => r.bwar, t: (r) => war(r.bwar) },
     { label: '타율', v: (r) => r.avg, t: (r) => rate(r.avg) },
     { label: '출루율', v: (r) => r.obp, t: (r) => rate(r.obp) },
     { label: '장타율', v: (r) => r.slg, t: (r) => rate(r.slg) },
@@ -37,12 +40,22 @@ const tables: { cls: string; title: string; cols: Col[] }[] = [
     { label: 'wRC+', tip: '조정 득점 창출력(리그 평균 100)', v: (r) => r.wrc, t: (r) => r.wrc.toFixed(0) },
     { label: '홈런', v: (r) => r.hr, t: (r) => r.hr },
     { label: '도루', v: (r) => r.sb, t: (r) => r.sb },
+  ] },
+  { cls: 't3', title: '팀 투수', def: 0, cols: [
+    { label: 'WAR', tip: '팀 투수 WAR 합', v: (r) => r.pwar, t: (r) => war(r.pwar) },
     { label: 'ERA', tip: '평균자책점', low: true, v: (r) => r.era, t: (r) => r.era.toFixed(2) },
     { label: 'WHIP', tip: '이닝당 출루 허용', low: true, v: (r) => r.whip, t: (r) => r.whip.toFixed(2) },
-    { label: 'K%', tip: '투수 탈삼진률', v: (r) => r.k, t: (r) => `${r.k.toFixed(1)}%` },
-    { label: 'BB%', tip: '투수 볼넷률', low: true, v: (r) => r.bb, t: (r) => `${r.bb.toFixed(1)}%` },
+    { label: 'K%', tip: '탈삼진률', v: (r) => r.k, t: (r) => `${r.k.toFixed(1)}%` },
+    { label: 'BB%', tip: '볼넷률', low: true, v: (r) => r.bb, t: (r) => `${r.bb.toFixed(1)}%` },
   ] },
 ];
+// 기본 정렬 열이 있으면 그 값으로 줄 세우고 순위도 그 기준(같은 값은 같은 순위). 뒤의 정렬 스크립트와 같은 규칙
+const ordered = (tb: (typeof tables)[number]) => {
+  if (tb.def === undefined) return rows.map((r) => ({ r, rank: r.rank }));
+  const c = tb.cols[tb.def], sgn = c.low ? -1 : 1;
+  const sorted = [...rows].sort((x, y) => sgn * (c.v(y) - c.v(x)) || x.rank - y.rank);
+  return sorted.map((r) => ({ r, rank: 1 + rows.filter((o) => sgn * (c.v(o) - c.v(r)) > 0).length }));
+};
 ---
 <div class="tm">
   <nav class="seasons" aria-label="시즌">
@@ -57,18 +70,18 @@ const tables: { cls: string; title: string; cols: Col[] }[] = [
         <table class={tb.cls} data-sortable>
           <thead>
             <tr>
-              <th class="c s1" scope="col" data-ranktitle>순위</th><th class="s2" scope="col">팀</th>
-              {tb.cols.map((c) => (
-                <th class="n" scope="col"><button type="button" data-low={c.low ? '1' : undefined} data-flat={c.flat ? '1' : undefined} data-label={c.label} data-tip={c.tip} title={c.tip}>{c.label}</button></th>
+              <th class="c s1" scope="col" data-ranktitle>{tb.def === undefined ? '순위' : `${tb.cols[tb.def].label}순`}</th><th class="s2" scope="col">팀</th>
+              {tb.cols.map((c, i) => (
+                <th class:list={['n', { sorted: i === tb.def }]} scope="col" aria-sort={i === tb.def ? (c.low ? 'ascending' : 'descending') : undefined}><button type="button" data-low={c.low ? '1' : undefined} data-flat={c.flat ? '1' : undefined} data-label={c.label} data-tip={c.tip} title={c.tip}>{c.label}</button></th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
-              <tr class:list={{ top: r.rank <= 3 }}>
-                <td class="c s1" data-league={r.rank}>{r.rank}</td>
+            {ordered(tb).map(({ r, rank }) => (
+              <tr class:list={{ top: rank <= 3 }}>
+                <td class="c s1" data-league={r.rank}>{rank}</td>
                 <td class="s2" style={`--tc:${teamColor(r.team).c}`}><a href={teamRankHref(r.team, season)}>{r.team}</a></td>
-                {tb.cols.map((c) => <td class="n" data-s={c.v(r)}>{c.t(r)}</td>)}
+                {tb.cols.map((c, i) => <td class:list={['n', { sorted: i === tb.def }]} data-s={c.v(r)}>{c.t(r)}</td>)}
               </tr>
             ))}
           </tbody>
@@ -77,10 +90,7 @@ const tables: { cls: string; title: string; cols: Col[] }[] = [
     </div>
   ))}
   </div>
-  <p class="note">
-    {season === SEASON && RECORD_DATE ? `${RECORD_DATE}까지의 정규시즌 기록입니다. ` : ''}팀 이름은 지금 이름으로 통일했습니다(SK=SSG, 넥센=키움).
-    기대승률은 득점·실점으로 계산한 값이고, 운(승)이 플러스면 득실차보다 더 많이 이긴 팀입니다. 열 이름을 누르면 그 기록으로 다시 줄 세웁니다. 설명은 열 이름을 누르거나(휴대폰) 마우스를 올리면(PC) 나옵니다. 팀 이름은 그 팀 선수 순위로 갑니다.
-  </p>
+  {season === SEASON && RECORD_DATE && <p class="note">{RECORD_DATE}까지 정규시즌</p>}
 </div>
 
 <script>
@@ -122,6 +132,7 @@ const tables: { cls: string; title: string; cols: Col[] }[] = [
   .th { margin: 22px 0 6px; font-size: 15px; }
   .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  table.t3 { min-width: 420px; }
   th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 6px 6px; border-bottom: 1px solid var(--text); white-space: nowrap; }
   td { padding: 7px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   .n { text-align: right; }
@@ -146,10 +157,11 @@ const tables: { cls: string; title: string; cols: Col[] }[] = [
     .s2 a { display: block; min-height: 26px; }
   }
   .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
-  /* PC: 표 두 개를 좌우 상자로(2026-11-30 3차 25) */
+  /* PC: 순위·득실은 위 한 줄 전체, 아래에 타격·투수 두 상자(2026-12-07) */
   @media (min-width: 1024px) {
     .tblks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 14px; }
     .tblk .th { margin-top: 0; }
+    .tblk:first-child { grid-column: 1 / -1; }
     .tblk table { min-width: 0; font-size: 13px; }
     .tblk th, .tblk td { padding-left: 4px; padding-right: 4px; }
     .tblk .c { width: 40px; }

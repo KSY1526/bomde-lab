@@ -44,7 +44,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
 
   <form data-form>
     <label class="sr-only" for="talk-body">의견</label>
-    <textarea id="talk-body" name="body" rows="2" maxlength="100" placeholder="한 줄 의견" required></textarea>
+    <textarea id="talk-body" name="body" rows="2" maxlength="100" placeholder="궁금한 점이나 한 줄 의견" required></textarea>
     <div class="talk-row">
       <label class="sr-only" for="talk-nick">닉네임</label>
       <input id="talk-nick" name="nickname" maxlength="20" placeholder="닉네임" required />
@@ -71,6 +71,8 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
       ))}
     </ol>
     <button type="button" class="talk-more" data-more hidden>더 많은 질문 보기</button>
+    {/* 질문 카드가 없는 선수도 같은 자리에 안내 한 줄(2026-12-07 사용자: 카드 있는 선수와 통일). 손님 글이 생기거나 서버가 쉬면 CSS로 숨김 */}
+    {seeds.length === 0 && <p class="talk-empty">아직 질문이 없어요. 궁금한 걸 남기면 AI가 기록으로 답해요.</p>}
   </div>
 
   <p class="talk-kbot"><button type="button" data-kbot>크봇에게 묻기</button></p>
@@ -533,6 +535,8 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
 
   .talk-lists { margin-top: 16px; border-top: 1px solid var(--text); }
   .talk-lists:not(:has(li)) { display: none; }
+  .talk .talk-empty { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .talk-lists:has([data-list] > li) .talk-empty, .talk:has(form[hidden]) .talk-empty { display: none; }
   .talk-list { list-style: none; margin: 0; padding: 0; }
   .talk-list > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .talk-list > li:has(details:not([open])) { padding-bottom: 4px; }
