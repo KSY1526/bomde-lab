@@ -3,7 +3,7 @@
 // 옛 주소 /bingo/는 /#bingo로 보낸다(astro.config.mjs redirects).
 // 가로 = 팀 3개, 세로 = 시즌 기록 조건 3개, 칸마다 "그 팀에서 뛴 시즌에 그 조건을 달성한 선수"를 고른다
 // (2026 정규시즌만, 시즌 중 이적한 선수는 두 팀 모두 인정). 시도 횟수 제한 없음, 한 선수는 한 번만.
-// 하루 1판(한국시간). 문제 = /bingo/<날짜>.json(정답은 해시로만, scripts/make_bingo.py), 진행·결과 = localStorage(lib/bingo.ts).
+// 하루 3판(한국시간). 문제 = /bingo/<날짜>.json(정답은 해시로만, scripts/make_bingo.py), 진행·결과 = localStorage(lib/bingo.ts).
 // 칸을 누르면 격자 바로 아래에 입력창, 후보는 아래 블록을 밀지 않게 겹쳐 뜬다. 맞힌 칸을 누르면 선수 페이지.
 // 끝나면 같은 격자가 결과판이 된다(위에 점수·칭호, 아래에 공유·남은 시간, 가장 어려웠던 칸·칸별 예시는 접기 하나).
 // 결과판의 작은 실루엣 값은 /bingo/players.json, 팀 색은 그 칸의 가로 팀(lib/teams.ts).
@@ -12,9 +12,13 @@ import { url } from '../lib/site';
 ---
 <section id="bingo" class="bingo pcpanel" aria-labelledby="bingo-h" data-bingo data-base={url()}>
   <div class="sec-head">
-    <h2 id="bingo-h" class="sec-title">오늘의 봄데연구소 선수빙고</h2>
+    <h2 id="bingo-h" class="sec-title">봄데연구소 선수빙고</h2>
   </div>
   <div class="inner">
+    <div class="rounds" role="group" aria-label="오늘의 판 선택">
+      {[1, 2, 3].map((n) => <button type="button" data-round={n} aria-pressed={n === 1 ? 'true' : 'false'} disabled>{n}판</button>)}
+    </div>
+    <p class="how" data-streak></p>
     <p class="meta" data-meta>오늘 문제를 불러오는 중이에요.</p>
     <noscript><p class="how">선수빙고는 자바스크립트를 켜야 할 수 있어요.</p></noscript>
     <p class="how">떠오르는 선수가 있다면 칸을 눌러 넣어 보세요.</p>
@@ -49,7 +53,7 @@ import { url } from '../lib/site';
     <p class="stop" data-stop hidden><button type="button" class="link" data-giveup>여기까지 하고 결과 보기</button></p>
 
     <div class="result" data-result hidden>
-      <button type="button" class="btn primary" data-share>결과 보내기</button>
+      <button type="button" class="btn primary" data-share>결과 복사</button>
       <p class="copied muted" data-copied aria-live="polite"></p>
       <p class="next" data-next></p>
       <details class="more">
@@ -63,7 +67,7 @@ import { url } from '../lib/site';
 
 <script>
   import { byQuery } from '../lib/player-order';
-  import { kstDate, loadDay, loadState, saveState, hits, lines, isOver, hash, shareText, ev, type Day, type State } from '../lib/bingo';
+  import { kstDate, loadDay, loadState, saveState, hits, lines, isOver, hash, shareText, streak, ev, type Day, type State } from '../lib/bingo';
   import { cellAsk } from '../lib/bingo-ask';
   import { silhouette } from '../lib/silhouette';
   import { teamColor } from '../lib/teams';
@@ -78,6 +82,7 @@ import { url } from '../lib/site';
   const cells = [...root.querySelectorAll<HTMLElement>('[data-cell]')];
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const date = kstDate();
+  let round = 1, rounds: Day[] = [];
   let day: Day | null = null, st: State = loadState(date), sel = 0, rows: Row[] | null = null, hitsList: Row[] = [], busy = false;
   let loading: Promise<void> | null = null;
   const STARTED = 'bomde-bingo:started';
@@ -87,6 +92,7 @@ import { url } from '../lib/site';
 
   function render() {
     if (!day) return;
+    $('[data-streak]').textContent = `연속 참여 ${streak()}일`;
     const over = isOver(st);
     root.classList.toggle('over', over);
     day.conds.forEach((c, i) => {
@@ -117,7 +123,7 @@ import { url } from '../lib/site';
   // 점수대별 칭호(맞힌 수)
   const title = (n: number) => (n === 9 ? '봄데 연구원' : n >= 6 ? '팀 덕후급' : n >= 3 ? '야구 좀 보는 분' : '이제 시작');
   let sil: Sil = {}, silLoading: Promise<void> | null = null;
-  const loadSil = () => (silLoading ??= fetch(`${base}bingo/players.json`).then((r) => r.json()).then((j) => { sil = j; renderBoard(); }).catch(() => { silLoading = null; }));
+  const loadSil = () => (silLoading ??= fetch(`${base}bingo/players.json`).then((r) => r.json()).then((j) => { sil = j; if (day && isOver(st)) renderBoard(); }).catch(() => { silLoading = null; }));
 
   // 끝난 판의 격자 = 결과판. 맞힌 칸은 내 선수, 못 맞힌 칸은 대표 정답 1명(되도록 다른 칸과 겹치지 않게). 모두 선수 페이지 링크
   function renderBoard() {
@@ -139,11 +145,12 @@ import { url } from '../lib/site';
     const out = $('[data-next]');
     if (kstDate() !== date) { out.innerHTML = '새 문제가 나왔어요. <a href="">새 문제 풀기</a>'; return; }
     const m = Math.ceil((86400e3 - ((Date.now() + 9 * 3600e3) % 86400e3)) / 60e3), h = Math.floor(m / 60);
-    out.textContent = `다음 문제까지 ${h ? `${h}시간 ` : ''}${m % 60}분`;
+    out.textContent = `다음 판까지 ${h ? `${h}시간 ` : ''}${m % 60}분`;
   }
 
   let ticking = false;
   function renderResult() {
+    $('[data-streak]').textContent = `연속 참여 ${streak()}일`;
     top.hidden = false;
     result.hidden = false;
     const n = hits(st);
@@ -227,7 +234,7 @@ import { url } from '../lib/site';
     if (Object.values(st.f).some((f) => f[0] === id)) { closeCands(); msg.textContent = `${name} 선수는 이미 다른 칸에 썼어요.`; return; }
     if (st.g.some((g) => g[0] === n && g[1] === id)) { closeCands(); msg.textContent = `이 칸에서 이미 골랐던 선수예요.`; return; }
     busy = true;
-    const ok = day.cells[n - 1].h.includes(await hash(day.date, n, id));
+    const ok = day.cells[n - 1].h.includes(await hash(round === 1 ? day.date : `${day.date}:${round}`, n, id));
     busy = false;
     st.g.push([n, id, ok ? 1 : 0]);
     if (ok) { st.f[n] = [id, name]; sel = 0; }
@@ -236,7 +243,7 @@ import { url } from '../lib/site';
     cands.hidden = true;
     const over = isOver(st);
     if (over && !st.done) { st.done = true; ev('bingo_done', `${hits(st)}|${lines(st)}`); }
-    saveState(date, st);
+    saveState(date, st, round);
     msg.textContent = ok ? `정답! ${name}${over ? '. 9칸을 다 채웠어요.' : ''}` : `${name} 선수는 이 칸 조건에 맞지 않아요.`;
     msg.classList.toggle('good', ok);
     render();
@@ -287,7 +294,7 @@ import { url } from '../lib/site';
     st.done = true;
     sel = 0;
     ev('bingo_done', `${hits(st)}|${lines(st)}`);
-    saveState(date, st);
+    saveState(date, st, round);
     msg.textContent = '오늘 판을 마쳤어요.';
     msg.classList.remove('good');
     render();
@@ -296,12 +303,7 @@ import { url } from '../lib/site';
   $('[data-share]').addEventListener('click', async () => {
     if (!day) return;
     const t = shareText(day, st), out = $('[data-copied]');
-    // 4차(2026-11-30, 37): 기기 공유 창(카톡·문자)을 먼저 열고, 공유 창이 없는 기기(PC 등)만 복사로 대신한다. 사용자가 창을 닫으면 아무것도 안 한다
     out.querySelector('pre')?.remove(); out.textContent = '';
-    if (navigator.share) {
-      try { await navigator.share({ text: t }); ev('bingo_share', `${hits(st)}|${lines(st)}`); return; }
-      catch (e) { if ((e as Error)?.name === 'AbortError') return; }
-    }
     try { await navigator.clipboard.writeText(t); out.textContent = '복사했어요.'; }
     catch { out.querySelector('pre')?.remove(); out.textContent = '복사하지 못했어요. 아래 문구를 직접 복사해 주세요.'; out.insertAdjacentHTML('beforeend', `<pre class="sharetext">${esc(t)}</pre>`); }
     ev('bingo_share', `${hits(st)}|${lines(st)}`);
@@ -309,7 +311,20 @@ import { url } from '../lib/site';
 
   loadDay(base, date).then((d) => {
     if (!d) { meta.textContent = '오늘 문제가 아직 준비되지 않았어요. 곧 채워 둘게요.'; return; }
-    day = d;
+    rounds = d;
+    day = rounds[0];
+    root.querySelectorAll<HTMLButtonElement>('[data-round]').forEach((b) => {
+      const n = Number(b.dataset.round);
+      b.disabled = !rounds[n - 1];
+      b.addEventListener('click', () => {
+        if (busy || !rounds[n - 1]) return;
+        round = n; day = rounds[n - 1]; st = loadState(date, n); sel = 0; started = false;
+        input.value = ''; closeCands(); msg.textContent = ''; $('[data-copied]').textContent = '';
+        top.hidden = true; result.hidden = true;
+        root.querySelectorAll('[data-round]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        render();
+      });
+    });
     render();
     // 옛 /bingo/ 링크(/#bingo로 넘어옴): 늦게 온 내용 뒤에도 이 블록에 맞춘다
     if (location.hash === '#bingo') root.scrollIntoView();
@@ -317,6 +332,11 @@ import { url } from '../lib/site';
 </script>
 
 <style>
+  .rounds { display:flex; gap:8px; margin-top:12px; }
+  .rounds button { font:inherit; min-height:40px; padding:6px 18px; background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:3px; }
+  .rounds button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+  .rounds button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .rounds button:disabled { color:var(--muted); }
   .bingo { margin-bottom: 40px; scroll-margin-top: 12px; }
   .inner { max-width: 560px; margin: 0 auto; }
   .meta { margin: 10px 0 4px; font-size: 14.5px; color: var(--muted); font-variant-numeric: tabular-nums; }

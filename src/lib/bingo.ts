@@ -4,7 +4,7 @@
 
 export type Cond = { id: string; label: string; note: string };
 export type Cell = { n: number; h: string[]; ex: [string, string, number][] };
-export type Day = { date: string; no: number; teams: string[]; conds: Cond[]; cells: Cell[] };
+export type Day = { date: string; round?: number; no: number; teams: string[]; conds: Cond[]; cells: Cell[] };
 // g = 시도 [칸번호(1~9), 선수id, 맞음 1/0], f = 맞힌 칸 {칸번호: [선수id, 이름]}
 export type State = { g: [number, string, 0 | 1][]; f: Record<string, [string, string]>; done: boolean };
 
@@ -15,26 +15,28 @@ export function kstDate(offset = 0): string {
   return new Date(Date.now() + 9 * 3600e3 + offset * 86400e3).toISOString().slice(0, 10);
 }
 
-export async function loadDay(base: string, date: string): Promise<Day | null> {
+export async function loadDay(base: string, date: string): Promise<Day[] | null> {
   try {
     const r = await fetch(`${base}bingo/${date}.json`);
-    return r.ok ? ((await r.json()) as Day) : null;
+    if (!r.ok) return null;
+    const data = await r.json();
+    return Array.isArray(data.rounds) ? data.rounds : [{ ...data, round: 1 }];
   } catch {
     return null;
   }
 }
 
-export function loadState(date: string): State {
+export function loadState(date: string, round = 1): State {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY + date) ?? 'null');
+    const s = JSON.parse(localStorage.getItem(KEY + date + (round === 1 ? '' : `:${round}`)) ?? 'null');
     if (s && Array.isArray(s.g) && s.f) return s as State;
   } catch { /* 깨진 값은 새로 시작 */ }
   return { g: [], f: {}, done: false };
 }
 
-export function saveState(date: string, s: State): void {
+export function saveState(date: string, s: State, round = 1): void {
   try {
-    localStorage.setItem(KEY + date, JSON.stringify(s));
+    localStorage.setItem(KEY + date + (round === 1 ? '' : `:${round}`), JSON.stringify(s));
     const days: string[] = JSON.parse(localStorage.getItem(DAYS_KEY) ?? '[]');
     if (!days.includes(date)) localStorage.setItem(DAYS_KEY, JSON.stringify([...days, date].sort().slice(-400)));
   } catch { /* 사생활 모드 등: 저장 없이 진행 */ }
@@ -68,7 +70,7 @@ export async function hash(date: string, cell: number, id: string): Promise<stri
 export function shareText(d: Day, s: State): string {
   const rows = [0, 1, 2].map((r) => [1, 2, 3].map((c) => (s.f[r * 3 + c] ? '🟦' : '⬜')).join('')).join('\n');
   const n = lines(s), md = `${Number(d.date.slice(5, 7))}/${Number(d.date.slice(8, 10))}`;
-  return `⚾ 봄데연구소 선수빙고 ${md}\n9칸 중 ${hits(s)}칸 맞힘${n ? `, 빙고 ${n}줄` : ''}\n\n${rows}\n\n너는 몇 칸? https://bomdelab.com/#bingo`;
+  return `⚾ 봄데연구소 선수빙고 ${md} ${d.round ?? 1}판\n9칸 중 ${hits(s)}칸 맞힘${n ? `, 빙고 ${n}줄` : ''}\n\n${rows}\n\n너는 몇 칸? https://bomdelab.com/#bingo`;
 }
 
 export const ev = (n: string, d?: string) => (window as unknown as { bomdeEvent?: (n: string, d?: string) => void }).bomdeEvent?.(n, d);
