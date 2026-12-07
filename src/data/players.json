@@ -174,5 +174,13 @@
   "weight": 78,
   "pitcher": true,
   "left": false
+ },
+ "김상수": {
+  "team": "KT",
+  "no": "7",
+  "height": 175,
+  "weight": 68,
+  "pitcher": false,
+  "left": false
  }
 }

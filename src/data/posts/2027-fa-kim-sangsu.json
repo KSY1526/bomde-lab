@@ -1,0 +1,5196 @@
+{
+ "data_until": "2026 정규시즌(크봇 DB)",
+ "profile": {
+  "name": "김상수",
+  "player_id": "79402",
+  "birthday": "1990년 03월 23일",
+  "birth_year": 1990,
+  "age_2026": 36,
+  "age_2027": 37,
+  "career": "대구옥산초-경복중-경북고-삼성",
+  "joininfo": "09삼성",
+  "salary_2026": "40000만원",
+  "salary_2026_man": 40000,
+  "payment_2026": "28000만원",
+  "hand": "우투우타",
+  "height": 175,
+  "weight": 68,
+  "team_2026": "KT",
+  "back_no": "7",
+  "position": "내야수"
+ },
+ "seasons": [
+  {
+   "season": 2010,
+   "team": "삼성",
+   "g": 93,
+   "starts": 81,
+   "sub_g": 20,
+   "pa": 335,
+   "avg": 0.244,
+   "obp": 0.344,
+   "slg": 0.29,
+   "ops": 0.634,
+   "iso": 0.046,
+   "babip": 0.288,
+   "h": 68,
+   "d2": 7,
+   "d3": 3,
+   "hr": 0,
+   "xbh": 10,
+   "rbi": 22,
+   "r": 37,
+   "sb": 25,
+   "bb": 31,
+   "so": 44,
+   "hbp": 12,
+   "bb_pct": 9.3,
+   "k_pct": 13.1,
+   "bb_k": 0.7,
+   "woba": 0.309,
+   "wrc_plus": 70.0,
+   "war": 0.24,
+   "bat_runs": -12.8,
+   "pos_runs": 3.8,
+   "wpa": -1.27,
+   "main_pos": "유",
+   "pos_inn": {
+    "SS": {
+     "inn": "736.2",
+     "outs": 2210,
+     "g": 94
+    },
+    "3B": {
+     "inn": "21.1",
+     "outs": 64,
+     "g": 3
+    },
+    "2B": {
+     "inn": "10",
+     "outs": 30,
+     "g": 2
+    }
+   },
+   "def_inn": "768",
+   "def_outs": 2304,
+   "errors": 8,
+   "err_per100": 1.04
+  },
+  {
+   "season": 2011,
+   "team": "삼성",
+   "g": 123,
+   "starts": 121,
+   "sub_g": 7,
+   "pa": 461,
+   "avg": 0.282,
+   "obp": 0.363,
+   "slg": 0.358,
+   "ops": 0.721,
+   "iso": 0.076,
+   "babip": 0.325,
+   "h": 111,
+   "d2": 16,
+   "d3": 4,
+   "hr": 2,
+   "xbh": 22,
+   "rbi": 43,
+   "r": 53,
+   "sb": 24,
+   "bb": 44,
+   "so": 58,
+   "hbp": 7,
+   "bb_pct": 9.5,
+   "k_pct": 12.6,
+   "bb_k": 0.76,
+   "woba": 0.344,
+   "wrc_plus": 96.2,
+   "war": 1.89,
+   "bat_runs": -2.1,
+   "pos_runs": 5.3,
+   "wpa": 1.0,
+   "main_pos": "유",
+   "pos_inn": {
+    "SS": {
+     "inn": "1,021.2",
+     "outs": 3065,
+     "g": 125
+    }
+   },
+   "def_inn": "1,021.2",
+   "def_outs": 3065,
+   "errors": 22,
+   "err_per100": 2.15
+  },
+  {
+   "season": 2012,
+   "team": "삼성",
+   "g": 129,
+   "starts": 127,
+   "sub_g": 2,
+   "pa": 489,
+   "avg": 0.274,
+   "obp": 0.345,
+   "slg": 0.351,
+   "ops": 0.695,
+   "iso": 0.077,
+   "babip": 0.308,
+   "h": 115,
+   "d2": 18,
+   "d3": 4,
+   "hr": 2,
+   "xbh": 24,
+   "rbi": 36,
+   "r": 64,
+   "sb": 24,
+   "bb": 41,
+   "so": 56,
+   "hbp": 7,
+   "bb_pct": 8.4,
+   "k_pct": 11.5,
+   "bb_k": 0.73,
+   "woba": 0.331,
+   "wrc_plus": 95.0,
+   "war": 2.03,
+   "bat_runs": -2.7,
+   "pos_runs": 5.7,
+   "wpa": -1.78,
+   "main_pos": "유",
+   "pos_inn": {
+    "SS": {
+     "inn": "1,101.2",
+     "outs": 3305,
+     "g": 129
+    }
+   },
+   "def_inn": "1,101.2",
+   "def_outs": 3305,
+   "errors": 13,
+   "err_per100": 1.18
+  },
+  {
+   "season": 2013,
+   "team": "삼성",
+   "g": 115,
+   "starts": 114,
+   "sub_g": 1,
+   "pa": 421,
+   "avg": 0.299,
+   "obp": 0.354,
+   "slg": 0.418,
+   "ops": 0.772,
+   "iso": 0.119,
+   "babip": 0.318,
+   "h": 111,
+   "d2": 17,
+   "d3": 3,
+   "hr": 7,
+   "xbh": 27,
+   "rbi": 44,
+   "r": 57,
+   "sb": 13,
+   "bb": 30,
+   "so": 43,
+   "hbp": 5,
+   "bb_pct": 7.1,
+   "k_pct": 10.2,
+   "bb_k": 0.7,
+   "woba": 0.359,
+   "wrc_plus": 103.5,
+   "war": 2.09,
+   "bat_runs": 1.7,
+   "pos_runs": 5.0,
+   "wpa": 0.25,
+   "main_pos": "유",
+   "pos_inn": {
+    "SS": {
+     "inn": "974.1",
+     "outs": 2923,
+     "g": 115
+    }
+   },
+   "def_inn": "974.1",
+   "def_outs": 2923,
+   "errors": 16,
+   "err_per100": 1.64
+  },
+  {
+   "season": 2014,
+   "team": "삼성",
+   "g": 128,
+   "starts": 127,
+   "sub_g": 1,
+   "pa": 493,
+   "avg": 0.288,
+   "obp": 0.354,
+   "slg": 0.407,
+   "ops": 0.762,
+   "iso": 0.119,
+   "babip": 0.334,
+   "h": 123,
+   "d2": 20,
+   "d3": 8,
+   "hr": 5,
+   "xbh": 33,
+   "rbi": 64,
+   "r": 74,
+   "sb": 43,
+   "bb": 41,
+   "so": 77,
+   "hbp": 7,
+   "bb_pct": 8.3,
+   "k_pct": 15.6,
+   "bb_k": 0.53,
+   "woba": 0.345,
+   "wrc_plus": 85.6,
+   "war": 1.24,
+   "bat_runs": -10.0,
+   "pos_runs": 5.7,
+   "wpa": 0.23,
+   "main_pos": "유",
+   "pos_inn": {
+    "SS": {
+     "inn": "1,099.2",
+     "outs": 3299,
+     "g": 128
+    }
+   },
+   "def_inn": "1,099.2",
+   "def_outs": 3299,
+   "errors": 14,
+   "err_per100": 1.27
+  },
+  {
+   "season": 2015,
+   "team": "삼성",
+   "g": 131,
+   "starts": 128,
+   "sub_g": 4,
+   "pa": 518,
+   "avg": 0.278,
+   "obp": 0.345,
+   "slg": 0.416,
+   "ops": 0.761,
+   "iso": 0.138,
+   "babip": 0.298,
+   "h": 125,
+   "d2": 30,
+   "d3": 4,
+   "hr": 8,
+   "xbh": 42,
+   "rbi": 63,
+   "r": 67,
+   "sb": 23,
+   "bb": 43,
+   "so": 56,
+   "hbp": 6,
+   "bb_pct": 8.3,
+   "k_pct": 10.8,
+   "bb_k": 0.77,
+   "woba": 0.343,
+   "wrc_plus": 91.1,
+   "war": 1.64,
+   "bat_runs": -6.2,
+   "pos_runs": 5.6,
+   "wpa": 0.27,
+   "main_pos": "유",
+   "pos_inn": {
+    "SS": {
+     "inn": "1,092",
+     "outs": 3276,
+     "g": 128
+    },
+    "2B": {
+     "inn": "1",
+     "outs": 3,
+     "g": 1
+    }
+   },
+   "def_inn": "1,093",
+   "def_outs": 3279,
+   "errors": 18,
+   "err_per100": 1.65
+  },
+  {
+   "season": 2016,
+   "team": "삼성",
+   "g": 105,
+   "starts": 102,
+   "sub_g": 3,
+   "pa": 401,
+   "avg": 0.271,
+   "obp": 0.326,
+   "slg": 0.332,
+   "ops": 0.658,
+   "iso": 0.061,
+   "babip": 0.294,
+   "h": 97,
+   "d2": 13,
+   "d3": 0,
+   "hr": 3,
+   "xbh": 16,
+   "rbi": 37,
+   "r": 56,
+   "sb": 5,
+   "bb": 23,
+   "so": 39,
+   "hbp": 8,
+   "bb_pct": 5.7,
+   "k_pct": 9.7,
+   "bb_k": 0.59,
+   "woba": 0.307,
+   "wrc_plus": 57.8,
+   "war": -0.4,
+   "bat_runs": -23.7,
+   "pos_runs": 4.5,
+   "wpa": -1.86,
+   "main_pos": "유",
+   "pos_inn": {
+    "SS": {
+     "inn": "867.1",
+     "outs": 2602,
+     "g": 105
+    }
+   },
+   "def_inn": "867.1",
+   "def_outs": 2602,
+   "errors": 14,
+   "err_per100": 1.61
+  },
+  {
+   "season": 2017,
+   "team": "삼성",
+   "g": 42,
+   "starts": 38,
+   "sub_g": 4,
+   "pa": 154,
+   "avg": 0.264,
+   "obp": 0.291,
+   "slg": 0.375,
+   "ops": 0.666,
+   "iso": 0.111,
+   "babip": 0.302,
+   "h": 38,
+   "d2": 7,
+   "d3": 0,
+   "hr": 3,
+   "xbh": 10,
+   "rbi": 13,
+   "r": 17,
+   "sb": 1,
+   "bb": 5,
+   "so": 26,
+   "hbp": 1,
+   "bb_pct": 3.2,
+   "k_pct": 16.9,
+   "bb_k": 0.19,
+   "woba": 0.296,
+   "wrc_plus": 56.8,
+   "war": -0.18,
+   "bat_runs": -9.0,
+   "pos_runs": 1.6,
+   "wpa": -0.99,
+   "main_pos": "유",
+   "pos_inn": {
+    "SS": {
+     "inn": "306.2",
+     "outs": 920,
+     "g": 40
+    }
+   },
+   "def_inn": "306.2",
+   "def_outs": 920,
+   "errors": 7,
+   "err_per100": 2.28
+  },
+  {
+   "season": 2018,
+   "team": "삼성",
+   "g": 121,
+   "starts": 121,
+   "sub_g": 1,
+   "pa": 499,
+   "avg": 0.263,
+   "obp": 0.314,
+   "slg": 0.362,
+   "ops": 0.676,
+   "iso": 0.099,
+   "babip": 0.307,
+   "h": 119,
+   "d2": 13,
+   "d3": 1,
+   "hr": 10,
+   "xbh": 24,
+   "rbi": 50,
+   "r": 63,
+   "sb": 12,
+   "bb": 27,
+   "so": 91,
+   "hbp": 8,
+   "bb_pct": 5.4,
+   "k_pct": 18.2,
+   "bb_k": 0.3,
+   "woba": 0.302,
+   "wrc_plus": 61.3,
+   "war": -0.34,
+   "bat_runs": -27.2,
+   "pos_runs": 5.0,
+   "wpa": -2.3,
+   "main_pos": "유",
+   "pos_inn": {
+    "DH": {
+     "inn": "10",
+     "outs": 30,
+     "g": 2
+    },
+    "SS": {
+     "inn": "989",
+     "outs": 2967,
+     "g": 120
+    }
+   },
+   "def_inn": "989",
+   "def_outs": 2967,
+   "errors": 16,
+   "err_per100": 1.62
+  },
+  {
+   "season": 2019,
+   "team": "삼성",
+   "g": 129,
+   "starts": 118,
+   "sub_g": 11,
+   "pa": 543,
+   "avg": 0.271,
+   "obp": 0.358,
+   "slg": 0.355,
+   "ops": 0.712,
+   "iso": 0.084,
+   "babip": 0.305,
+   "h": 127,
+   "d2": 20,
+   "d3": 2,
+   "hr": 5,
+   "xbh": 27,
+   "rbi": 38,
+   "r": 76,
+   "sb": 18,
+   "bb": 50,
+   "so": 67,
+   "hbp": 15,
+   "bb_pct": 9.2,
+   "k_pct": 12.3,
+   "bb_k": 0.75,
+   "woba": 0.337,
+   "wrc_plus": 92.8,
+   "war": 1.49,
+   "bat_runs": -4.6,
+   "pos_runs": 1.6,
+   "wpa": -2.57,
+   "main_pos": "이",
+   "pos_inn": {
+    "DH": {
+     "inn": "8",
+     "outs": 24,
+     "g": 1
+    },
+    "2B": {
+     "inn": "993",
+     "outs": 2979,
+     "g": 121
+    }
+   },
+   "def_inn": "993",
+   "def_outs": 2979,
+   "errors": 10,
+   "err_per100": 1.01
+  },
+  {
+   "season": 2020,
+   "team": "삼성",
+   "g": 117,
+   "starts": 105,
+   "sub_g": 15,
+   "pa": 471,
+   "avg": 0.304,
+   "obp": 0.397,
+   "slg": 0.401,
+   "ops": 0.798,
+   "iso": 0.097,
+   "babip": 0.341,
+   "h": 123,
+   "d2": 18,
+   "d3": 3,
+   "hr": 5,
+   "xbh": 26,
+   "rbi": 47,
+   "r": 71,
+   "sb": 9,
+   "bb": 55,
+   "so": 55,
+   "hbp": 8,
+   "bb_pct": 11.7,
+   "k_pct": 11.7,
+   "bb_k": 1.0,
+   "woba": 0.372,
+   "wrc_plus": 107.6,
+   "war": 2.04,
+   "bat_runs": 4.7,
+   "pos_runs": 0.9,
+   "wpa": 0.18,
+   "main_pos": "이",
+   "pos_inn": {
+    "DH": {
+     "inn": "42",
+     "outs": 126,
+     "g": 7
+    },
+    "2B": {
+     "inn": "817.1",
+     "outs": 2452,
+     "g": 106
+    }
+   },
+   "def_inn": "817.1",
+   "def_outs": 2452,
+   "errors": 7,
+   "err_per100": 0.86
+  },
+  {
+   "season": 2021,
+   "team": "삼성",
+   "g": 131,
+   "starts": 125,
+   "sub_g": 7,
+   "pa": 496,
+   "avg": 0.235,
+   "obp": 0.32,
+   "slg": 0.301,
+   "ops": 0.62,
+   "iso": 0.066,
+   "babip": 0.259,
+   "h": 101,
+   "d2": 17,
+   "d3": 1,
+   "hr": 3,
+   "xbh": 21,
+   "rbi": 42,
+   "r": 46,
+   "sb": 4,
+   "bb": 52,
+   "so": 51,
+   "hbp": 3,
+   "bb_pct": 10.5,
+   "k_pct": 10.3,
+   "bb_k": 1.02,
+   "woba": 0.301,
+   "wrc_plus": 65.3,
+   "war": -0.24,
+   "bat_runs": -21.2,
+   "pos_runs": 1.8,
+   "wpa": -1.4,
+   "main_pos": "이",
+   "pos_inn": {
+    "DH": {
+     "inn": "1",
+     "outs": 3,
+     "g": 1
+    },
+    "2B": {
+     "inn": "1,053.2",
+     "outs": 3161,
+     "g": 130
+    }
+   },
+   "def_inn": "1,053.2",
+   "def_outs": 3161,
+   "errors": 12,
+   "err_per100": 1.14
+  },
+  {
+   "season": 2022,
+   "team": "삼성",
+   "g": 71,
+   "starts": 59,
+   "sub_g": 13,
+   "pa": 260,
+   "avg": 0.251,
+   "obp": 0.305,
+   "slg": 0.323,
+   "ops": 0.628,
+   "iso": 0.072,
+   "babip": 0.298,
+   "h": 59,
+   "d2": 11,
+   "d3": 0,
+   "hr": 2,
+   "xbh": 13,
+   "rbi": 29,
+   "r": 30,
+   "sb": 2,
+   "bb": 18,
+   "so": 44,
+   "hbp": 1,
+   "bb_pct": 6.9,
+   "k_pct": 16.9,
+   "bb_k": 0.41,
+   "woba": 0.294,
+   "wrc_plus": 69.1,
+   "war": 0.12,
+   "bat_runs": -9.4,
+   "pos_runs": 2.0,
+   "wpa": -0.97,
+   "main_pos": "유",
+   "pos_inn": {
+    "SS": {
+     "inn": "326.1",
+     "outs": 979,
+     "g": 47
+    },
+    "2B": {
+     "inn": "174",
+     "outs": 522,
+     "g": 25
+    },
+    "3B": {
+     "inn": "18",
+     "outs": 54,
+     "g": 4
+    }
+   },
+   "def_inn": "518.1",
+   "def_outs": 1555,
+   "errors": 9,
+   "err_per100": 1.74,
+   "pos_inn_rank": {
+    "2B": {
+     "rank": 15,
+     "n": 74,
+     "n_300inn": 12
+    },
+    "3B": {
+     "rank": 47,
+     "n": 71,
+     "n_300inn": 15
+    },
+    "SS": {
+     "rank": 14,
+     "n": 59,
+     "n_300inn": 14
+    }
+   },
+   "err_rate_rank": {
+    "rank": 27,
+    "n": 40,
+    "pool_avg": 1.48,
+    "note": "주 포지션 2B·SS·3B, 그 포지션 300이닝 이상. 1 = 실책률 가장 낮음"
+   }
+  },
+  {
+   "season": 2023,
+   "team": "KT",
+   "g": 128,
+   "starts": 123,
+   "sub_g": 6,
+   "pa": 512,
+   "avg": 0.271,
+   "obp": 0.353,
+   "slg": 0.339,
+   "ops": 0.692,
+   "iso": 0.068,
+   "babip": 0.312,
+   "h": 120,
+   "d2": 19,
+   "d3": 1,
+   "hr": 3,
+   "xbh": 23,
+   "rbi": 56,
+   "r": 58,
+   "sb": 5,
+   "bb": 55,
+   "so": 68,
+   "hbp": 3,
+   "bb_pct": 10.7,
+   "k_pct": 13.3,
+   "bb_k": 0.81,
+   "woba": 0.333,
+   "wrc_plus": 88.8,
+   "war": 1.56,
+   "bat_runs": -6.8,
+   "pos_runs": 5.2,
+   "wpa": 0.07,
+   "main_pos": "유",
+   "pos_inn": {
+    "SS": {
+     "inn": "1,020.1",
+     "outs": 3061,
+     "g": 129
+    }
+   },
+   "def_inn": "1,020.1",
+   "def_outs": 3061,
+   "errors": 6,
+   "err_per100": 0.59,
+   "pos_inn_rank": {
+    "SS": {
+     "rank": 5,
+     "n": 63,
+     "n_300inn": 11
+    }
+   },
+   "err_rate_rank": {
+    "rank": 4,
+    "n": 37,
+    "pool_avg": 1.39,
+    "note": "주 포지션 2B·SS·3B, 그 포지션 300이닝 이상. 1 = 실책률 가장 낮음"
+   }
+  },
+  {
+   "season": 2024,
+   "team": "KT",
+   "g": 111,
+   "starts": 106,
+   "sub_g": 7,
+   "pa": 420,
+   "avg": 0.276,
+   "obp": 0.351,
+   "slg": 0.379,
+   "ops": 0.73,
+   "iso": 0.103,
+   "babip": 0.319,
+   "h": 102,
+   "d2": 18,
+   "d3": 4,
+   "hr": 4,
+   "xbh": 26,
+   "rbi": 45,
+   "r": 60,
+   "sb": 3,
+   "bb": 37,
+   "so": 59,
+   "hbp": 6,
+   "bb_pct": 8.8,
+   "k_pct": 14.0,
+   "bb_k": 0.63,
+   "woba": 0.338,
+   "wrc_plus": 88.8,
+   "war": 1.07,
+   "bat_runs": -6.4,
+   "pos_runs": 3.5,
+   "wpa": -0.69,
+   "main_pos": "유",
+   "pos_inn": {
+    "SS": {
+     "inn": "581.2",
+     "outs": 1745,
+     "g": 78
+    },
+    "2B": {
+     "inn": "281.1",
+     "outs": 844,
+     "g": 38
+    }
+   },
+   "def_inn": "863",
+   "def_outs": 2589,
+   "errors": 13,
+   "err_per100": 1.51,
+   "pos_inn_rank": {
+    "2B": {
+     "rank": 15,
+     "n": 78,
+     "n_300inn": 14
+    },
+    "SS": {
+     "rank": 8,
+     "n": 64,
+     "n_300inn": 16
+    }
+   },
+   "err_rate_rank": {
+    "rank": 28,
+    "n": 40,
+    "pool_avg": 1.35,
+    "note": "주 포지션 2B·SS·3B, 그 포지션 300이닝 이상. 1 = 실책률 가장 낮음"
+   }
+  },
+  {
+   "season": 2025,
+   "team": "KT",
+   "g": 113,
+   "starts": 107,
+   "sub_g": 6,
+   "pa": 422,
+   "avg": 0.254,
+   "obp": 0.348,
+   "slg": 0.335,
+   "ops": 0.683,
+   "iso": 0.081,
+   "babip": 0.283,
+   "h": 90,
+   "d2": 14,
+   "d3": 0,
+   "hr": 5,
+   "xbh": 19,
+   "rbi": 46,
+   "r": 42,
+   "sb": 3,
+   "bb": 51,
+   "so": 57,
+   "hbp": 4,
+   "bb_pct": 12.1,
+   "k_pct": 13.5,
+   "bb_k": 0.89,
+   "woba": 0.324,
+   "wrc_plus": 88.7,
+   "war": 1.03,
+   "bat_runs": -5.8,
+   "pos_runs": 1.9,
+   "wpa": 0.03,
+   "main_pos": "이",
+   "pos_inn": {
+    "SS": {
+     "inn": "125.2",
+     "outs": 377,
+     "g": 25
+    },
+    "2B": {
+     "inn": "742.1",
+     "outs": 2227,
+     "g": 99
+    }
+   },
+   "def_inn": "868",
+   "def_outs": 2604,
+   "errors": 7,
+   "err_per100": 0.81,
+   "pos_inn_rank": {
+    "2B": {
+     "rank": 5,
+     "n": 77,
+     "n_300inn": 13
+    },
+    "SS": {
+     "rank": 23,
+     "n": 64,
+     "n_300inn": 14
+    }
+   },
+   "err_rate_rank": {
+    "rank": 7,
+    "n": 36,
+    "pool_avg": 1.43,
+    "note": "주 포지션 2B·SS·3B, 그 포지션 300이닝 이상. 1 = 실책률 가장 낮음"
+   }
+  },
+  {
+   "season": 2026,
+   "team": "KT",
+   "g": 130,
+   "starts": 120,
+   "sub_g": 11,
+   "pa": 489,
+   "avg": 0.282,
+   "obp": 0.378,
+   "slg": 0.326,
+   "ops": 0.704,
+   "iso": 0.044,
+   "babip": 0.327,
+   "h": 115,
+   "d2": 13,
+   "d3": 1,
+   "hr": 1,
+   "xbh": 15,
+   "rbi": 41,
+   "r": 49,
+   "sb": 1,
+   "bb": 55,
+   "so": 60,
+   "hbp": 9,
+   "bb_pct": 11.2,
+   "k_pct": 12.3,
+   "bb_k": 0.92,
+   "woba": 0.339,
+   "wrc_plus": 93.6,
+   "war": 1.38,
+   "bat_runs": -4.1,
+   "pos_runs": 1.7,
+   "wpa": -0.77,
+   "main_pos": "이",
+   "pos_inn": {
+    "2B": {
+     "inn": "961",
+     "outs": 2883,
+     "g": 129
+    },
+    "SS": {
+     "inn": "13",
+     "outs": 39,
+     "g": 6
+    }
+   },
+   "def_inn": "974",
+   "def_outs": 2922,
+   "errors": 7,
+   "err_per100": 0.72,
+   "pos_inn_rank": {
+    "2B": {
+     "rank": 4,
+     "n": 72,
+     "n_300inn": 11
+    },
+    "SS": {
+     "rank": 40,
+     "n": 60,
+     "n_300inn": 12
+    }
+   },
+   "err_rate_rank": {
+    "rank": 10,
+    "n": 38,
+    "pool_avg": 1.15,
+    "note": "주 포지션 2B·SS·3B, 그 포지션 300이닝 이상. 1 = 실책률 가장 낮음"
+   }
+  }
+ ],
+ "career": {
+  "seasons": 17,
+  "first": 2010,
+  "last": 2026,
+  "g": 1917,
+  "pa": 7384,
+  "ab": 6405,
+  "h": 1744,
+  "hr": 68,
+  "rbi": 716,
+  "sb": 215,
+  "bb": 658,
+  "so": 951,
+  "avg": 0.272,
+  "obp": 0.347,
+  "slg": 0.359,
+  "wrc_plus_pa_weighted": 84.9,
+  "war": 16.66,
+  "wpa": -12.57,
+  "pos_inn": {
+   "SS": "10,256",
+   "2B": "5,033.2",
+   "DH": "61",
+   "3B": "39.1"
+  },
+  "pos_outs": {
+   "2B": 15101,
+   "SS": 30768,
+   "DH": 183,
+   "3B": 118
+  },
+  "errors": 199,
+  "starts": 1822,
+  "sub_g": 119,
+  "kt": {
+   "frm": 2023,
+   "pa": 1843,
+   "war": 5.04
+  },
+  "samsung": {
+   "frm": 2010,
+   "to": 2022,
+   "pa": 5541,
+   "war": 11.62
+  },
+  "ops": 0.706
+ },
+ "prev_fa": [
+  {
+   "fa_year": 2023,
+   "from_team": "삼성",
+   "to_team": "KT",
+   "years": "4년",
+   "total": 29.0,
+   "option": 6.0,
+   "guaranteed": 23.0,
+   "age": 33,
+   "war_prev3": [
+    2.04,
+    -0.24,
+    0.12
+   ],
+   "war_avg3": 0.64,
+   "excluded": null
+  }
+ ],
+ "slump": {
+  "compare": {
+   "pa": {
+    "y2024": 420,
+    "y2025": 422,
+    "y2026": 489,
+    "vs_2025": 67.0,
+    "verdict_2026": "양",
+    "low_is_good": null
+   },
+   "avg": {
+    "y2024": 0.276,
+    "y2025": 0.254,
+    "y2026": 0.282,
+    "vs_2025": 0.028,
+    "verdict_2026": "둘다좋아짐",
+    "low_is_good": false
+   },
+   "obp": {
+    "y2024": 0.351,
+    "y2025": 0.348,
+    "y2026": 0.378,
+    "vs_2025": 0.03,
+    "verdict_2026": "둘다좋아짐",
+    "low_is_good": false
+   },
+   "slg": {
+    "y2024": 0.379,
+    "y2025": 0.335,
+    "y2026": 0.326,
+    "vs_2025": -0.009,
+    "verdict_2026": "둘다나빠짐",
+    "low_is_good": false
+   },
+   "ops": {
+    "y2024": 0.73,
+    "y2025": 0.683,
+    "y2026": 0.704,
+    "vs_2025": 0.021,
+    "verdict_2026": "섞임",
+    "low_is_good": false
+   },
+   "iso": {
+    "y2024": 0.103,
+    "y2025": 0.081,
+    "y2026": 0.044,
+    "vs_2025": -0.037,
+    "verdict_2026": "둘다나빠짐",
+    "low_is_good": false
+   },
+   "babip": {
+    "y2024": 0.319,
+    "y2025": 0.283,
+    "y2026": 0.327,
+    "vs_2025": 0.044,
+    "verdict_2026": "둘다좋아짐",
+    "low_is_good": false
+   },
+   "hr": {
+    "y2024": 4,
+    "y2025": 5,
+    "y2026": 1,
+    "vs_2025": -4.0,
+    "verdict_2026": "둘다나빠짐",
+    "low_is_good": false
+   },
+   "xbh": {
+    "y2024": 26,
+    "y2025": 19,
+    "y2026": 15,
+    "vs_2025": -4.0,
+    "verdict_2026": "둘다나빠짐",
+    "low_is_good": false
+   },
+   "d2": {
+    "y2024": 18,
+    "y2025": 14,
+    "y2026": 13,
+    "vs_2025": -1.0,
+    "verdict_2026": "둘다나빠짐",
+    "low_is_good": false
+   },
+   "bb_pct": {
+    "y2024": 8.8,
+    "y2025": 12.1,
+    "y2026": 11.2,
+    "vs_2025": -0.9,
+    "verdict_2026": "섞임",
+    "low_is_good": false
+   },
+   "k_pct": {
+    "y2024": 14.0,
+    "y2025": 13.5,
+    "y2026": 12.3,
+    "vs_2025": -1.2,
+    "verdict_2026": "둘다좋아짐",
+    "low_is_good": true
+   },
+   "bb_k": {
+    "y2024": 0.63,
+    "y2025": 0.89,
+    "y2026": 0.92,
+    "vs_2025": 0.03,
+    "verdict_2026": "둘다좋아짐",
+    "low_is_good": false
+   },
+   "wrc_plus": {
+    "y2024": 88.8,
+    "y2025": 88.7,
+    "y2026": 93.6,
+    "vs_2025": 4.9,
+    "verdict_2026": "둘다좋아짐",
+    "low_is_good": false
+   },
+   "bat_runs": {
+    "y2024": -6.4,
+    "y2025": -5.8,
+    "y2026": -4.1,
+    "vs_2025": 1.7,
+    "verdict_2026": "둘다좋아짐",
+    "low_is_good": false
+   },
+   "war": {
+    "y2024": 1.07,
+    "y2025": 1.03,
+    "y2026": 1.38,
+    "vs_2025": 0.35,
+    "verdict_2026": "둘다좋아짐",
+    "low_is_good": false
+   },
+   "wpa": {
+    "y2024": -0.69,
+    "y2025": 0.03,
+    "y2026": -0.77,
+    "vs_2025": -0.8,
+    "verdict_2026": "둘다나빠짐",
+    "low_is_good": false
+   },
+   "def_outs": {
+    "y2024": 2589,
+    "y2025": 2604,
+    "y2026": 2922,
+    "vs_2025": 318.0,
+    "verdict_2026": "양",
+    "low_is_good": null
+   },
+   "errors": {
+    "y2024": 13,
+    "y2025": 7,
+    "y2026": 7,
+    "vs_2025": 0.0,
+    "verdict_2026": "섞임",
+    "low_is_good": true
+   },
+   "err_per100": {
+    "y2024": 1.51,
+    "y2025": 0.81,
+    "y2026": 0.72,
+    "vs_2025": -0.09,
+    "verdict_2026": "둘다좋아짐",
+    "low_is_good": true
+   }
+  },
+  "month_2026": {
+   "3월": {
+    "pa": 10,
+    "avg": 0.571,
+    "obp": 0.7,
+    "slg": 0.714,
+    "ops": 1.414,
+    "hr": 0,
+    "wrc_plus": 275.8
+   },
+   "4월": {
+    "pa": 94,
+    "avg": 0.221,
+    "obp": 0.337,
+    "slg": 0.247,
+    "ops": 0.584,
+    "hr": 0,
+    "wrc_plus": 63.9
+   },
+   "7월": {
+    "pa": 69,
+    "avg": 0.298,
+    "obp": 0.385,
+    "slg": 0.421,
+    "ops": 0.806,
+    "hr": 1,
+    "wrc_plus": 115.4
+   },
+   "8월": {
+    "pa": 61,
+    "avg": 0.241,
+    "obp": 0.305,
+    "slg": 0.259,
+    "ops": 0.564,
+    "hr": 0,
+    "wrc_plus": 53.1
+   },
+   "10월": {
+    "pa": 18,
+    "avg": 0.375,
+    "obp": 0.444,
+    "slg": 0.438,
+    "ops": 0.882,
+    "hr": 0,
+    "wrc_plus": 138.7
+   },
+   "5월": {
+    "pa": 100,
+    "avg": 0.367,
+    "obp": 0.485,
+    "slg": 0.38,
+    "ops": 0.864,
+    "hr": 0,
+    "wrc_plus": 143.0
+   },
+   "6월": {
+    "pa": 61,
+    "avg": 0.259,
+    "obp": 0.295,
+    "slg": 0.328,
+    "ops": 0.623,
+    "hr": 0,
+    "wrc_plus": 62.1
+   },
+   "9월": {
+    "pa": 76,
+    "avg": 0.233,
+    "obp": 0.347,
+    "slg": 0.25,
+    "ops": 0.597,
+    "hr": 0,
+    "wrc_plus": 68.2
+   }
+  },
+  "halves_2026": {
+   "전반(~6월)": {
+    "pa": 265,
+    "avg": 0.294,
+    "obp": 0.389,
+    "slg": 0.33,
+    "hr": 0
+   },
+   "후반(7월~)": {
+    "pa": 224,
+    "avg": 0.267,
+    "obp": 0.339,
+    "slg": 0.321,
+    "hr": 1
+   }
+  },
+  "note": "verdict_2026: 2026이 2024·2025 둘 다보다 좋으면 둘다좋아짐, 둘 다보다 나쁘면 둘다나빠짐. halves의 출루율은 (안타+볼넷+사구)/타석 근사"
+ },
+ "league_2026": {
+  "min_pa": 300,
+  "all": {
+   "n": 82,
+   "avg": {
+    "value": 0.282,
+    "rank": 43,
+    "avg": 0.281
+   },
+   "obp": {
+    "value": 0.378,
+    "rank": 20,
+    "avg": 0.359
+   },
+   "slg": {
+    "value": 0.326,
+    "rank": 77,
+    "avg": 0.432
+   },
+   "ops": {
+    "value": 0.704,
+    "rank": 71,
+    "avg": 0.791
+   },
+   "iso": {
+    "value": 0.044,
+    "rank": 78,
+    "avg": 0.151
+   },
+   "bb_pct": {
+    "value": 11.2,
+    "rank": 18,
+    "avg": 9.499
+   },
+   "k_pct": {
+    "value": 12.3,
+    "rank": 10,
+    "avg": 18.317
+   },
+   "wrc_plus": {
+    "value": 93.6,
+    "rank": 65,
+    "avg": 110.152
+   },
+   "war": {
+    "value": 1.38,
+    "rank": 54,
+    "avg": 2.083
+   },
+   "hr": {
+    "value": 1.0,
+    "rank": 73,
+    "avg": 12.866
+   }
+  },
+  "infielders": {
+   "n": 38,
+   "avg": {
+    "value": 0.282,
+    "rank": 19,
+    "avg": 0.282
+   },
+   "obp": {
+    "value": 0.378,
+    "rank": 10,
+    "avg": 0.359
+   },
+   "slg": {
+    "value": 0.326,
+    "rank": 35,
+    "avg": 0.434
+   },
+   "ops": {
+    "value": 0.704,
+    "rank": 32,
+    "avg": 0.793
+   },
+   "iso": {
+    "value": 0.044,
+    "rank": 35,
+    "avg": 0.152
+   },
+   "bb_pct": {
+    "value": 11.2,
+    "rank": 9,
+    "avg": 9.339
+   },
+   "k_pct": {
+    "value": 12.3,
+    "rank": 5,
+    "avg": 17.411
+   },
+   "wrc_plus": {
+    "value": 93.6,
+    "rank": 31,
+    "avg": 110.621
+   },
+   "war": {
+    "value": 1.38,
+    "rank": 25,
+    "avg": 2.149
+   },
+   "hr": {
+    "value": 1.0,
+    "rank": 33,
+    "avg": 12.868
+   }
+  },
+  "second_basemen": {
+   "n": 10,
+   "list": [
+    {
+     "name": "박민우",
+     "team": "NC",
+     "pa": 559,
+     "avg": 0.32,
+     "obp": 0.403,
+     "ops": 0.837,
+     "wrc_plus": 125.3,
+     "war": 3.58
+    },
+    {
+     "name": "박준순",
+     "team": "두산",
+     "pa": 413,
+     "avg": 0.302,
+     "obp": 0.356,
+     "ops": 0.853,
+     "wrc_plus": 128.8,
+     "war": 2.85
+    },
+    {
+     "name": "서건창",
+     "team": "키움",
+     "pa": 449,
+     "avg": 0.308,
+     "obp": 0.394,
+     "ops": 0.785,
+     "wrc_plus": 121.7,
+     "war": 2.6
+    },
+    {
+     "name": "김선빈",
+     "team": "KIA",
+     "pa": 537,
+     "avg": 0.285,
+     "obp": 0.385,
+     "ops": 0.732,
+     "wrc_plus": 106.7,
+     "war": 1.99
+    },
+    {
+     "name": "고승민",
+     "team": "롯데",
+     "pa": 493,
+     "avg": 0.288,
+     "obp": 0.344,
+     "ops": 0.814,
+     "wrc_plus": 103.1,
+     "war": 1.7
+    },
+    {
+     "name": "류지혁",
+     "team": "삼성",
+     "pa": 530,
+     "avg": 0.28,
+     "obp": 0.365,
+     "ops": 0.746,
+     "wrc_plus": 96.8,
+     "war": 1.69
+    },
+    {
+     "name": "김상수",
+     "team": "KT",
+     "pa": 489,
+     "avg": 0.282,
+     "obp": 0.378,
+     "ops": 0.704,
+     "wrc_plus": 93.6,
+     "war": 1.38
+    },
+    {
+     "name": "정준재",
+     "team": "SSG",
+     "pa": 549,
+     "avg": 0.274,
+     "obp": 0.351,
+     "ops": 0.69,
+     "wrc_plus": 86.5,
+     "war": 1.07
+    },
+    {
+     "name": "신민재",
+     "team": "LG",
+     "pa": 458,
+     "avg": 0.251,
+     "obp": 0.33,
+     "ops": 0.605,
+     "wrc_plus": 73.6,
+     "war": 0.19
+    },
+    {
+     "name": "이도윤",
+     "team": "한화",
+     "pa": 399,
+     "avg": 0.264,
+     "obp": 0.306,
+     "ops": 0.65,
+     "wrc_plus": 66.1,
+     "war": -0.17
+    }
+   ]
+  },
+  "inn_top_2B": [
+   {
+    "name": "정준재",
+    "team": "SSG",
+    "inn": "1,062"
+   },
+   {
+    "name": "신민재",
+    "team": "LG",
+    "inn": "1,020.2"
+   },
+   {
+    "name": "류지혁",
+    "team": "삼성",
+    "inn": "1,012.2"
+   },
+   {
+    "name": "김상수",
+    "team": "KT",
+    "inn": "961"
+   },
+   {
+    "name": "박민우",
+    "team": "NC",
+    "inn": "927"
+   },
+   {
+    "name": "이도윤",
+    "team": "한화",
+    "inn": "722.1"
+   },
+   {
+    "name": "박준순",
+    "team": "두산",
+    "inn": "709.1"
+   },
+   {
+    "name": "김선빈",
+    "team": "KIA",
+    "inn": "706"
+   }
+  ],
+  "inn_top_SS": [
+   {
+    "name": "박찬호",
+    "team": "두산",
+    "inn": "1,179.1"
+   },
+   {
+    "name": "박성한",
+    "team": "SSG",
+    "inn": "1,153.1"
+   },
+   {
+    "name": "전민재",
+    "team": "롯데",
+    "inn": "1,121"
+   },
+   {
+    "name": "김주원",
+    "team": "NC",
+    "inn": "1,077.2"
+   },
+   {
+    "name": "심우준",
+    "team": "한화",
+    "inn": "974.2"
+   },
+   {
+    "name": "오지환",
+    "team": "LG",
+    "inn": "939.2"
+   },
+   {
+    "name": "권혁빈",
+    "team": "키움",
+    "inn": "807"
+   },
+   {
+    "name": "이재현",
+    "team": "삼성",
+    "inn": "633"
+   }
+  ]
+ },
+ "age_cmp": {
+  "n": 18,
+  "list": [
+   {
+    "name": "김상수",
+    "team": "KT",
+    "age_2026": 36,
+    "age_2027": 37,
+    "main_pos": "2B",
+    "inf_inn": "974",
+    "inf_outs": 2922,
+    "mid_inn": "974",
+    "mid_outs": 2922,
+    "pa": 489,
+    "ops": 0.704,
+    "wrc_plus": 93.6,
+    "war": 1.38,
+    "rank_inf_outs": 1,
+    "rank_mid_outs": 1,
+    "rank_war": 7
+   },
+   {
+    "name": "오지환",
+    "team": "LG",
+    "age_2026": 36,
+    "age_2027": 37,
+    "main_pos": "SS",
+    "inf_inn": "939.2",
+    "inf_outs": 2819,
+    "mid_inn": "939.2",
+    "mid_outs": 2819,
+    "pa": 452,
+    "ops": 0.713,
+    "wrc_plus": 94.8,
+    "war": 1.65,
+    "rank_inf_outs": 2,
+    "rank_mid_outs": 2,
+    "rank_war": 6
+   },
+   {
+    "name": "김현수",
+    "team": "KT",
+    "age_2026": 38,
+    "age_2027": 39,
+    "main_pos": "1B",
+    "inf_inn": "876",
+    "inf_outs": 2628,
+    "mid_inn": "0",
+    "mid_outs": 0,
+    "pa": 622,
+    "ops": 0.777,
+    "wrc_plus": 104.3,
+    "war": 1.37,
+    "rank_inf_outs": 3,
+    "rank_mid_outs": 13,
+    "rank_war": 8
+   },
+   {
+    "name": "허경민",
+    "team": "KT",
+    "age_2026": 36,
+    "age_2027": 37,
+    "main_pos": "3B",
+    "inf_inn": "805",
+    "inf_outs": 2415,
+    "mid_inn": "805",
+    "mid_outs": 2415,
+    "pa": 395,
+    "ops": 0.816,
+    "wrc_plus": 118.5,
+    "war": 2.33,
+    "rank_inf_outs": 4,
+    "rank_mid_outs": 3,
+    "rank_war": 4
+   },
+   {
+    "name": "데이비슨",
+    "team": "키움",
+    "age_2026": 35,
+    "age_2027": 36,
+    "main_pos": "1B",
+    "inf_inn": "778",
+    "inf_outs": 2334,
+    "mid_inn": "0",
+    "mid_outs": 0,
+    "pa": 522,
+    "ops": 0.907,
+    "wrc_plus": 141.2,
+    "war": 3.48,
+    "rank_inf_outs": 5,
+    "rank_mid_outs": 13,
+    "rank_war": 1
+   },
+   {
+    "name": "김선빈",
+    "team": "KIA",
+    "age_2026": 37,
+    "age_2027": 38,
+    "main_pos": "2B",
+    "inf_inn": "706",
+    "inf_outs": 2118,
+    "mid_inn": "706",
+    "mid_outs": 2118,
+    "pa": 537,
+    "ops": 0.732,
+    "wrc_plus": 106.7,
+    "war": 1.99,
+    "rank_inf_outs": 6,
+    "rank_mid_outs": 4,
+    "rank_war": 5
+   },
+   {
+    "name": "서건창",
+    "team": "키움",
+    "age_2026": 37,
+    "age_2027": 38,
+    "main_pos": "2B",
+    "inf_inn": "667.2",
+    "inf_outs": 2003,
+    "mid_inn": "667.2",
+    "mid_outs": 2003,
+    "pa": 449,
+    "ops": 0.785,
+    "wrc_plus": 121.7,
+    "war": 2.6,
+    "rank_inf_outs": 7,
+    "rank_mid_outs": 5,
+    "rank_war": 3
+   },
+   {
+    "name": "최주환",
+    "team": "키움",
+    "age_2026": 38,
+    "age_2027": 39,
+    "main_pos": "1B",
+    "inf_inn": "521",
+    "inf_outs": 1563,
+    "mid_inn": "91",
+    "mid_outs": 273,
+    "pa": 295,
+    "ops": 0.638,
+    "wrc_plus": 82.9,
+    "war": -0.03,
+    "rank_inf_outs": 8,
+    "rank_mid_outs": 8,
+    "rank_war": 13
+   },
+   {
+    "name": "오태곤",
+    "team": "SSG",
+    "age_2026": 35,
+    "age_2027": 36,
+    "main_pos": "1B",
+    "inf_inn": "410.1",
+    "inf_outs": 1231,
+    "mid_inn": "1",
+    "mid_outs": 3,
+    "pa": 269,
+    "ops": 0.706,
+    "wrc_plus": 83.7,
+    "war": -0.04,
+    "rank_inf_outs": 9,
+    "rank_mid_outs": 11,
+    "rank_war": 14
+   },
+   {
+    "name": "최정",
+    "team": "SSG",
+    "age_2026": 39,
+    "age_2027": 40,
+    "main_pos": "3B",
+    "inf_inn": "379",
+    "inf_outs": 1137,
+    "mid_inn": "379",
+    "mid_outs": 1137,
+    "pa": 305,
+    "ops": 1.012,
+    "wrc_plus": 154.8,
+    "war": 2.88,
+    "rank_inf_outs": 10,
+    "rank_mid_outs": 6,
+    "rank_war": 2
+   },
+   {
+    "name": "노진혁",
+    "team": "롯데",
+    "age_2026": 37,
+    "age_2027": 38,
+    "main_pos": "1B",
+    "inf_inn": "350",
+    "inf_outs": 1050,
+    "mid_inn": "67",
+    "mid_outs": 201,
+    "pa": 226,
+    "ops": 0.634,
+    "wrc_plus": 57.9,
+    "war": -0.67,
+    "rank_inf_outs": 11,
+    "rank_mid_outs": 9,
+    "rank_war": 18
+   },
+   {
+    "name": "채은성",
+    "team": "한화",
+    "age_2026": 36,
+    "age_2027": 37,
+    "main_pos": "1B",
+    "inf_inn": "347.1",
+    "inf_outs": 1042,
+    "mid_inn": "0",
+    "mid_outs": 0,
+    "pa": 192,
+    "ops": 0.792,
+    "wrc_plus": 105.2,
+    "war": 0.44,
+    "rank_inf_outs": 12,
+    "rank_mid_outs": 13,
+    "rank_war": 10
+   },
+   {
+    "name": "양석환",
+    "team": "두산",
+    "age_2026": 35,
+    "age_2027": 36,
+    "main_pos": "1B",
+    "inf_inn": "316",
+    "inf_outs": 948,
+    "mid_inn": "0",
+    "mid_outs": 0,
+    "pa": 181,
+    "ops": 0.646,
+    "wrc_plus": 68.9,
+    "war": -0.41,
+    "rank_inf_outs": 13,
+    "rank_mid_outs": 13,
+    "rank_war": 17
+   },
+   {
+    "name": "오선진",
+    "team": "키움",
+    "age_2026": 37,
+    "age_2027": 38,
+    "main_pos": "SS",
+    "inf_inn": "227.1",
+    "inf_outs": 682,
+    "mid_inn": "227.1",
+    "mid_outs": 682,
+    "pa": 77,
+    "ops": 0.467,
+    "wrc_plus": 34.1,
+    "war": -0.27,
+    "rank_inf_outs": 14,
+    "rank_mid_outs": 7,
+    "rank_war": 16
+   },
+   {
+    "name": "아데를린",
+    "team": "KIA",
+    "age_2026": 35,
+    "age_2027": 36,
+    "main_pos": "1B",
+    "inf_inn": "175",
+    "inf_outs": 525,
+    "mid_inn": "0",
+    "mid_outs": 0,
+    "pa": 130,
+    "ops": 0.861,
+    "wrc_plus": 123.3,
+    "war": 0.56,
+    "rank_inf_outs": 15,
+    "rank_mid_outs": 13,
+    "rank_war": 9
+   },
+   {
+    "name": "김민성",
+    "team": "롯데",
+    "age_2026": 38,
+    "age_2027": 39,
+    "main_pos": "3B",
+    "inf_inn": "44",
+    "inf_outs": 132,
+    "mid_inn": "33",
+    "mid_outs": 99,
+    "pa": 34,
+    "ops": 0.541,
+    "wrc_plus": 39.1,
+    "war": -0.16,
+    "rank_inf_outs": 16,
+    "rank_mid_outs": 10,
+    "rank_war": 15
+   },
+   {
+    "name": "문상철",
+    "team": "KT",
+    "age_2026": 35,
+    "age_2027": 36,
+    "main_pos": "1B",
+    "inf_inn": "11",
+    "inf_outs": 33,
+    "mid_inn": "0",
+    "mid_outs": 0,
+    "pa": 8,
+    "ops": 0.875,
+    "wrc_plus": 116.6,
+    "war": 0.03,
+    "rank_inf_outs": 17,
+    "rank_mid_outs": 13,
+    "rank_war": 11
+   },
+   {
+    "name": "김성현",
+    "team": "SSG",
+    "age_2026": 39,
+    "age_2027": 40,
+    "main_pos": "2B",
+    "inf_inn": "1",
+    "inf_outs": 3,
+    "mid_inn": "1",
+    "mid_outs": 3,
+    "pa": 1,
+    "ops": 0.0,
+    "wrc_plus": -116.2,
+    "war": -0.02,
+    "rank_inf_outs": 18,
+    "rank_mid_outs": 11,
+    "rank_war": 12
+   }
+  ],
+  "note": "주 포지션(최다 수비 이닝)이 1B·2B·3B·SS인 2026 1군 타자 중 2026 나이(2026 − 출생 연도) 35세 이상. mid = 2B·SS·3B 이닝 합",
+  "mid_inn_rank_all_2026": {
+   "rank": 11,
+   "n": 114,
+   "n_older_ahead": 0
+  }
+ },
+ "teams": {
+  "KT": {
+   "pos": {
+    "1B": {
+     "war": 1.5,
+     "lg": 1.78,
+     "rank": 4,
+     "starter": "김현수",
+     "starter_share": 68,
+     "starter_war": 1.37,
+     "starter_age_2027": 39,
+     "backup_outs": 1248,
+     "backup_inn": "416",
+     "backup_war": 0.44
+    },
+    "2B": {
+     "war": 1.89,
+     "lg": 1.36,
+     "rank": 3,
+     "starter": "김상수",
+     "starter_share": 74,
+     "starter_war": 1.38,
+     "starter_age_2027": 37,
+     "backup_outs": 993,
+     "backup_inn": "331",
+     "backup_war": 0.53
+    },
+    "3B": {
+     "war": 2.99,
+     "lg": 2.2,
+     "rank": 3,
+     "starter": "허경민",
+     "starter_share": 62,
+     "starter_war": 2.33,
+     "starter_age_2027": 37,
+     "backup_outs": 1461,
+     "backup_inn": "487",
+     "backup_war": 0.66
+    },
+    "SS": {
+     "war": 0.11,
+     "lg": 1.34,
+     "rank": 8,
+     "starter": "권동진",
+     "starter_share": 47,
+     "starter_war": 1.05,
+     "starter_age_2027": 29,
+     "backup_outs": 2070,
+     "backup_inn": "690",
+     "backup_war": -0.86
+    }
+   },
+   "mid_backup_war": 0.33,
+   "mid_backup_inn": "1,508",
+   "mid_backup_share": 38.9,
+   "mid_starter_war": 4.66,
+   "mid_war": 4.99,
+   "backups": [
+    {
+     "name": "장준원",
+     "age_2027": 32,
+     "inn": "440.2",
+     "outs": 1322,
+     "war_alloc": 0.46,
+     "war_season": 0.46,
+     "pos": {
+      "2B": "5",
+      "3B": "152",
+      "SS": "283.2"
+     }
+    },
+    {
+     "name": "류현인",
+     "age_2027": 27,
+     "inn": "390",
+     "outs": 1170,
+     "war_alloc": 1.02,
+     "war_season": 1.25,
+     "pos": {
+      "2B": "205",
+      "3B": "185"
+     }
+    },
+    {
+     "name": "이강민",
+     "age_2027": 20,
+     "inn": "378.2",
+     "outs": 1136,
+     "war_alloc": -1.08,
+     "war_season": -1.08,
+     "pos": {
+      "3B": "3",
+      "SS": "375.2"
+     }
+    },
+    {
+     "name": "오윤석",
+     "age_2027": 35,
+     "inn": "192.1",
+     "outs": 577,
+     "war_alloc": 0.06,
+     "war_season": 0.15,
+     "pos": {
+      "2B": "96.1",
+      "3B": "94.1",
+      "SS": "1.2"
+     }
+    },
+    {
+     "name": "권동진",
+     "age_2027": 29,
+     "inn": "48.2",
+     "outs": 146,
+     "war_alloc": 0.08,
+     "war_season": 1.05,
+     "pos": {
+      "2B": "10.2",
+      "3B": "38"
+     }
+    },
+    {
+     "name": "손민석",
+     "age_2027": 23,
+     "inn": "29.2",
+     "outs": 89,
+     "war_alloc": -0.19,
+     "war_season": -0.2,
+     "pos": {
+      "2B": "6",
+      "3B": "7.2",
+      "SS": "16"
+     }
+    },
+    {
+     "name": "김상수",
+     "age_2027": 37,
+     "inn": "13",
+     "outs": 39,
+     "war_alloc": 0.02,
+     "war_season": 1.38,
+     "pos": {
+      "SS": "13"
+     }
+    }
+   ],
+   "cap_room": 42.8,
+   "cap_room_franchise": 53.5,
+   "own_fa": [],
+   "rank_2026": 1,
+   "mid_backup_war_rank_low": 7,
+   "mid_war_rank_low": 6,
+   "old_def_note": "mid_backup_* = 포지션별 최다 이닝 1명 외 전부(구 정의)",
+   "top3_starters": [
+    {
+     "name": "김상수",
+     "inn": "974",
+     "war_alloc": 1.38
+    },
+    {
+     "name": "허경민",
+     "inn": "805",
+     "war_alloc": 2.33
+    },
+    {
+     "name": "권동진",
+     "inn": "650.2",
+     "war_alloc": 1.05
+    }
+   ],
+   "bk3_war": 0.23,
+   "bk3_outs": 4339,
+   "bk3_inn": "1,446.1",
+   "bk3_share": 37.3,
+   "bk3_top": [
+    {
+     "name": "장준원",
+     "inn": "440.2",
+     "war_alloc": 0.46,
+     "war_season": 0.46,
+     "age_2027": 32
+    },
+    {
+     "name": "류현인",
+     "inn": "390",
+     "war_alloc": 1.02,
+     "war_season": 1.25,
+     "age_2027": 27
+    },
+    {
+     "name": "이강민",
+     "inn": "378.2",
+     "war_alloc": -1.08,
+     "war_season": -1.08,
+     "age_2027": 20
+    }
+   ],
+   "bk2b_war": 0.53,
+   "bk2b_outs": 993,
+   "bk2b_inn": "331",
+   "bk3_war_rank_low": 7,
+   "bk2b_war_rank_low": 10
+  },
+  "삼성": {
+   "pos": {
+    "1B": {
+     "war": 3.25,
+     "lg": 1.78,
+     "rank": 2,
+     "starter": "디아즈",
+     "starter_share": 94,
+     "starter_war": 3.18,
+     "starter_age_2027": 31,
+     "backup_outs": 240,
+     "backup_inn": "80",
+     "backup_war": 0.07
+    },
+    "2B": {
+     "war": 1.32,
+     "lg": 1.36,
+     "rank": 5,
+     "starter": "류지혁",
+     "starter_share": 79,
+     "starter_war": 1.69,
+     "starter_age_2027": 33,
+     "backup_outs": 802,
+     "backup_inn": "267.1",
+     "backup_war": -0.31
+    },
+    "3B": {
+     "war": 0.18,
+     "lg": 2.2,
+     "rank": 10,
+     "starter": "전병우",
+     "starter_share": 60,
+     "starter_war": 1.43,
+     "starter_age_2027": 35,
+     "backup_outs": 1523,
+     "backup_inn": "507.2",
+     "backup_war": -1.17
+    },
+    "SS": {
+     "war": 0.53,
+     "lg": 1.34,
+     "rank": 7,
+     "starter": "이재현",
+     "starter_share": 49,
+     "starter_war": 1.43,
+     "starter_age_2027": 24,
+     "backup_outs": 1941,
+     "backup_inn": "647",
+     "backup_war": -0.9
+    }
+   },
+   "mid_backup_war": -2.38,
+   "mid_backup_inn": "1,422",
+   "mid_backup_share": 37.0,
+   "mid_starter_war": 4.41,
+   "mid_war": 2.03,
+   "backups": [
+    {
+     "name": "김영웅",
+     "age_2027": 24,
+     "inn": "425.1",
+     "outs": 1276,
+     "war_alloc": -1.16,
+     "war_season": -1.19,
+     "pos": {
+      "3B": "413.1",
+      "SS": "12"
+     }
+    },
+    {
+     "name": "양우현",
+     "age_2027": 27,
+     "inn": "295.1",
+     "outs": 886,
+     "war_alloc": -0.46,
+     "war_season": -0.46,
+     "pos": {
+      "2B": "107",
+      "3B": "1",
+      "SS": "187.1"
+     }
+    },
+    {
+     "name": "김상준",
+     "age_2027": 25,
+     "inn": "249.1",
+     "outs": 748,
+     "war_alloc": -0.36,
+     "war_season": -0.36,
+     "pos": {
+      "2B": "58.2",
+      "3B": "28",
+      "SS": "162.2"
+     }
+    },
+    {
+     "name": "박계범",
+     "age_2027": 31,
+     "inn": "173.2",
+     "outs": 521,
+     "war_alloc": -0.13,
+     "war_season": -0.13,
+     "pos": {
+      "2B": "23",
+      "3B": "29.2",
+      "SS": "121"
+     }
+    },
+    {
+     "name": "심재훈",
+     "age_2027": 21,
+     "inn": "143.2",
+     "outs": 431,
+     "war_alloc": -0.07,
+     "war_season": -0.07,
+     "pos": {
+      "2B": "40.2",
+      "SS": "103"
+     }
+    },
+    {
+     "name": "이해승",
+     "age_2027": 27,
+     "inn": "72",
+     "outs": 216,
+     "war_alloc": -0.25,
+     "war_season": -0.25,
+     "pos": {
+      "2B": "5",
+      "3B": "7",
+      "SS": "60"
+     }
+    },
+    {
+     "name": "김재상",
+     "age_2027": 23,
+     "inn": "30.2",
+     "outs": 92,
+     "war_alloc": -0.01,
+     "war_season": -0.01,
+     "pos": {
+      "2B": "29.2",
+      "SS": "1"
+     }
+    },
+    {
+     "name": "류지혁",
+     "age_2027": 33,
+     "inn": "27.2",
+     "outs": 83,
+     "war_alloc": 0.04,
+     "war_season": 1.69,
+     "pos": {
+      "3B": "27.2"
+     }
+    }
+   ],
+   "cap_room": 3.3,
+   "cap_room_franchise": 18.2,
+   "own_fa": [
+    "원태인",
+    "구자욱"
+   ],
+   "rank_2026": 2,
+   "mid_backup_war_rank_low": 1,
+   "mid_war_rank_low": 2,
+   "old_def_note": "mid_backup_* = 포지션별 최다 이닝 1명 외 전부(구 정의)",
+   "top3_starters": [
+    {
+     "name": "류지혁",
+     "inn": "1,040.1",
+     "war_alloc": 1.67
+    },
+    {
+     "name": "전병우",
+     "inn": "775.2",
+     "war_alloc": 1.36
+    },
+    {
+     "name": "이재현",
+     "inn": "633",
+     "war_alloc": 1.43
+    }
+   ],
+   "bk3_war": -2.43,
+   "bk3_outs": 4173,
+   "bk3_inn": "1,391",
+   "bk3_share": 36.2,
+   "bk3_top": [
+    {
+     "name": "김영웅",
+     "inn": "425.1",
+     "war_alloc": -1.16,
+     "war_season": -1.19,
+     "age_2027": 24
+    },
+    {
+     "name": "양우현",
+     "inn": "295.1",
+     "war_alloc": -0.46,
+     "war_season": -0.46,
+     "age_2027": 27
+    },
+    {
+     "name": "김상준",
+     "inn": "249.1",
+     "war_alloc": -0.36,
+     "war_season": -0.36,
+     "age_2027": 25
+    }
+   ],
+   "bk2b_war": -0.31,
+   "bk2b_outs": 802,
+   "bk2b_inn": "267.1",
+   "bk3_war_rank_low": 1,
+   "bk2b_war_rank_low": 3
+  },
+  "KIA": {
+   "pos": {
+    "1B": {
+     "war": 1.88,
+     "lg": 1.78,
+     "rank": 3,
+     "starter": "카스트로",
+     "starter_share": 31,
+     "starter_war": 3.05,
+     "starter_age_2027": 34,
+     "backup_outs": 2630,
+     "backup_inn": "876.2",
+     "backup_war": 0.36
+    },
+    "2B": {
+     "war": 1.12,
+     "lg": 1.36,
+     "rank": 6,
+     "starter": "김선빈",
+     "starter_share": 55,
+     "starter_war": 1.99,
+     "starter_age_2027": 38,
+     "backup_outs": 1721,
+     "backup_inn": "573.2",
+     "backup_war": -0.28
+    },
+    "3B": {
+     "war": 5.87,
+     "lg": 2.2,
+     "rank": 1,
+     "starter": "김도영",
+     "starter_share": 78,
+     "starter_war": 7.16,
+     "starter_age_2027": 24,
+     "backup_outs": 863,
+     "backup_inn": "287.2",
+     "backup_war": -0.35
+    },
+    "SS": {
+     "war": -0.48,
+     "lg": 1.34,
+     "rank": 9,
+     "starter": "박민",
+     "starter_share": 28,
+     "starter_war": -0.45,
+     "starter_age_2027": 26,
+     "backup_outs": 2756,
+     "backup_inn": "918.2",
+     "backup_war": -0.17
+    }
+   },
+   "mid_backup_war": -0.81,
+   "mid_backup_inn": "1,780",
+   "mid_backup_share": 46.4,
+   "mid_starter_war": 7.33,
+   "mid_war": 6.51,
+   "backups": [
+    {
+     "name": "김규성",
+     "age_2027": 30,
+     "inn": "425",
+     "outs": 1275,
+     "war_alloc": -0.19,
+     "war_season": -0.24,
+     "pos": {
+      "2B": "185.2",
+      "3B": "24.1",
+      "SS": "215"
+     }
+    },
+    {
+     "name": "하주석",
+     "age_2027": 33,
+     "inn": "342",
+     "outs": 1026,
+     "war_alloc": 0.14,
+     "war_season": 0.21,
+     "pos": {
+      "2B": "38",
+      "SS": "304"
+     }
+    },
+    {
+     "name": "정현창",
+     "age_2027": 21,
+     "inn": "316",
+     "outs": 948,
+     "war_alloc": -0.41,
+     "war_season": -0.41,
+     "pos": {
+      "2B": "69.2",
+      "3B": "22",
+      "SS": "224.1"
+     }
+    },
+    {
+     "name": "데일",
+     "age_2027": 27,
+     "inn": "252.1",
+     "outs": 757,
+     "war_alloc": 0.13,
+     "war_season": 0.14,
+     "pos": {
+      "2B": "78",
+      "SS": "174.1"
+     }
+    },
+    {
+     "name": "박민",
+     "age_2027": 26,
+     "inn": "177.1",
+     "outs": 532,
+     "war_alloc": -0.15,
+     "war_season": -0.45,
+     "pos": {
+      "2B": "67.1",
+      "3B": "110"
+     }
+    },
+    {
+     "name": "변우혁",
+     "age_2027": 27,
+     "inn": "102",
+     "outs": 306,
+     "war_alloc": -0.14,
+     "war_season": -0.27,
+     "pos": {
+      "3B": "102"
+     }
+    },
+    {
+     "name": "이호연",
+     "age_2027": 32,
+     "inn": "80.1",
+     "outs": 241,
+     "war_alloc": 0.14,
+     "war_season": 0.2,
+     "pos": {
+      "2B": "73",
+      "3B": "7.1"
+     }
+    },
+    {
+     "name": "윤도현",
+     "age_2027": 24,
+     "inn": "78",
+     "outs": 234,
+     "war_alloc": -0.35,
+     "war_season": -0.71,
+     "pos": {
+      "2B": "56",
+      "3B": "22"
+     }
+    }
+   ],
+   "cap_room": 40.2,
+   "cap_room_franchise": 47.7,
+   "own_fa": [
+    "김태군",
+    "김호령"
+   ],
+   "rank_2026": 3,
+   "mid_backup_war_rank_low": 3,
+   "mid_war_rank_low": 7,
+   "old_def_note": "mid_backup_* = 포지션별 최다 이닝 1명 외 전부(구 정의)",
+   "top3_starters": [
+    {
+     "name": "김도영",
+     "inn": "992",
+     "war_alloc": 6.22
+    },
+    {
+     "name": "김선빈",
+     "inn": "706",
+     "war_alloc": 1.41
+    },
+    {
+     "name": "박민",
+     "inn": "538.1",
+     "war_alloc": -0.45
+    }
+   ],
+   "bk3_war": -0.66,
+   "bk3_outs": 4802,
+   "bk3_inn": "1,600.2",
+   "bk3_share": 41.7,
+   "bk3_top": [
+    {
+     "name": "김규성",
+     "inn": "425",
+     "war_alloc": -0.19,
+     "war_season": -0.24,
+     "age_2027": 30
+    },
+    {
+     "name": "하주석",
+     "inn": "342",
+     "war_alloc": 0.14,
+     "war_season": 0.21,
+     "age_2027": 33
+    },
+    {
+     "name": "정현창",
+     "inn": "316",
+     "war_alloc": -0.41,
+     "war_season": -0.41,
+     "age_2027": 21
+    }
+   ],
+   "bk2b_war": -0.28,
+   "bk2b_outs": 1721,
+   "bk2b_inn": "573.2",
+   "bk3_war_rank_low": 4,
+   "bk2b_war_rank_low": 4
+  },
+  "LG": {
+   "pos": {
+    "1B": {
+     "war": 5.39,
+     "lg": 1.78,
+     "rank": 1,
+     "starter": "오스틴",
+     "starter_share": 57,
+     "starter_war": 7.09,
+     "starter_age_2027": 34,
+     "backup_outs": 1644,
+     "backup_inn": "548",
+     "backup_war": 1.21
+    },
+    "2B": {
+     "war": 0.23,
+     "lg": 1.36,
+     "rank": 9,
+     "starter": "신민재",
+     "starter_share": 80,
+     "starter_war": 0.19,
+     "starter_age_2027": 31,
+     "backup_outs": 759,
+     "backup_inn": "253",
+     "backup_war": 0.04
+    },
+    "3B": {
+     "war": 1.44,
+     "lg": 2.2,
+     "rank": 7,
+     "starter": "문보경",
+     "starter_share": 36,
+     "starter_war": 1.33,
+     "starter_age_2027": 27,
+     "backup_outs": 2449,
+     "backup_inn": "816.1",
+     "backup_war": 0.71
+    },
+    "SS": {
+     "war": 1.88,
+     "lg": 1.34,
+     "rank": 4,
+     "starter": "오지환",
+     "starter_share": 74,
+     "starter_war": 1.65,
+     "starter_age_2027": 37,
+     "backup_outs": 1002,
+     "backup_inn": "334",
+     "backup_war": 0.23
+    }
+   },
+   "mid_backup_war": 0.97,
+   "mid_backup_inn": "1,403.1",
+   "mid_backup_share": 36.7,
+   "mid_starter_war": 2.57,
+   "mid_war": 3.55,
+   "backups": [
+    {
+     "name": "구본혁",
+     "age_2027": 30,
+     "inn": "878.1",
+     "outs": 2635,
+     "war_alloc": 0.91,
+     "war_season": 0.92,
+     "pos": {
+      "2B": "208",
+      "3B": "388.1",
+      "SS": "282"
+     }
+    },
+    {
+     "name": "천성호",
+     "age_2027": 30,
+     "inn": "258.2",
+     "outs": 776,
+     "war_alloc": 0.38,
+     "war_season": 0.66,
+     "pos": {
+      "3B": "258.2"
+     }
+    },
+    {
+     "name": "이영빈",
+     "age_2027": 25,
+     "inn": "197.1",
+     "outs": 592,
+     "war_alloc": -0.36,
+     "war_season": -0.45,
+     "pos": {
+      "2B": "35",
+      "3B": "116.2",
+      "SS": "45.2"
+     }
+    },
+    {
+     "name": "문정빈",
+     "age_2027": 24,
+     "inn": "43",
+     "outs": 129,
+     "war_alloc": 0.13,
+     "war_season": 1.94,
+     "pos": {
+      "3B": "43"
+     }
+    },
+    {
+     "name": "손용준",
+     "age_2027": 27,
+     "inn": "14.1",
+     "outs": 43,
+     "war_alloc": 0.04,
+     "war_season": 0.05,
+     "pos": {
+      "3B": "8",
+      "SS": "6.1"
+     }
+    },
+    {
+     "name": "강민균",
+     "age_2027": 27,
+     "inn": "11.2",
+     "outs": 35,
+     "war_alloc": -0.14,
+     "war_season": -0.16,
+     "pos": {
+      "2B": "10",
+      "3B": "1.2"
+     }
+    }
+   ],
+   "cap_room": 29.1,
+   "cap_room_franchise": 39.4,
+   "own_fa": [
+    "박동원",
+    "홍창기"
+   ],
+   "rank_2026": 4,
+   "mid_backup_war_rank_low": 10,
+   "mid_war_rank_low": 4,
+   "old_def_note": "mid_backup_* = 포지션별 최다 이닝 1명 외 전부(구 정의)",
+   "top3_starters": [
+    {
+     "name": "신민재",
+     "inn": "1,020.2",
+     "war_alloc": 0.19
+    },
+    {
+     "name": "오지환",
+     "inn": "939.2",
+     "war_alloc": 1.65
+    },
+    {
+     "name": "구본혁",
+     "inn": "878.1",
+     "war_alloc": 0.91
+    }
+   ],
+   "bk3_war": 0.8,
+   "bk3_outs": 2947,
+   "bk3_inn": "982.1",
+   "bk3_share": 25.7,
+   "bk3_top": [
+    {
+     "name": "문보경",
+     "inn": "457.1",
+     "war_alloc": 0.74,
+     "war_season": 1.33,
+     "age_2027": 27
+    },
+    {
+     "name": "천성호",
+     "inn": "258.2",
+     "war_alloc": 0.38,
+     "war_season": 0.66,
+     "age_2027": 30
+    },
+    {
+     "name": "이영빈",
+     "inn": "197.1",
+     "war_alloc": -0.36,
+     "war_season": -0.45,
+     "age_2027": 25
+    }
+   ],
+   "bk2b_war": 0.04,
+   "bk2b_outs": 759,
+   "bk2b_inn": "253",
+   "bk3_war_rank_low": 9,
+   "bk2b_war_rank_low": 8
+  },
+  "두산": {
+   "pos": {
+    "1B": {
+     "war": 0.98,
+     "lg": 1.78,
+     "rank": 8,
+     "starter": "강승호",
+     "starter_share": 32,
+     "starter_war": 0.92,
+     "starter_age_2027": 33,
+     "backup_outs": 2606,
+     "backup_inn": "868.2",
+     "backup_war": 0.38
+    },
+    "2B": {
+     "war": 2.75,
+     "lg": 1.36,
+     "rank": 2,
+     "starter": "박준순",
+     "starter_share": 55,
+     "starter_war": 2.85,
+     "starter_age_2027": 21,
+     "backup_outs": 1720,
+     "backup_inn": "573.1",
+     "backup_war": 0.13
+    },
+    "3B": {
+     "war": 2.09,
+     "lg": 2.2,
+     "rank": 5,
+     "starter": "안재석",
+     "starter_share": 72,
+     "starter_war": 1.88,
+     "starter_age_2027": 25,
+     "backup_outs": 1077,
+     "backup_inn": "359",
+     "backup_war": 0.21
+    },
+    "SS": {
+     "war": 2.39,
+     "lg": 1.34,
+     "rank": 3,
+     "starter": "박찬호",
+     "starter_share": 92,
+     "starter_war": 2.41,
+     "starter_age_2027": 32,
+     "backup_outs": 310,
+     "backup_inn": "103.1",
+     "backup_war": -0.0
+    }
+   },
+   "mid_backup_war": 0.34,
+   "mid_backup_inn": "1,035.2",
+   "mid_backup_share": 26.9,
+   "mid_starter_war": 6.88,
+   "mid_war": 7.23,
+   "backups": [
+    {
+     "name": "박지훈",
+     "age_2027": 27,
+     "inn": "344.2",
+     "outs": 1034,
+     "war_alloc": 0.37,
+     "war_season": 0.68,
+     "pos": {
+      "3B": "292.1",
+      "SS": "52.1"
+     }
+    },
+    {
+     "name": "이유찬",
+     "age_2027": 29,
+     "inn": "319.1",
+     "outs": 958,
+     "war_alloc": -0.37,
+     "war_season": -0.43,
+     "pos": {
+      "2B": "245.1",
+      "3B": "23",
+      "SS": "51"
+     }
+    },
+    {
+     "name": "강승호",
+     "age_2027": 33,
+     "inn": "184.1",
+     "outs": 553,
+     "war_alloc": 0.27,
+     "war_season": 0.92,
+     "pos": {
+      "2B": "184.1"
+     }
+    },
+    {
+     "name": "오명진",
+     "age_2027": 26,
+     "inn": "143.2",
+     "outs": 431,
+     "war_alloc": 0.15,
+     "war_season": 0.32,
+     "pos": {
+      "2B": "143.2"
+     }
+    },
+    {
+     "name": "임종성",
+     "age_2027": 22,
+     "inn": "43.2",
+     "outs": 131,
+     "war_alloc": -0.08,
+     "war_season": -0.1,
+     "pos": {
+      "3B": "43.2"
+     }
+    }
+   ],
+   "cap_room": 38.6,
+   "cap_room_franchise": 49.1,
+   "own_fa": [
+    "양의지",
+    "정수빈"
+   ],
+   "rank_2026": 5,
+   "mid_backup_war_rank_low": 9,
+   "mid_war_rank_low": 8,
+   "old_def_note": "mid_backup_* = 포지션별 최다 이닝 1명 외 전부(구 정의)",
+   "top3_starters": [
+    {
+     "name": "박찬호",
+     "inn": "1,179.1",
+     "war_alloc": 2.39
+    },
+    {
+     "name": "안재석",
+     "inn": "923.2",
+     "war_alloc": 1.88
+    },
+    {
+     "name": "박준순",
+     "inn": "709.1",
+     "war_alloc": 2.61
+    }
+   ],
+   "bk3_war": 0.34,
+   "bk3_outs": 3107,
+   "bk3_inn": "1,035.2",
+   "bk3_share": 26.9,
+   "bk3_top": [
+    {
+     "name": "박지훈",
+     "inn": "344.2",
+     "war_alloc": 0.37,
+     "war_season": 0.68,
+     "age_2027": 27
+    },
+    {
+     "name": "이유찬",
+     "inn": "319.1",
+     "war_alloc": -0.37,
+     "war_season": -0.43,
+     "age_2027": 29
+    },
+    {
+     "name": "강승호",
+     "inn": "184.1",
+     "war_alloc": 0.27,
+     "war_season": 0.92,
+     "age_2027": 33
+    }
+   ],
+   "bk2b_war": 0.13,
+   "bk2b_outs": 1720,
+   "bk2b_inn": "573.1",
+   "bk3_war_rank_low": 8,
+   "bk2b_war_rank_low": 9
+  },
+  "SSG": {
+   "pos": {
+    "1B": {
+     "war": 0.47,
+     "lg": 1.78,
+     "rank": 10,
+     "starter": "전의산",
+     "starter_share": 52,
+     "starter_war": 0.36,
+     "starter_age_2027": 27,
+     "backup_outs": 1814,
+     "backup_inn": "604.2",
+     "backup_war": 0.11
+    },
+    "2B": {
+     "war": 1.01,
+     "lg": 1.36,
+     "rank": 7,
+     "starter": "정준재",
+     "starter_share": 84,
+     "starter_war": 1.07,
+     "starter_age_2027": 24,
+     "backup_outs": 625,
+     "backup_inn": "208.1",
+     "backup_war": -0.06
+    },
+    "3B": {
+     "war": 2.32,
+     "lg": 2.2,
+     "rank": 4,
+     "starter": "최정",
+     "starter_share": 30,
+     "starter_war": 2.88,
+     "starter_age_2027": 40,
+     "backup_outs": 2674,
+     "backup_inn": "891.1",
+     "backup_war": 0.45
+    },
+    "SS": {
+     "war": 4.96,
+     "lg": 1.34,
+     "rank": 1,
+     "starter": "박성한",
+     "starter_share": 91,
+     "starter_war": 5.03,
+     "starter_age_2027": 29,
+     "backup_outs": 351,
+     "backup_inn": "117",
+     "backup_war": -0.06
+    }
+   },
+   "mid_backup_war": 0.33,
+   "mid_backup_inn": "1,216.2",
+   "mid_backup_share": 31.9,
+   "mid_starter_war": 7.97,
+   "mid_war": 8.29,
+   "backups": [
+    {
+     "name": "안상현",
+     "age_2027": 30,
+     "inn": "544.1",
+     "outs": 1633,
+     "war_alloc": -0.01,
+     "war_season": -0.01,
+     "pos": {
+      "2B": "127",
+      "3B": "359.1",
+      "SS": "58"
+     }
+    },
+    {
+     "name": "고명준",
+     "age_2027": 25,
+     "inn": "314.1",
+     "outs": 943,
+     "war_alloc": 0.66,
+     "war_season": 0.97,
+     "pos": {
+      "3B": "314.1"
+     }
+    },
+    {
+     "name": "홍대인",
+     "age_2027": 26,
+     "inn": "196",
+     "outs": 588,
+     "war_alloc": 0.12,
+     "war_season": 0.12,
+     "pos": {
+      "2B": "35",
+      "3B": "129.1",
+      "SS": "31.2"
+     }
+    },
+    {
+     "name": "안재연",
+     "age_2027": 24,
+     "inn": "66.1",
+     "outs": 199,
+     "war_alloc": -0.2,
+     "war_season": -0.24,
+     "pos": {
+      "2B": "37",
+      "3B": "17",
+      "SS": "12.1"
+     }
+    },
+    {
+     "name": "김민준",
+     "age_2027": 23,
+     "inn": "29",
+     "outs": 87,
+     "war_alloc": -0.12,
+     "war_season": -0.12,
+     "pos": {
+      "2B": "1",
+      "3B": "15",
+      "SS": "13"
+     }
+    },
+    {
+     "name": "김요셉",
+     "age_2027": 20,
+     "inn": "27",
+     "outs": 81,
+     "war_alloc": -0.2,
+     "war_season": -0.21,
+     "pos": {
+      "3B": "27"
+     }
+    },
+    {
+     "name": "최윤석",
+     "age_2027": 21,
+     "inn": "26.1",
+     "outs": 79,
+     "war_alloc": 0.01,
+     "war_season": 0.01,
+     "pos": {
+      "3B": "26.1"
+     }
+    }
+   ],
+   "cap_room": 51.3,
+   "cap_room_franchise": 65.0,
+   "own_fa": [
+    "최지훈"
+   ],
+   "rank_2026": 6,
+   "mid_backup_war_rank_low": 7,
+   "mid_war_rank_low": 10,
+   "old_def_note": "mid_backup_* = 포지션별 최다 이닝 1명 외 전부(구 정의)",
+   "top3_starters": [
+    {
+     "name": "박성한",
+     "inn": "1,153.1",
+     "war_alloc": 5.03
+    },
+    {
+     "name": "정준재",
+     "inn": "1,062",
+     "war_alloc": 1.07
+    },
+    {
+     "name": "안상현",
+     "inn": "544.1",
+     "war_alloc": -0.01
+    }
+   ],
+   "bk3_war": 2.21,
+   "bk3_outs": 3154,
+   "bk3_inn": "1,051.1",
+   "bk3_share": 27.6,
+   "bk3_top": [
+    {
+     "name": "최정",
+     "inn": "379",
+     "war_alloc": 1.87,
+     "war_season": 2.88,
+     "age_2027": 40
+    },
+    {
+     "name": "고명준",
+     "inn": "314.1",
+     "war_alloc": 0.66,
+     "war_season": 0.97,
+     "age_2027": 25
+    },
+    {
+     "name": "홍대인",
+     "inn": "196",
+     "war_alloc": 0.12,
+     "war_season": 0.12,
+     "age_2027": 26
+    }
+   ],
+   "bk2b_war": -0.06,
+   "bk2b_outs": 625,
+   "bk2b_inn": "208.1",
+   "bk3_war_rank_low": 10,
+   "bk2b_war_rank_low": 7
+  },
+  "롯데": {
+   "pos": {
+    "1B": {
+     "war": 0.5,
+     "lg": 1.78,
+     "rank": 9,
+     "starter": "나승엽",
+     "starter_share": 56,
+     "starter_war": 0.81,
+     "starter_age_2027": 25,
+     "backup_outs": 1692,
+     "backup_inn": "564",
+     "backup_war": -0.21
+    },
+    "2B": {
+     "war": 0.87,
+     "lg": 1.36,
+     "rank": 8,
+     "starter": "고승민",
+     "starter_share": 52,
+     "starter_war": 1.7,
+     "starter_age_2027": 27,
+     "backup_outs": 1831,
+     "backup_inn": "610.1",
+     "backup_war": -0.35
+    },
+    "3B": {
+     "war": 0.81,
+     "lg": 2.2,
+     "rank": 9,
+     "starter": "한동희",
+     "starter_share": 39,
+     "starter_war": 2.71,
+     "starter_age_2027": 28,
+     "backup_outs": 2321,
+     "backup_inn": "773.2",
+     "backup_war": -0.74
+    },
+    "SS": {
+     "war": 0.62,
+     "lg": 1.34,
+     "rank": 6,
+     "starter": "전민재",
+     "starter_share": 88,
+     "starter_war": 0.9,
+     "starter_age_2027": 28,
+     "backup_outs": 465,
+     "backup_inn": "155",
+     "backup_war": -0.28
+    }
+   },
+   "mid_backup_war": -1.37,
+   "mid_backup_inn": "1,539",
+   "mid_backup_share": 40.2,
+   "mid_starter_war": 3.67,
+   "mid_war": 2.3,
+   "backups": [
+    {
+     "name": "한태양",
+     "age_2027": 24,
+     "inn": "446",
+     "outs": 1338,
+     "war_alloc": -0.03,
+     "war_season": -0.03,
+     "pos": {
+      "2B": "385.2",
+      "3B": "60.1"
+     }
+    },
+    {
+     "name": "박승욱",
+     "age_2027": 35,
+     "inn": "358",
+     "outs": 1074,
+     "war_alloc": -0.39,
+     "war_season": -0.43,
+     "pos": {
+      "2B": "67",
+      "3B": "278.1",
+      "SS": "12.2"
+     }
+    },
+    {
+     "name": "손호영",
+     "age_2027": 33,
+     "inn": "264.1",
+     "outs": 793,
+     "war_alloc": -0.28,
+     "war_season": -0.41,
+     "pos": {
+      "2B": "62.1",
+      "3B": "202"
+     }
+    },
+    {
+     "name": "김세민",
+     "age_2027": 24,
+     "inn": "158",
+     "outs": 474,
+     "war_alloc": -0.14,
+     "war_season": -0.15,
+     "pos": {
+      "3B": "70.1",
+      "SS": "87.2"
+     }
+    },
+    {
+     "name": "이호준",
+     "age_2027": 23,
+     "inn": "144",
+     "outs": 432,
+     "war_alloc": -0.32,
+     "war_season": -0.32,
+     "pos": {
+      "2B": "87.1",
+      "3B": "5.2",
+      "SS": "51"
+     }
+    },
+    {
+     "name": "노진혁",
+     "age_2027": 38,
+     "inn": "67",
+     "outs": 201,
+     "war_alloc": -0.12,
+     "war_season": -0.67,
+     "pos": {
+      "3B": "67"
+     }
+    },
+    {
+     "name": "박찬형",
+     "age_2027": 25,
+     "inn": "64",
+     "outs": 192,
+     "war_alloc": 0.08,
+     "war_season": 0.08,
+     "pos": {
+      "2B": "7",
+      "3B": "57"
+     }
+    },
+    {
+     "name": "김민성",
+     "age_2027": 39,
+     "inn": "33",
+     "outs": 99,
+     "war_alloc": -0.09,
+     "war_season": -0.16,
+     "pos": {
+      "3B": "33"
+     }
+    }
+   ],
+   "cap_room": 77.0,
+   "cap_room_franchise": 86.0,
+   "own_fa": [],
+   "rank_2026": 7,
+   "mid_backup_war_rank_low": 2,
+   "mid_war_rank_low": 3,
+   "old_def_note": "mid_backup_* = 포지션별 최다 이닝 1명 외 전부(구 정의)",
+   "top3_starters": [
+    {
+     "name": "전민재",
+     "inn": "1,122",
+     "war_alloc": 0.9
+    },
+    {
+     "name": "고승민",
+     "inn": "665.2",
+     "war_alloc": 1.22
+    },
+    {
+     "name": "한동희",
+     "inn": "502.1",
+     "war_alloc": 1.55
+    }
+   ],
+   "bk3_war": -1.37,
+   "bk3_outs": 4614,
+   "bk3_inn": "1,538",
+   "bk3_share": 40.2,
+   "bk3_top": [
+    {
+     "name": "한태양",
+     "inn": "446",
+     "war_alloc": -0.03,
+     "war_season": -0.03,
+     "age_2027": 24
+    },
+    {
+     "name": "박승욱",
+     "inn": "358",
+     "war_alloc": -0.39,
+     "war_season": -0.43,
+     "age_2027": 35
+    },
+    {
+     "name": "손호영",
+     "inn": "264.1",
+     "war_alloc": -0.28,
+     "war_season": -0.41,
+     "age_2027": 33
+    }
+   ],
+   "bk2b_war": -0.35,
+   "bk2b_outs": 1831,
+   "bk2b_inn": "610.1",
+   "bk3_war_rank_low": 2,
+   "bk2b_war_rank_low": 2
+  },
+  "NC": {
+   "pos": {
+    "1B": {
+     "war": 1.27,
+     "lg": 1.78,
+     "rank": 6,
+     "starter": "블레인",
+     "starter_share": 35,
+     "starter_war": 0.29,
+     "starter_age_2027": 30,
+     "backup_outs": 2481,
+     "backup_inn": "827",
+     "backup_war": 1.01
+    },
+    "2B": {
+     "war": 3.05,
+     "lg": 1.36,
+     "rank": 1,
+     "starter": "박민우",
+     "starter_share": 73,
+     "starter_war": 3.58,
+     "starter_age_2027": 34,
+     "backup_outs": 1054,
+     "backup_inn": "351.1",
+     "backup_war": -0.11
+    },
+    "3B": {
+     "war": 1.83,
+     "lg": 2.2,
+     "rank": 6,
+     "starter": "김휘집",
+     "starter_share": 53,
+     "starter_war": 2.38,
+     "starter_age_2027": 25,
+     "backup_outs": 1795,
+     "backup_inn": "598.1",
+     "backup_war": -0.41
+    },
+    "SS": {
+     "war": 3.15,
+     "lg": 1.34,
+     "rank": 2,
+     "starter": "김주원",
+     "starter_share": 84,
+     "starter_war": 3.11,
+     "starter_age_2027": 25,
+     "backup_outs": 602,
+     "backup_inn": "200.2",
+     "backup_war": 0.07
+    }
+   },
+   "mid_backup_war": -0.45,
+   "mid_backup_inn": "1,150.1",
+   "mid_backup_share": 30.0,
+   "mid_starter_war": 8.47,
+   "mid_war": 8.03,
+   "backups": [
+    {
+     "name": "김한별",
+     "age_2027": 26,
+     "inn": "416.2",
+     "outs": 1250,
+     "war_alloc": 0.05,
+     "war_season": 0.05,
+     "pos": {
+      "2B": "138.1",
+      "3B": "159",
+      "SS": "119.1"
+     }
+    },
+    {
+     "name": "서호철",
+     "age_2027": 31,
+     "inn": "258.1",
+     "outs": 775,
+     "war_alloc": -0.24,
+     "war_season": -0.31,
+     "pos": {
+      "2B": "50",
+      "3B": "208.1"
+     }
+    },
+    {
+     "name": "도태훈",
+     "age_2027": 34,
+     "inn": "155.2",
+     "outs": 467,
+     "war_alloc": -0.15,
+     "war_season": -0.23,
+     "pos": {
+      "2B": "33.1",
+      "3B": "112.1",
+      "SS": "10"
+     }
+    },
+    {
+     "name": "신재인",
+     "age_2027": 20,
+     "inn": "123.2",
+     "outs": 371,
+     "war_alloc": -0.14,
+     "war_season": -0.33,
+     "pos": {
+      "3B": "116.2",
+      "SS": "7"
+     }
+    },
+    {
+     "name": "홍종표",
+     "age_2027": 27,
+     "inn": "77",
+     "outs": 231,
+     "war_alloc": -0.06,
+     "war_season": -0.06,
+     "pos": {
+      "2B": "55",
+      "SS": "22"
+     }
+    },
+    {
+     "name": "김휘집",
+     "age_2027": 25,
+     "inn": "39.1",
+     "outs": 118,
+     "war_alloc": 0.13,
+     "war_season": 2.38,
+     "pos": {
+      "SS": "39.1"
+     }
+    },
+    {
+     "name": "최정원",
+     "age_2027": 27,
+     "inn": "34",
+     "outs": 102,
+     "war_alloc": 0.0,
+     "war_season": 0.06,
+     "pos": {
+      "2B": "32",
+      "3B": "2"
+     }
+    },
+    {
+     "name": "한재환",
+     "age_2027": 26,
+     "inn": "30",
+     "outs": 90,
+     "war_alloc": 0.02,
+     "war_season": 0.06,
+     "pos": {
+      "2B": "30"
+     }
+    },
+    {
+     "name": "허윤",
+     "age_2027": 20,
+     "inn": "10.2",
+     "outs": 32,
+     "war_alloc": -0.01,
+     "war_season": -0.02,
+     "pos": {
+      "2B": "10.2"
+     }
+    }
+   ],
+   "cap_room": 87.1,
+   "cap_room_franchise": 96.6,
+   "own_fa": [
+    "권희동"
+   ],
+   "rank_2026": 8,
+   "mid_backup_war_rank_low": 5,
+   "mid_war_rank_low": 9,
+   "old_def_note": "mid_backup_* = 포지션별 최다 이닝 1명 외 전부(구 정의)",
+   "top3_starters": [
+    {
+     "name": "김주원",
+     "inn": "1,077.2",
+     "war_alloc": 3.08
+    },
+    {
+     "name": "박민우",
+     "inn": "927",
+     "war_alloc": 3.16
+    },
+    {
+     "name": "김휘집",
+     "inn": "719.1",
+     "war_alloc": 2.37
+    }
+   ],
+   "bk3_war": -0.58,
+   "bk3_outs": 3333,
+   "bk3_inn": "1,111",
+   "bk3_share": 29.0,
+   "bk3_top": [
+    {
+     "name": "김한별",
+     "inn": "416.2",
+     "war_alloc": 0.05,
+     "war_season": 0.05,
+     "age_2027": 26
+    },
+    {
+     "name": "서호철",
+     "inn": "258.1",
+     "war_alloc": -0.24,
+     "war_season": -0.31,
+     "age_2027": 31
+    },
+    {
+     "name": "도태훈",
+     "inn": "155.2",
+     "war_alloc": -0.15,
+     "war_season": -0.23,
+     "age_2027": 34
+    }
+   ],
+   "bk2b_war": -0.11,
+   "bk2b_outs": 1054,
+   "bk2b_inn": "351.1",
+   "bk3_war_rank_low": 5,
+   "bk2b_war_rank_low": 6
+  },
+  "한화": {
+   "pos": {
+    "1B": {
+     "war": 1.26,
+     "lg": 1.78,
+     "rank": 7,
+     "starter": "김태연",
+     "starter_share": 65,
+     "starter_war": 0.8,
+     "starter_age_2027": 30,
+     "backup_outs": 1324,
+     "backup_inn": "441.1",
+     "backup_war": 0.56
+    },
+    "2B": {
+     "war": -0.52,
+     "lg": 1.36,
+     "rank": 10,
+     "starter": "이도윤",
+     "starter_share": 57,
+     "starter_war": -0.17,
+     "starter_age_2027": 31,
+     "backup_outs": 1645,
+     "backup_inn": "548.1",
+     "backup_war": -0.38
+    },
+    "3B": {
+     "war": 3.57,
+     "lg": 2.2,
+     "rank": 2,
+     "starter": "노시환",
+     "starter_share": 84,
+     "starter_war": 3.48,
+     "starter_age_2027": 27,
+     "backup_outs": 609,
+     "backup_inn": "203",
+     "backup_war": 0.23
+    },
+    "SS": {
+     "war": 1.01,
+     "lg": 1.34,
+     "rank": 5,
+     "starter": "심우준",
+     "starter_share": 77,
+     "starter_war": 0.76,
+     "starter_age_2027": 32,
+     "backup_outs": 888,
+     "backup_inn": "296",
+     "backup_war": 0.25
+    }
+   },
+   "mid_backup_war": 0.1,
+   "mid_backup_inn": "1,047.1",
+   "mid_backup_share": 27.5,
+   "mid_starter_war": 3.96,
+   "mid_war": 4.06,
+   "backups": [
+    {
+     "name": "박정현",
+     "age_2027": 26,
+     "inn": "297",
+     "outs": 891,
+     "war_alloc": 0.55,
+     "war_season": 0.59,
+     "pos": {
+      "3B": "137",
+      "SS": "160"
+     }
+    },
+    {
+     "name": "황영묵",
+     "age_2027": 28,
+     "inn": "294.1",
+     "outs": 883,
+     "war_alloc": -0.29,
+     "war_season": -0.29,
+     "pos": {
+      "2B": "283.1",
+      "SS": "11"
+     }
+    },
+    {
+     "name": "하주석",
+     "age_2027": 33,
+     "inn": "170",
+     "outs": 510,
+     "war_alloc": 0.07,
+     "war_season": 0.21,
+     "pos": {
+      "2B": "170"
+     }
+    },
+    {
+     "name": "이도윤",
+     "age_2027": 31,
+     "inn": "136",
+     "outs": 408,
+     "war_alloc": -0.03,
+     "war_season": -0.17,
+     "pos": {
+      "3B": "20",
+      "SS": "116"
+     }
+    },
+    {
+     "name": "정은원",
+     "age_2027": 27,
+     "inn": "93",
+     "outs": 279,
+     "war_alloc": -0.17,
+     "war_season": -0.18,
+     "pos": {
+      "2B": "85",
+      "3B": "8"
+     }
+    },
+    {
+     "name": "김태연",
+     "age_2027": 30,
+     "inn": "37",
+     "outs": 111,
+     "war_alloc": 0.03,
+     "war_season": 0.8,
+     "pos": {
+      "3B": "37"
+     }
+    },
+    {
+     "name": "최유빈",
+     "age_2027": 25,
+     "inn": "14",
+     "outs": 42,
+     "war_alloc": -0.02,
+     "war_season": -0.02,
+     "pos": {
+      "2B": "10",
+      "SS": "4"
+     }
+    }
+   ],
+   "cap_room": 32.0,
+   "cap_room_franchise": 42.6,
+   "own_fa": [],
+   "rank_2026": 9,
+   "mid_backup_war_rank_low": 6,
+   "mid_war_rank_low": 5,
+   "old_def_note": "mid_backup_* = 포지션별 최다 이닝 1명 외 전부(구 정의)",
+   "top3_starters": [
+    {
+     "name": "노시환",
+     "inn": "1,067.2",
+     "war_alloc": 3.34
+    },
+    {
+     "name": "심우준",
+     "inn": "974.2",
+     "war_alloc": 0.76
+    },
+    {
+     "name": "이도윤",
+     "inn": "858.1",
+     "war_alloc": -0.17
+    }
+   ],
+   "bk3_war": 0.13,
+   "bk3_outs": 2734,
+   "bk3_inn": "911.1",
+   "bk3_share": 23.9,
+   "bk3_top": [
+    {
+     "name": "박정현",
+     "inn": "297",
+     "war_alloc": 0.55,
+     "war_season": 0.59,
+     "age_2027": 26
+    },
+    {
+     "name": "황영묵",
+     "inn": "294.1",
+     "war_alloc": -0.29,
+     "war_season": -0.29,
+     "age_2027": 28
+    },
+    {
+     "name": "하주석",
+     "inn": "170",
+     "war_alloc": 0.07,
+     "war_season": 0.21,
+     "age_2027": 33
+    }
+   ],
+   "bk2b_war": -0.38,
+   "bk2b_outs": 1645,
+   "bk2b_inn": "548.1",
+   "bk3_war_rank_low": 6,
+   "bk2b_war_rank_low": 1
+  },
+  "키움": {
+   "pos": {
+    "1B": {
+     "war": 1.32,
+     "lg": 1.78,
+     "rank": 5,
+     "starter": "최주환",
+     "starter_share": 34,
+     "starter_war": -0.03,
+     "starter_age_2027": 39,
+     "backup_outs": 2514,
+     "backup_inn": "838",
+     "backup_war": 1.34
+    },
+    "2B": {
+     "war": 1.84,
+     "lg": 1.36,
+     "rank": 4,
+     "starter": "서건창",
+     "starter_share": 53,
+     "starter_war": 2.6,
+     "starter_age_2027": 38,
+     "backup_outs": 1804,
+     "backup_inn": "601.1",
+     "backup_war": -0.24
+    },
+    "3B": {
+     "war": 0.87,
+     "lg": 2.2,
+     "rank": 8,
+     "starter": "김웅빈",
+     "starter_share": 36,
+     "starter_war": 1.27,
+     "starter_age_2027": 31,
+     "backup_outs": 2418,
+     "backup_inn": "806",
+     "backup_war": -0.04
+    },
+    "SS": {
+     "war": -0.8,
+     "lg": 1.34,
+     "rank": 10,
+     "starter": "권혁빈",
+     "starter_share": 64,
+     "starter_war": -0.35,
+     "starter_age_2027": 22,
+     "backup_outs": 1383,
+     "backup_inn": "461",
+     "backup_war": -0.45
+    }
+   },
+   "mid_backup_war": -0.73,
+   "mid_backup_inn": "1,868.1",
+   "mid_backup_share": 49.1,
+   "mid_starter_war": 2.65,
+   "mid_war": 1.91,
+   "backups": [
+    {
+     "name": "여동욱",
+     "age_2027": 22,
+     "inn": "385",
+     "outs": 1155,
+     "war_alloc": 0.2,
+     "war_season": 0.21,
+     "pos": {
+      "3B": "385"
+     }
+    },
+    {
+     "name": "안치홍",
+     "age_2027": 37,
+     "inn": "283.2",
+     "outs": 851,
+     "war_alloc": 0.28,
+     "war_season": 0.83,
+     "pos": {
+      "2B": "282.2",
+      "SS": "1"
+     }
+    },
+    {
+     "name": "오선진",
+     "age_2027": 38,
+     "inn": "227.1",
+     "outs": 682,
+     "war_alloc": -0.27,
+     "war_season": -0.27,
+     "pos": {
+      "2B": "12",
+      "3B": "36",
+      "SS": "179.1"
+     }
+    },
+    {
+     "name": "어준서",
+     "age_2027": 21,
+     "inn": "201.2",
+     "outs": 605,
+     "war_alloc": -0.07,
+     "war_season": -0.07,
+     "pos": {
+      "3B": "54",
+      "SS": "147.2"
+     }
+    },
+    {
+     "name": "최재영",
+     "age_2027": 20,
+     "inn": "140.1",
+     "outs": 421,
+     "war_alloc": -0.35,
+     "war_season": -0.35,
+     "pos": {
+      "2B": "45",
+      "3B": "27",
+      "SS": "68.1"
+     }
+    },
+    {
+     "name": "김지석",
+     "age_2027": 20,
+     "inn": "126",
+     "outs": 378,
+     "war_alloc": -0.09,
+     "war_season": -0.09,
+     "pos": {
+      "3B": "126"
+     }
+    },
+    {
+     "name": "염승원",
+     "age_2027": 21,
+     "inn": "116",
+     "outs": 348,
+     "war_alloc": 0.1,
+     "war_season": 0.1,
+     "pos": {
+      "2B": "115",
+      "SS": "1"
+     }
+    },
+    {
+     "name": "양현종",
+     "age_2027": 21,
+     "inn": "101",
+     "outs": 303,
+     "war_alloc": 0.01,
+     "war_season": 0.01,
+     "pos": {
+      "3B": "101"
+     }
+    },
+    {
+     "name": "박한결",
+     "age_2027": 20,
+     "inn": "95",
+     "outs": 285,
+     "war_alloc": -0.39,
+     "war_season": -0.39,
+     "pos": {
+      "2B": "90",
+      "SS": "5"
+     }
+    },
+    {
+     "name": "최주환",
+     "age_2027": 39,
+     "inn": "91",
+     "outs": 273,
+     "war_alloc": -0.0,
+     "war_season": -0.03,
+     "pos": {
+      "2B": "19",
+      "3B": "72"
+     }
+    },
+    {
+     "name": "송지후",
+     "age_2027": 22,
+     "inn": "79.2",
+     "outs": 239,
+     "war_alloc": 0.03,
+     "war_season": 0.03,
+     "pos": {
+      "2B": "23",
+      "SS": "56.2"
+     }
+    },
+    {
+     "name": "김태진",
+     "age_2027": 32,
+     "inn": "19.2",
+     "outs": 59,
+     "war_alloc": -0.18,
+     "war_season": -0.18,
+     "pos": {
+      "2B": "13.2",
+      "3B": "4",
+      "SS": "2"
+     }
+    }
+   ],
+   "cap_room": 100.5,
+   "cap_room_franchise": 105.5,
+   "own_fa": [],
+   "rank_2026": 10,
+   "mid_backup_war_rank_low": 4,
+   "mid_war_rank_low": 1,
+   "old_def_note": "mid_backup_* = 포지션별 최다 이닝 1명 외 전부(구 정의)",
+   "top3_starters": [
+    {
+     "name": "권혁빈",
+     "inn": "808",
+     "war_alloc": -0.35
+    },
+    {
+     "name": "서건창",
+     "inn": "667.2",
+     "war_alloc": 2.08
+    },
+    {
+     "name": "김웅빈",
+     "inn": "462",
+     "war_alloc": 0.91
+    }
+   ],
+   "bk3_war": -0.74,
+   "bk3_outs": 5599,
+   "bk3_inn": "1,866.1",
+   "bk3_share": 49.1,
+   "bk3_top": [
+    {
+     "name": "여동욱",
+     "inn": "385",
+     "war_alloc": 0.2,
+     "war_season": 0.21,
+     "age_2027": 22
+    },
+    {
+     "name": "안치홍",
+     "inn": "283.2",
+     "war_alloc": 0.28,
+     "war_season": 0.83,
+     "age_2027": 37
+    },
+    {
+     "name": "오선진",
+     "inn": "227.1",
+     "war_alloc": -0.27,
+     "war_season": -0.27,
+     "age_2027": 38
+    }
+   ],
+   "bk2b_war": -0.24,
+   "bk2b_outs": 1804,
+   "bk2b_inn": "601.1",
+   "bk3_war_rank_low": 3,
+   "bk2b_war_rank_low": 5
+  }
+ },
+ "weak_backup_order": [
+  "삼성",
+  "롯데",
+  "KIA",
+  "키움",
+  "NC",
+  "한화",
+  "KT",
+  "SSG",
+  "두산",
+  "LG"
+ ],
+ "weak_backup_order_top3": [
+  "삼성",
+  "롯데",
+  "키움",
+  "KIA",
+  "NC",
+  "한화",
+  "KT",
+  "두산",
+  "LG",
+  "SSG"
+ ],
+ "kt_me": {
+  "2B": {
+   "outs": 2883,
+   "inn": "961",
+   "war_a": 1.36,
+   "starter": true
+  },
+  "SS": {
+   "outs": 39,
+   "inn": "13",
+   "war_a": 0.02,
+   "starter": false
+  }
+ },
+ "rivals": [
+  {
+   "name": "김상수",
+   "team": "KT",
+   "grade": "C",
+   "age": 37,
+   "war": [
+    1.07,
+    1.03,
+    1.38
+   ],
+   "ww": 1.21
+  },
+  {
+   "name": "전병우",
+   "team": "삼성",
+   "grade": "C",
+   "age": 35,
+   "war": [
+    0.06,
+    0.49,
+    1.43
+   ],
+   "ww": 0.89
+  },
+  {
+   "name": "최주환",
+   "team": "키움",
+   "grade": "B",
+   "age": 39,
+   "war": [
+    0.37,
+    1.58,
+    -0.03
+   ],
+   "ww": 0.57
+  },
+  {
+   "name": "오윤석",
+   "team": "KT",
+   "grade": null,
+   "age": 35,
+   "war": [
+    1.09,
+    0.08,
+    0.15
+   ],
+   "ww": 0.28
+  },
+  {
+   "name": "박승욱",
+   "team": "롯데",
+   "grade": null,
+   "age": 35,
+   "war": [
+    0.9,
+    -0.45,
+    -0.43
+   ],
+   "ww": -0.21
+  }
+ ],
+ "price": {
+  "age": 37,
+  "ww": 1.21,
+  "war_3y": [
+   1.07,
+   1.03,
+   1.38
+  ],
+  "clip": 0.3,
+  "model": "c2: 33+ & WAR≥3",
+  "aav": 7.2,
+  "total1": 7.2,
+  "total2": 14.5,
+  "total3": 21.7,
+  "range_iqr_2y": [
+   11.7,
+   18.8
+  ],
+  "in_group": false,
+  "n_sample": 80,
+  "n_sample_age35plus": 33,
+  "n_comps_all": 13,
+  "note": "v6 채택 모델(2027-fa-preview와 같음). 연평균 × 계약 연수. 범위 = 백테스트 log 잔차 25~75% 구간. 나이대 더미는 35+ 하나로 묶임",
+  "comps_model": [
+   {
+    "player": "박병호",
+    "fa_year": 2022,
+    "age": 36,
+    "ww": 1.88,
+    "years": 3,
+    "total": 30.0,
+    "aav": 10.0,
+    "from_team": "키움",
+    "to_team": "KT"
+   },
+   {
+    "player": "정훈",
+    "fa_year": 2022,
+    "age": 35,
+    "ww": 1.45,
+    "years": 3,
+    "total": 18.0,
+    "aav": 6.0,
+    "from_team": "롯데",
+    "to_team": "롯데"
+   },
+   {
+    "player": "허도환",
+    "fa_year": 2022,
+    "age": 38,
+    "ww": 0.25,
+    "years": 2,
+    "total": 4.0,
+    "aav": 2.0,
+    "from_team": "KT",
+    "to_team": "LG"
+   },
+   {
+    "player": "고종욱",
+    "fa_year": 2024,
+    "age": 35,
+    "ww": 0.42,
+    "years": 2,
+    "total": 5.0,
+    "aav": 2.5,
+    "from_team": "KIA",
+    "to_team": "KIA"
+   },
+   {
+    "player": "김민식",
+    "fa_year": 2024,
+    "age": 35,
+    "ww": 0.59,
+    "years": 2,
+    "total": 5.0,
+    "aav": 2.5,
+    "from_team": "SSG",
+    "to_team": "SSG"
+   },
+   {
+    "player": "장성우",
+    "fa_year": 2026,
+    "age": 36,
+    "ww": 2.08,
+    "years": 2,
+    "total": 16.0,
+    "aav": 8.0,
+    "from_team": "KT",
+    "to_team": "KT"
+   }
+  ],
+  "sample_35plus_hitters": [
+   {
+    "player": "강민호",
+    "fa_year": 2022,
+    "age": 37,
+    "ww": 2.64,
+    "years": 4,
+    "total": 36.0,
+    "from_team": "삼성",
+    "to_team": "삼성"
+   },
+   {
+    "player": "박병호",
+    "fa_year": 2022,
+    "age": 36,
+    "ww": 1.88,
+    "years": 3,
+    "total": 30.0,
+    "from_team": "키움",
+    "to_team": "KT"
+   },
+   {
+    "player": "정훈",
+    "fa_year": 2022,
+    "age": 35,
+    "ww": 1.45,
+    "years": 3,
+    "total": 18.0,
+    "from_team": "롯데",
+    "to_team": "롯데"
+   },
+   {
+    "player": "허도환",
+    "fa_year": 2022,
+    "age": 38,
+    "ww": 0.25,
+    "years": 2,
+    "total": 4.0,
+    "from_team": "KT",
+    "to_team": "LG"
+   },
+   {
+    "player": "황재균",
+    "fa_year": 2022,
+    "age": 35,
+    "ww": 2.88,
+    "years": 4,
+    "total": 60.0,
+    "from_team": "KT",
+    "to_team": "KT"
+   },
+   {
+    "player": "양의지",
+    "fa_year": 2023,
+    "age": 36,
+    "ww": 4.57,
+    "years": 6,
+    "total": 152.0,
+    "from_team": "NC",
+    "to_team": "두산"
+   },
+   {
+    "player": "고종욱",
+    "fa_year": 2024,
+    "age": 35,
+    "ww": 0.42,
+    "years": 2,
+    "total": 5.0,
+    "from_team": "KIA",
+    "to_team": "KIA"
+   },
+   {
+    "player": "김민식",
+    "fa_year": 2024,
+    "age": 35,
+    "ww": 0.59,
+    "years": 2,
+    "total": 5.0,
+    "from_team": "SSG",
+    "to_team": "SSG"
+   },
+   {
+    "player": "김선빈",
+    "fa_year": 2024,
+    "age": 35,
+    "ww": 2.68,
+    "years": 3,
+    "total": 30.0,
+    "from_team": "KIA",
+    "to_team": "KIA"
+   },
+   {
+    "player": "전준우",
+    "fa_year": 2024,
+    "age": 38,
+    "ww": 2.53,
+    "years": 4,
+    "total": 47.0,
+    "from_team": "롯데",
+    "to_team": "롯데"
+   },
+   {
+    "player": "김헌곤",
+    "fa_year": 2025,
+    "age": 37,
+    "ww": 0.02,
+    "years": 2,
+    "total": 6.0,
+    "from_team": "삼성",
+    "to_team": "삼성"
+   },
+   {
+    "player": "최정",
+    "fa_year": 2025,
+    "age": 38,
+    "ww": 4.58,
+    "years": 4,
+    "total": 110.0,
+    "from_team": "SSG",
+    "to_team": "SSG"
+   },
+   {
+    "player": "허경민",
+    "fa_year": 2025,
+    "age": 35,
+    "ww": 2.57,
+    "years": 4,
+    "total": 40.0,
+    "from_team": "두산",
+    "to_team": "KT"
+   },
+   {
+    "player": "강민호",
+    "fa_year": 2026,
+    "age": 41,
+    "ww": 2.41,
+    "years": 2,
+    "total": 20.0,
+    "from_team": "삼성",
+    "to_team": "삼성"
+   },
+   {
+    "player": "김현수",
+    "fa_year": 2026,
+    "age": 38,
+    "ww": 2.43,
+    "years": 3,
+    "total": 50.0,
+    "from_team": "LG",
+    "to_team": "KT"
+   },
+   {
+    "player": "박해민",
+    "fa_year": 2026,
+    "age": 36,
+    "ww": 2.29,
+    "years": 4,
+    "total": 65.0,
+    "from_team": "LG",
+    "to_team": "LG"
+   },
+   {
+    "player": "장성우",
+    "fa_year": 2026,
+    "age": 36,
+    "ww": 2.08,
+    "years": 2,
+    "total": 16.0,
+    "from_team": "KT",
+    "to_team": "KT"
+   },
+   {
+    "player": "최형우",
+    "fa_year": 2026,
+    "age": 43,
+    "ww": 3.15,
+    "years": 2,
+    "total": 26.0,
+    "from_team": "KIA",
+    "to_team": "삼성"
+   }
+  ],
+  "comps_csv_35plus_all": [
+   {
+    "player": "강민호",
+    "fa_year": 2022,
+    "age": 37,
+    "war_avg3": 2.353,
+    "years": "4년",
+    "total": 36.0,
+    "from_team": "삼성",
+    "to_team": "삼성",
+    "excluded": null
+   },
+   {
+    "player": "박병호",
+    "fa_year": 2022,
+    "age": 36,
+    "war_avg3": 2.51,
+    "years": "3년",
+    "total": 30.0,
+    "from_team": "키움",
+    "to_team": "KT",
+    "excluded": null
+   },
+   {
+    "player": "정훈",
+    "fa_year": 2022,
+    "age": 35,
+    "war_avg3": 1.073,
+    "years": "3년",
+    "total": 18.0,
+    "from_team": "롯데",
+    "to_team": "롯데",
+    "excluded": null
+   },
+   {
+    "player": "허도환",
+    "fa_year": 2022,
+    "age": 38,
+    "war_avg3": 0.067,
+    "years": "2년",
+    "total": 4.0,
+    "from_team": "KT",
+    "to_team": "LG",
+    "excluded": "총액 10억 미만"
+   },
+   {
+    "player": "황재균",
+    "fa_year": 2022,
+    "age": 35,
+    "war_avg3": 3.117,
+    "years": "4년",
+    "total": 60.0,
+    "from_team": "KT",
+    "to_team": "KT",
+    "excluded": null
+   },
+   {
+    "player": "양의지",
+    "fa_year": 2023,
+    "age": 36,
+    "war_avg3": 4.76,
+    "years": "4+2년",
+    "total": 152.0,
+    "from_team": "NC",
+    "to_team": "두산",
+    "excluded": null
+   },
+   {
+    "player": "이명기",
+    "fa_year": 2023,
+    "age": 36,
+    "war_avg3": 0.65,
+    "years": "1년",
+    "total": 1.0,
+    "from_team": "NC",
+    "to_team": "한화",
+    "excluded": "1년·사인 앤 트레이드"
+   },
+   {
+    "player": "고종욱",
+    "fa_year": 2024,
+    "age": 35,
+    "war_avg3": 0.277,
+    "years": "2년",
+    "total": 5.0,
+    "from_team": "KIA",
+    "to_team": "KIA",
+    "excluded": "총액 10억 미만"
+   },
+   {
+    "player": "김민성",
+    "fa_year": 2024,
+    "age": 36,
+    "war_avg3": 0.86,
+    "years": "2+1년",
+    "total": 9.0,
+    "from_team": "LG",
+    "to_team": "롯데",
+    "excluded": "사인 앤 트레이드"
+   },
+   {
+    "player": "김민식",
+    "fa_year": 2024,
+    "age": 35,
+    "war_avg3": 0.607,
+    "years": "2년",
+    "total": 5.0,
+    "from_team": "SSG",
+    "to_team": "SSG",
+    "excluded": "총액 10억 미만"
+   },
+   {
+    "player": "김선빈",
+    "fa_year": 2024,
+    "age": 35,
+    "war_avg3": 2.743,
+    "years": "3년",
+    "total": 30.0,
+    "from_team": "KIA",
+    "to_team": "KIA",
+    "excluded": null
+   },
+   {
+    "player": "이지영",
+    "fa_year": 2024,
+    "age": 38,
+    "war_avg3": 0.8,
+    "years": "2년",
+    "total": 4.0,
+    "from_team": "키움",
+    "to_team": "SSG",
+    "excluded": "사인 앤 트레이드"
+   },
+   {
+    "player": "전준우",
+    "fa_year": 2024,
+    "age": 38,
+    "war_avg3": 2.693,
+    "years": "4년",
+    "total": 47.0,
+    "from_team": "롯데",
+    "to_team": "롯데",
+    "excluded": null
+   },
+   {
+    "player": "김헌곤",
+    "fa_year": 2025,
+    "age": 37,
+    "war_avg3": -0.35,
+    "years": "2년",
+    "total": 6.0,
+    "from_team": "삼성",
+    "to_team": "삼성",
+    "excluded": "총액 10억 미만"
+   },
+   {
+    "player": "서건창",
+    "fa_year": 2025,
+    "age": 36,
+    "war_avg3": 0.47,
+    "years": "1+1년",
+    "total": 5.0,
+    "from_team": "KIA",
+    "to_team": "KIA",
+    "excluded": "1+1년"
+   },
+   {
+    "player": "최정",
+    "fa_year": 2025,
+    "age": 38,
+    "war_avg3": 4.563,
+    "years": "4년",
+    "total": 110.0,
+    "from_team": "SSG",
+    "to_team": "SSG",
+    "excluded": null
+   },
+   {
+    "player": "허경민",
+    "fa_year": 2025,
+    "age": 35,
+    "war_avg3": 2.643,
+    "years": "4년",
+    "total": 40.0,
+    "from_team": "두산",
+    "to_team": "KT",
+    "excluded": null
+   },
+   {
+    "player": "강민호",
+    "fa_year": 2026,
+    "age": 41,
+    "war_avg3": 2.603,
+    "years": "2년",
+    "total": 20.0,
+    "from_team": "삼성",
+    "to_team": "삼성",
+    "excluded": null
+   },
+   {
+    "player": "김현수",
+    "fa_year": 2026,
+    "age": 38,
+    "war_avg3": 2.233,
+    "years": "3년",
+    "total": 50.0,
+    "from_team": "LG",
+    "to_team": "KT",
+    "excluded": null
+   },
+   {
+    "player": "박해민",
+    "fa_year": 2026,
+    "age": 36,
+    "war_avg3": 2.263,
+    "years": "4년",
+    "total": 65.0,
+    "from_team": "LG",
+    "to_team": "LG",
+    "excluded": null
+   },
+   {
+    "player": "손아섭",
+    "fa_year": 2026,
+    "age": 38,
+    "war_avg3": 1.27,
+    "years": "1년",
+    "total": 1.0,
+    "from_team": "한화",
+    "to_team": "한화",
+    "excluded": "1년"
+   },
+   {
+    "player": "장성우",
+    "fa_year": 2026,
+    "age": 36,
+    "war_avg3": 2.213,
+    "years": "2년",
+    "total": 16.0,
+    "from_team": "KT",
+    "to_team": "KT",
+    "excluded": null
+   },
+   {
+    "player": "최형우",
+    "fa_year": 2026,
+    "age": 43,
+    "war_avg3": 3.09,
+    "years": "2년",
+    "total": 26.0,
+    "from_team": "KIA",
+    "to_team": "삼성",
+    "excluded": null
+   }
+  ]
+ },
+ "grade_c": {
+  "rule": {
+   "pct_only": 150
+  },
+  "salary_2026_man": 40000,
+  "comp_man": 60000,
+  "note": "C등급: 보상선수 없음, 직전 연봉 150% 보상금. 연봉은 player_info.json salary(기존 FA 글과 같은 출처)"
+ },
+ "targets": {
+  "order": [
+   "키움",
+   "롯데",
+   "KIA"
+  ],
+  "note": "사용자 결정 2026-12-07(키움 1·롯데 2·KIA 3). KIA는 김도영 유격 기용 시 3루·2루 공백을 김상수가 메우는 그림",
+  "team_pos_top3": {
+   "키움": {
+    "2B": {
+     "total_inn": "1,268",
+     "top3": [
+      {
+       "name": "서건창",
+       "inn": "666.2",
+       "share": 52.6,
+       "war_alloc": 2.08,
+       "war_season": 2.6,
+       "age_2027": 38
+      },
+      {
+       "name": "안치홍",
+       "inn": "282.2",
+       "share": 22.3,
+       "war_alloc": 0.28,
+       "war_season": 0.83,
+       "age_2027": 37
+      },
+      {
+       "name": "염승원",
+       "inn": "115",
+       "share": 9.1,
+       "war_alloc": 0.1,
+       "war_season": 0.1,
+       "age_2027": 21
+      }
+     ]
+    },
+    "SS": {
+     "total_inn": "1,268",
+     "top3": [
+      {
+       "name": "권혁빈",
+       "inn": "807",
+       "share": 63.6,
+       "war_alloc": -0.35,
+       "war_season": -0.35,
+       "age_2027": 22
+      },
+      {
+       "name": "오선진",
+       "inn": "179.1",
+       "share": 14.1,
+       "war_alloc": -0.21,
+       "war_season": -0.27,
+       "age_2027": 38
+      },
+      {
+       "name": "어준서",
+       "inn": "147.2",
+       "share": 11.6,
+       "war_alloc": -0.05,
+       "war_season": -0.07,
+       "age_2027": 21
+      }
+     ]
+    },
+    "3B": {
+     "total_inn": "1,268",
+     "top3": [
+      {
+       "name": "김웅빈",
+       "inn": "462",
+       "share": 36.4,
+       "war_alloc": 0.91,
+       "war_season": 1.27,
+       "age_2027": 31
+      },
+      {
+       "name": "여동욱",
+       "inn": "385",
+       "share": 30.4,
+       "war_alloc": 0.2,
+       "war_season": 0.21,
+       "age_2027": 22
+      },
+      {
+       "name": "김지석",
+       "inn": "126",
+       "share": 9.9,
+       "war_alloc": -0.09,
+       "war_season": -0.09,
+       "age_2027": 20
+      }
+     ]
+    }
+   },
+   "롯데": {
+    "2B": {
+     "total_inn": "1,276",
+     "top3": [
+      {
+       "name": "고승민",
+       "inn": "665.2",
+       "share": 52.2,
+       "war_alloc": 1.22,
+       "war_season": 1.7,
+       "age_2027": 27
+      },
+      {
+       "name": "한태양",
+       "inn": "385.2",
+       "share": 30.2,
+       "war_alloc": -0.03,
+       "war_season": -0.03,
+       "age_2027": 24
+      },
+      {
+       "name": "이호준",
+       "inn": "87.1",
+       "share": 6.8,
+       "war_alloc": -0.19,
+       "war_season": -0.32,
+       "age_2027": 23
+      }
+     ]
+    },
+    "SS": {
+     "total_inn": "1,276",
+     "top3": [
+      {
+       "name": "전민재",
+       "inn": "1,121",
+       "share": 87.9,
+       "war_alloc": 0.9,
+       "war_season": 0.9,
+       "age_2027": 28
+      },
+      {
+       "name": "김세민",
+       "inn": "87.2",
+       "share": 6.9,
+       "war_alloc": -0.08,
+       "war_season": -0.15,
+       "age_2027": 24
+      },
+      {
+       "name": "이호준",
+       "inn": "51",
+       "share": 4.0,
+       "war_alloc": -0.11,
+       "war_season": -0.32,
+       "age_2027": 23
+      }
+     ]
+    },
+    "3B": {
+     "total_inn": "1,276",
+     "top3": [
+      {
+       "name": "한동희",
+       "inn": "502.1",
+       "share": 39.4,
+       "war_alloc": 1.55,
+       "war_season": 2.71,
+       "age_2027": 28
+      },
+      {
+       "name": "박승욱",
+       "inn": "278.1",
+       "share": 21.8,
+       "war_alloc": -0.3,
+       "war_season": -0.43,
+       "age_2027": 35
+      },
+      {
+       "name": "손호영",
+       "inn": "202",
+       "share": 15.8,
+       "war_alloc": -0.21,
+       "war_season": -0.41,
+       "age_2027": 33
+      }
+     ]
+    }
+   },
+   "KIA": {
+    "2B": {
+     "total_inn": "1,279.2",
+     "top3": [
+      {
+       "name": "김선빈",
+       "inn": "706",
+       "share": 55.2,
+       "war_alloc": 1.41,
+       "war_season": 1.99,
+       "age_2027": 38
+      },
+      {
+       "name": "김규성",
+       "inn": "185.2",
+       "share": 14.5,
+       "war_alloc": -0.08,
+       "war_season": -0.24,
+       "age_2027": 30
+      },
+      {
+       "name": "데일",
+       "inn": "78",
+       "share": 6.1,
+       "war_alloc": 0.04,
+       "war_season": 0.14,
+       "age_2027": 27
+      }
+     ]
+    },
+    "SS": {
+     "total_inn": "1,279.2",
+     "top3": [
+      {
+       "name": "박민",
+       "inn": "361",
+       "share": 28.2,
+       "war_alloc": -0.3,
+       "war_season": -0.45,
+       "age_2027": 26
+      },
+      {
+       "name": "하주석",
+       "inn": "304",
+       "share": 23.8,
+       "war_alloc": 0.12,
+       "war_season": 0.21,
+       "age_2027": 33
+      },
+      {
+       "name": "정현창",
+       "inn": "224.1",
+       "share": 17.5,
+       "war_alloc": -0.29,
+       "war_season": -0.41,
+       "age_2027": 21
+      }
+     ]
+    },
+    "3B": {
+     "total_inn": "1,279.2",
+     "top3": [
+      {
+       "name": "김도영",
+       "inn": "992",
+       "share": 77.5,
+       "war_alloc": 6.22,
+       "war_season": 7.16,
+       "age_2027": 24
+      },
+      {
+       "name": "박민",
+       "inn": "110",
+       "share": 8.6,
+       "war_alloc": -0.09,
+       "war_season": -0.45,
+       "age_2027": 26
+      },
+      {
+       "name": "변우혁",
+       "inn": "102",
+       "share": 8.0,
+       "war_alloc": -0.14,
+       "war_season": -0.27,
+       "age_2027": 27
+      }
+     ]
+    }
+   }
+  },
+  "kim_doyoung": [
+   {
+    "season": 2022,
+    "g": 80,
+    "pa": 254,
+    "war": 0.76,
+    "team_g": 144,
+    "pos_inn": {
+     "3B": {
+      "inn": "407",
+      "g": 69
+     },
+     "DH": {
+      "inn": "4",
+      "g": 3
+     },
+     "SS": {
+      "inn": "160.2",
+      "g": 28
+     }
+    },
+    "errors": 13
+   },
+   {
+    "season": 2023,
+    "g": 84,
+    "pa": 383,
+    "war": 2.86,
+    "team_g": 144,
+    "pos_inn": {
+     "3B": {
+      "inn": "695.1",
+      "g": 81
+     },
+     "SS": {
+      "inn": "27",
+      "g": 4
+     }
+    },
+    "errors": 13
+   },
+   {
+    "season": 2024,
+    "g": 141,
+    "pa": 620,
+    "war": 7.16,
+    "team_g": 144,
+    "pos_inn": {
+     "3B": {
+      "inn": "1,111",
+      "g": 134
+     },
+     "SS": {
+      "inn": "2",
+      "g": 1
+     },
+     "DH": {
+      "inn": "61",
+      "g": 7
+     }
+    },
+    "errors": 30
+   },
+   {
+    "season": 2025,
+    "g": 30,
+    "pa": 121,
+    "war": 1.15,
+    "team_g": 144,
+    "pos_inn": {
+     "3B": {
+      "inn": "201",
+      "g": 25
+     },
+     "DH": {
+      "inn": "33",
+      "g": 4
+     },
+     "SS": {
+      "inn": "2",
+      "g": 1
+     }
+    },
+    "errors": 5
+   },
+   {
+    "season": 2026,
+    "g": 135,
+    "pa": 586,
+    "war": 7.16,
+    "team_g": 144,
+    "pos_inn": {
+     "DH": {
+      "inn": "150",
+      "g": 18
+     },
+     "3B": {
+      "inn": "992",
+      "g": 119
+     }
+    },
+    "errors": 10
+   }
+  ],
+  "kia_ss_2026": {
+   "total_inn": "1,279.2",
+   "players": [
+    {
+     "name": "박민",
+     "inn": "361",
+     "share": 28.2,
+     "war_alloc": -0.3,
+     "war_season": -0.45
+    },
+    {
+     "name": "하주석",
+     "inn": "304",
+     "share": 23.8,
+     "war_alloc": 0.12,
+     "war_season": 0.21
+    },
+    {
+     "name": "정현창",
+     "inn": "224.1",
+     "share": 17.5,
+     "war_alloc": -0.29,
+     "war_season": -0.41
+    },
+    {
+     "name": "김규성",
+     "inn": "215",
+     "share": 16.8,
+     "war_alloc": -0.1,
+     "war_season": -0.24
+    },
+    {
+     "name": "데일",
+     "inn": "174.1",
+     "share": 13.6,
+     "war_alloc": 0.09,
+     "war_season": 0.14
+    }
+   ]
+  },
+  "kim_sangsu_range": [
+   {
+    "season": 2022,
+    "SS": "326.1",
+    "2B": "174",
+    "3B": "18",
+    "1B": "0"
+   },
+   {
+    "season": 2023,
+    "SS": "1,020.1",
+    "2B": "0",
+    "3B": "0",
+    "1B": "0"
+   },
+   {
+    "season": 2024,
+    "SS": "581.2",
+    "2B": "281.1",
+    "3B": "0",
+    "1B": "0"
+   },
+   {
+    "season": 2025,
+    "SS": "125.2",
+    "2B": "742.1",
+    "3B": "0",
+    "1B": "0"
+   },
+   {
+    "season": 2026,
+    "SS": "13",
+    "2B": "961",
+    "3B": "0",
+    "1B": "0"
+   }
+  ]
+ },
+ "not_in_db": [
+  "DRS·UZR·OAA 등 수비 범위 지표",
+  "포지션별 실책(실책은 선수 단위만)",
+  "병살 관여·어시스트·자살(척살) 수",
+  "타구 속도·발사각",
+  "2019 이전 FA 계약(contracts.csv는 2022~2026 FA만)"
+ ],
+ "preview_copy": {
+  "others_kim": {
+   "name": "김상수",
+   "role": "B",
+   "team": "KT",
+   "pos": "내야수",
+   "age": 37,
+   "grade": "C",
+   "war": [
+    1.07,
+    1.03,
+    1.38
+   ],
+   "ww": 1.21,
+   "seasons": [
+    {
+     "season": 2024,
+     "team": "KT",
+     "pos": "유",
+     "g": 111,
+     "pa": 420,
+     "avg": 0.276,
+     "obp": 0.351,
+     "slg": 0.379,
+     "hr": 4,
+     "sb": 3,
+     "wrc_plus": 88.8,
+     "war": 1.07
+    },
+    {
+     "season": 2025,
+     "team": "KT",
+     "pos": "이",
+     "g": 113,
+     "pa": 422,
+     "avg": 0.254,
+     "obp": 0.348,
+     "slg": 0.335,
+     "hr": 5,
+     "sb": 3,
+     "wrc_plus": 88.7,
+     "war": 1.03
+    },
+    {
+     "season": 2026,
+     "team": "KT",
+     "pos": "이",
+     "g": 130,
+     "pa": 489,
+     "avg": 0.282,
+     "obp": 0.378,
+     "slg": 0.326,
+     "hr": 1,
+     "sb": 1,
+     "wrc_plus": 93.6,
+     "war": 1.38
+    }
+   ],
+   "last": {
+    "season": 2026,
+    "team": "KT",
+    "pos": "이",
+    "g": 130,
+    "pa": 489,
+    "avg": 0.282,
+    "obp": 0.378,
+    "slg": 0.326,
+    "hr": 1,
+    "sb": 1,
+    "wrc_plus": 93.6,
+    "war": 1.38
+   }
+  },
+  "grade_rule": {
+   "A": {
+    "protect": 20,
+    "pct_with": 200,
+    "pct_only": 300
+   },
+   "B": {
+    "protect": 25,
+    "pct_with": 100,
+    "pct_only": 200
+   },
+   "C": {
+    "pct_only": 150
+   }
+  },
+  "cap2027": 151.17
+ }
+}
