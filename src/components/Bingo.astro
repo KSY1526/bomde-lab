@@ -18,7 +18,6 @@ import { url } from '../lib/site';
     <div class="rounds" role="group" aria-label="오늘의 판 선택">
       {[1, 2, 3].map((n) => <button type="button" data-round={n} aria-pressed={n === 1 ? 'true' : 'false'} disabled>{n}판</button>)}
     </div>
-    <p class="how" data-streak></p>
     <p class="meta" data-meta>오늘 문제를 불러오는 중이에요.</p>
     <noscript><p class="how">선수빙고는 자바스크립트를 켜야 할 수 있어요.</p></noscript>
     <p class="how">떠오르는 선수가 있다면 칸을 눌러 넣어 보세요.</p>
@@ -67,7 +66,7 @@ import { url } from '../lib/site';
 
 <script>
   import { byQuery } from '../lib/player-order';
-  import { kstDate, loadDay, loadState, saveState, hits, lines, isOver, hash, shareText, streak, ev, type Day, type State } from '../lib/bingo';
+  import { kstDate, loadDay, loadState, saveState, hits, lines, isOver, hash, shareText, ev, type Day, type State } from '../lib/bingo';
   import { cellAsk } from '../lib/bingo-ask';
   import { silhouette } from '../lib/silhouette';
   import { teamColor } from '../lib/teams';
@@ -92,14 +91,19 @@ import { url } from '../lib/site';
 
   function render() {
     if (!day) return;
-    $('[data-streak]').textContent = `연속 참여 ${streak()}일`;
     const over = isOver(st);
     root.classList.toggle('over', over);
     day.conds.forEach((c, i) => {
       const h = root.querySelector(`[data-ch="${i}"]`)!;
       h.innerHTML = `<b>${esc(c.label)}</b><small>${esc(c.note)}</small>`;
     });
-    day.teams.forEach((t, i) => { root.querySelector(`[data-rh="${i}"]`)!.textContent = t; });
+    // 줄마다 팀 색(2026-12-07 사용자 1안): 줄 머리는 팀 색 띠, 빈 칸은 옅은 팀 색, 맞힌 칸은 팀 색으로 채운다
+    day.teams.forEach((t, i) => {
+      const h = root.querySelector<HTMLElement>(`[data-rh="${i}"]`)!, c = teamColor(t).c;
+      h.textContent = t;
+      h.style.setProperty('--tc', c);
+      for (let k = 1; k <= 3; k++) cells[i * 3 + k - 1].style.setProperty('--tc', c);
+    });
     for (const b of cells) {
       const n = Number(b.dataset.cell), f = st.f[n], tried = st.g.filter((g) => g[0] === n && !g[2]).length;
       b.classList.toggle('ok', !!f);
@@ -150,7 +154,6 @@ import { url } from '../lib/site';
 
   let ticking = false;
   function renderResult() {
-    $('[data-streak]').textContent = `연속 참여 ${streak()}일`;
     top.hidden = false;
     result.hidden = false;
     const n = hits(st);
@@ -443,4 +446,40 @@ import { url } from '../lib/site';
     .big :global(span) { font-size: 28px; }
     .title { font-size: 18px; }
   }
+</style>
+
+<!-- 팀 색 줄(2026-12-07 사용자 1안). 칸 내용은 스크립트가 그리므로 전역 스타일로 #bingo 아래에만 건다 -->
+<style is:global>
+#bingo .inner { max-width:680px; min-width:0; }
+#bingo .grid { grid-template-columns:minmax(52px,.62fr) repeat(3,minmax(0,1fr)); gap:5px; border:0; }
+#bingo .grid > * { box-sizing:border-box; min-width:0; border:0; }
+#bingo .grid .corner, #bingo .grid .ch { grid-row:span 2; }
+#bingo .grid .ch { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:subgrid; column-gap:0; row-gap:2px; justify-items:stretch; padding:8px 0; text-align:center; border:0 !important; }
+#bingo .grid .ch :is(b,small) { grid-column:1; min-width:0; width:100%; box-sizing:border-box; text-align:center; }
+#bingo .grid .ch b { grid-row:1; align-self:end; font-size:16px; line-height:1.4; overflow-wrap:anywhere; }
+#bingo .grid .ch small { grid-row:2; align-self:start; font-size:13px; line-height:1.5; color:var(--muted); overflow-wrap:anywhere; }
+#bingo .grid .rh { justify-content:center; padding:8px 4px; font-size:16px; text-align:center; overflow-wrap:anywhere; }
+#bingo .grid .cell { min-height:100px; }
+#bingo .grid .cell button, #bingo .grid .cell a { box-sizing:border-box; padding:10px 5px; gap:5px; text-decoration:none; overflow-wrap:anywhere; }
+#bingo .grid .cell b { font-size:18px; line-height:1.4; }
+#bingo .grid .cell small { font-size:13px; line-height:1.4; }
+#bingo .grid .cell button:focus-visible, #bingo .grid .cell a:focus-visible { outline:3px solid var(--accent); outline-offset:-4px; }
+#bingo .grid .cell.sel button { outline:3px solid var(--accent); outline-offset:-4px; }
+#bingo .rounds button { min-height:44px; }
+#bingo.over .top { padding:16px 0; }
+#bingo.over .result { padding-top:12px; }
+@media(max-width:420px) {
+ #bingo .grid { grid-template-columns:48px repeat(3,minmax(0,1fr)); gap:3px; }
+ #bingo .grid .cell { min-height:94px; }
+ #bingo .grid .cell b { font-size:16px; }
+}
+#bingo .grid .rh { background:var(--tc); color:var(--on-tc); border-radius:3px; }
+#bingo .grid .cell { background:color-mix(in srgb,var(--tc) 9%,var(--surface)); border:1px solid color-mix(in srgb,var(--tc) 25%,var(--line)); border-radius:3px; }
+#bingo .grid .cell button { color:var(--text); }
+#bingo .grid .cell .q { color:var(--text); font-size:27px; }
+#bingo .grid .cell.ok, #bingo .grid .cell .rc.mine { background:var(--tc); color:var(--on-tc); }
+#bingo .grid .cell.ok :is(.hit,.rc,.rc small), #bingo .grid .cell .rc.mine small { color:var(--on-tc); }
+#bingo .grid .cell.sel button { background:color-mix(in srgb,var(--accent) 15%,var(--surface)); }
+#bingo.over .grid .cell:not(.ok) .rc { color:var(--text); background:transparent; }
+#bingo.over .top { border-bottom:2px solid var(--line); }
 </style>
