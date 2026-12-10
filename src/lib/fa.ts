@@ -1,7 +1,7 @@
 // 2027 FA 명단 계산(FA 현황판 /fa/와 홈 FA 판이 같이 쓴다, 2026-12-10).
 // 명단·계약·2026 연봉은 src/data/fa-2027.json(계약은 scripts/fa_watch.py가 서버 DB와 맞춰 쓴다: contract 문구, signed 팀·총액).
 // 예상 총액은 모두 4년 기준(2026-12-10 사용자): 글의 예상 연평균 × 4.
-//   연평균 = 봄데연구소 예상(fa.bomde·price.bomde·미리보기 bomde) ÷ 그 예상의 계약 기간, 봄데연구소 예상이 없으면 모델 연평균(price.aav).
+//   연평균 = 봄데연구소 예상(fa.bomde·price.bomde·미리보기 bomde) ÷ 그 예상의 계약 기간, 봄데연구소 예상이 없으면 모델 연평균(글 price.aav, 글도 없으면 src/data/fa-2027-model.json).
 //   글이 2·3년으로 본 선수(양의지·문승원·최재훈·전병우·김상수 등)는 글의 숫자와 다르다 → 화면에 4년 환산이라고 적는다.
 // 보상(원소속 구단에 주는 것, 2026 연봉 기준. 등급 규정은 2027-fa-preview.json grade_rule):
 //   A = 연봉 200% + 보호 20인 밖 선수 1명, 또는 300% / B = 100% + 25인 밖 1명, 또는 200% / C = 150%(선수 없음)
@@ -9,6 +9,7 @@ import { publishedPosts } from './posts';
 import { url } from './site';
 import roster from '../data/fa-2027.json';
 import preview from '../data/posts/2027-fa-preview.json';
+import fill from '../data/fa-2027-model.json'; // 글·미리보기 예상이 없는 선수의 모델 연평균(2026-12-10 사용자: 같은 기준으로 다 채움)
 
 type Signed = { team: string; years: number; plus: number; total: number; date: string };
 type Row = { id: string; name: string; team: string; grade: string; pred: number | null; salary: number; contract?: string | null; signed?: Signed | null };
@@ -38,7 +39,7 @@ export async function faPlayers() {
     const mine: [number, number] | null = d?.fa?.bomde ? [d.fa.bomde, d.fa.years ?? 4]
       : d?.price?.bomde ? [d.price.bomde, d.price.years ?? 4]
       : pv.get(p.name) ? [pv.get(p.name)!.bomde, pv.get(p.name)!.years] : null;
-    const aav: number | null = mine ? mine[0] / mine[1] : (d?.price?.aav ?? null);
+    const aav: number | null = mine ? mine[0] / mine[1] : (d?.price?.aav ?? (fill.players as Record<string, { aav: number }>)[p.name]?.aav ?? null);
     const pred = aav == null ? null : mine ? r1(aav * 4) : (d?.price?.total4 ?? r1(aav * 4)); // 모델 4년 값이 글에 있으면 그 값(반올림 차이 방지)
     const source = raw[`../content/posts/${slug}.mdx`] ?? '';
     const ids: string[] = article?.data.youtube.map((v: { id: string }) => v.id) ?? [];

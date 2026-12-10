@@ -42,13 +42,15 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
   </div>
 
   {/* 기간 한정 바로가기. 골든글러브(2026-12-01~12-08 시상식)가 끝나 같은 자리·같은 틀을 FA 현황판으로(2026-12-10 사용자).
-      판 전체가 FA 현황판 링크. 판은 FA 현황판과 같은 계산(lib/fa). FA 시장이 끝나고 한동안 뒤 뺀다 */}
-  <a class="feature" href={url('fa')}>
+      머리만 FA 현황판 링크(명찰에 투표 단추가 있어서, 2026-12-10 사용자). 판은 FA 현황판과 같은 계산(lib/fa). FA 시장이 끝나고 한동안 뒤 뺀다 */}
+  <div class="feature">
     <FaBoard>
-      <span class="f-hd"><span class="f-k">진행 중</span>선수별 계약·예상 총액·팬 투표<span class="f-go">자세히 ›</span></span>
-      <b class="f-t">2027 FA 현황판</b>
+      <a class="f-link" href={url('fa')}>
+        <span class="f-hd"><span class="f-k">진행 중</span>선수별 계약·예상 총액·팬 투표<span class="f-go">자세히 ›</span></span>
+        <b class="f-t">2027 FA 현황판</b>
+      </a>
     </FaBoard>
-  </a>
+  </div>
 
   <TodayPlayer posts={posts} />
   <Bingo />
@@ -76,8 +78,10 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
   .examples a:hover { color: var(--accent); text-decoration: none; }
   /* 기간 한정 바로가기: 골든글러브 판 상자(머리 '발표 전 · 12월 8일 시상식 … 자세히 ›' + 제목 + 판) */
   .feature { display: block; margin: -14px 0 32px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
-  .feature:hover { text-decoration: none; border-color: var(--accent); }
-  .feature:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .f-link { display: block; color: var(--text); }
+  .f-link:hover { text-decoration: none; }
+  .f-link:hover .f-t { color: var(--accent); }
+  .f-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .f-hd { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
   .f-k { padding: 0 6px; border-radius: 2px; background: var(--warn-bg); color: var(--warn-text); font-size: 12px; font-weight: 700; line-height: 1.7; }
   .f-go { margin-left: auto; color: var(--accent); font-size: 15px; font-weight: 700; white-space: nowrap; }

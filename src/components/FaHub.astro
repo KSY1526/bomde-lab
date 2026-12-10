@@ -1,6 +1,7 @@
 ---
 // FA 현황판(2026-12-10 사용자): 계약 확정 표(최근 반영 순)와 미계약 표(예상 총액 높은 순) 두 개.
 // 예상은 4년 기준(lib/fa.ts), 보상은 2026 연봉과 등급으로 계산. 선수를 누르면 바로 아래 줄에 잔류·이적 투표와 글·기록·영상 링크.
+// 2026-12-10 사용자(투표가 번거롭고 '0표'라 손이 안 감): 미계약 표 '팬 투표' 칸에 잔류·이적 단추를 바로 두고 한 번에 투표, 표 수는 보이지 않고 10표부터 비율만. 이적 팀은 펼친 줄에서 골라도 되고 안 골라도 된다.
 // 화면을 열면 서버 GET /fa/board 한 번으로 계약·투표를 받아, 새로 계약한 선수는 미계약 표에서 확정 표 맨 위로 옮긴다
 // (fa_watch.py가 6시간마다 계약을 서버에 반영 → 다시 배포하지 않아도 이 페이지에 바로 보인다).
 import { faPlayers, RULE } from '../lib/fa';
@@ -52,7 +53,7 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
             <td><button type="button" class="who" aria-expanded="false" aria-controls={`fa-d-${p.id}`}><b>{p.name}</b><small><i class="dot" style={`background:${teamColor(p.team).c}`}></i>{p.team} · {p.grade}</small></button></td>
             <td class="n est">{won(p.pred)}</td>
             <td class="n comp" set:html={compHtml(p)} />
-            <td class="n fan" data-fan><span class="muted">—</span></td>
+            <td class="n fan" data-fan><span class="fv" role="group" aria-label={`${p.name} 잔류 또는 이적`}><button type="button" data-choice="stay" aria-pressed="false">잔류</button><button type="button" data-choice="move" aria-pressed="false">이적</button></span></td>
           </tr>
           <tr class="detail" id={`fa-d-${p.id}`} hidden><td colspan="4">
             <div class="vote" data-vote={p.id}>
@@ -61,7 +62,7 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
                 <button type="button" data-choice="move">이적</button>
               </div>
               <div class="btns teams" role="group" aria-label="이적할 팀" data-teams hidden></div>
-              <p class="msg" data-msg role="status">투표를 불러오는 중…</p>
+              <p class="msg" data-msg role="status">잔류할까, 떠날까? 눌러서 투표해 주세요.</p>
             </div>
             <p class="links"><a href={p.href}>FA 분석 글</a><a href={`${p.playerHref}#talk`}>선수 기록·의견</a>{p.videos.slice(0, 1).map((id) => <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener">영상</a>)}</p>
           </td></tr>
@@ -81,24 +82,21 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
   if (root) {
     const api = root.dataset.api ?? '';
     const states = new Map<string, Fa>();
-    let loading = true;
     const rowOf = (id: string) => root.querySelector<HTMLElement>(`[data-row="${id}"]`)!;
     const boxOf = (id: string) => root.querySelector<HTMLElement>(`[data-vote="${id}"]`)!;
     const won = (n: number) => `${Math.round(n * 10) / 10}억`;
 
-    function showCell(id: string) {
-      const fa = states.get(id), cell = rowOf(id).querySelector<HTMLElement>('[data-fan]');
-      if (!fa || !cell) return;
-      cell.innerHTML = fa.stay != null && fa.total ? `<b>잔류 ${Math.round(fa.stay / fa.total * 100)}%</b><small>${fa.total}표</small>` : `<small>${fa.total}표</small>`;
-    }
+    // 미계약 줄의 '팬 투표' 칸 단추도 펼친 줄 단추와 같이 그린다(showVote). 계약해 옮긴 줄은 칸이 없다
+    function showCell(id: string) { if (rowOf(id).querySelector('[data-fan]')) showVote(id); }
     function showVote(id: string, busy = false) {
       const fa = states.get(id), box = boxOf(id), row = rowOf(id), team = row.dataset.team!;
       const closed = row.hasAttribute('data-signed');
-      box.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((b) => {
+      [...box.querySelectorAll<HTMLButtonElement>('[data-choice]'), ...row.querySelectorAll<HTMLButtonElement>('[data-choice]')].forEach((b) => {
         const c = b.dataset.choice!, n = c === 'stay' ? fa?.stay : fa?.move;
-        b.disabled = !fa || closed || busy;
+        b.disabled = closed || busy;
         b.setAttribute('aria-pressed', String(fa?.mine === c));
-        b.textContent = (c === 'stay' ? `${team} 잔류` : '이적') + (fa && n != null && fa.total ? ` ${Math.round(n / fa.total * 100)}%` : '');
+        const label = b.closest('[data-fan]') ? (c === 'stay' ? '잔류' : '이적') : (c === 'stay' ? `${team} 잔류` : '이적');
+        b.textContent = label + (fa && n != null && fa.total ? ` ${Math.round(n / fa.total * 100)}%` : '');
       });
       const teams = box.querySelector<HTMLElement>('[data-teams]');
       if (teams) {
@@ -109,9 +107,10 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
         }));
       }
       const share = fa && fa.stay != null && fa.total ? ` · 잔류 ${Math.round(fa.stay / fa.total * 100)}% / 이적 ${Math.round(fa.move! / fa.total * 100)}%` : '';
-      box.querySelector<HTMLElement>('[data-msg]')!.textContent = closed ? (fa ? `팬 투표 ${fa.total}표${share} · 계약이 끝나 마감` : '계약이 끝나 투표를 마감했어요.')
-        : !fa ? (loading ? '투표를 불러오는 중…' : '투표를 불러오지 못했어요. 잠시 후 다시 들러 주세요.')
-        : fa.total < 10 ? `${fa.total}표 · 비율은 10표부터 보여요. 선택은 바꿀 수 있어요.` : `${fa.total}표 · 선택은 바꿀 수 있어요.`;
+      // 표 수는 보이지 않는다(2026-12-10 사용자: '0표'면 투표할 생각이 안 든다). 비율은 서버가 10표부터 보내 준다
+      box.querySelector<HTMLElement>('[data-msg]')!.textContent = closed ? (share ? `팬 투표${share} · 계약이 끝나 마감` : '계약이 끝나 투표를 마감했어요.')
+        : !fa?.mine ? '잔류할까, 떠날까? 눌러서 투표해 주세요.'
+        : fa.mine === 'move' ? `이적에 투표했어요${share}. 갈 팀도 골라 주세요(안 골라도 돼요).` : `잔류에 투표했어요${share}. 선택은 바꿀 수 있어요.`;
     }
     async function vote(id: string, choice: string, team?: string) {
       showVote(id, true);
@@ -125,7 +124,15 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
       showVote(id); showCell(id);
       if (err) boxOf(id).querySelector<HTMLElement>('[data-msg]')!.textContent = err;
     }
-    root.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((b) => b.addEventListener('click', () => vote(b.closest<HTMLElement>('[data-vote]')!.dataset.vote!, b.dataset.choice!)));
+    root.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((b) => b.addEventListener('click', () => {
+      const id = (b.closest<HTMLElement>('[data-vote]')?.dataset.vote ?? b.closest<HTMLElement>('[data-row]')!.dataset.row)!;
+      // 표 칸에서 이적을 누르면 줄을 펼쳐 갈 팀 단추를 보여 준다(고르지 않아도 투표는 이미 저장)
+      if (b.closest('[data-fan]') && b.dataset.choice === 'move') {
+        const who = rowOf(id).querySelector<HTMLButtonElement>('.who')!;
+        if (who.getAttribute('aria-expanded') !== 'true') who.click();
+      }
+      vote(id, b.dataset.choice!);
+    }));
     // 펼치기는 표 전체에 한 번만 건다(새로 계약해 옮긴 줄도 그대로 동작)
     root.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.who'); if (!b) return;
@@ -171,7 +178,6 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
           root.querySelector('[data-n-open]')!.textContent = String(root.querySelectorAll('[data-open-body] [data-row]').length);
         }
       } catch {}
-      loading = false;
       root.querySelectorAll<HTMLElement>('.detail:not([hidden])').forEach((d) => showVote(d.id.slice(5)));
     })();
   }
@@ -183,7 +189,7 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
   .fa-hub .tt .cnt { font-variant-numeric: tabular-nums; }
   .fa-hub .tt small { font-size: 13.5px; font-weight: 400; color: var(--muted); }
   .fa-hub table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; margin-bottom: 32px; }
-  .fa-hub .c-real { width: 6.8em; } .fa-hub .c-est { width: 5.4em; } .fa-hub .c-comp { width: 6.6em; } .fa-hub .c-fan { width: 4.8em; }
+  .fa-hub .c-real { width: 6.8em; } .fa-hub .c-est { width: 5.4em; } .fa-hub .c-comp { width: 6.6em; } .fa-hub .c-fan { width: 5.4em; }
   .fa-hub th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 6px; border-bottom: 1px solid var(--text); white-space: nowrap; }
   .fa-hub th small { margin-left: 2px; font-size: 11.5px; font-weight: 400; }
   /* 예상 머리는 두 줄: '봄데연구소 예상' / '(4년 기준)'(2026-12-10 사용자 문구) */
@@ -212,12 +218,19 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
   .fa-hub .btns button[aria-pressed='true'] { border-color: var(--accent); outline: 1px solid var(--accent); color: var(--accent); font-weight: 700; }
   .fa-hub .btns button:disabled { color: var(--muted); cursor: default; }
   .fa-hub .btns button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* 표 칸 투표 단추(휴대폰은 위아래 두 줄) */
+  .fa-hub .fv { display: grid; gap: 4px; }
+  .fa-hub .fv button { min-height: 32px; padding: 0 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fa-hub .fv button[aria-pressed='true'] { border-color: var(--accent); outline: 1px solid var(--accent); color: var(--accent); }
+  .fa-hub .fv button:disabled { color: var(--muted); cursor: default; }
+  .fa-hub .fv button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .fa-hub .msg { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
   .fa-hub .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 15px; }
   .fa-hub .note { margin: 0 0 8px; font-size: 14px; color: var(--muted); line-height: 1.6; }
   .fa-hub .note b { color: var(--text); }
 
   @media (min-width: 700px) {
-    .fa-hub .c-real { width: 11em; } .fa-hub .c-est { width: 7em; } .fa-hub .c-comp { width: 9em; } .fa-hub .c-fan { width: 8em; }
+    .fa-hub .c-real { width: 11em; } .fa-hub .c-est { width: 7em; } .fa-hub .c-comp { width: 9em; } .fa-hub .c-fan { width: 11em; }
+    .fa-hub .fv { grid-template-columns: 1fr 1fr; }
   }
 </style>

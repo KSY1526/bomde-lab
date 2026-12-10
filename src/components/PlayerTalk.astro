@@ -1,6 +1,6 @@
 ---
 // 선수 페이지 '의견 + AI 답변'(사용자 2026-11-29, 설계 _workspace/handoff/community-ideation/build/설계.md).
-// AI 요약 카드(.ai) 안 아래에 둔다. 손님 의견(최신순) 다음에 씨앗 질문(why 카드 say/reply, 없으면 q/a)이 같은 모양으로 이어진다.
+// 선수 페이지 '팬 의견' 구역(.ptalk, 연도별 모양 변화 위, 2026-12-10 사용자)에 둔다(그전엔 AI 요약 카드 안 아래). 손님 의견(최신순) 다음에 씨앗 질문(why 카드 say/reply, 없으면 q/a)이 같은 모양으로 이어진다.
 //   GET  {API}/comments?post=player-<id> → { comments: [{ id, nickname, body, created_at, likes, liked, answer, replies }] }
 //        replies: 답글 시간순(2026-12-01). 방문자 답글은 닉네임, 봄데연구소 공식 답글은 '봄데연구소 · 연구소장'.
 //        AI 답변 아래에 한 단계 들여쓰기로 이어진다. 추천순·개수·페이지에는 안 들어간다. 답글도 추천(다시 누르면 취소).
@@ -42,9 +42,14 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
     </div>
   )}
 
+  {/* 댓글·AI 질문 분류(2026-12-10 사용자): 탭에 따라 쓰는 글의 종류와 보이는 목록이 바뀐다. 댓글은 AI 답변 없음(POST ai:false) */}
+  <div class="talk-tabs" role="tablist" aria-label="댓글과 AI 질문">
+    <button type="button" role="tab" data-ttab="plain" aria-selected="true">댓글 <span data-tn="plain"></span></button>
+    <button type="button" role="tab" data-ttab="ask" aria-selected="false">AI 질문 <span data-tn="ask"></span></button>
+  </div>
   <form data-form>
     <label class="sr-only" for="talk-body">의견</label>
-    <textarea id="talk-body" name="body" rows="2" maxlength="100" placeholder="궁금한 점이나 한 줄 의견" required></textarea>
+    <textarea id="talk-body" name="body" rows="2" maxlength="100" placeholder="이 선수에 대한 한 줄 의견" required></textarea>
     <div class="talk-row">
       <label class="sr-only" for="talk-nick">닉네임</label>
       <input id="talk-nick" name="nickname" maxlength="20" placeholder="닉네임" required />
@@ -53,7 +58,11 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
     <p class="talk-msg" data-msg role="status"></p>
   </form>
 
-  <div class="talk-lists">
+  <div class="talk-lists" data-tpanel="plain">
+    <ol class="talk-list" data-plain aria-live="polite"></ol>
+    <p class="talk-empty" data-plain-empty>아직 댓글이 없어요. 첫 댓글을 남겨 주세요.</p>
+  </div>
+  <div class="talk-lists" data-tpanel="ask" hidden>
     <ol class="talk-list" data-list aria-live="polite"></ol>
     <ol class="talk-list" data-seeds>
       {seeds.map((x, i) => (
@@ -75,7 +84,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
     {seeds.length === 0 && <p class="talk-empty">아직 질문이 없어요. 궁금한 걸 남기면 AI가 기록으로 답해요.</p>}
   </div>
 
-  <p class="talk-kbot"><button type="button" data-kbot>크봇에게 묻기</button></p>
+  <p class="talk-kbot" data-tpanel="ask" hidden><button type="button" data-kbot>크봇에게 묻기</button></p>
 </div>
 
 <script>
@@ -105,6 +114,21 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
     const msg = $('[data-msg]');
     const body = $<HTMLTextAreaElement>('textarea');
     const nick = $<HTMLInputElement>('input[name=nickname]');
+    const plainList = $('[data-plain]');
+    // ---- 댓글 / AI 질문 탭 ----
+    let tab: 'plain' | 'ask' = 'plain';
+    let tabTouched = false; // 손님이 직접 탭을 고르면 자동 전환하지 않는다
+    const HOLD = { plain: '이 선수에 대한 한 줄 의견', ask: '궁금한 점을 남기면 AI가 기록으로 답해요' };
+    function setTab(t: 'plain' | 'ask') {
+      tab = t;
+      root!.querySelectorAll<HTMLButtonElement>('[data-ttab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.ttab === t)));
+      root!.querySelectorAll<HTMLElement>('[data-tpanel]').forEach((p) => { p.hidden = p.dataset.tpanel !== t; });
+      body.placeholder = HOLD[t];
+      submit.textContent = t === 'ask' ? '질문하기' : '남기기';
+    }
+    root.querySelectorAll<HTMLButtonElement>('[data-ttab]').forEach((b) => b.addEventListener('click', () => {
+      tabTouched = true; setTab(b.dataset.ttab as 'plain' | 'ask'); ev('talk_tab', b.dataset.ttab);
+    }));
     try { nick.value = localStorage.getItem('kbot.nickname') ?? ''; } catch { /* 무시 */ }
 
     const mine = (): Record<string, string> => {
@@ -277,17 +301,31 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
       return b;
     }
 
-    function render(comments: C[]) {
+    // AI 답변이 붙은 글(또는 붙을 글)은 AI 질문, 없는 글은 댓글
+    const isAsk = (c: C) => !!c.answer;
+    function render(all: C[]) {
+      const plain = all.filter((c) => !isAsk(c)), comments = all.filter(isAsk);
+      $('[data-tn="plain"]').textContent = plain.length ? String(plain.length) : '';
+      $('[data-tn="ask"]').textContent = String(comments.length + root!.querySelectorAll('[data-seeds] > li').length || '');
+      $('[data-plain-empty]').hidden = plain.length > 0;
+      // 처음 열 때: 댓글이 없고 AI 질문(씨앗 포함)이 있으면 AI 질문 탭을 먼저 보여 준다
+      if (!tabTouched) setTab(plain.length || !$('[data-tn="ask"]').textContent ? 'plain' : 'ask');
       const sorted = [...comments].sort((a, b) => Number(b.id === pinned) - Number(a.id === pinned)
         || (b.likes ?? 0) - (a.likes ?? 0) || String(b.created_at).localeCompare(String(a.created_at)));
-      const key = JSON.stringify(sorted);
+      const key = JSON.stringify([sorted, plain]);
       if (key === shown) return;
       shown = key;
+      plainList.replaceChildren(...[...plain].sort((a, b) => Number(b.id === pinned) - Number(a.id === pinned)
+        || String(b.created_at).localeCompare(String(a.created_at))).map(item));
       top = new Set(sorted.slice(0, OPEN_TOP).map((c) => c.id));
-      if (!sorted.some((c) => c.id === openFor)) { openFor = ''; draft = ''; }
+      if (![...sorted, ...plain].some((c) => c.id === openFor)) { openFor = ''; draft = ''; }
       // 손님 의견이 있으면 씨앗 답은 접는다(손님이 직접 펼친 것은 둔다)
       if (sorted.length) root!.querySelectorAll<HTMLDetailsElement>('details[data-seed]').forEach((d) => { if (!seedOpened.has(d)) d.open = false; });
-      list.replaceChildren(...sorted.map((c) => {
+      list.replaceChildren(...sorted.map(item));
+      paginate();
+    }
+
+    function item(c: C): HTMLLIElement {
         const li = el('li');
         const head = el('div', 'talk-head');
         head.append(el('p', 'talk-q', c.body));
@@ -311,8 +349,8 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
         if (openFor === c.id) li.append(replyForm(c));
         rb.addEventListener('click', () => {
           const was = openFor === c.id;
-          list.querySelectorAll('.talk-rform').forEach((x) => x.remove());
-          list.querySelectorAll('.talk-rbtn').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+          root!.querySelectorAll('.talk-rform').forEach((x) => x.remove());
+          root!.querySelectorAll('.talk-rbtn').forEach((x) => x.setAttribute('aria-expanded', 'false'));
           if (!was) draft = '';
           openFor = was ? '' : c.id;
           if (was) return;
@@ -322,15 +360,14 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
           f.querySelector('textarea')!.focus();
         });
         return li;
-      }));
-      paginate();
     }
 
     function offline() {
       clearTimeout(timer);
       form.hidden = true;
-      list.replaceChildren();
+      list.replaceChildren(); plainList.replaceChildren();
       shown = '';
+      if (!tabTouched) setTab('ask'); // 서버가 쉬면 쓸 수 없으니 기록으로 만든 질문(씨앗)을 보여 준다
       paginate();
       voteOff();
     }
@@ -472,7 +509,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
       try {
         const r = await fetch(`${api}/comments`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ post: slug, nickname: who, body: text, choice: choice() }),
+          body: JSON.stringify({ post: slug, nickname: who, body: text, choice: choice(), ai: tab === 'ask' }),
           signal: AbortSignal.timeout(10_000),
         });
         const j = await r.json().catch(() => ({}));
@@ -482,7 +519,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
           try { localStorage.setItem('kbot.mycomments', JSON.stringify({ ...mine(), [c.id]: c.token })); } catch { /* 무시 */ }
         }
         try { localStorage.setItem('kbot.nickname', who); } catch { /* 무시 */ }
-        if (c?.id) { opened.add(c.id); pinned = c.id; ev('talk_post', c.id); }
+        if (c?.id) { opened.add(c.id); pinned = c.id; ev('talk_post', `${tab}|${c.id}`); }
         body.value = '';
         // 한도는 닿았을 때만 알린다
         if (j.ai === 'limit') msg.textContent = '의견은 남겼어요. 오늘 AI 답변은 여기까지예요.';
@@ -508,6 +545,13 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
 <style is:global>
   .talk { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; word-break: keep-all; overflow-wrap: anywhere; }
   .talk [hidden] { display: none !important; }
+  /* 댓글 / AI 질문 탭: 글자 + 고른 탭 밑줄(섹션 제목처럼 장식 없이) */
+  .talk-tabs { display: flex; gap: 18px; margin: 0 0 10px; border-bottom: 1px solid var(--line); }
+  .talk-tabs button { min-height: 40px; padding: 0 2px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; }
+  .talk-tabs button[aria-selected='true'] { color: var(--text); border-bottom-color: var(--accent); }
+  .talk-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .talk-tabs span { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 400; }
+  .talk-lists + .talk-lists { margin-top: 0; }
   .talk p { margin: 0; text-wrap: pretty; }
   .talk button, .talk input, .talk textarea { font: inherit; color: var(--text); border-radius: var(--radius); }
   .talk button { cursor: pointer; white-space: nowrap; }

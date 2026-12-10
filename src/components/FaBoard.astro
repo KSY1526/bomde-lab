@@ -1,18 +1,19 @@
 ---
 // 홈 FA 판(2026-12-10 사용자: 골든글러브가 끝나 그 자리를 골든글러브 판과 같은 틀의 FA 현황판으로).
-// 골든글러브 홈 판처럼 머리(슬롯) → 요약 → 명찰 판. 판 전체가 /fa/ 링크라 명찰은 span.
-// 금액은 명찰 폭(휴대폰 3칸) 때문에 억 단위 반올림(정확한 값은 FA 현황판). 명찰: 계약 완료는 최근 반영 순, 미계약은 예상 총액 순으로 각각 SHOW명. 숫자는 src/lib/fa.ts(FA 현황판과 같은 계산).
+// 골든글러브 홈 판처럼 머리(슬롯) → 요약 → 명찰 판. 머리만 /fa/ 링크(명찰 안에 투표 단추가 있어서).
+// 2026-12-10 사용자: 홈에서도 22명 모두, 투표는 미계약 명찰에서 바로 한 번(잔류·이적, 이적 팀은 /fa/에서 고름), '0표'처럼 표 수를 보이지 않는다(10표부터 비율만).
+// 금액은 명찰 폭(휴대폰 3칸) 때문에 억 단위 반올림(정확한 값은 FA 현황판). 명찰: 계약 완료는 최근 반영 순, 미계약은 예상 총액 순. 숫자는 src/lib/fa.ts(FA 현황판과 같은 계산).
 import { faPlayers } from '../lib/fa';
 import { teamColor } from '../lib/teams';
 
-const SHOW = 6;
+const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 const all = await faPlayers();
 const signed = all.filter((p) => p.signed).sort((a, b) => b.signed!.date.localeCompare(a.signed!.date) || b.signed!.total - a.signed!.total);
 const open = all.filter((p) => !p.signed);
 const sum = Math.round(signed.reduce((n, p) => n + p.signed!.total, 0));
 const yrs = (s: NonNullable<(typeof all)[number]['signed']>) => (s.plus ? `${s.years}+${s.plus}년` : `${s.years}년`);
 ---
-<div class="fab">
+<div class="fab" data-fab data-api={api}>
   <div class="hd"><slot /></div>
   <div class="sum">
     <ul class="cnt">
@@ -25,7 +26,7 @@ const yrs = (s: NonNullable<(typeof all)[number]['signed']>) => (s.plus ? `${s.y
     <div class="grp">
       <p class="lab">계약 완료 · 최근 순</p>
       <div class="plates">
-        {signed.slice(0, SHOW).map((p) => {
+        {signed.map((p) => {
           const move = p.signed!.team !== p.team;
           return (
             <span class={`plate ${move ? 'k-move' : 'k-stay'}`}>
@@ -39,13 +40,16 @@ const yrs = (s: NonNullable<(typeof all)[number]['signed']>) => (s.plus ? `${s.y
     </div>
     {open.length > 0 && (
       <div class="grp">
-        <p class="lab">미계약 · 예상 총액(4년) 순</p>
+        <p class="lab">미계약 · 예상 총액(4년) 순 · 잔류할까, 떠날까? 눌러서 투표</p>
         <div class="plates">
-          {open.slice(0, SHOW).map((p) => (
-            <span class="plate k-open">
+          {open.map((p) => (
+            <span class="plate k-open" data-fv={p.id}>
               <span class="top"><span>{p.grade}등급</span><b class="tag">미계약</b></span>
               <span class="nm">{p.name}</span>
               <span class="tm"><span><i class="dot" style={`background:${teamColor(p.team).c}`}></i>{p.team}</span><span class="v">{p.pred != null ? `예상 ${Math.round(p.pred)}억` : '—'}</span></span>
+              <span class="vb" role="group" aria-label={`${p.name} 잔류 또는 이적`}>
+                <button type="button" data-c="stay" aria-pressed="false">잔류</button><button type="button" data-c="move" aria-pressed="false">이적</button>
+              </span>
             </span>
           ))}
         </div>
@@ -53,6 +57,43 @@ const yrs = (s: NonNullable<(typeof all)[number]['signed']>) => (s.plus ? `${s.y
     )}
   </div>
 </div>
+<script>
+  // 미계약 명찰 투표: GET /fa/board 한 번으로 내 선택·비율을 받고, 누르면 POST /vote. 표 수는 보이지 않고 10표부터 비율만(서버가 10표 전엔 stay/move를 비워 보낸다)
+  type Fa = { signed: unknown; total: number; stay: number | null; move: number | null; mine: string | null };
+  const root = document.querySelector<HTMLElement>('[data-fab]');
+  if (root) {
+    const api = root.dataset.api ?? '';
+    const pct = (n: number | null, t: number) => (n != null && t ? ` ${Math.round(n / t * 100)}%` : '');
+    const paint = (plate: HTMLElement, fa: Fa | null, busy = false) => {
+      if (fa?.signed) { plate.querySelector('.vb')!.innerHTML = '<span class="done">계약 완료</span>'; return; }
+      plate.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((b) => {
+        const c = b.dataset.c!;
+        b.disabled = busy;
+        b.setAttribute('aria-pressed', String(fa?.mine === c));
+        b.textContent = (c === 'stay' ? '잔류' : '이적') + (fa ? pct(c === 'stay' ? fa.stay : fa.move, fa.total) : '');
+      });
+    };
+    const plates = new Map([...root.querySelectorAll<HTMLElement>('[data-fv]')].map((p) => [p.dataset.fv!, p]));
+    plates.forEach((plate, id) => plate.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((b) => b.addEventListener('click', async () => {
+      paint(plate, null, true);
+      try {
+        const r = await fetch(`${api}/vote`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ player: id, choice: b.dataset.c }), signal: AbortSignal.timeout(8000) });
+        const j = await r.json();
+        if (r.ok && j.fa) {
+          paint(plate, { ...j.fa, signed: null });
+          (window as unknown as { bomdeEvent?: (n: string, d: string) => void }).bomdeEvent?.('fa_vote', `${id}|${b.dataset.c}|home`);
+          return;
+        }
+        if (r.status === 409) { paint(plate, { signed: true } as unknown as Fa); return; }
+      } catch {}
+      paint(plate, null); b.blur();
+    })));
+    fetch(`${api}/fa/board`, { signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (!j) return;
+      for (const [id, fa] of Object.entries(j.players as Record<string, Fa>)) { const p = plates.get(id); if (p) paint(p, fa); }
+    }).catch(() => {});
+  }
+</script>
 <style>
   .fab :is(.v, .cnt, .tot) { font-variant-numeric: tabular-nums; }
   /* 꼬리표: 이적 = 노랑, 잔류 = 연한 파랑, 미계약 = 남색(골든글러브 판의 박빙·우세·확실 색과 같은 토큰) */
@@ -81,6 +122,13 @@ const yrs = (s: NonNullable<(typeof all)[number]['signed']>) => (s.plus ? `${s.y
   .plate .nm { display: block; font-weight: 700; font-size: 14.5px; line-height: 1.25; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .plate .tm { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted); line-height: 1.2; white-space: nowrap; }
   .plate .tm .v { color: var(--text); font-weight: 700; font-size: 12.5px; }
+  /* 투표 단추: 명찰 아래 두 칸. 누른 쪽은 강조색 테두리(FA 현황판과 같은 표시) */
+  .vb { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 5px; }
+  .vb button { min-height: 32px; padding: 0 2px; background: var(--bg, var(--surface)); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vb button[aria-pressed='true'] { border-color: var(--accent); outline: 1px solid var(--accent); color: var(--accent); }
+  .vb button:disabled { color: var(--muted); cursor: default; }
+  .vb button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .vb .done { grid-column: 1 / -1; font-size: 12px; color: var(--muted); text-align: center; line-height: 32px; }
   .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent); margin-right: 4px; vertical-align: 1px; }
 
   /* 넓은 화면: 왼쪽 머리·요약, 오른쪽 명찰 판(골든글러브 홈 판과 같은 배치) */

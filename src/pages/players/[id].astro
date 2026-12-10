@@ -244,6 +244,7 @@ const ld = {
     )}
     <nav class="jump" aria-label="구역 바로가기" data-jump hidden>
       <button type="button" data-to="top">요약</button>
+      <button type="button" data-to="talk">의견</button>
       {p.years.length > 1 && <button type="button" data-to="shape">연도별 모양</button>}
       {situHtml.includes('data-sec="hand"') && <button type="button" data-to="hand">좌우</button>}
       {situHtml.includes('data-sec="pitch"') && <button type="button" data-to="pitch">구종</button>}
@@ -266,10 +267,15 @@ const ld = {
             ) : <p class="muted">{k !== 'career' && thin(k) ? THIN_MSG : 'AI 요약은 추후 제공합니다.'}</p>}
           </div>
         ))}
-        <PlayerTalk id={p.id} name={p.name} seeds={seeds} fa={fa} />
       </div>
     </div>
     </div>
+
+    {/* 팬 의견(2026-12-10 사용자): AI 요약 칸 아래에 묻혀 거의 안 보여(주간 talk_open 3명) 독립 구역으로, 연도별 모양 변화 위. 바로가기 '의견' */}
+    <section class="ptalk" data-sec="talk" aria-labelledby="ptalk-h">
+      <h2 id="ptalk-h">팬 의견</h2>
+      <PlayerTalk id={p.id} name={p.name} seeds={seeds} fa={fa} />
+    </section>
 
     {/* 연도별 모양 변화(2026-11-30 5차): 요약 패널에서 떼어 독립 구역. 상황별 탭 앞, 바로가기 '연도별 모양' */}
     {p.years.length > 1 && (
@@ -463,7 +469,7 @@ const ld = {
   // PC 2단에서는 막대가 두 단 사이에 끼므로 탭 위로 옮기고, 좁아지면 제자리(요약 위)로
   const wide = matchMedia('(min-width: 1024px)');
   const home = root.querySelector<HTMLElement>('.rpanel')!;
-  const place = () => { if (wide.matches) (root.querySelector('.yshape') ?? root.querySelector('.tabs')!).before(jump); else home.before(jump); };
+  const place = () => { if (wide.matches) (root.querySelector('.ptalk') ?? root.querySelector('.yshape') ?? root.querySelector('.tabs')!).before(jump); else home.before(jump); };
   wide.addEventListener('change', place);
   place();
   const openTab = (i: string) => {
@@ -471,7 +477,7 @@ const ld = {
     root.querySelectorAll<HTMLElement>('[data-panel]').forEach((el) => { el.hidden = el.dataset.panel !== i; });
   };
   const target = (to: string): HTMLElement | null =>
-    to === 'top' ? document.querySelector('h1') : to === 'shape' ? root.querySelector('.yshape') : to === 'record' || to === 'posts' ? root.querySelector('.tabs') : box.querySelector(`[data-sec="${to}"]`);
+    to === 'top' ? document.querySelector('h1') : to === 'shape' ? root.querySelector('.yshape') : to === 'talk' ? root.querySelector('.ptalk') : to === 'record' || to === 'posts' ? root.querySelector('.tabs') : box.querySelector(`[data-sec="${to}"]`);
   const mark = (to: string) => jump.querySelectorAll<HTMLButtonElement>('button').forEach((x) => {
     const now = x.dataset.to === to;
     x.toggleAttribute('aria-current', now);
@@ -479,7 +485,7 @@ const ld = {
   });
   // 상황별 구역 버튼은 화면에 보이는 차례(위→아래, 같은 줄이면 왼쪽→오른쪽)로. PC 2칸 배치는 좌우 옆에 존이 와서 HTML 차례와 다르다(2026-11-30 사용자)
   const order = () => {
-    const rs = [...jump.querySelectorAll<HTMLButtonElement>('[data-to]')].filter((b) => !['top', 'shape', 'record', 'posts'].includes(b.dataset.to!))
+    const rs = [...jump.querySelectorAll<HTMLButtonElement>('[data-to]')].filter((b) => !['top', 'talk', 'shape', 'record', 'posts'].includes(b.dataset.to!))
       .map((b) => [b, target(b.dataset.to!)?.getBoundingClientRect()] as const);
     if (rs.some(([, r]) => !r || !r.height)) return; // 상황별 탭이 닫혀 있으면 그대로
     rs.sort(([, a], [, b]) => (Math.abs(a!.top - b!.top) > 4 ? a!.top - b!.top : a!.left - b!.left));
@@ -566,7 +572,7 @@ const ld = {
   .jump button:hover { color: var(--text); }
   .jump button[aria-current] { color: var(--text); box-shadow: inset 0 -3px var(--navy); }
   @media (max-width: 1023px) { .jump .jpc { display: none; } }
-  .pname, .tabs, .yshape, .player :global([data-sec]) { scroll-margin-top: 60px; }
+  .pname, .tabs, .yshape, .ptalk, .player :global([data-sec]) { scroll-margin-top: 60px; }
   .rec th:first-child, .rec td:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
   .rec tr.on td:first-child { background: var(--board); }
   .term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
@@ -668,7 +674,9 @@ const ld = {
 
   h2 { font-size: 17px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); line-height: 1.4; }
   h2 small { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 8px; }
-  .yshape h2 { margin-top: 24px; }
+  .yshape h2, .ptalk h2 { margin-top: 24px; }
+  /* 의견란은 독립 구역이라 AI 요약 안에서 쓰던 위 구분선을 뺀다 */
+  .ptalk :global(.talk) { border-top: 0; margin-top: 0; padding-top: 0; }
   .strip { display: flex; gap: 6px; flex-wrap: wrap; }
   .mini { width: 108px; padding: 4px 0 2px; background: none; border: 1px solid transparent; border-radius: var(--radius); cursor: pointer; color: var(--text); }
   .mini:hover { border-color: var(--line); }
@@ -787,8 +795,8 @@ const ld = {
     .pctlbtn[aria-expanded='true']::after { margin-top: 3px; transform: rotate(-135deg); }
     .pctlbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     /* 연도별 모양: 두 단 아래 온 폭 상자 */
-    .yshape { margin-top: 16px; padding: 0 16px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-    .yshape h2 { margin-top: 14px; }
+    .yshape, .ptalk { margin-top: 16px; padding: 0 16px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .yshape h2, .ptalk h2 { margin-top: 14px; }
   }
   /* 좁은 PC는 카드를 줄여 육각형 글자를 지킨다 */
   @media (min-width: 1024px) and (max-width: 1199px) { .shape { grid-template-columns: 140px minmax(0, 1fr); gap: 10px; padding: 12px; } }
