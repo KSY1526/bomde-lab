@@ -4,30 +4,20 @@ import PostCard from '../components/PostCard.astro';
 import PlayerSearch from '../components/PlayerSearch.astro';
 import TodayPlayer from '../components/TodayPlayer.astro';
 import Bingo from '../components/Bingo.astro';
-import WarBoard from '../components/WarBoard.astro';
 import FaBoard from '../components/FaBoard.astro';
 import { publishedPosts } from '../lib/posts';
-import { CATEGORIES, url } from '../lib/site';
+import { url } from '../lib/site';
 import { SEASON } from '../lib/home';
 import playerIndex from '../data/player-index.json';
 import popular from '../data/popular-players.json';
 
 const RECENT = 5;
-const PER_CATEGORY = 2;
-const PER_CATEGORY_PC = 3; // PC(1024px 이상) 3열 카드 한 줄(2026-11-30 사용자). 3번째 글은 PC에서만 보인다
 
 // 블록 순서(2026-11-03 사용자: 홈 C안 + B안 순위표): 통합 검색·예시 선수 → 오늘의 선수(+비교 바로가기) → 선수빙고(2026-11-29 사용자: 오늘의 선수 아래, 홈에서 바로 맞춘다) → 최근 글(최신 5개)
-// → 2026 WAR 순위 → 카테고리별 글. 홈에 나오는 선수는 모두 2026에 뛴 선수만(2026-11-03 사용자).
-// 카테고리별 글은 메뉴 순서대로 카테고리마다 최근 글에 없는 글 2개. 남는 글이 없는 카테고리는 제목만 둔다.
+// 홈에 나오는 선수는 모두 2026에 뛴 선수만(2026-11-03 사용자).
+// WAR 순위·카테고리별 글은 뺐다(2026-12-10 사용자: 주간 로그에서 노출 대비 클릭 0%대). 순위는 /rankings/, 글 전체는 /columns/
 const posts = await publishedPosts();
 const recent = posts.slice(0, RECENT);
-const shown = new Set(recent.map((p) => p.id));
-const sections = Object.entries(CATEGORIES)
-  .map(([key, label]) => {
-    const inCat = posts.filter((p) => p.data.category === key);
-    return { key, label, total: inCat.length, latest: inCat.filter((p) => !shown.has(p.id)).slice(0, PER_CATEGORY_PC) };
-  })
-  .filter((s) => s.total > 0);
 
 // 검색창 아래 "많이 찾은 선수"(2026-11-07 사용자: 예시 선수 3명 대신). 최근 선수 검색 클릭을 서로 다른 방문자 수로 센 목록
 // src/data/popular-players.json (scripts/popular_players.py가 로그에서 만든다). 홈에는 지금 시즌에 뛴 선수만 나온다
@@ -66,6 +56,7 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
   <section class="cat" aria-labelledby="recent-h">
     <div class="sec-head">
       <h2 id="recent-h" class="sec-title">최근 글</h2>
+      <a class="more small" href={url('columns')}>전체 글 보기</a>
     </div>
     <div class="posts">
       {/* 맨 위 글: 휴대폰은 크게(lead), PC는 다른 글과 같은 크기 카드(2026-11-30 3차 26) */}
@@ -73,21 +64,6 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
     </div>
   </section>
 
-  <WarBoard />
-
-  {sections.map((s) => (
-    <section class="cat" aria-labelledby={`cat-${s.key}`}>
-      <div class="sec-head">
-        <h2 id={`cat-${s.key}`} class="sec-title"><a href={url(`category/${s.key}`)}>{s.label}</a></h2>
-        <a class="more small" href={url(`category/${s.key}`)}>전체 {s.total}편 보기</a>
-      </div>
-      {s.latest.length > 0 && (
-        <div class="posts">
-          {s.latest.map((p, i) => (i < PER_CATEGORY ? <PostCard post={p} /> : <div class="pc-only"><PostCard post={p} /></div>))}
-        </div>
-      )}
-    </section>
-  ))}
 </Base>
 
 <style>
@@ -111,9 +87,7 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
     .f-t { margin-top: 8px; font-size: 22px; }
   }
   .examples small { margin-left: 5px; font-size: 12.5px; color: var(--muted); }
-  .cat + .cat, :global(.war-board) + .cat { margin-top: 40px; }
-  :global(.war-board) { margin-top: 40px; }
-  /* 섹션 머리는 오늘의 선수·WAR 순위 부품도 같이 쓴다 */
+  /* 섹션 머리는 오늘의 선수 부품도 같이 쓴다 */
   :global(.sec-head) { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--text); }
   :global(.sec-title) { font-size: 18px; margin: 0; }
   :global(.sec-title a) { color: var(--text); }
