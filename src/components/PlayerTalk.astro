@@ -60,7 +60,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
 
   <div class="talk-lists" data-tpanel="plain">
     <ol class="talk-list" data-plain aria-live="polite"></ol>
-    <p class="talk-empty" data-plain-empty>아직 댓글이 없어요. 첫 댓글을 남겨 주세요.</p>
+    <p class="talk-empty" data-plain-empty>아직 댓글이 없어요.</p>
   </div>
   <div class="talk-lists" data-tpanel="ask" hidden>
     <ol class="talk-list" data-list aria-live="polite"></ol>
@@ -81,7 +81,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
     </ol>
     <button type="button" class="talk-more" data-more hidden>더 많은 질문 보기</button>
     {/* 질문 카드가 없는 선수도 같은 자리에 안내 한 줄(2026-12-07 사용자: 카드 있는 선수와 통일). 손님 글이 생기거나 서버가 쉬면 CSS로 숨김 */}
-    {seeds.length === 0 && <p class="talk-empty">아직 질문이 없어요. 궁금한 걸 남기면 AI가 기록으로 답해요.</p>}
+    {seeds.length === 0 && <p class="talk-empty">아직 질문이 없어요.</p>}
   </div>
 
   <p class="talk-kbot" data-tpanel="ask" hidden><button type="button" data-kbot>크봇에게 묻기</button></p>
@@ -118,7 +118,7 @@ const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
     // ---- 댓글 / AI 질문 탭 ----
     let tab: 'plain' | 'ask' = 'plain';
     let tabTouched = false; // 손님이 직접 탭을 고르면 자동 전환하지 않는다
-    const HOLD = { plain: '이 선수에 대한 한 줄 의견', ask: '궁금한 점을 남기면 AI가 기록으로 답해요' };
+    const HOLD = { plain: '이 선수에 대한 한 줄 의견', ask: '궁금한 점' };
     function setTab(t: 'plain' | 'ask') {
       tab = t;
       root!.querySelectorAll<HTMLButtonElement>('[data-ttab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.ttab === t)));

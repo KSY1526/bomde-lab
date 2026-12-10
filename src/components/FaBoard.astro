@@ -40,7 +40,7 @@ const yrs = (s: NonNullable<(typeof all)[number]['signed']>) => (s.plus ? `${s.y
     </div>
     {open.length > 0 && (
       <div class="grp">
-        <p class="lab">미계약 · 예상 총액(4년) 순 · 잔류할까, 떠날까? 눌러서 투표</p>
+        <p class="lab">미계약 · 예상 총액 순</p>
         <div class="plates">
           {open.map((p) => (
             <span class="plate k-open" data-fv={p.id}>
@@ -124,13 +124,16 @@ const yrs = (s: NonNullable<(typeof all)[number]['signed']>) => (s.plus ? `${s.y
   .plate .tm { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted); line-height: 1.2; white-space: nowrap; }
   .plate .tm .v { color: var(--text); font-weight: 700; font-size: 12.5px; }
   /* 투표 단추: 명찰 아래 두 칸. 누른 쪽은 강조색 테두리(FA 현황판과 같은 표시) */
-  .vb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: auto; padding-top: 4px; }
-  .vb button { min-width: 0; min-height: 34px; padding: 4px 2px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .vb button[aria-pressed='true'] { border-color: var(--accent); background: var(--chip-bg); color: var(--accent); font-weight: 700; }
-  @media (hover: hover) { .vb button:not(:disabled):hover { border-color: var(--muted); background: var(--bg); } }
-  .vb button:disabled { color: var(--muted); cursor: default; }
+  /* 투표: 붙은 두 칸 한 줄(2026-12-11 사용자: 큰 네모 두 개는 배치가 안 맞고 AI 같음). 고른 칸만 강조색 글자 + 옅은 면 */
+  .vb { display: flex; margin-top: auto; padding-top: 5px; }
+  .vb button { flex: 1 1 0; min-width: 0; min-height: 28px; padding: 0 2px; background: none; border: 1px solid var(--line); color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vb button:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .vb button + button { border-left: 0; border-radius: 0 var(--radius) var(--radius) 0; }
+  .vb button[aria-pressed='true'] { background: var(--chip-bg); color: var(--accent); }
+  @media (hover: hover) { .vb button:not(:disabled):hover { color: var(--text); } }
+  .vb button:disabled { cursor: default; }
   .vb button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .vb :global(.done) { grid-column: 1 / -1; font-size: 12px; color: var(--muted); text-align: center; line-height: 32px; }
+  .vb :global(.done) { flex: 1; font-size: 12px; color: var(--muted); text-align: center; line-height: 28px; }
   .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent); margin-right: 4px; vertical-align: 1px; }
 
   /* 넓은 화면: 왼쪽 머리·요약, 오른쪽 명찰 판(골든글러브 홈 판과 같은 배치) */
@@ -140,6 +143,5 @@ const yrs = (s: NonNullable<(typeof all)[number]['signed']>) => (s.plus ? `${s.y
     .cnt { display: grid; gap: 5px; font-size: 14.5px; }
     .cnt .tag { font-size: 12px; }
     .tot { font-size: 14px; }
-    .vb { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>

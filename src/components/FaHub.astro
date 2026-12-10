@@ -53,7 +53,7 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
             <td><button type="button" class="who" aria-expanded="false" aria-controls={`fa-d-${p.id}`}><b>{p.name}</b><small><i class="dot" style={`background:${teamColor(p.team).c}`}></i>{p.team} · {p.grade}</small></button></td>
             <td class="n est">{won(p.pred)}</td>
             <td class="n comp" set:html={compHtml(p)} />
-            <td class="n fan" data-fan><span class="fv" role="group" aria-label={`${p.name} 잔류 또는 이적`}><button type="button" data-choice="stay" aria-pressed="false">잔류</button><button type="button" data-choice="move" aria-pressed="false">이적</button></span></td>
+            <td class="n fan" data-fan><span class="fv" role="group" aria-label={`${p.name} 잔류 또는 이적`}><button type="button" data-choice="stay" aria-pressed="false">잔류</button><button type="button" data-choice="move" aria-pressed="false">이적</button></span><small class="fpct" data-fpct></small></td>
           </tr>
           <tr class="detail" id={`fa-d-${p.id}`} hidden><td colspan="4">
             <div class="vote" data-vote={p.id}>
@@ -62,7 +62,7 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
                 <button type="button" data-choice="move">이적</button>
               </div>
               <div class="btns teams" role="group" aria-label="이적할 팀" data-teams hidden></div>
-              <p class="msg" data-msg role="status">잔류할까, 떠날까? 눌러서 투표해 주세요.</p>
+              <p class="msg" data-msg role="status"></p>
             </div>
             <p class="links"><a href={p.href}>FA 분석 글</a><a href={`${p.playerHref}#talk`}>선수 기록·의견</a>{p.videos.slice(0, 1).map((id) => <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener">영상</a>)}</p>
           </td></tr>
@@ -95,8 +95,8 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
         const c = b.dataset.choice!, n = c === 'stay' ? fa?.stay : fa?.move;
         b.disabled = closed || busy;
         b.setAttribute('aria-pressed', String(fa?.mine === c));
-        const label = b.closest('[data-fan]') ? (c === 'stay' ? '잔류' : '이적') : (c === 'stay' ? `${team} 잔류` : '이적');
-        b.textContent = label + (fa && n != null && fa.total ? ` ${Math.round(n / fa.total * 100)}%` : '');
+        if (b.closest('[data-fan]')) { b.textContent = c === 'stay' ? '잔류' : '이적'; return; }
+        b.textContent = (c === 'stay' ? `${team} 잔류` : '이적') + (fa && n != null && fa.total ? ` ${Math.round(n / fa.total * 100)}%` : '');
       });
       const teams = box.querySelector<HTMLElement>('[data-teams]');
       if (teams) {
@@ -107,10 +107,11 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
         }));
       }
       const share = fa && fa.stay != null && fa.total ? ` · 잔류 ${Math.round(fa.stay / fa.total * 100)}% / 이적 ${Math.round(fa.move! / fa.total * 100)}%` : '';
-      // 표 수는 보이지 않는다(2026-12-10 사용자: '0표'면 투표할 생각이 안 든다). 비율은 서버가 10표부터 보내 준다
-      box.querySelector<HTMLElement>('[data-msg]')!.textContent = closed ? (share ? `팬 투표${share} · 계약이 끝나 마감` : '계약이 끝나 투표를 마감했어요.')
-        : !fa?.mine ? '잔류할까, 떠날까? 눌러서 투표해 주세요.'
-        : fa.mine === 'move' ? `이적에 투표했어요${share}. 갈 팀도 골라 주세요(안 골라도 돼요).` : `잔류에 투표했어요${share}. 선택은 바꿀 수 있어요.`;
+      // 표 수는 보이지 않는다(2026-12-10 사용자: '0표'면 투표할 생각이 안 든다). 비율은 서버가 10표부터 보내 준다. 안내 문구는 짧게(12-11 사용자: 긴 말은 AI 같음)
+      const fp = row.querySelector<HTMLElement>('[data-fpct]');
+      if (fp) fp.textContent = share ? `잔류 ${Math.round(fa!.stay! / fa!.total * 100)}%` : '';
+      box.querySelector<HTMLElement>('[data-msg]')!.textContent = closed ? (share ? `팬 투표${share} · 마감` : '계약 완료로 마감')
+        : fa?.mine === 'move' ? '갈 팀도 고를 수 있어요.' : '';
     }
     async function vote(id: string, choice: string, team?: string) {
       showVote(id, true);
@@ -219,12 +220,16 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
   .fa-hub .btns button:disabled { color: var(--muted); cursor: default; }
   .fa-hub .btns button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* 표 칸 투표 단추(휴대폰은 위아래 두 줄) */
-  .fa-hub .fv { display: grid; gap: 8px; min-width: 0; }
-  .fa-hub .fv button { min-width: 0; min-height: 36px; padding: 4px 2px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .fa-hub .fv button[aria-pressed='true'] { border-color: var(--accent); background: var(--chip-bg); color: var(--accent); font-weight: 700; }
-  @media (hover: hover) { .fa-hub .fv button:not(:disabled):hover { border-color: var(--muted); background: var(--bg); } }
-  .fa-hub .fv button:disabled { color: var(--muted); cursor: default; }
+  /* 투표: 붙은 두 칸 한 줄(2026-12-11 사용자: 큰 네모 두 개는 배치가 안 맞고 AI 같음). 고른 칸만 강조색 글자 + 옅은 면 */
+  .fa-hub .fv { display: flex; justify-content: flex-end; }
+  .fa-hub .fv button { flex: 0 1 3.2em; min-width: 0; min-height: 30px; padding: 0 2px; background: none; border: 1px solid var(--line); color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .fa-hub .fv button:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .fa-hub .fv button + button { border-left: 0; border-radius: 0 var(--radius) var(--radius) 0; }
+  .fa-hub .fv button[aria-pressed='true'] { background: var(--chip-bg); color: var(--accent); }
+  @media (hover: hover) { .fa-hub .fv button:not(:disabled):hover { color: var(--text); } }
+  .fa-hub .fv button:disabled { cursor: default; }
   .fa-hub .fv button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .fa-hub .fpct { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .fa-hub .msg { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
   .fa-hub .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 15px; }
   .fa-hub .note { margin: 0 0 8px; font-size: 14px; color: var(--muted); line-height: 1.6; }
@@ -238,11 +243,9 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
     .fa-hub .t-open .comp { font-size: 13px; overflow-wrap: anywhere; }
     .fa-hub .t-open .who b { white-space: normal; overflow-wrap: anywhere; }
     .fa-hub .t-open td small { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
-    .fa-hub .fv button { font-size: 13px; }
   }
 
   @media (min-width: 700px) {
-    .fa-hub .c-real { width: 11em; } .fa-hub .c-est { width: 7em; } .fa-hub .c-comp { width: 9em; } .fa-hub .c-fan { width: 11em; }
-    .fa-hub .fv { grid-template-columns: 1fr 1fr; }
+    .fa-hub .c-real { width: 11em; } .fa-hub .c-est { width: 7em; } .fa-hub .c-comp { width: 9em; } .fa-hub .c-fan { width: 8em; }
   }
 </style>
