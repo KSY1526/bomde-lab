@@ -39,7 +39,7 @@ const yrs = (s: NonNullable<(typeof all)[number]['signed']>) => (s.plus ? `${s.y
     </div>
     {open.length > 0 && (
       <div class="grp">
-        <p class="lab">미계약 · 예상 총액 순</p>
+        <p class="lab">미계약 · 예상 총액(4년) 순</p>
         <div class="plates">
           {open.slice(0, SHOW).map((p) => (
             <span class="plate k-open">

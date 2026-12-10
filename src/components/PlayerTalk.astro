@@ -25,7 +25,7 @@ const teams = ['두산', 'KIA', 'KT', 'SSG', '삼성', '롯데', '한화', 'NC',
 const head = fa ? [`${fa.grade}등급`, fa.pred != null ? `봄데연구소 예측 ${fa.pred}억` : ''].filter(Boolean).join(' · ') : '';
 const html = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 ---
-<div class="talk" data-talk data-api={api} data-player={id} data-name={name} data-fa={fa ? '' : undefined}>
+<div class="talk" id="talk" data-talk data-api={api} data-player={id} data-name={name} data-fa={fa ? '' : undefined}>
   {fa && (
     <div class="talk-fa">
       <h2 data-fa-head>{head}</h2>
