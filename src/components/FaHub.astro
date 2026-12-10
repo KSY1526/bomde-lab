@@ -22,14 +22,14 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
   <h2 class="tt">계약 확정 <span class="cnt" data-n-signed>{signed.length}</span><small>최근 순</small></h2>
   <table class="t-signed">
     <colgroup><col /><col class="c-real" /><col class="c-est" /><col class="c-comp" /></colgroup>
-    <thead><tr><th>선수</th><th class="n">실제 계약</th><th class="n">예상<small>4년</small></th><th class="n">보상</th></tr></thead>
+    <thead><tr><th>선수</th><th class="n">실제 계약</th><th class="n th-est">봄데연구소 예상<small>(4년 기준)</small></th><th class="n">보상</th></tr></thead>
     <tbody data-signed-body>
       {signed.map((p) => (
         <>
           <tr class="row" data-row={p.id} data-team={p.team} data-date={p.signed!.date} data-total={p.signed!.total} data-signed="" data-comp={compHtml(p)}>
             <td><button type="button" class="who" aria-expanded="false" aria-controls={`fa-d-${p.id}`}><b>{p.name}</b><small><i class="dot" style={`background:${teamColor(p.team).c}`}></i>{p.team} · {p.grade}</small></button></td>
             <td class="n real" data-real set:html={realHtml(p)} />
-            <td class="n est">{won(p.pred)}{p.model && <small>모델</small>}</td>
+            <td class="n est">{won(p.pred)}</td>
             <td class="n comp" data-comp-cell set:html={p.signed!.team === p.team ? '<span class="muted">잔류</span>' : compHtml(p)} />
           </tr>
           <tr class="detail" id={`fa-d-${p.id}`} hidden><td colspan="4">
@@ -44,13 +44,13 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
   <h2 class="tt">미계약 <span class="cnt" data-n-open>{open.length}</span><small>예상 총액 높은 순</small></h2>
   <table class="t-open">
     <colgroup><col /><col class="c-est" /><col class="c-comp" /><col class="c-fan" /></colgroup>
-    <thead><tr><th>선수</th><th class="n">예상<small>4년</small></th><th class="n">보상</th><th class="n">팬 투표</th></tr></thead>
+    <thead><tr><th>선수</th><th class="n th-est">봄데연구소 예상<small>(4년 기준)</small></th><th class="n">보상</th><th class="n">팬 투표</th></tr></thead>
     <tbody data-open-body>
       {open.map((p) => (
         <>
-          <tr class="row" data-row={p.id} data-team={p.team} data-pred={p.pred ?? ''} data-model={p.model ? '' : undefined} data-comp={compHtml(p)}>
+          <tr class="row" data-row={p.id} data-team={p.team} data-pred={p.pred ?? ''} data-comp={compHtml(p)}>
             <td><button type="button" class="who" aria-expanded="false" aria-controls={`fa-d-${p.id}`}><b>{p.name}</b><small><i class="dot" style={`background:${teamColor(p.team).c}`}></i>{p.team} · {p.grade}</small></button></td>
-            <td class="n est">{won(p.pred)}{p.model && <small>모델</small>}</td>
+            <td class="n est">{won(p.pred)}</td>
             <td class="n comp" set:html={compHtml(p)} />
             <td class="n fan" data-fan><span class="muted">—</span></td>
           </tr>
@@ -70,7 +70,7 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
     </tbody>
   </table>
 
-  <p class="note">예상은 모두 <b>4년 계약 기준</b> 총액(봄데연구소 예상 연평균 × 4)입니다. 글에서 2·3년 계약으로 본 선수는 글의 숫자와 다릅니다. '모델'은 봄데연구소 판단 없이 모델 값입니다.</p>
+  <p class="note">예상은 모두 <b>4년 계약 기준</b> 총액(봄데연구소 예상 연평균 × 4)입니다. 글에서 2·3년 계약으로 본 선수는 글의 숫자와 다릅니다.</p>
   <p class="note">보상은 원소속 구단이 받는 것으로, 2026 연봉 기준입니다. A등급 연봉 {RULE.A.pct_with}% + 보호 {RULE.A.protect}인 밖 선수 1명(또는 {RULE.A.pct_only}%), B등급 {RULE.B.pct_with}% + 보호 {RULE.B.protect}인 밖 1명(또는 {RULE.B.pct_only}%), C등급 {RULE.C.pct_only}%. 잔류하면 없습니다.</p>
 </div>
 <script>
@@ -176,44 +176,48 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
     })();
   }
 </script>
-<style>
+<style is:global>
+  /* 전역: 새로 계약해 옮긴 줄은 스크립트가 칸을 새로 만들어 Astro 범위 스타일이 닿지 않으므로 .fa-hub 아래 전역으로 */
   .fa-hub { min-width: 0; }
-  .tt { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 8px; font-size: 20px; }
-  .tt .cnt { font-variant-numeric: tabular-nums; }
-  .tt small { font-size: 13.5px; font-weight: 400; color: var(--muted); }
-  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; margin-bottom: 32px; }
-  .c-real { width: 7.2em; } .c-est { width: 4.4em; } .c-comp { width: 6.6em; } .c-fan { width: 4.8em; }
-  th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 6px; border-bottom: 1px solid var(--text); white-space: nowrap; }
-  th small { margin-left: 2px; font-size: 11.5px; font-weight: 400; }
-  td { padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-  .n { text-align: right; }
-  td :global(small) { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400; }
-  td :global(b) { font-weight: 700; }
-  .fa-hub :global(.muted) { color: var(--muted); }
-  .est { color: var(--muted); }
-  .comp { font-size: 14px; }
+  .fa-hub .tt { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 8px; font-size: 20px; }
+  .fa-hub .tt .cnt { font-variant-numeric: tabular-nums; }
+  .fa-hub .tt small { font-size: 13.5px; font-weight: 400; color: var(--muted); }
+  .fa-hub table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; margin-bottom: 32px; }
+  .fa-hub .c-real { width: 6.8em; } .fa-hub .c-est { width: 5.4em; } .fa-hub .c-comp { width: 6.6em; } .fa-hub .c-fan { width: 4.8em; }
+  .fa-hub th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 6px; border-bottom: 1px solid var(--text); white-space: nowrap; }
+  .fa-hub th small { margin-left: 2px; font-size: 11.5px; font-weight: 400; }
+  /* 예상 머리는 두 줄: '봄데연구소 예상' / '(4년 기준)'(2026-12-10 사용자 문구) */
+  .fa-hub th.th-est { white-space: normal; line-height: 1.3; }
+  .fa-hub th.th-est small { display: block; margin: 0; }
+  .fa-hub td { padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .fa-hub .n { text-align: right; }
+  .fa-hub td small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400; }
+  .fa-hub td b { font-weight: 700; }
+  .fa-hub .muted { color: var(--muted); }
+  .fa-hub .est { color: var(--muted); }
+  .fa-hub .comp { font-size: 14px; }
 
-  .who { display: block; width: 100%; min-height: 40px; padding: 0; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-  .who b { display: block; font-size: 16px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .who:hover b, .fa-hub :global(.row.on) .who b { color: var(--accent); }
-  .who:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent); margin-right: 4px; vertical-align: 1px; }
-  .fa-hub :global(.row.on td) { border-bottom-color: transparent; }
+  .fa-hub .who { display: block; width: 100%; min-height: 40px; padding: 0; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .fa-hub .who b { display: block; font-size: 16px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fa-hub .who:hover b, .fa-hub .row.on .who b { color: var(--accent); }
+  .fa-hub .who:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fa-hub .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent); margin-right: 4px; vertical-align: 1px; }
+  .fa-hub .row.on td { border-bottom-color: transparent; }
 
-  .detail td { padding: 4px 6px 14px; background: var(--surface); }
-  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
-  .btns :global(button) { min-height: 40px; padding: 6px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; font-variant-numeric: tabular-nums; }
-  .teams { margin-top: 8px; }
-  .teams :global(button) { min-height: 36px; padding: 4px 10px; font-size: 14px; }
-  .btns :global(button[aria-pressed='true']) { border-color: var(--accent); outline: 1px solid var(--accent); color: var(--accent); font-weight: 700; }
-  .btns :global(button:disabled) { color: var(--muted); cursor: default; }
-  .btns :global(button:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .msg { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
-  .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 15px; }
-  .note { margin: 0 0 8px; font-size: 14px; color: var(--muted); line-height: 1.6; }
-  .note b { color: var(--text); }
+  .fa-hub .detail td { padding: 4px 6px 14px; background: var(--surface); }
+  .fa-hub .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fa-hub .btns button { min-height: 40px; padding: 6px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .fa-hub .teams { margin-top: 8px; }
+  .fa-hub .teams button { min-height: 36px; padding: 4px 10px; font-size: 14px; }
+  .fa-hub .btns button[aria-pressed='true'] { border-color: var(--accent); outline: 1px solid var(--accent); color: var(--accent); font-weight: 700; }
+  .fa-hub .btns button:disabled { color: var(--muted); cursor: default; }
+  .fa-hub .btns button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fa-hub .msg { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+  .fa-hub .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 15px; }
+  .fa-hub .note { margin: 0 0 8px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .fa-hub .note b { color: var(--text); }
 
   @media (min-width: 700px) {
-    .c-real { width: 11em; } .c-est { width: 7em; } .c-comp { width: 9em; } .c-fan { width: 8em; }
+    .fa-hub .c-real { width: 11em; } .fa-hub .c-est { width: 7em; } .fa-hub .c-comp { width: 9em; } .fa-hub .c-fan { width: 8em; }
   }
 </style>
