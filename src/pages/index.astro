@@ -5,7 +5,7 @@ import PlayerSearch from '../components/PlayerSearch.astro';
 import TodayPlayer from '../components/TodayPlayer.astro';
 import Bingo from '../components/Bingo.astro';
 import WarBoard from '../components/WarBoard.astro';
-import GoldenGloveBoard from '../components/GoldenGloveBoard.astro';
+import FaBoard from '../components/FaBoard.astro';
 import { publishedPosts } from '../lib/posts';
 import { CATEGORIES, url } from '../lib/site';
 import { SEASON } from '../lib/home';
@@ -51,13 +51,13 @@ const examples = popular.players.filter((x) => lastSeason.get(x.id) === SEASON).
     )}
   </div>
 
-  {/* 기간 한정 바로가기(2026-12-01 사용자: 골든글러브 페이지를 메인에서 쉽게, 시안 A-1 판 그대로). 판은 골든글러브 페이지와 같은 컴포넌트·계산.
-      판 전체가 골든글러브 페이지 링크. 발표가 끝나고 한동안 뒤 뺀다 */}
-  <a class="feature" href={url('golden-glove')}>
-    <GoldenGloveBoard variant="home">
-      <span class="f-hd"><span class="f-k">발표 전</span>12월 8일 시상식<span class="f-go">자세히 ›</span></span>
-      <b class="f-t">2026 골든글러브 열 자리 예측</b>
-    </GoldenGloveBoard>
+  {/* 기간 한정 바로가기. 골든글러브(2026-12-01~12-08 시상식)가 끝나 같은 자리·같은 틀을 FA 현황판으로(2026-12-10 사용자).
+      판 전체가 FA 현황판 링크. 판은 FA 현황판과 같은 계산(lib/fa). FA 시장이 끝나고 한동안 뒤 뺀다 */}
+  <a class="feature" href={url('fa')}>
+    <FaBoard>
+      <span class="f-hd"><span class="f-k">진행 중</span>선수별 계약·예상 총액·팬 투표<span class="f-go">자세히 ›</span></span>
+      <b class="f-t">2027 FA 현황판</b>
+    </FaBoard>
   </a>
 
   <TodayPlayer posts={posts} />

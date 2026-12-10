@@ -9,9 +9,9 @@ const { target, options, prediction, actual } = Astro.props;
 const name = (key?: string | null) => options.find((o) => o.key === key)?.label ?? '발표 전';
 const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
 ---
-<div class="fan-poll" data-poll data-target={target} data-api={api}>
+<div class="fan-poll" data-poll data-target={target} data-api={api} data-closed={actual ? '' : undefined}>
   <div class="poll-compare">
-    <p>봄데 예측 <b>{prediction ? name(prediction) : '—'}</b></p>
+    <p>봄데연구소 예측 <b>{prediction ? name(prediction) : '—'}</b></p>
     <p>팬 투표 <b data-leader>—</b></p>
     <p>실제 수상자 <b>{name(actual)}</b></p>
   </div>
@@ -21,7 +21,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
       <span class="poll-track" aria-hidden="true"><span data-bar></span></span>
     </button>)}
   </div>
-  <p class="poll-status"><span data-count>—</span>표 · 다시 누르면 바꿀 수 있어요.</p>
+  <p class="poll-status"><span data-count>—</span>표 · {actual ? '발표가 끝나 투표를 마감했어요.' : '다시 누르면 바꿀 수 있어요.'}</p>
   <p class="poll-message" data-message role="status" aria-live="polite"></p>
 </div>
 <script>
@@ -38,6 +38,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
     const target = root.dataset.target!;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
     const message = root.querySelector<HTMLElement>('[data-message]')!;
+    const closed = root.hasAttribute('data-closed'); // 실제 수상자가 정해진 투표: 결과만 보이고 누르지 못한다
     let busy = false;
     const show = (state: PollState) => {
       root.querySelector<HTMLElement>('[data-count]')!.textContent = String(state.total);
@@ -73,7 +74,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
       } catch (e) { message.textContent = (e as Error).message || '투표하지 못했어요.'; }
       finally { busy = false; buttons.forEach((b) => b.disabled = false); }
     }));
-    load().then(() => buttons.forEach((b) => b.disabled = false)).catch(() => { message.textContent = '투표를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'; });
+    load().then(() => { if (!closed) buttons.forEach((b) => b.disabled = false); }).catch(() => { message.textContent = '투표를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'; });
   });
 </script>
 <style>

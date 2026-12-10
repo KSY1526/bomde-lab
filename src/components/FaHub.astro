@@ -1,0 +1,201 @@
+---
+import { faPlayers } from '../lib/fa';
+const players = await faPlayers();
+const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
+---
+<div class="fa-hub" data-fa-hub data-api={api} data-players={JSON.stringify(players)}>
+  <p class="muted">예상 총액이 높은 선수부터 표시합니다.</p>
+  <div class="controls" role="group" aria-label="계약 상태">
+    <button type="button" data-status="open" aria-pressed="true">미계약</button>
+    <button type="button" data-status="signed" aria-pressed="false">계약 완료</button>
+  </div>
+  <nav class="rail" aria-label="FA 선수 선택" data-rail></nav>
+  <p data-empty hidden>이 구역에 표시할 선수가 없습니다.</p>
+  <section data-focus aria-labelledby="fa-player-name">
+    <p class="muted" data-profile></p>
+    <h2 id="fa-player-name" tabindex="-1" data-name></h2>
+    <p data-contract></p>
+    <div class="poll">
+      <h3>어디로 갈까요?</h3>
+      <div class="controls" role="group" aria-label="FA 잔류·이적 투표">
+        <button type="button" data-vote="stay" disabled></button>
+        <button type="button" data-vote="move" disabled>이적</button>
+      </div>
+      <div class="rail" role="group" aria-label="이적 희망 구단" data-teams hidden></div>
+      <p data-poll-msg role="status"></p>
+    </div>
+    <div class="pager"><button type="button" data-prev>이전 선수</button><span data-position></span><button type="button" data-next>다음 선수</button></div>
+    <div class="controls" role="group" aria-label="선수 상세">
+      <button type="button" data-tab="record" aria-pressed="true" aria-controls="fa-record">계약 기록</button>
+      <button type="button" data-tab="talk" aria-pressed="false" aria-controls="fa-talk">선수 토론</button>
+    </div>
+    <div id="fa-record">
+      <dl><dt data-estimate-label></dt><dd data-estimate></dd><dt>실제 계약</dt><dd data-actual></dd></dl>
+      <p><a data-article>FA 분석 읽기</a> · <a data-player>선수 기록 보기</a></p>
+      <div class="videos" data-videos></div>
+    </div>
+    <div id="fa-talk" hidden>
+      <h3 data-talk-title></h3>
+      <ol class="opinions" data-comments></ol>
+      <form data-comment-form>
+        <label for="fa-nickname">닉네임</label>
+        <input id="fa-nickname" name="nickname" maxlength="20" required />
+        <label for="fa-body">선수 의견</label>
+        <textarea id="fa-body" name="body" rows="3" maxlength="100" required></textarea>
+        <button type="submit">의견 남기기</button>
+        <p data-comment-msg role="status"></p>
+      </form>
+    </div>
+  </section>
+</div>
+<script>
+  type Player = { id:string; name:string; team:string; grade:string; pred:number|null; source:string; contract:string|null; href:string; playerHref:string; videos:string[] };
+  type Fa = { contract:string|null; total:number; stay:number|null; move:number|null; mine:string|null; mineTeam:string|null };
+  const root = document.querySelector<HTMLElement>('[data-fa-hub]')!;
+  const players: Player[] = JSON.parse(root.dataset.players ?? '[]'), api = root.dataset.api ?? '';
+  const $ = <T extends HTMLElement = HTMLElement>(s:string) => root.querySelector<T>(s)!;
+  const states = new Map<string, Fa>();
+  const teams = ['두산','KIA','KT','SSG','삼성','롯데','한화','NC','키움','LG'];
+  let rendered = '';
+  let status = 'open', selected = '', tab = 'record', requestNo = 0, submitting = false, voting = false;
+  const el = (tag:string, text:string) => { const e = document.createElement(tag); e.textContent = text; return e; };
+  const contract = (p:Player) => states.has(p.id) ? states.get(p.id)!.contract : p.contract;
+  const visible = () => players.filter((p) => !!contract(p) === (status === 'signed'));
+  const current = () => players.find((p) => p.id === selected);
+  const button = (text:string, action:()=>void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', action); return b; };
+  function renderRail() {
+    const list = visible();
+    if (!list.some((p) => p.id === selected)) selected = list[0]?.id ?? '';
+    $('[data-rail]').replaceChildren(...list.map((p) => {
+      const b = button(p.name, () => { selected = p.id; render(); });
+      b.setAttribute('aria-pressed', String(p.id === selected)); return b;
+    }));
+    $('[data-empty]').hidden = list.length > 0; $('[data-focus]').hidden = !list.length;
+    return list;
+  }
+  function showPoll(p:Player) {
+    const fa = states.get(p.id), signed = contract(p);
+    $('[data-contract]').textContent = signed ?? '미계약';
+    $('[data-actual]').textContent = signed ?? '미계약';
+    for (const choice of ['stay','move']) {
+      const b = $<HTMLButtonElement>(`[data-vote="${choice}"]`);
+      b.disabled = !fa || !!signed || voting;
+      const count = choice === 'stay' ? fa?.stay : fa?.move;
+      const pct = fa && fa.total >= 10 && count != null ? ` ${Math.round(count / fa.total * 100)}%` : '';
+      b.textContent = (choice === 'stay' ? `${p.team} 잔류` : '이적') + pct;
+      b.setAttribute('aria-pressed', String(fa?.mine === choice));
+    }
+    $('[data-teams]').hidden = !!signed || fa?.mine !== 'move';
+    $('[data-teams]').replaceChildren(...teams.filter((t) => t !== p.team).map((t) => {
+      const b = button(t, () => vote('move', t)); b.disabled = voting;
+      b.setAttribute('aria-pressed', String(fa?.mineTeam === t)); return b;
+    }));
+    $('[data-poll-msg]').textContent = signed ? '계약이 끝나 투표를 마감했어요.' : !fa ? '투표를 불러오지 못했어요. 잠시 후 다시 들러 주세요.' : fa.total < 10 ? `${fa.total}표 참여 · 득표는 10표부터 공개됩니다.` : `${fa.total}표 참여 · 선택은 바꿀 수 있어요.`;
+  }
+  function render() {
+    const list = renderRail(), p = current(); if (!p || !list.length) return;
+    requestNo++;
+    $('[data-name]').textContent = p.name; $('[data-profile]').textContent = `${p.team} · ${p.grade}등급`;
+    $('[data-estimate-label]').textContent = p.source;
+    $('[data-estimate]').textContent = p.pred == null ? '예상 금액 없음' : `${p.pred}억`;
+    $<HTMLAnchorElement>('[data-article]').href = p.href; $<HTMLAnchorElement>('[data-player]').href = p.playerHref;
+    $('[data-position]').textContent = `${list.findIndex((x) => x.id === p.id) + 1} / ${list.length}`;
+    $('[data-videos]').replaceChildren(...p.videos.map((id) => {
+      const a = document.createElement('a'); a.href = `https://www.youtube.com/watch?v=${id}`;
+      const img = document.createElement('img'); img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; img.alt = `${p.name} FA 분석 영상`; img.width = 480; img.height = 360; img.loading = 'lazy';
+      a.append(img, el('span', `${p.name} 영상 보기`)); return a;
+    }));
+    $('[data-talk-title]').textContent = `${p.name} 선수 의견`;
+    if (rendered !== p.id) { $<HTMLTextAreaElement>('#fa-body').value = ''; $('[data-comment-msg]').textContent = ''; rendered = p.id; }
+    showPoll(p); if (tab === 'talk') loadComments();
+  }
+  async function vote(choice:string, team?:string) {
+    const p = current(); if (!p || voting) return;
+    voting = true; showPoll(p);
+    let feedback = '';
+    try {
+      const r = await fetch(`${api}/vote`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({player:p.id, choice, team}), signal:AbortSignal.timeout(8000) });
+      const j = await r.json(); if (!r.ok || !j.fa) throw new Error(j.error ?? '투표를 저장하지 못했어요.');
+      states.set(p.id, j.fa);
+      feedback = '선택을 저장했어요.';
+    } catch (e) { feedback = (e as Error).message; }
+    finally { voting = false; if (selected === p.id) { showPoll(p); $('[data-poll-msg]').textContent += ` ${feedback}`; } }
+  }
+  async function loadComments() {
+    const p = current(); if (!p) return; const token = ++requestNo;
+    $('[data-comments]').replaceChildren(el('li', '의견을 불러오는 중…'));
+    try {
+      const r = await fetch(`${api}/comments?post=player-${encodeURIComponent(p.id)}`, { signal:AbortSignal.timeout(8000) });
+      if (!r.ok) throw new Error(); const j = await r.json(); if (token !== requestNo) return;
+      const nodes = (j.comments ?? []).map((c:any) => {
+        const li = el('li', ''); li.append(el('b', c.nickname), el('p', c.body));
+        if (c.answer?.text) li.append(el('small', 'AI 답변'), el('p', c.answer.text));
+        for (const reply of c.replies ?? []) { const d = el('blockquote', ''); d.append(el('b', reply.nickname), el('p', reply.body)); li.append(d); }
+        return li;
+      });
+      $('[data-comments]').replaceChildren(...(nodes.length ? nodes : [el('li', '아직 의견이 없어요. 첫 의견을 남겨 주세요.')]));
+    } catch { if (token === requestNo) $('[data-comments]').replaceChildren(el('li', '의견을 불러오지 못했어요. 잠시 후 다시 들러 주세요.')); }
+  }
+  const form = $<HTMLFormElement>('[data-comment-form]');
+  try { (form.elements.namedItem('nickname') as HTMLInputElement).value = localStorage.getItem('kbot.nickname') ?? ''; } catch {}
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); const p = current(); if (!p || submitting) return; submitting = true;
+    const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!; submit.disabled = true;
+    const fields = new FormData(form), nickname = String(fields.get('nickname')).trim(), body = String(fields.get('body')).trim();
+    try {
+      const r = await fetch(`${api}/comments`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({post:`player-${p.id}`, nickname, body}), signal:AbortSignal.timeout(15000) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error ?? '의견을 저장하지 못했어요.');
+      try { localStorage.setItem('kbot.nickname', nickname); if (j.comment?.id && j.comment?.token) { const mine = JSON.parse(localStorage.getItem('kbot.mycomments') ?? '{}'); mine[j.comment.id] = j.comment.token; localStorage.setItem('kbot.mycomments', JSON.stringify(mine)); } } catch {}
+      if (selected === p.id) { $<HTMLTextAreaElement>('#fa-body').value = ''; $('[data-comment-msg]').textContent = '의견을 남겼어요.'; loadComments(); }
+    } catch (e) { if (selected === p.id) $('[data-comment-msg]').textContent = (e as Error).message; }
+    finally { submitting = false; submit.disabled = false; }
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-status]').forEach((b) => b.addEventListener('click', () => {
+    status = b.dataset.status!; root.querySelectorAll('[data-status]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render();
+  }));
+  root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+    tab = b.dataset.tab!; root.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $('#fa-record').hidden = tab !== 'record'; $('#fa-talk').hidden = tab !== 'talk'; if (tab === 'talk') loadComments();
+  }));
+  for (const [attr, delta] of [['data-prev',-1],['data-next',1]] as const) $(`[${attr}]`).addEventListener('click', () => {
+    const list = visible(), i = list.findIndex((p) => p.id === selected); if (!list.length) return;
+    selected = list[(i + delta + list.length) % list.length].id; render();
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-vote]').forEach((b) => b.addEventListener('click', () => vote(b.dataset.vote!)));
+  render();
+  // 기존 API는 선수별 요청이므로 네 명씩 읽는다. JSON 초기값을 기존 계약 응답으로 갱신한다.
+  async function refresh() {
+    for (let i = 0; i < players.length; i += 4) {
+      await Promise.allSettled(players.slice(i, i + 4).map(async (p) => {
+        const r = await fetch(`${api}/fa?player=${p.id}`, { signal:AbortSignal.timeout(6000) });
+        if (!r.ok) return; const j = await r.json(); if (j.fa) states.set(p.id, j.fa);
+      }));
+    }
+    render();
+  }
+  refresh();
+</script>
+<style>
+  .fa-hub { min-width:0; }
+  .fa-hub [hidden] { display:none !important; }
+  .muted { color:var(--muted); }
+  .controls,.pager { display:flex; gap:8px; align-items:center; margin:16px 0; flex-wrap:wrap; }
+  .rail { display:flex; gap:8px; overflow-x:auto; max-width:100%; padding:6px 2px 12px; }
+  .fa-hub :global(button) { font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:8px 14px; min-height:42px; white-space:nowrap; cursor:pointer; }
+  .rail :global(button) { flex:0 0 auto; }
+  .fa-hub :global(button[aria-pressed=true]) { color:var(--accent); border-color:var(--accent); }
+  .fa-hub :global(button:disabled) { color:var(--muted); cursor:default; }
+  .fa-hub :global(:focus-visible) { outline:2px solid var(--accent); outline-offset:2px; }
+  [data-focus] { border-top:1px solid var(--line); margin-top:10px; padding-top:16px; }
+  h2 { font-size:32px; margin:4px 0 12px; } h3 { font-size:19px; }
+  .pager { justify-content:space-between; font-size:14px; }
+  dl { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:16px 0; border-bottom:1px solid var(--line); }
+  dt { color:var(--muted); } dd { margin:0; font-weight:700; }
+  .videos { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+  .videos :global(img) { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block; }
+  .videos :global(a) { max-width:360px; }
+  .opinions { padding:0; list-style:none; }
+  .opinions :global(li) { border-bottom:1px solid var(--line); padding:14px 0; overflow-wrap:anywhere; white-space:pre-wrap; }
+  form { display:grid; gap:8px; margin:24px 0; } form button { justify-self:start; }
+  input,textarea { font:inherit; background:var(--surface); color:var(--text); padding:10px; border:1px solid var(--line); border-radius:3px; width:100%; box-sizing:border-box; }
+</style>

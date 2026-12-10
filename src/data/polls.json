@@ -2,7 +2,7 @@
   "gg-2026-p": {
     "label": "투수",
     "prediction": "68220",
-    "actual": null,
+    "actual": "68220",
     "group": null,
     "options": [
       {
@@ -26,7 +26,7 @@
   "gg-2026-c": {
     "label": "포수",
     "prediction": "52764",
-    "actual": null,
+    "actual": "52764",
     "group": null,
     "options": [
       {
@@ -42,7 +42,7 @@
   "gg-2026-1b": {
     "label": "1루수",
     "prediction": "53123",
-    "actual": null,
+    "actual": "53123",
     "group": null,
     "options": [
       {
@@ -62,7 +62,7 @@
   "gg-2026-2b": {
     "label": "2루수",
     "prediction": "62907",
-    "actual": null,
+    "actual": "62907",
     "group": null,
     "options": [
       {
@@ -78,7 +78,7 @@
   "gg-2026-ss": {
     "label": "유격수",
     "prediction": "67893",
-    "actual": null,
+    "actual": "67893",
     "group": null,
     "options": [
       {
@@ -98,7 +98,7 @@
   "gg-2026-3b": {
     "label": "3루수",
     "prediction": "52605",
-    "actual": null,
+    "actual": "52605",
     "group": null,
     "options": [
       {
@@ -118,7 +118,7 @@
   "gg-2026-dh": {
     "label": "지명타자",
     "prediction": "68050",
-    "actual": null,
+    "actual": "68050",
     "group": null,
     "options": [
       {
@@ -134,7 +134,7 @@
   "gg-2026-of1": {
     "label": "외야 1",
     "prediction": "62404",
-    "actual": null,
+    "actual": "62404",
     "group": "gg-2026-of",
     "options": [
       {
@@ -162,7 +162,7 @@
   "gg-2026-of2": {
     "label": "외야 2",
     "prediction": "56034",
-    "actual": null,
+    "actual": "56034",
     "group": "gg-2026-of",
     "options": [
       {
@@ -190,7 +190,7 @@
   "gg-2026-of3": {
     "label": "외야 3",
     "prediction": "54529",
-    "actual": null,
+    "actual": "54529",
     "group": "gg-2026-of",
     "options": [
       {
