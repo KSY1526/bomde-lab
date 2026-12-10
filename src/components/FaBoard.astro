@@ -103,40 +103,43 @@ const yrs = (s: NonNullable<(typeof all)[number]['signed']>) => (s.plus ? `${s.y
   .k-open .tag { background: var(--rank-bg); color: var(--rank-ink); }
   .k-done .tag { background: var(--chip-bg); color: var(--text); }
 
-  .fab { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "hd" "sum" "board"; gap: 8px; }
+  .fab { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "hd" "sum" "board"; gap: 14px; }
   .hd { grid-area: hd; min-width: 0; } .sum { grid-area: sum; } .board { grid-area: board; }
   .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
   .cnt { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 10px; font-size: 13.5px; }
   .cnt li { display: flex; align-items: center; gap: 5px; }
-  .cnt .tag { font-size: 11.5px; padding: 0 6px; }
+  .cnt .tag { font-size: 12px; padding: 0; background: none; color: var(--muted); font-weight: 400; }
+  .cnt li > span { font-weight: 700; color: var(--text); }
   .tot { margin: 0; font-size: 13px; color: var(--muted); }
   .tot b { color: var(--text); }
 
-  .board { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
-  .lab { margin: 0 0 4px; font-size: 11.5px; color: var(--muted); }
-  .plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .plate { display: block; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 6px 5px; color: var(--text); }
-  .plate.k-move { border: 2px solid color-mix(in srgb, var(--warn-text) 40%, var(--warn-bg)); padding: 3px 5px 4px; }
+  .board { display: grid; min-width: 0; gap: 18px; }
+  .lab { margin: 0 0 8px; font-size: 12px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+  .plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .plate { display: flex; flex-direction: column; gap: 6px; min-width: 0; background: var(--surface); border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 10px 2px 4px; color: var(--text); }
+  .plate.k-move { border-top-color: var(--line); }
   .plate .top { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); line-height: 1.3; }
   .plate .top .tag { font-size: 9.5px; padding: 0 4px; }
-  .plate .nm { display: block; font-weight: 700; font-size: 14.5px; line-height: 1.25; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .plate .tm { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted); line-height: 1.2; white-space: nowrap; }
+  .plate .nm { display: block; font-weight: 700; font-size: 16px; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .plate .tm { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted); line-height: 1.2; white-space: nowrap; }
   .plate .tm .v { color: var(--text); font-weight: 700; font-size: 12.5px; }
   /* 투표 단추: 명찰 아래 두 칸. 누른 쪽은 강조색 테두리(FA 현황판과 같은 표시) */
-  .vb { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 5px; }
-  .vb button { min-height: 32px; padding: 0 2px; background: var(--bg, var(--surface)); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .vb button[aria-pressed='true'] { border-color: var(--accent); outline: 1px solid var(--accent); color: var(--accent); }
+  .vb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: auto; padding-top: 4px; }
+  .vb button { min-width: 0; min-height: 34px; padding: 4px 2px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vb button[aria-pressed='true'] { border-color: var(--accent); background: var(--chip-bg); color: var(--accent); font-weight: 700; }
+  @media (hover: hover) { .vb button:not(:disabled):hover { border-color: var(--muted); background: var(--bg); } }
   .vb button:disabled { color: var(--muted); cursor: default; }
   .vb button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .vb .done { grid-column: 1 / -1; font-size: 12px; color: var(--muted); text-align: center; line-height: 32px; }
+  .vb :global(.done) { grid-column: 1 / -1; font-size: 12px; color: var(--muted); text-align: center; line-height: 32px; }
   .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent); margin-right: 4px; vertical-align: 1px; }
 
   /* 넓은 화면: 왼쪽 머리·요약, 오른쪽 명찰 판(골든글러브 홈 판과 같은 배치) */
   @media (min-width: 700px) {
-    .fab { grid-template-columns: minmax(0, 1fr) 440px; grid-template-areas: "hd board" "sum board"; grid-template-rows: auto 1fr; column-gap: 24px; row-gap: 14px; }
+    .fab { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); grid-template-areas: "hd board" "sum board"; grid-template-rows: auto 1fr; column-gap: 24px; row-gap: 14px; }
     .sum { align-self: start; flex-direction: column; align-items: flex-start; gap: 6px; }
     .cnt { display: grid; gap: 5px; font-size: 14.5px; }
     .cnt .tag { font-size: 12px; }
     .tot { font-size: 14px; }
+    .vb { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
