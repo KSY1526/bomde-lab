@@ -1,0 +1,5825 @@
+{
+ "meta": {
+  "source": "KBO 2027 보류선수 명단(2026-11-30 공시) KIA-LG 시트, project_kbo/data/player_info.json, 크봇 DB, KBO 퓨처스 선수 페이지(2026-12-10 조회)",
+  "age_def": "2027 − 출생 연도",
+  "war_def": "타자 batter_war.war, 투수 war_ra9",
+  "auto_def": "외국인 3·아시아쿼터 1·12-07 상무 입대 3 = 7명 자동 제외",
+  "manual": "박종혁·엄준현·정찬화·김현수(2007)는 player_info.json에 없어 KBO 퓨처스 페이지 값"
+ },
+ "counts": {
+  "roster": 57,
+  "auto_protected": 7,
+  "eligible": 50,
+  "protected_assumed": 20,
+  "exposed": 30,
+  "by_pos": {
+   "투수": 31,
+   "포수": 3,
+   "내야수": 15,
+   "외야수": 8
+  },
+  "eligible_by_pos": {
+   "투수": 26,
+   "포수": 3,
+   "내야수": 14,
+   "외야수": 7
+  }
+ },
+ "roster57": [
+  {
+   "name": "강효종",
+   "key": "강효종",
+   "player_id": "51143",
+   "pos": "투수",
+   "note": null,
+   "birth": "2002-10-14",
+   "age_2027": 25,
+   "joininfo": "21LG",
+   "salary_2026_man": 4300,
+   "draft": "2021 LG 1차",
+   "seasons": {
+    "2024": {
+     "team": "LG",
+     "war": -0.2,
+     "g": 1,
+     "outs": 4,
+     "ip": "1.1"
+    },
+    "2025": null,
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": {
+    "g": 4,
+    "ip": "4",
+    "era": 6.75,
+    "so": 3,
+    "bb": 2
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "권다결",
+   "key": "권다결",
+   "player_id": "51640",
+   "pos": "포수",
+   "note": null,
+   "birth": "2002-01-23",
+   "age_2027": 25,
+   "joininfo": "21KIA",
+   "salary_2026_man": 3200,
+   "draft": null,
+   "seasons": {
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "곽도규",
+   "key": "곽도규",
+   "player_id": "53609",
+   "pos": "투수",
+   "note": null,
+   "birth": "2004-04-12",
+   "age_2027": 23,
+   "joininfo": "23KIA",
+   "salary_2026_man": 9000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 1.12,
+     "g": 71,
+     "outs": 167,
+     "ip": "55.2"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -0.37,
+     "g": 9,
+     "outs": 12,
+     "ip": "4.0"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 0.9,
+     "g": 44,
+     "outs": 96,
+     "ip": "32.0"
+    }
+   },
+   "stats_2026": {
+    "g": 44,
+    "gs": 0,
+    "role": "구원",
+    "outs": 96,
+    "ip": "32.0",
+    "era": 2.81,
+    "fip": 3.78,
+    "w": 2,
+    "l": 0,
+    "hld": 11,
+    "sv": 2,
+    "fb_velo": null,
+    "fb_velo_max": null
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "주효상",
+   "key": "주효상",
+   "player_id": "66354",
+   "pos": "포수",
+   "note": null,
+   "birth": "1997-11-11",
+   "age_2027": 30,
+   "joininfo": "16넥센",
+   "salary_2026_man": 5500,
+   "draft": null,
+   "seasons": {
+    "2024": null,
+    "2025": {
+     "team": "KIA",
+     "war": 0.18,
+     "g": 7,
+     "pa": 17
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.02,
+     "g": 11,
+     "pa": 24
+    }
+   },
+   "stats_2026": {
+    "g": 11,
+    "pa": 24,
+    "avg": 0.227,
+    "obp": 0.292,
+    "slg": 0.227,
+    "ops": 0.519,
+    "hr": 0,
+    "rbi": 1,
+    "sb": 0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김건국",
+   "key": "김건국",
+   "player_id": "76225",
+   "pos": "투수",
+   "note": null,
+   "birth": "1988-02-02",
+   "age_2027": 39,
+   "joininfo": "06두산",
+   "salary_2026_man": 6500,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": -0.91,
+     "g": 20,
+     "outs": 103,
+     "ip": "34.1"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -1.08,
+     "g": 26,
+     "outs": 138,
+     "ip": "46.0"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.26,
+     "g": 6,
+     "outs": 17,
+     "ip": "5.2"
+    }
+   },
+   "stats_2026": {
+    "g": 6,
+    "gs": 0,
+    "role": "구원",
+    "outs": 17,
+    "ip": "5.2",
+    "era": 7.94,
+    "fip": 6.33,
+    "w": 0,
+    "l": 0,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 145.0,
+    "fb_velo_max": 147.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "한준수",
+   "key": "한준수",
+   "player_id": "68646",
+   "pos": "포수",
+   "note": null,
+   "birth": "1999-02-13",
+   "age_2027": 28,
+   "joininfo": "18KIA",
+   "salary_2026_man": 10000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 1.7,
+     "g": 110,
+     "pa": 316
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.89,
+     "g": 100,
+     "pa": 276
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 2.89,
+     "g": 113,
+     "pa": 388
+    }
+   },
+   "stats_2026": {
+    "g": 113,
+    "pa": 388,
+    "avg": 0.281,
+    "obp": 0.398,
+    "slg": 0.42,
+    "ops": 0.818,
+    "hr": 7,
+    "rbi": 38,
+    "sb": 0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김기훈",
+   "key": "김기훈",
+   "player_id": "69620",
+   "pos": "투수",
+   "note": null,
+   "birth": "2000-01-03",
+   "age_2027": 27,
+   "joininfo": "19KIA",
+   "salary_2026_man": 6500,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": -0.01,
+     "g": 17,
+     "outs": 59,
+     "ip": "19.2"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.48,
+     "g": 24,
+     "outs": 83,
+     "ip": "27.2"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.0,
+     "g": 2,
+     "outs": 5,
+     "ip": "1.2"
+    }
+   },
+   "stats_2026": {
+    "g": 2,
+    "gs": 0,
+    "role": "구원",
+    "outs": 5,
+    "ip": "1.2",
+    "era": 5.4,
+    "fip": 10.22,
+    "w": 0,
+    "l": 0,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 140.2,
+    "fb_velo_max": 142.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김규성",
+   "key": "김규성",
+   "player_id": "66614",
+   "pos": "내야수",
+   "note": null,
+   "birth": "1997-03-08",
+   "age_2027": 30,
+   "joininfo": "17KIA",
+   "salary_2026_man": 9000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 0.03,
+     "g": 12,
+     "pa": 15
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.19,
+     "g": 97,
+     "pa": 222
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.24,
+     "g": 77,
+     "pa": 219
+    }
+   },
+   "stats_2026": {
+    "g": 77,
+    "pa": 219,
+    "avg": 0.229,
+    "obp": 0.298,
+    "slg": 0.292,
+    "ops": 0.589,
+    "hr": 0,
+    "rbi": 27,
+    "sb": 4
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김도현",
+   "key": "김도현",
+   "player_id": "69745",
+   "pos": "투수",
+   "note": null,
+   "birth": "2000-09-15",
+   "age_2027": 27,
+   "joininfo": "19한화",
+   "salary_2026_man": 13000,
+   "draft": "2019 한화 2차 4R 33순위",
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 0.58,
+     "g": 35,
+     "outs": 225,
+     "ip": "75.0"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.48,
+     "g": 24,
+     "outs": 376,
+     "ip": "125.1"
+    },
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": null,
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김도영",
+   "key": "김도영",
+   "player_id": "52605",
+   "pos": "내야수",
+   "note": null,
+   "birth": "2003-10-02",
+   "age_2027": 24,
+   "joininfo": "22KIA",
+   "salary_2026_man": 25000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 7.16,
+     "g": 141,
+     "pa": 620
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 1.15,
+     "g": 30,
+     "pa": 121
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 7.16,
+     "g": 135,
+     "pa": 586
+    }
+   },
+   "stats_2026": {
+    "g": 135,
+    "pa": 586,
+    "avg": 0.308,
+    "obp": 0.406,
+    "slg": 0.647,
+    "ops": 1.053,
+    "hr": 45,
+    "rbi": 118,
+    "sb": 11
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김범수",
+   "key": "김범수",
+   "player_id": "65769",
+   "pos": "투수",
+   "note": null,
+   "birth": "1995-10-03",
+   "age_2027": 32,
+   "joininfo": "15한화",
+   "salary_2026_man": 40000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "한화",
+     "war": 0.24,
+     "g": 39,
+     "outs": 102,
+     "ip": "34.0"
+    },
+    "2025": {
+     "team": "한화",
+     "war": 1.16,
+     "g": 73,
+     "outs": 144,
+     "ip": "48.0"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.2,
+     "g": 60,
+     "outs": 120,
+     "ip": "40.0"
+    }
+   },
+   "stats_2026": {
+    "g": 60,
+    "gs": 0,
+    "role": "구원",
+    "outs": 120,
+    "ip": "40.0",
+    "era": 5.63,
+    "fip": 5.39,
+    "w": 1,
+    "l": 3,
+    "hld": 13,
+    "sv": 1,
+    "fb_velo": 146.1,
+    "fb_velo_max": 149.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김선빈",
+   "key": "김선빈",
+   "player_id": "78603",
+   "pos": "내야수",
+   "note": null,
+   "birth": "1989-12-18",
+   "age_2027": 38,
+   "joininfo": "08KIA",
+   "salary_2026_man": 60000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 2.58,
+     "g": 116,
+     "pa": 466
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 2.21,
+     "g": 84,
+     "pa": 308
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 1.99,
+     "g": 137,
+     "pa": 537
+    }
+   },
+   "stats_2026": {
+    "g": 137,
+    "pa": 537,
+    "avg": 0.285,
+    "obp": 0.385,
+    "slg": 0.346,
+    "ops": 0.732,
+    "hr": 1,
+    "rbi": 49,
+    "sb": 3
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김시훈",
+   "key": "김시훈",
+   "player_id": "68928",
+   "pos": "투수",
+   "note": null,
+   "birth": "1999-02-24",
+   "age_2027": 28,
+   "joininfo": "18NC",
+   "salary_2026_man": 11000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "NC",
+     "war": 1.19,
+     "g": 39,
+     "outs": 322,
+     "ip": "107.1"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -1.04,
+     "g": 24,
+     "outs": 77,
+     "ip": "25.2"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.06,
+     "g": 3,
+     "outs": 12,
+     "ip": "4.0"
+    }
+   },
+   "stats_2026": {
+    "g": 3,
+    "gs": 0,
+    "role": "구원",
+    "outs": 12,
+    "ip": "4.0",
+    "era": 6.75,
+    "fip": 4.56,
+    "w": 0,
+    "l": 0,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 139.0,
+    "fb_velo_max": 144.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "박민",
+   "key": "박민",
+   "player_id": "50657",
+   "pos": "내야수",
+   "note": null,
+   "birth": "2001-06-05",
+   "age_2027": 26,
+   "joininfo": "20KIA",
+   "salary_2026_man": 5500,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 0.05,
+     "g": 13,
+     "pa": 30
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -0.16,
+     "g": 47,
+     "pa": 105
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.45,
+     "g": 72,
+     "pa": 206
+    }
+   },
+   "stats_2026": {
+    "g": 72,
+    "pa": 206,
+    "avg": 0.192,
+    "obp": 0.261,
+    "slg": 0.275,
+    "ops": 0.536,
+    "hr": 3,
+    "rbi": 22,
+    "sb": 5
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김태형",
+   "key": "김태형",
+   "player_id": "55610",
+   "pos": "투수",
+   "note": null,
+   "birth": "2006-12-15",
+   "age_2027": 21,
+   "joininfo": "25KIA",
+   "salary_2026_man": 6000,
+   "draft": null,
+   "seasons": {
+    "2024": null,
+    "2025": {
+     "team": "KIA",
+     "war": 0.24,
+     "g": 8,
+     "outs": 71,
+     "ip": "23.2"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.01,
+     "g": 24,
+     "outs": 238,
+     "ip": "79.1"
+    }
+   },
+   "stats_2026": {
+    "g": 24,
+    "gs": 13,
+    "role": "선발",
+    "outs": 238,
+    "ip": "79.1",
+    "era": 4.99,
+    "fip": 5.68,
+    "w": 3,
+    "l": 4,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 148.0,
+    "fb_velo_max": 154.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "박상준",
+   "key": "박상준",
+   "player_id": "52634",
+   "pos": "내야수",
+   "note": null,
+   "birth": "2001-08-21",
+   "age_2027": 26,
+   "joininfo": "26KIA",
+   "salary_2026_man": 3000,
+   "draft": "2022 육성",
+   "seasons": {
+    "2024": null,
+    "2025": null,
+    "2026": {
+     "team": "KIA",
+     "war": 0.54,
+     "g": 45,
+     "pa": 142
+    }
+   },
+   "stats_2026": {
+    "g": 45,
+    "pa": 142,
+    "avg": 0.267,
+    "obp": 0.38,
+    "slg": 0.4,
+    "ops": 0.78,
+    "hr": 4,
+    "rbi": 13,
+    "sb": 0
+   },
+   "futures_2026": {
+    "g": 39,
+    "avg": 0.304,
+    "hr": 7
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김현수",
+   "key": "김현수",
+   "player_id": "69516",
+   "pos": "투수",
+   "note": "2000. 7. 10.",
+   "birth": "2000-07-10",
+   "age_2027": 27,
+   "joininfo": "19롯데",
+   "salary_2026_man": 5500,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": -0.61,
+     "g": 5,
+     "outs": 15,
+     "ip": "5.0"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.54,
+     "g": 18,
+     "outs": 55,
+     "ip": "18.1"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 0.12,
+     "g": 1,
+     "outs": 6,
+     "ip": "2.0"
+    }
+   },
+   "stats_2026": {
+    "g": 1,
+    "gs": 0,
+    "role": "구원",
+    "outs": 6,
+    "ip": "2.0",
+    "era": 0.0,
+    "fip": 3.14,
+    "w": 0,
+    "l": 0,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 141.7,
+    "fb_velo_max": 143.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "박종혁",
+   "key": "박종혁",
+   "player_id": "56634",
+   "pos": "내야수",
+   "note": null,
+   "birth": "2007-10-05",
+   "age_2027": 20,
+   "joininfo": "26KIA",
+   "salary_2026_man": 3000,
+   "draft": "2026 7R 70순위",
+   "seasons": {
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": {
+    "g": 85,
+    "avg": 0.228,
+    "hr": 6,
+    "obp": 0.299,
+    "slg": 0.368
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김현수",
+   "key": "김현수(2007)",
+   "player_id": "56664",
+   "pos": "투수",
+   "note": "2007. 11. 8.",
+   "birth": "2007-11-08",
+   "age_2027": 20,
+   "joininfo": "26KIA",
+   "salary_2026_man": 3000,
+   "draft": "2026 2R 20순위",
+   "seasons": {
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": {
+    "g": 1,
+    "ip": "⅓",
+    "era": 54.0
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "변우혁",
+   "key": "변우혁",
+   "player_id": "69727",
+   "pos": "내야수",
+   "note": null,
+   "birth": "2000-03-18",
+   "age_2027": 27,
+   "joininfo": "19한화",
+   "salary_2026_man": 6500,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 0.77,
+     "g": 64,
+     "pa": 187
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -0.37,
+     "g": 45,
+     "pa": 153
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.27,
+     "g": 41,
+     "pa": 89
+    }
+   },
+   "stats_2026": {
+    "g": 41,
+    "pa": 89,
+    "avg": 0.198,
+    "obp": 0.25,
+    "slg": 0.333,
+    "ops": 0.583,
+    "hr": 3,
+    "rbi": 9,
+    "sb": 1
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "네일",
+   "key": "네일",
+   "player_id": "54640",
+   "pos": "투수",
+   "note": "외국인선수",
+   "birth": "1993-02-08",
+   "age_2027": 34,
+   "joininfo": "24KIA",
+   "salary_2026_man": null,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 4.08,
+     "g": 26,
+     "outs": 448,
+     "ip": "149.1"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 6.4,
+     "g": 27,
+     "outs": 493,
+     "ip": "164.1"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 5.42,
+     "g": 31,
+     "outs": 549,
+     "ip": "183.0"
+    }
+   },
+   "stats_2026": {
+    "g": 31,
+    "gs": 31,
+    "role": "선발",
+    "outs": 549,
+    "ip": "183.0",
+    "era": 3.49,
+    "fip": 3.72,
+    "w": 13,
+    "l": 7,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 146.2,
+    "fb_velo_max": 149.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": "외국인",
+   "auto_protected": true
+  },
+  {
+   "name": "엄준현",
+   "key": "엄준현",
+   "player_id": "55631",
+   "pos": "내야수",
+   "note": null,
+   "birth": "2006-04-20",
+   "age_2027": 21,
+   "joininfo": "25KIA",
+   "salary_2026_man": 3000,
+   "draft": "2025 9R 85순위",
+   "seasons": {
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": {
+    "g": 80,
+    "avg": 0.275,
+    "hr": 1
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "성영탁",
+   "key": "성영탁",
+   "player_id": "54610",
+   "pos": "투수",
+   "note": null,
+   "birth": "2004-07-28",
+   "age_2027": 23,
+   "joininfo": "25KIA",
+   "salary_2026_man": 12000,
+   "draft": null,
+   "seasons": {
+    "2024": null,
+    "2025": {
+     "team": "KIA",
+     "war": 1.88,
+     "g": 45,
+     "outs": 157,
+     "ip": "52.1"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 0.6,
+     "g": 60,
+     "outs": 171,
+     "ip": "57.0"
+    }
+   },
+   "stats_2026": {
+    "g": 60,
+    "gs": 0,
+    "role": "구원",
+    "outs": 171,
+    "ip": "57.0",
+    "era": 3.47,
+    "fip": 4.3,
+    "w": 3,
+    "l": 3,
+    "hld": 7,
+    "sv": 13,
+    "fb_velo": null,
+    "fb_velo_max": null
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "오선우",
+   "key": "오선우",
+   "player_id": "69636",
+   "pos": "내야수",
+   "note": null,
+   "birth": "1996-12-13",
+   "age_2027": 31,
+   "joininfo": "19KIA",
+   "salary_2026_man": 12000,
+   "draft": "2019 2차 5R 50순위",
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": -0.03,
+     "g": 3,
+     "pa": 7
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 1.33,
+     "g": 124,
+     "pa": 474
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 0.1,
+     "g": 31,
+     "pa": 85
+    }
+   },
+   "stats_2026": {
+    "g": 31,
+    "pa": 85,
+    "avg": 0.205,
+    "obp": 0.318,
+    "slg": 0.397,
+    "ops": 0.715,
+    "hr": 3,
+    "rbi": 6,
+    "sb": 0
+   },
+   "futures_2026": {
+    "g": 51,
+    "avg": 0.265,
+    "hr": 5
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "시라카와",
+   "key": "시라카와",
+   "player_id": "54843",
+   "pos": "투수",
+   "note": "아시아쿼터",
+   "birth": "2001-06-04",
+   "age_2027": 26,
+   "joininfo": "24SSG",
+   "salary_2026_man": null,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "두산",
+     "war": 0.04,
+     "g": 12,
+     "outs": 172,
+     "ip": "57.1"
+    },
+    "2025": null,
+    "2026": {
+     "team": "KIA",
+     "war": 1.27,
+     "g": 18,
+     "outs": 250,
+     "ip": "83.1"
+    }
+   },
+   "stats_2026": {
+    "g": 18,
+    "gs": 17,
+    "role": "선발",
+    "outs": 250,
+    "ip": "83.1",
+    "era": 4.75,
+    "fip": 5.11,
+    "w": 4,
+    "l": 5,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 146.2,
+    "fb_velo_max": 152.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": "아시아쿼터",
+   "auto_protected": true
+  },
+  {
+   "name": "윤도현",
+   "key": "윤도현",
+   "player_id": "52667",
+   "pos": "내야수",
+   "note": null,
+   "birth": "2003-05-07",
+   "age_2027": 24,
+   "joininfo": "22KIA",
+   "salary_2026_man": 5500,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 0.29,
+     "g": 6,
+     "pa": 27
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.86,
+     "g": 40,
+     "pa": 160
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.71,
+     "g": 32,
+     "pa": 81
+    }
+   },
+   "stats_2026": {
+    "g": 32,
+    "pa": 81,
+    "avg": 0.158,
+    "obp": 0.2,
+    "slg": 0.197,
+    "ops": 0.397,
+    "hr": 1,
+    "rbi": 5,
+    "sb": 1
+   },
+   "futures_2026": "미조회",
+   "auto_reason": "군보류(12-07 상무 입대)",
+   "auto_protected": true
+  },
+  {
+   "name": "양현종",
+   "key": "양현종",
+   "player_id": "77637",
+   "pos": "투수",
+   "note": null,
+   "birth": "1988-03-01",
+   "age_2027": 39,
+   "joininfo": "07KIA",
+   "salary_2026_man": 80000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 4.06,
+     "g": 29,
+     "outs": 514,
+     "ip": "171.1"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.13,
+     "g": 30,
+     "outs": 459,
+     "ip": "153.0"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 2.1,
+     "g": 26,
+     "outs": 374,
+     "ip": "124.2"
+    }
+   },
+   "stats_2026": {
+    "g": 26,
+    "gs": 26,
+    "role": "선발",
+    "outs": 374,
+    "ip": "124.2",
+    "era": 4.19,
+    "fip": 5.34,
+    "w": 12,
+    "l": 6,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 138.5,
+    "fb_velo_max": 145.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "이호연",
+   "key": "이호연",
+   "player_id": "68504",
+   "pos": "내야수",
+   "note": null,
+   "birth": "1995-06-03",
+   "age_2027": 32,
+   "joininfo": "18롯데",
+   "salary_2026_man": 7000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KT",
+     "war": -0.49,
+     "g": 24,
+     "pa": 43
+    },
+    "2025": {
+     "team": "KT",
+     "war": 0.48,
+     "g": 32,
+     "pa": 75
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 0.2,
+     "g": 31,
+     "pa": 76
+    }
+   },
+   "stats_2026": {
+    "g": 31,
+    "pa": 76,
+    "avg": 0.234,
+    "obp": 0.347,
+    "slg": 0.359,
+    "ops": 0.706,
+    "hr": 1,
+    "rbi": 9,
+    "sb": 0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "올러",
+   "key": "올러",
+   "player_id": "55633",
+   "pos": "투수",
+   "note": "외국인선수",
+   "birth": "1994-10-17",
+   "age_2027": 33,
+   "joininfo": "25KIA",
+   "salary_2026_man": null,
+   "draft": null,
+   "seasons": {
+    "2024": null,
+    "2025": {
+     "team": "KIA",
+     "war": 3.57,
+     "g": 26,
+     "outs": 447,
+     "ip": "149.0"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 5.76,
+     "g": 30,
+     "outs": 534,
+     "ip": "178.0"
+    }
+   },
+   "stats_2026": {
+    "g": 30,
+    "gs": 30,
+    "role": "선발",
+    "outs": 534,
+    "ip": "178.0",
+    "era": 3.13,
+    "fip": 3.71,
+    "w": 11,
+    "l": 10,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 149.4,
+    "fb_velo_max": 154.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": "외국인",
+   "auto_protected": true
+  },
+  {
+   "name": "정현창",
+   "key": "정현창",
+   "player_id": "55926",
+   "pos": "내야수",
+   "note": null,
+   "birth": "2006-07-14",
+   "age_2027": 21,
+   "joininfo": "25NC",
+   "salary_2026_man": 5500,
+   "draft": "2025 NC 7R 67순위",
+   "seasons": {
+    "2024": null,
+    "2025": {
+     "team": "KIA",
+     "war": 0.01,
+     "g": 9,
+     "pa": 21
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.41,
+     "g": 57,
+     "pa": 92
+    }
+   },
+   "stats_2026": {
+    "g": 57,
+    "pa": 92,
+    "avg": 0.15,
+    "obp": 0.242,
+    "slg": 0.2,
+    "ops": 0.442,
+    "hr": 0,
+    "rbi": 7,
+    "sb": 0
+   },
+   "futures_2026": null,
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "유지성",
+   "key": "유지성",
+   "player_id": "50604",
+   "pos": "투수",
+   "note": null,
+   "birth": "2000-11-15",
+   "age_2027": 27,
+   "joininfo": "20KIA",
+   "salary_2026_man": 3500,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": -0.22,
+     "g": 3,
+     "outs": 7,
+     "ip": "2.1"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.06,
+     "g": 1,
+     "outs": 3,
+     "ip": "1.0"
+    },
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "최정용",
+   "key": "최정용",
+   "player_id": "65464",
+   "pos": "내야수",
+   "note": null,
+   "birth": "1996-10-24",
+   "age_2027": 31,
+   "joininfo": "15삼성",
+   "salary_2026_man": 4500,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": -0.08,
+     "g": 6,
+     "pa": 12
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -0.06,
+     "g": 3,
+     "pa": 6
+    },
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "윤영철",
+   "key": "윤영철",
+   "player_id": "53613",
+   "pos": "투수",
+   "note": null,
+   "birth": "2004-04-20",
+   "age_2027": 23,
+   "joininfo": "23KIA",
+   "salary_2026_man": 10000,
+   "draft": "2023 1R 2순위",
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 1.66,
+     "g": 18,
+     "outs": 245,
+     "ip": "81.2"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -0.36,
+     "g": 13,
+     "outs": 150,
+     "ip": "50.0"
+    },
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": {
+    "g": 2,
+    "ip": "9⅔",
+    "era": 3.72,
+    "so": 3,
+    "bb": 7
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "하주석",
+   "key": "하주석",
+   "player_id": "62700",
+   "pos": "내야수",
+   "note": null,
+   "birth": "1994-02-25",
+   "age_2027": 33,
+   "joininfo": "12한화",
+   "salary_2026_man": 20000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "한화",
+     "war": 0.46,
+     "g": 57,
+     "pa": 151
+    },
+    "2025": {
+     "team": "한화",
+     "war": 1.05,
+     "g": 88,
+     "pa": 305
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 0.21,
+     "g": 69,
+     "pa": 248
+    }
+   },
+   "stats_2026": {
+    "g": 69,
+    "pa": 248,
+    "avg": 0.249,
+    "obp": 0.302,
+    "slg": 0.351,
+    "ops": 0.653,
+    "hr": 4,
+    "rbi": 22,
+    "sb": 0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "이도현",
+   "key": "이도현",
+   "player_id": "53615",
+   "pos": "투수",
+   "note": null,
+   "birth": "2005-01-07",
+   "age_2027": 22,
+   "joininfo": "25KIA",
+   "salary_2026_man": 5000,
+   "draft": "2023 7R 62순위",
+   "seasons": {
+    "2024": null,
+    "2025": {
+     "team": "KIA",
+     "war": -0.32,
+     "g": 6,
+     "outs": 39,
+     "ip": "13.0"
+    },
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": {
+    "g": 8,
+    "ip": "36",
+    "era": 6.75,
+    "so": 23,
+    "bb": 28
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "황대인",
+   "key": "황대인",
+   "player_id": "65610",
+   "pos": "내야수",
+   "note": null,
+   "birth": "1996-02-10",
+   "age_2027": 31,
+   "joininfo": "15KIA",
+   "salary_2026_man": 5500,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": -0.0,
+     "g": 3,
+     "pa": 7
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -0.29,
+     "g": 18,
+     "pa": 57
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.2,
+     "g": 8,
+     "pa": 13
+    }
+   },
+   "stats_2026": {
+    "g": 8,
+    "pa": 13,
+    "avg": 0.0,
+    "obp": 0.154,
+    "slg": 0.0,
+    "ops": 0.154,
+    "hr": 0,
+    "rbi": 0,
+    "sb": 0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "이의리",
+   "key": "이의리",
+   "player_id": "51648",
+   "pos": "투수",
+   "note": null,
+   "birth": "2002-06-16",
+   "age_2027": 25,
+   "joininfo": "21KIA",
+   "salary_2026_man": 13000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 0.02,
+     "g": 4,
+     "outs": 40,
+     "ip": "13.1"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -1.05,
+     "g": 10,
+     "outs": 119,
+     "ip": "39.2"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.72,
+     "g": 39,
+     "outs": 190,
+     "ip": "63.1"
+    }
+   },
+   "stats_2026": {
+    "g": 39,
+    "gs": 10,
+    "role": "구원",
+    "outs": 190,
+    "ip": "63.1",
+    "era": 6.68,
+    "fip": 6.02,
+    "w": 3,
+    "l": 9,
+    "hld": 2,
+    "sv": 6,
+    "fb_velo": 150.3,
+    "fb_velo_max": 158.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김민규",
+   "key": "김민규",
+   "player_id": "56637",
+   "pos": "외야수",
+   "note": null,
+   "birth": "2007-01-26",
+   "age_2027": 20,
+   "joininfo": "26KIA",
+   "salary_2026_man": 3000,
+   "draft": "2026 3R 30순위",
+   "seasons": {
+    "2024": null,
+    "2025": null,
+    "2026": {
+     "team": "KIA",
+     "war": 0.06,
+     "g": 28,
+     "pa": 53
+    }
+   },
+   "stats_2026": {
+    "g": 28,
+    "pa": 53,
+    "avg": 0.265,
+    "obp": 0.308,
+    "slg": 0.408,
+    "ops": 0.716,
+    "hr": 0,
+    "rbi": 6,
+    "sb": 15
+   },
+   "futures_2026": {
+    "g": 18,
+    "avg": 0.299,
+    "obp": 0.39,
+    "slg": 0.403,
+    "hr": 0
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "이준영",
+   "key": "이준영",
+   "player_id": "65665",
+   "pos": "투수",
+   "note": null,
+   "birth": "1992-08-10",
+   "age_2027": 35,
+   "joininfo": "15KIA",
+   "salary_2026_man": 20000,
+   "draft": "2015 2차 4R 42순위",
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 0.17,
+     "g": 56,
+     "outs": 105,
+     "ip": "35.0"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.13,
+     "g": 57,
+     "outs": 102,
+     "ip": "34.0"
+    },
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": {
+    "g": 10,
+    "ip": "6",
+    "era": 6.0
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "김석환",
+   "key": "김석환",
+   "player_id": "67610",
+   "pos": "외야수",
+   "note": null,
+   "birth": "1999-02-28",
+   "age_2027": 28,
+   "joininfo": "17KIA",
+   "salary_2026_man": 5500,
+   "draft": null,
+   "seasons": {
+    "2024": null,
+    "2025": {
+     "team": "KIA",
+     "war": 0.33,
+     "g": 47,
+     "pa": 134
+    },
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "이태양",
+   "key": "이태양",
+   "player_id": "60768",
+   "pos": "투수",
+   "note": null,
+   "birth": "1990-07-03",
+   "age_2027": 37,
+   "joininfo": "10한화",
+   "salary_2026_man": 27000,
+   "draft": "2010 한화 5R 36순위",
+   "seasons": {
+    "2024": {
+     "team": "한화",
+     "war": -0.59,
+     "g": 10,
+     "outs": 28,
+     "ip": "9.1"
+    },
+    "2025": {
+     "team": "한화",
+     "war": 0.18,
+     "g": 14,
+     "outs": 34,
+     "ip": "11.1"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 1.09,
+     "g": 33,
+     "outs": 106,
+     "ip": "35.1"
+    }
+   },
+   "stats_2026": {
+    "g": 33,
+    "gs": 0,
+    "role": "구원",
+    "outs": 106,
+    "ip": "35.1",
+    "era": 2.55,
+    "fip": 3.76,
+    "w": 1,
+    "l": 0,
+    "hld": 6,
+    "sv": 0,
+    "fb_velo": 142.5,
+    "fb_velo_max": 147.0
+   },
+   "futures_2026": {
+    "g": 3,
+    "ip": "3",
+    "era": 3.0
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "나성범",
+   "key": "나성범",
+   "player_id": "62947",
+   "pos": "외야수",
+   "note": null,
+   "birth": "1989-10-03",
+   "age_2027": 38,
+   "joininfo": "12NC",
+   "salary_2026_man": 80000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 1.83,
+     "g": 102,
+     "pa": 423
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 1.82,
+     "g": 82,
+     "pa": 309
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 4.2,
+     "g": 140,
+     "pa": 580
+    }
+   },
+   "stats_2026": {
+    "g": 140,
+    "pa": 580,
+    "avg": 0.303,
+    "obp": 0.378,
+    "slg": 0.541,
+    "ops": 0.919,
+    "hr": 31,
+    "rbi": 97,
+    "sb": 0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "장재혁",
+   "key": "장재혁",
+   "player_id": "50641",
+   "pos": "투수",
+   "note": null,
+   "birth": "2001-08-02",
+   "age_2027": 26,
+   "joininfo": "22KIA",
+   "salary_2026_man": 3400,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 0.08,
+     "g": 1,
+     "outs": 4,
+     "ip": "1.1"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -0.03,
+     "g": 3,
+     "outs": 9,
+     "ip": "3.0"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 0.06,
+     "g": 4,
+     "outs": 18,
+     "ip": "6.0"
+    }
+   },
+   "stats_2026": {
+    "g": 4,
+    "gs": 0,
+    "role": "구원",
+    "outs": 18,
+    "ip": "6.0",
+    "era": 4.5,
+    "fip": 4.62,
+    "w": 0,
+    "l": 0,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 145.7,
+    "fb_velo_max": 149.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "박재현",
+   "key": "박재현",
+   "player_id": "55636",
+   "pos": "외야수",
+   "note": null,
+   "birth": "2006-12-08",
+   "age_2027": 21,
+   "joininfo": "25KIA",
+   "salary_2026_man": 5000,
+   "draft": null,
+   "seasons": {
+    "2024": null,
+    "2025": {
+     "team": "KIA",
+     "war": -0.83,
+     "g": 36,
+     "pa": 69
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 2.12,
+     "g": 126,
+     "pa": 556
+    }
+   },
+   "stats_2026": {
+    "g": 126,
+    "pa": 556,
+    "avg": 0.293,
+    "obp": 0.332,
+    "slg": 0.47,
+    "ops": 0.801,
+    "hr": 19,
+    "rbi": 69,
+    "sb": 21
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "전상현",
+   "key": "전상현",
+   "player_id": "66609",
+   "pos": "투수",
+   "note": null,
+   "birth": "1996-04-18",
+   "age_2027": 31,
+   "joininfo": "16KIA",
+   "salary_2026_man": 31000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 1.01,
+     "g": 66,
+     "outs": 198,
+     "ip": "66.0"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.98,
+     "g": 74,
+     "outs": 210,
+     "ip": "70.0"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 1.54,
+     "g": 46,
+     "outs": 139,
+     "ip": "46.1"
+    }
+   },
+   "stats_2026": {
+    "g": 46,
+    "gs": 0,
+    "role": "구원",
+    "outs": 139,
+    "ip": "46.1",
+    "era": 2.33,
+    "fip": 3.71,
+    "w": 4,
+    "l": 2,
+    "hld": 15,
+    "sv": 4,
+    "fb_velo": 142.4,
+    "fb_velo_max": 147.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "박정우",
+   "key": "박정우",
+   "player_id": "67609",
+   "pos": "외야수",
+   "note": null,
+   "birth": "1998-02-01",
+   "age_2027": 29,
+   "joininfo": "21KIA",
+   "salary_2026_man": 6000,
+   "draft": "2017 2차 7R 64순위",
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 0.14,
+     "g": 38,
+     "pa": 69
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.3,
+     "g": 34,
+     "pa": 75
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 0.64,
+     "g": 63,
+     "pa": 156
+    }
+   },
+   "stats_2026": {
+    "g": 63,
+    "pa": 156,
+    "avg": 0.295,
+    "obp": 0.405,
+    "slg": 0.349,
+    "ops": 0.754,
+    "hr": 0,
+    "rbi": 17,
+    "sb": 3
+   },
+   "futures_2026": null,
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "정찬화",
+   "key": "정찬화",
+   "player_id": "56645",
+   "pos": "투수",
+   "note": null,
+   "birth": "2006-06-10",
+   "age_2027": 21,
+   "joininfo": "26KIA",
+   "salary_2026_man": 3000,
+   "draft": "2026 5R 50순위",
+   "seasons": {
+    "2024": null,
+    "2025": null,
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": {
+    "g": 11,
+    "ip": "24⅔",
+    "era": 6.93,
+    "so": 12,
+    "bb": 22
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "정해원",
+   "key": "정해원",
+   "player_id": "53659",
+   "pos": "외야수",
+   "note": null,
+   "birth": "2004-05-21",
+   "age_2027": 23,
+   "joininfo": "23KIA",
+   "salary_2026_man": 5000,
+   "draft": null,
+   "seasons": {
+    "2024": null,
+    "2025": {
+     "team": "KIA",
+     "war": -0.51,
+     "g": 19,
+     "pa": 46
+    },
+    "2026": null
+   },
+   "stats_2026": null,
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "정해영",
+   "key": "정해영",
+   "player_id": "50662",
+   "pos": "투수",
+   "note": null,
+   "birth": "2001-08-23",
+   "age_2027": 26,
+   "joininfo": "20KIA",
+   "salary_2026_man": 30000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 1.73,
+     "g": 53,
+     "outs": 152,
+     "ip": "50.2"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.51,
+     "g": 60,
+     "outs": 185,
+     "ip": "61.2"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.89,
+     "g": 55,
+     "outs": 150,
+     "ip": "50.0"
+    }
+   },
+   "stats_2026": {
+    "g": 55,
+    "gs": 0,
+    "role": "구원",
+    "outs": 150,
+    "ip": "50.0",
+    "era": 6.12,
+    "fip": 4.72,
+    "w": 4,
+    "l": 2,
+    "hld": 11,
+    "sv": 2,
+    "fb_velo": 146.6,
+    "fb_velo_max": 152.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": "군보류(12-07 상무 입대)",
+   "auto_protected": true
+  },
+  {
+   "name": "카스트로",
+   "key": "카스트로",
+   "player_id": "56626",
+   "pos": "외야수",
+   "note": "외국인선수",
+   "birth": "1993-11-30",
+   "age_2027": 34,
+   "joininfo": "26KIA",
+   "salary_2026_man": null,
+   "draft": null,
+   "seasons": {
+    "2024": null,
+    "2025": null,
+    "2026": {
+     "team": "KIA",
+     "war": 3.05,
+     "g": 99,
+     "pa": 429
+    }
+   },
+   "stats_2026": {
+    "g": 99,
+    "pa": 429,
+    "avg": 0.327,
+    "obp": 0.361,
+    "slg": 0.564,
+    "ops": 0.925,
+    "hr": 21,
+    "rbi": 88,
+    "sb": 1
+   },
+   "futures_2026": "미조회",
+   "auto_reason": "외국인",
+   "auto_protected": true
+  },
+  {
+   "name": "조상우",
+   "key": "조상우",
+   "player_id": "63342",
+   "pos": "투수",
+   "note": null,
+   "birth": "1994-09-04",
+   "age_2027": 33,
+   "joininfo": "13넥센",
+   "salary_2026_man": 40000,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "키움",
+     "war": 0.69,
+     "g": 44,
+     "outs": 119,
+     "ip": "39.2"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": 0.51,
+     "g": 72,
+     "outs": 180,
+     "ip": "60.0"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 0.95,
+     "g": 72,
+     "outs": 189,
+     "ip": "63.0"
+    }
+   },
+   "stats_2026": {
+    "g": 72,
+    "gs": 0,
+    "role": "구원",
+    "outs": 189,
+    "ip": "63.0",
+    "era": 3.29,
+    "fip": 4.71,
+    "w": 8,
+    "l": 4,
+    "hld": 21,
+    "sv": 1,
+    "fb_velo": 144.0,
+    "fb_velo_max": 151.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "한승연",
+   "key": "한승연",
+   "player_id": "52628",
+   "pos": "외야수",
+   "note": null,
+   "birth": "2003-06-09",
+   "age_2027": 24,
+   "joininfo": "24상무",
+   "salary_2026_man": 3100,
+   "draft": null,
+   "seasons": {
+    "2024": null,
+    "2025": null,
+    "2026": {
+     "team": "KIA",
+     "war": 0.16,
+     "g": 17,
+     "pa": 36
+    }
+   },
+   "stats_2026": {
+    "g": 17,
+    "pa": 36,
+    "avg": 0.241,
+    "obp": 0.389,
+    "slg": 0.379,
+    "ops": 0.768,
+    "hr": 1,
+    "rbi": 2,
+    "sb": 0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "지현",
+   "key": "지현",
+   "player_id": "56633",
+   "pos": "투수",
+   "note": null,
+   "birth": "2007-07-13",
+   "age_2027": 20,
+   "joininfo": "26KIA",
+   "salary_2026_man": 3000,
+   "draft": "2026 6R 60순위",
+   "seasons": {
+    "2024": null,
+    "2025": null,
+    "2026": {
+     "team": "KIA",
+     "war": -0.16,
+     "g": 3,
+     "outs": 12,
+     "ip": "4.0"
+    }
+   },
+   "stats_2026": {
+    "g": 3,
+    "gs": 0,
+    "role": "구원",
+    "outs": 12,
+    "ip": "4.0",
+    "era": 9.0,
+    "fip": 11.81,
+    "w": 0,
+    "l": 0,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 140.9,
+    "fb_velo_max": 143.0
+   },
+   "futures_2026": {
+    "g": 16,
+    "ip": "69",
+    "era": 5.09,
+    "so": 44,
+    "bb": 21
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "최지민",
+   "key": "최지민",
+   "player_id": "52639",
+   "pos": "투수",
+   "note": null,
+   "birth": "2003-09-10",
+   "age_2027": 24,
+   "joininfo": "22KIA",
+   "salary_2026_man": 10000,
+   "draft": "2022 2차 1R 5순위",
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 0.19,
+     "g": 56,
+     "outs": 138,
+     "ip": "46.0"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -0.97,
+     "g": 66,
+     "outs": 160,
+     "ip": "53.1"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.88,
+     "g": 44,
+     "outs": 110,
+     "ip": "36.2"
+    }
+   },
+   "stats_2026": {
+    "g": 44,
+    "gs": 0,
+    "role": "구원",
+    "outs": 110,
+    "ip": "36.2",
+    "era": 7.36,
+    "fip": 6.18,
+    "w": 1,
+    "l": 0,
+    "hld": 2,
+    "sv": 0,
+    "fb_velo": 145.2,
+    "fb_velo_max": 150.0
+   },
+   "futures_2026": {
+    "g": 11,
+    "ip": "10⅔",
+    "era": 3.38
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "한재승",
+   "key": "한재승",
+   "player_id": "51994",
+   "pos": "투수",
+   "note": null,
+   "birth": "2001-11-21",
+   "age_2027": 26,
+   "joininfo": "21NC",
+   "salary_2026_man": 7500,
+   "draft": null,
+   "seasons": {
+    "2024": {
+     "team": "NC",
+     "war": 0.7,
+     "g": 51,
+     "outs": 136,
+     "ip": "45.1"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -1.01,
+     "g": 36,
+     "outs": 100,
+     "ip": "33.1"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 0.31,
+     "g": 45,
+     "outs": 126,
+     "ip": "42.0"
+    }
+   },
+   "stats_2026": {
+    "g": 45,
+    "gs": 0,
+    "role": "구원",
+    "outs": 126,
+    "ip": "42.0",
+    "era": 4.5,
+    "fip": 5.82,
+    "w": 1,
+    "l": 0,
+    "hld": 1,
+    "sv": 0,
+    "fb_velo": 145.4,
+    "fb_velo_max": 152.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": "군보류(12-07 상무 입대)",
+   "auto_protected": true
+  },
+  {
+   "name": "홍민규",
+   "key": "홍민규",
+   "player_id": "55267",
+   "pos": "투수",
+   "note": null,
+   "birth": "2006-09-11",
+   "age_2027": 21,
+   "joininfo": "25두산",
+   "salary_2026_man": 4300,
+   "draft": "2025 두산 3R 26순위",
+   "seasons": {
+    "2024": null,
+    "2025": {
+     "team": "두산",
+     "war": -0.08,
+     "g": 20,
+     "outs": 100,
+     "ip": "33.1"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": -0.51,
+     "g": 17,
+     "outs": 64,
+     "ip": "21.1"
+    }
+   },
+   "stats_2026": {
+    "g": 17,
+    "gs": 0,
+    "role": "구원",
+    "outs": 64,
+    "ip": "21.1",
+    "era": 7.59,
+    "fip": 4.55,
+    "w": 1,
+    "l": 2,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 142.8,
+    "fb_velo_max": 148.0
+   },
+   "futures_2026": {
+    "g": 18,
+    "ip": "23",
+    "era": 3.91,
+    "so": 21,
+    "bb": 6
+   },
+   "auto_reason": null,
+   "auto_protected": false
+  },
+  {
+   "name": "황동하",
+   "key": "황동하",
+   "player_id": "52641",
+   "pos": "투수",
+   "note": null,
+   "birth": "2002-07-30",
+   "age_2027": 25,
+   "joininfo": "23KIA",
+   "salary_2026_man": 8000,
+   "draft": "2022 2차 7R 65순위",
+   "seasons": {
+    "2024": {
+     "team": "KIA",
+     "war": 1.19,
+     "g": 25,
+     "outs": 310,
+     "ip": "103.1"
+    },
+    "2025": {
+     "team": "KIA",
+     "war": -0.01,
+     "g": 18,
+     "outs": 107,
+     "ip": "35.2"
+    },
+    "2026": {
+     "team": "KIA",
+     "war": 0.46,
+     "g": 27,
+     "outs": 279,
+     "ip": "93.0"
+    }
+   },
+   "stats_2026": {
+    "g": 27,
+    "gs": 17,
+    "role": "선발",
+    "outs": 279,
+    "ip": "93.0",
+    "era": 5.03,
+    "fip": 6.1,
+    "w": 7,
+    "l": 6,
+    "hld": 1,
+    "sv": 0,
+    "fb_velo": 142.8,
+    "fb_velo_max": 148.0
+   },
+   "futures_2026": "미조회",
+   "auto_reason": null,
+   "auto_protected": false
+  }
+ ],
+ "auto_protected": [
+  {
+   "name": "네일",
+   "pos": "투수",
+   "reason": "외국인",
+   "age_2027": 34,
+   "war_2026": 5.42,
+   "stats_2026": {
+    "g": 31,
+    "gs": 31,
+    "role": "선발",
+    "outs": 549,
+    "ip": "183.0",
+    "era": 3.49,
+    "fip": 3.72,
+    "w": 13,
+    "l": 7,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 146.2,
+    "fb_velo_max": 149.0
+   }
+  },
+  {
+   "name": "시라카와",
+   "pos": "투수",
+   "reason": "아시아쿼터",
+   "age_2027": 26,
+   "war_2026": 1.27,
+   "stats_2026": {
+    "g": 18,
+    "gs": 17,
+    "role": "선발",
+    "outs": 250,
+    "ip": "83.1",
+    "era": 4.75,
+    "fip": 5.11,
+    "w": 4,
+    "l": 5,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 146.2,
+    "fb_velo_max": 152.0
+   }
+  },
+  {
+   "name": "윤도현",
+   "pos": "내야수",
+   "reason": "군보류(12-07 상무 입대)",
+   "age_2027": 24,
+   "war_2026": -0.71,
+   "stats_2026": {
+    "g": 32,
+    "pa": 81,
+    "avg": 0.158,
+    "obp": 0.2,
+    "slg": 0.197,
+    "ops": 0.397,
+    "hr": 1,
+    "rbi": 5,
+    "sb": 1
+   }
+  },
+  {
+   "name": "올러",
+   "pos": "투수",
+   "reason": "외국인",
+   "age_2027": 33,
+   "war_2026": 5.76,
+   "stats_2026": {
+    "g": 30,
+    "gs": 30,
+    "role": "선발",
+    "outs": 534,
+    "ip": "178.0",
+    "era": 3.13,
+    "fip": 3.71,
+    "w": 11,
+    "l": 10,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 149.4,
+    "fb_velo_max": 154.0
+   }
+  },
+  {
+   "name": "정해영",
+   "pos": "투수",
+   "reason": "군보류(12-07 상무 입대)",
+   "age_2027": 26,
+   "war_2026": -0.89,
+   "stats_2026": {
+    "g": 55,
+    "gs": 0,
+    "role": "구원",
+    "outs": 150,
+    "ip": "50.0",
+    "era": 6.12,
+    "fip": 4.72,
+    "w": 4,
+    "l": 2,
+    "hld": 11,
+    "sv": 2,
+    "fb_velo": 146.6,
+    "fb_velo_max": 152.0
+   }
+  },
+  {
+   "name": "카스트로",
+   "pos": "외야수",
+   "reason": "외국인",
+   "age_2027": 34,
+   "war_2026": 3.05,
+   "stats_2026": {
+    "g": 99,
+    "pa": 429,
+    "avg": 0.327,
+    "obp": 0.361,
+    "slg": 0.564,
+    "ops": 0.925,
+    "hr": 21,
+    "rbi": 88,
+    "sb": 1
+   }
+  },
+  {
+   "name": "한재승",
+   "pos": "투수",
+   "reason": "군보류(12-07 상무 입대)",
+   "age_2027": 26,
+   "war_2026": 0.31,
+   "stats_2026": {
+    "g": 45,
+    "gs": 0,
+    "role": "구원",
+    "outs": 126,
+    "ip": "42.0",
+    "era": 4.5,
+    "fip": 5.82,
+    "w": 1,
+    "l": 0,
+    "hld": 1,
+    "sv": 0,
+    "fb_velo": 145.4,
+    "fb_velo_max": 152.0
+   }
+  }
+ ],
+ "groups": {
+  "certain12": [
+   {
+    "name": "김도영",
+    "key": "김도영",
+    "player_id": "52605",
+    "pos": "내야수",
+    "age_2027": 24,
+    "draft": null,
+    "joininfo": "22KIA",
+    "salary_2026_man": 25000,
+    "war_2026": 7.16,
+    "war_2025": 1.15,
+    "stats_2026": {
+     "g": 135,
+     "pa": 586,
+     "avg": 0.308,
+     "obp": 0.406,
+     "slg": 0.647,
+     "ops": 1.053,
+     "hr": 45,
+     "rbi": 118,
+     "sb": 11
+    },
+    "stats_2025": {
+     "g": 30,
+     "pa": 121,
+     "avg": 0.309,
+     "obp": 0.355,
+     "slg": 0.582,
+     "ops": 0.937,
+     "hr": 7,
+     "rbi": 27,
+     "sb": 3
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "나성범",
+    "key": "나성범",
+    "player_id": "62947",
+    "pos": "외야수",
+    "age_2027": 38,
+    "draft": null,
+    "joininfo": "12NC",
+    "salary_2026_man": 80000,
+    "war_2026": 4.2,
+    "war_2025": 1.82,
+    "stats_2026": {
+     "g": 140,
+     "pa": 580,
+     "avg": 0.303,
+     "obp": 0.378,
+     "slg": 0.541,
+     "ops": 0.919,
+     "hr": 31,
+     "rbi": 97,
+     "sb": 0
+    },
+    "stats_2025": {
+     "g": 82,
+     "pa": 309,
+     "avg": 0.268,
+     "obp": 0.379,
+     "slg": 0.444,
+     "ops": 0.823,
+     "hr": 10,
+     "rbi": 36,
+     "sb": 0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "김선빈",
+    "key": "김선빈",
+    "player_id": "78603",
+    "pos": "내야수",
+    "age_2027": 38,
+    "draft": null,
+    "joininfo": "08KIA",
+    "salary_2026_man": 60000,
+    "war_2026": 1.99,
+    "war_2025": 2.21,
+    "stats_2026": {
+     "g": 137,
+     "pa": 537,
+     "avg": 0.285,
+     "obp": 0.385,
+     "slg": 0.346,
+     "ops": 0.732,
+     "hr": 1,
+     "rbi": 49,
+     "sb": 3
+    },
+    "stats_2025": {
+     "g": 84,
+     "pa": 308,
+     "avg": 0.321,
+     "obp": 0.395,
+     "slg": 0.428,
+     "ops": 0.823,
+     "hr": 3,
+     "rbi": 46,
+     "sb": 4
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "한준수",
+    "key": "한준수",
+    "player_id": "68646",
+    "pos": "포수",
+    "age_2027": 28,
+    "draft": null,
+    "joininfo": "18KIA",
+    "salary_2026_man": 10000,
+    "war_2026": 2.89,
+    "war_2025": 0.89,
+    "stats_2026": {
+     "g": 113,
+     "pa": 388,
+     "avg": 0.281,
+     "obp": 0.398,
+     "slg": 0.42,
+     "ops": 0.818,
+     "hr": 7,
+     "rbi": 38,
+     "sb": 0
+    },
+    "stats_2025": {
+     "g": 100,
+     "pa": 276,
+     "avg": 0.225,
+     "obp": 0.304,
+     "slg": 0.369,
+     "ops": 0.673,
+     "hr": 7,
+     "rbi": 26,
+     "sb": 0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "박재현",
+    "key": "박재현",
+    "player_id": "55636",
+    "pos": "외야수",
+    "age_2027": 21,
+    "draft": null,
+    "joininfo": "25KIA",
+    "salary_2026_man": 5000,
+    "war_2026": 2.12,
+    "war_2025": -0.83,
+    "stats_2026": {
+     "g": 126,
+     "pa": 556,
+     "avg": 0.293,
+     "obp": 0.332,
+     "slg": 0.47,
+     "ops": 0.801,
+     "hr": 19,
+     "rbi": 69,
+     "sb": 21
+    },
+    "stats_2025": {
+     "g": 36,
+     "pa": 69,
+     "avg": 0.081,
+     "obp": 0.159,
+     "slg": 0.097,
+     "ops": 0.256,
+     "hr": 0,
+     "rbi": 3,
+     "sb": 4
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "양현종",
+    "key": "양현종",
+    "player_id": "77637",
+    "pos": "투수",
+    "age_2027": 39,
+    "draft": null,
+    "joininfo": "07KIA",
+    "salary_2026_man": 80000,
+    "war_2026": 2.1,
+    "war_2025": 0.13,
+    "stats_2026": {
+     "g": 26,
+     "gs": 26,
+     "role": "선발",
+     "outs": 374,
+     "ip": "124.2",
+     "era": 4.19,
+     "fip": 5.34,
+     "w": 12,
+     "l": 6,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 138.5,
+     "fb_velo_max": 145.0
+    },
+    "stats_2025": {
+     "g": 30,
+     "gs": 30,
+     "role": "선발",
+     "outs": 459,
+     "ip": "153.0",
+     "era": 5.06,
+     "fip": 4.34,
+     "w": 7,
+     "l": 9,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 140.3,
+     "fb_velo_max": 148.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "전상현",
+    "key": "전상현",
+    "player_id": "66609",
+    "pos": "투수",
+    "age_2027": 31,
+    "draft": null,
+    "joininfo": "16KIA",
+    "salary_2026_man": 31000,
+    "war_2026": 1.54,
+    "war_2025": 0.98,
+    "stats_2026": {
+     "g": 46,
+     "gs": 0,
+     "role": "구원",
+     "outs": 139,
+     "ip": "46.1",
+     "era": 2.33,
+     "fip": 3.71,
+     "w": 4,
+     "l": 2,
+     "hld": 15,
+     "sv": 4,
+     "fb_velo": 142.4,
+     "fb_velo_max": 147.0
+    },
+    "stats_2025": {
+     "g": 74,
+     "gs": 0,
+     "role": "구원",
+     "outs": 210,
+     "ip": "70.0",
+     "era": 3.34,
+     "fip": 3.81,
+     "w": 7,
+     "l": 5,
+     "hld": 25,
+     "sv": 1,
+     "fb_velo": 143.8,
+     "fb_velo_max": 147.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "조상우",
+    "key": "조상우",
+    "player_id": "63342",
+    "pos": "투수",
+    "age_2027": 33,
+    "draft": null,
+    "joininfo": "13넥센",
+    "salary_2026_man": 40000,
+    "war_2026": 0.95,
+    "war_2025": 0.51,
+    "stats_2026": {
+     "g": 72,
+     "gs": 0,
+     "role": "구원",
+     "outs": 189,
+     "ip": "63.0",
+     "era": 3.29,
+     "fip": 4.71,
+     "w": 8,
+     "l": 4,
+     "hld": 21,
+     "sv": 1,
+     "fb_velo": 144.0,
+     "fb_velo_max": 151.0
+    },
+    "stats_2025": {
+     "g": 72,
+     "gs": 0,
+     "role": "구원",
+     "outs": 180,
+     "ip": "60.0",
+     "era": 3.9,
+     "fip": 4.38,
+     "w": 6,
+     "l": 6,
+     "hld": 28,
+     "sv": 1,
+     "fb_velo": 145.3,
+     "fb_velo_max": 151.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "성영탁",
+    "key": "성영탁",
+    "player_id": "54610",
+    "pos": "투수",
+    "age_2027": 23,
+    "draft": null,
+    "joininfo": "25KIA",
+    "salary_2026_man": 12000,
+    "war_2026": 0.6,
+    "war_2025": 1.88,
+    "stats_2026": {
+     "g": 60,
+     "gs": 0,
+     "role": "구원",
+     "outs": 171,
+     "ip": "57.0",
+     "era": 3.47,
+     "fip": 4.3,
+     "w": 3,
+     "l": 3,
+     "hld": 7,
+     "sv": 13,
+     "fb_velo": null,
+     "fb_velo_max": null
+    },
+    "stats_2025": {
+     "g": 45,
+     "gs": 0,
+     "role": "구원",
+     "outs": 157,
+     "ip": "52.1",
+     "era": 1.55,
+     "fip": 3.73,
+     "w": 3,
+     "l": 2,
+     "hld": 7,
+     "sv": 0,
+     "fb_velo": null,
+     "fb_velo_max": null
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "곽도규",
+    "key": "곽도규",
+    "player_id": "53609",
+    "pos": "투수",
+    "age_2027": 23,
+    "draft": null,
+    "joininfo": "23KIA",
+    "salary_2026_man": 9000,
+    "war_2026": 0.9,
+    "war_2025": -0.37,
+    "stats_2026": {
+     "g": 44,
+     "gs": 0,
+     "role": "구원",
+     "outs": 96,
+     "ip": "32.0",
+     "era": 2.81,
+     "fip": 3.78,
+     "w": 2,
+     "l": 0,
+     "hld": 11,
+     "sv": 2,
+     "fb_velo": null,
+     "fb_velo_max": null
+    },
+    "stats_2025": {
+     "g": 9,
+     "gs": 0,
+     "role": "구원",
+     "outs": 12,
+     "ip": "4.0",
+     "era": 13.5,
+     "fip": 7.18,
+     "w": 0,
+     "l": 0,
+     "hld": 3,
+     "sv": 0,
+     "fb_velo": null,
+     "fb_velo_max": null
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "이의리",
+    "key": "이의리",
+    "player_id": "51648",
+    "pos": "투수",
+    "age_2027": 25,
+    "draft": null,
+    "joininfo": "21KIA",
+    "salary_2026_man": 13000,
+    "war_2026": -0.72,
+    "war_2025": -1.05,
+    "stats_2026": {
+     "g": 39,
+     "gs": 10,
+     "role": "구원",
+     "outs": 190,
+     "ip": "63.1",
+     "era": 6.68,
+     "fip": 6.02,
+     "w": 3,
+     "l": 9,
+     "hld": 2,
+     "sv": 6,
+     "fb_velo": 150.3,
+     "fb_velo_max": 158.0
+    },
+    "stats_2025": {
+     "g": 10,
+     "gs": 10,
+     "role": "선발",
+     "outs": 119,
+     "ip": "39.2",
+     "era": 7.94,
+     "fip": 5.82,
+     "w": 1,
+     "l": 4,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 147.8,
+     "fb_velo_max": 153.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "김태형",
+    "key": "김태형",
+    "player_id": "55610",
+    "pos": "투수",
+    "age_2027": 21,
+    "draft": null,
+    "joininfo": "25KIA",
+    "salary_2026_man": 6000,
+    "war_2026": -0.01,
+    "war_2025": 0.24,
+    "stats_2026": {
+     "g": 24,
+     "gs": 13,
+     "role": "선발",
+     "outs": 238,
+     "ip": "79.1",
+     "era": 4.99,
+     "fip": 5.68,
+     "w": 3,
+     "l": 4,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 148.0,
+     "fb_velo_max": 154.0
+    },
+    "stats_2025": {
+     "g": 8,
+     "gs": 3,
+     "role": "구원",
+     "outs": 71,
+     "ip": "23.2",
+     "era": 4.56,
+     "fip": 6.08,
+     "w": 0,
+     "l": 3,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 147.5,
+     "fb_velo_max": 153.0
+    },
+    "futures_2026": "미조회"
+   }
+  ],
+  "likely6": [
+   {
+    "name": "윤영철",
+    "key": "윤영철",
+    "player_id": "53613",
+    "pos": "투수",
+    "age_2027": 23,
+    "draft": "2023 1R 2순위",
+    "joininfo": "23KIA",
+    "salary_2026_man": 10000,
+    "war_2026": null,
+    "war_2025": -0.36,
+    "stats_2026": null,
+    "stats_2025": {
+     "g": 13,
+     "gs": 13,
+     "role": "선발",
+     "outs": 150,
+     "ip": "50.0",
+     "era": 5.58,
+     "fip": 4.7,
+     "w": 2,
+     "l": 7,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 138.7,
+     "fb_velo_max": 145.0
+    },
+    "futures_2026": {
+     "g": 2,
+     "ip": "9⅔",
+     "era": 3.72,
+     "so": 3,
+     "bb": 7
+    }
+   },
+   {
+    "name": "황동하",
+    "key": "황동하",
+    "player_id": "52641",
+    "pos": "투수",
+    "age_2027": 25,
+    "draft": "2022 2차 7R 65순위",
+    "joininfo": "23KIA",
+    "salary_2026_man": 8000,
+    "war_2026": 0.46,
+    "war_2025": -0.01,
+    "stats_2026": {
+     "g": 27,
+     "gs": 17,
+     "role": "선발",
+     "outs": 279,
+     "ip": "93.0",
+     "era": 5.03,
+     "fip": 6.1,
+     "w": 7,
+     "l": 6,
+     "hld": 1,
+     "sv": 0,
+     "fb_velo": 142.8,
+     "fb_velo_max": 148.0
+    },
+    "stats_2025": {
+     "g": 18,
+     "gs": 3,
+     "role": "구원",
+     "outs": 107,
+     "ip": "35.2",
+     "era": 5.3,
+     "fip": 4.25,
+     "w": 1,
+     "l": 2,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 144.2,
+     "fb_velo_max": 149.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "최지민",
+    "key": "최지민",
+    "player_id": "52639",
+    "pos": "투수",
+    "age_2027": 24,
+    "draft": "2022 2차 1R 5순위",
+    "joininfo": "22KIA",
+    "salary_2026_man": 10000,
+    "war_2026": -0.88,
+    "war_2025": -0.97,
+    "stats_2026": {
+     "g": 44,
+     "gs": 0,
+     "role": "구원",
+     "outs": 110,
+     "ip": "36.2",
+     "era": 7.36,
+     "fip": 6.18,
+     "w": 1,
+     "l": 0,
+     "hld": 2,
+     "sv": 0,
+     "fb_velo": 145.2,
+     "fb_velo_max": 150.0
+    },
+    "stats_2025": {
+     "g": 66,
+     "gs": 0,
+     "role": "구원",
+     "outs": 160,
+     "ip": "53.1",
+     "era": 6.58,
+     "fip": 6.51,
+     "w": 2,
+     "l": 4,
+     "hld": 9,
+     "sv": 0,
+     "fb_velo": 145.8,
+     "fb_velo_max": 150.0
+    },
+    "futures_2026": {
+     "g": 11,
+     "ip": "10⅔",
+     "era": 3.38
+    }
+   },
+   {
+    "name": "김현수",
+    "key": "김현수(2007)",
+    "player_id": "56664",
+    "pos": "투수",
+    "age_2027": 20,
+    "draft": "2026 2R 20순위",
+    "joininfo": "26KIA",
+    "salary_2026_man": 3000,
+    "war_2026": null,
+    "war_2025": null,
+    "stats_2026": null,
+    "stats_2025": null,
+    "futures_2026": {
+     "g": 1,
+     "ip": "⅓",
+     "era": 54.0
+    }
+   },
+   {
+    "name": "박상준",
+    "key": "박상준",
+    "player_id": "52634",
+    "pos": "내야수",
+    "age_2027": 26,
+    "draft": "2022 육성",
+    "joininfo": "26KIA",
+    "salary_2026_man": 3000,
+    "war_2026": 0.54,
+    "war_2025": null,
+    "stats_2026": {
+     "g": 45,
+     "pa": 142,
+     "avg": 0.267,
+     "obp": 0.38,
+     "slg": 0.4,
+     "ops": 0.78,
+     "hr": 4,
+     "rbi": 13,
+     "sb": 0
+    },
+    "stats_2025": null,
+    "futures_2026": {
+     "g": 39,
+     "avg": 0.304,
+     "hr": 7
+    }
+   },
+   {
+    "name": "하주석",
+    "key": "하주석",
+    "player_id": "62700",
+    "pos": "내야수",
+    "age_2027": 33,
+    "draft": null,
+    "joininfo": "12한화",
+    "salary_2026_man": 20000,
+    "war_2026": 0.21,
+    "war_2025": 1.05,
+    "stats_2026": {
+     "g": 69,
+     "pa": 248,
+     "avg": 0.249,
+     "obp": 0.302,
+     "slg": 0.351,
+     "ops": 0.653,
+     "hr": 4,
+     "rbi": 22,
+     "sb": 0
+    },
+    "stats_2025": {
+     "g": 88,
+     "pa": 305,
+     "avg": 0.297,
+     "obp": 0.337,
+     "slg": 0.391,
+     "ops": 0.728,
+     "hr": 4,
+     "rbi": 28,
+     "sb": 2
+    },
+    "futures_2026": "미조회"
+   }
+  ],
+  "ambiguous": [
+   {
+    "name": "박정우",
+    "key": "박정우",
+    "player_id": "67609",
+    "pos": "외야수",
+    "age_2027": 29,
+    "draft": "2017 2차 7R 64순위",
+    "joininfo": "21KIA",
+    "salary_2026_man": 6000,
+    "war_2026": 0.64,
+    "war_2025": 0.3,
+    "stats_2026": {
+     "g": 63,
+     "pa": 156,
+     "avg": 0.295,
+     "obp": 0.405,
+     "slg": 0.349,
+     "ops": 0.754,
+     "hr": 0,
+     "rbi": 17,
+     "sb": 3
+    },
+    "stats_2025": {
+     "g": 34,
+     "pa": 75,
+     "avg": 0.274,
+     "obp": 0.4,
+     "slg": 0.306,
+     "ops": 0.706,
+     "hr": 0,
+     "rbi": 4,
+     "sb": 2
+    },
+    "futures_2026": null,
+    "order": 1,
+    "in_20": true
+   },
+   {
+    "name": "김도현",
+    "key": "김도현",
+    "player_id": "69745",
+    "pos": "투수",
+    "age_2027": 27,
+    "draft": "2019 한화 2차 4R 33순위",
+    "joininfo": "19한화",
+    "salary_2026_man": 13000,
+    "war_2026": null,
+    "war_2025": 0.48,
+    "stats_2026": null,
+    "stats_2025": {
+     "g": 24,
+     "gs": 24,
+     "role": "선발",
+     "outs": 376,
+     "ip": "125.1",
+     "era": 4.81,
+     "fip": 4.64,
+     "w": 4,
+     "l": 7,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 146.0,
+     "fb_velo_max": 151.0
+    },
+    "futures_2026": null,
+    "order": 2,
+    "in_20": true
+   },
+   {
+    "name": "이태양",
+    "key": "이태양",
+    "player_id": "60768",
+    "pos": "투수",
+    "age_2027": 37,
+    "draft": "2010 한화 5R 36순위",
+    "joininfo": "10한화",
+    "salary_2026_man": 27000,
+    "war_2026": 1.09,
+    "war_2025": 0.18,
+    "stats_2026": {
+     "g": 33,
+     "gs": 0,
+     "role": "구원",
+     "outs": 106,
+     "ip": "35.1",
+     "era": 2.55,
+     "fip": 3.76,
+     "w": 1,
+     "l": 0,
+     "hld": 6,
+     "sv": 0,
+     "fb_velo": 142.5,
+     "fb_velo_max": 147.0
+    },
+    "stats_2025": {
+     "g": 14,
+     "gs": 0,
+     "role": "구원",
+     "outs": 34,
+     "ip": "11.1",
+     "era": 3.97,
+     "fip": 3.84,
+     "w": 0,
+     "l": 1,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 142.2,
+     "fb_velo_max": 147.0
+    },
+    "futures_2026": {
+     "g": 3,
+     "ip": "3",
+     "era": 3.0
+    },
+    "order": 3,
+    "in_20": false
+   },
+   {
+    "name": "홍민규",
+    "key": "홍민규",
+    "player_id": "55267",
+    "pos": "투수",
+    "age_2027": 21,
+    "draft": "2025 두산 3R 26순위",
+    "joininfo": "25두산",
+    "salary_2026_man": 4300,
+    "war_2026": -0.51,
+    "war_2025": -0.08,
+    "stats_2026": {
+     "g": 17,
+     "gs": 0,
+     "role": "구원",
+     "outs": 64,
+     "ip": "21.1",
+     "era": 7.59,
+     "fip": 4.55,
+     "w": 1,
+     "l": 2,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 142.8,
+     "fb_velo_max": 148.0
+    },
+    "stats_2025": {
+     "g": 20,
+     "gs": 2,
+     "role": "구원",
+     "outs": 100,
+     "ip": "33.1",
+     "era": 4.59,
+     "fip": 5.61,
+     "w": 2,
+     "l": 1,
+     "hld": 0,
+     "sv": 1,
+     "fb_velo": 143.5,
+     "fb_velo_max": 149.0
+    },
+    "futures_2026": {
+     "g": 18,
+     "ip": "23",
+     "era": 3.91,
+     "so": 21,
+     "bb": 6
+    },
+    "order": 4,
+    "in_20": false
+   },
+   {
+    "name": "김민규",
+    "key": "김민규",
+    "player_id": "56637",
+    "pos": "외야수",
+    "age_2027": 20,
+    "draft": "2026 3R 30순위",
+    "joininfo": "26KIA",
+    "salary_2026_man": 3000,
+    "war_2026": 0.06,
+    "war_2025": null,
+    "stats_2026": {
+     "g": 28,
+     "pa": 53,
+     "avg": 0.265,
+     "obp": 0.308,
+     "slg": 0.408,
+     "ops": 0.716,
+     "hr": 0,
+     "rbi": 6,
+     "sb": 15
+    },
+    "stats_2025": null,
+    "futures_2026": {
+     "g": 18,
+     "avg": 0.299,
+     "obp": 0.39,
+     "slg": 0.403,
+     "hr": 0
+    },
+    "order": 5,
+    "in_20": false
+   },
+   {
+    "name": "오선우",
+    "key": "오선우",
+    "player_id": "69636",
+    "pos": "내야수",
+    "age_2027": 31,
+    "draft": "2019 2차 5R 50순위",
+    "joininfo": "19KIA",
+    "salary_2026_man": 12000,
+    "war_2026": 0.1,
+    "war_2025": 1.33,
+    "stats_2026": {
+     "g": 31,
+     "pa": 85,
+     "avg": 0.205,
+     "obp": 0.318,
+     "slg": 0.397,
+     "ops": 0.715,
+     "hr": 3,
+     "rbi": 6,
+     "sb": 0
+    },
+    "stats_2025": {
+     "g": 124,
+     "pa": 474,
+     "avg": 0.265,
+     "obp": 0.323,
+     "slg": 0.432,
+     "ops": 0.755,
+     "hr": 18,
+     "rbi": 56,
+     "sb": 0
+    },
+    "futures_2026": {
+     "g": 51,
+     "avg": 0.265,
+     "hr": 5
+    },
+    "order": 6,
+    "in_20": false
+   },
+   {
+    "name": "강효종",
+    "key": "강효종",
+    "player_id": "51143",
+    "pos": "투수",
+    "age_2027": 25,
+    "draft": "2021 LG 1차",
+    "joininfo": "21LG",
+    "salary_2026_man": 4300,
+    "war_2026": null,
+    "war_2025": null,
+    "stats_2026": null,
+    "stats_2025": null,
+    "futures_2026": {
+     "g": 4,
+     "ip": "4",
+     "era": 6.75,
+     "so": 3,
+     "bb": 2
+    },
+    "order": 7,
+    "in_20": false
+   },
+   {
+    "name": "정현창",
+    "key": "정현창",
+    "player_id": "55926",
+    "pos": "내야수",
+    "age_2027": 21,
+    "draft": "2025 NC 7R 67순위",
+    "joininfo": "25NC",
+    "salary_2026_man": 5500,
+    "war_2026": -0.41,
+    "war_2025": 0.01,
+    "stats_2026": {
+     "g": 57,
+     "pa": 92,
+     "avg": 0.15,
+     "obp": 0.242,
+     "slg": 0.2,
+     "ops": 0.442,
+     "hr": 0,
+     "rbi": 7,
+     "sb": 0
+    },
+    "stats_2025": {
+     "g": 9,
+     "pa": 21,
+     "avg": 0.263,
+     "obp": 0.333,
+     "slg": 0.263,
+     "ops": 0.596,
+     "hr": 0,
+     "rbi": 0,
+     "sb": 0
+    },
+    "futures_2026": null,
+    "order": 8,
+    "in_20": false
+   },
+   {
+    "name": "지현",
+    "key": "지현",
+    "player_id": "56633",
+    "pos": "투수",
+    "age_2027": 20,
+    "draft": "2026 6R 60순위",
+    "joininfo": "26KIA",
+    "salary_2026_man": 3000,
+    "war_2026": -0.16,
+    "war_2025": null,
+    "stats_2026": {
+     "g": 3,
+     "gs": 0,
+     "role": "구원",
+     "outs": 12,
+     "ip": "4.0",
+     "era": 9.0,
+     "fip": 11.81,
+     "w": 0,
+     "l": 0,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 140.9,
+     "fb_velo_max": 143.0
+    },
+    "stats_2025": null,
+    "futures_2026": {
+     "g": 16,
+     "ip": "69",
+     "era": 5.09,
+     "so": 44,
+     "bb": 21
+    },
+    "order": 9,
+    "in_20": false
+   }
+  ],
+  "assumption": "certain12 + likely6 + ambiguous 1·2위(박정우·김도현) = 20명. 나머지 30명 exposed(사용자 결정 2026-12-10).",
+  "exposed": [
+   {
+    "name": "이태양",
+    "key": "이태양",
+    "player_id": "60768",
+    "pos": "투수",
+    "age_2027": 37,
+    "draft": "2010 한화 5R 36순위",
+    "joininfo": "10한화",
+    "salary_2026_man": 27000,
+    "war_2026": 1.09,
+    "war_2025": 0.18,
+    "stats_2026": {
+     "g": 33,
+     "gs": 0,
+     "role": "구원",
+     "outs": 106,
+     "ip": "35.1",
+     "era": 2.55,
+     "fip": 3.76,
+     "w": 1,
+     "l": 0,
+     "hld": 6,
+     "sv": 0,
+     "fb_velo": 142.5,
+     "fb_velo_max": 147.0
+    },
+    "stats_2025": {
+     "g": 14,
+     "gs": 0,
+     "role": "구원",
+     "outs": 34,
+     "ip": "11.1",
+     "era": 3.97,
+     "fip": 3.84,
+     "w": 0,
+     "l": 1,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 142.2,
+     "fb_velo_max": 147.0
+    },
+    "futures_2026": {
+     "g": 3,
+     "ip": "3",
+     "era": 3.0
+    }
+   },
+   {
+    "name": "이호연",
+    "key": "이호연",
+    "player_id": "68504",
+    "pos": "내야수",
+    "age_2027": 32,
+    "draft": null,
+    "joininfo": "18롯데",
+    "salary_2026_man": 7000,
+    "war_2026": 0.2,
+    "war_2025": 0.48,
+    "stats_2026": {
+     "g": 31,
+     "pa": 76,
+     "avg": 0.234,
+     "obp": 0.347,
+     "slg": 0.359,
+     "ops": 0.706,
+     "hr": 1,
+     "rbi": 9,
+     "sb": 0
+    },
+    "stats_2025": {
+     "g": 32,
+     "pa": 75,
+     "avg": 0.343,
+     "obp": 0.378,
+     "slg": 0.486,
+     "ops": 0.864,
+     "hr": 1,
+     "rbi": 7,
+     "sb": 0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "한승연",
+    "key": "한승연",
+    "player_id": "52628",
+    "pos": "외야수",
+    "age_2027": 24,
+    "draft": null,
+    "joininfo": "24상무",
+    "salary_2026_man": 3100,
+    "war_2026": 0.16,
+    "war_2025": null,
+    "stats_2026": {
+     "g": 17,
+     "pa": 36,
+     "avg": 0.241,
+     "obp": 0.389,
+     "slg": 0.379,
+     "ops": 0.768,
+     "hr": 1,
+     "rbi": 2,
+     "sb": 0
+    },
+    "stats_2025": null,
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "김현수",
+    "key": "김현수",
+    "player_id": "69516",
+    "pos": "투수",
+    "age_2027": 27,
+    "draft": null,
+    "joininfo": "19롯데",
+    "salary_2026_man": 5500,
+    "war_2026": 0.12,
+    "war_2025": 0.54,
+    "stats_2026": {
+     "g": 1,
+     "gs": 0,
+     "role": "구원",
+     "outs": 6,
+     "ip": "2.0",
+     "era": 0.0,
+     "fip": 3.14,
+     "w": 0,
+     "l": 0,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 141.7,
+     "fb_velo_max": 143.0
+    },
+    "stats_2025": {
+     "g": 18,
+     "gs": 0,
+     "role": "구원",
+     "outs": 55,
+     "ip": "18.1",
+     "era": 2.45,
+     "fip": 6.16,
+     "w": 0,
+     "l": 0,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 142.1,
+     "fb_velo_max": 146.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "오선우",
+    "key": "오선우",
+    "player_id": "69636",
+    "pos": "내야수",
+    "age_2027": 31,
+    "draft": "2019 2차 5R 50순위",
+    "joininfo": "19KIA",
+    "salary_2026_man": 12000,
+    "war_2026": 0.1,
+    "war_2025": 1.33,
+    "stats_2026": {
+     "g": 31,
+     "pa": 85,
+     "avg": 0.205,
+     "obp": 0.318,
+     "slg": 0.397,
+     "ops": 0.715,
+     "hr": 3,
+     "rbi": 6,
+     "sb": 0
+    },
+    "stats_2025": {
+     "g": 124,
+     "pa": 474,
+     "avg": 0.265,
+     "obp": 0.323,
+     "slg": 0.432,
+     "ops": 0.755,
+     "hr": 18,
+     "rbi": 56,
+     "sb": 0
+    },
+    "futures_2026": {
+     "g": 51,
+     "avg": 0.265,
+     "hr": 5
+    }
+   },
+   {
+    "name": "김민규",
+    "key": "김민규",
+    "player_id": "56637",
+    "pos": "외야수",
+    "age_2027": 20,
+    "draft": "2026 3R 30순위",
+    "joininfo": "26KIA",
+    "salary_2026_man": 3000,
+    "war_2026": 0.06,
+    "war_2025": null,
+    "stats_2026": {
+     "g": 28,
+     "pa": 53,
+     "avg": 0.265,
+     "obp": 0.308,
+     "slg": 0.408,
+     "ops": 0.716,
+     "hr": 0,
+     "rbi": 6,
+     "sb": 15
+    },
+    "stats_2025": null,
+    "futures_2026": {
+     "g": 18,
+     "avg": 0.299,
+     "obp": 0.39,
+     "slg": 0.403,
+     "hr": 0
+    }
+   },
+   {
+    "name": "장재혁",
+    "key": "장재혁",
+    "player_id": "50641",
+    "pos": "투수",
+    "age_2027": 26,
+    "draft": null,
+    "joininfo": "22KIA",
+    "salary_2026_man": 3400,
+    "war_2026": 0.06,
+    "war_2025": -0.03,
+    "stats_2026": {
+     "g": 4,
+     "gs": 0,
+     "role": "구원",
+     "outs": 18,
+     "ip": "6.0",
+     "era": 4.5,
+     "fip": 4.62,
+     "w": 0,
+     "l": 0,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 145.7,
+     "fb_velo_max": 149.0
+    },
+    "stats_2025": {
+     "g": 3,
+     "gs": 0,
+     "role": "구원",
+     "outs": 9,
+     "ip": "3.0",
+     "era": 6.0,
+     "fip": 9.44,
+     "w": 0,
+     "l": 0,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 145.2,
+     "fb_velo_max": 147.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "김기훈",
+    "key": "김기훈",
+    "player_id": "69620",
+    "pos": "투수",
+    "age_2027": 27,
+    "draft": null,
+    "joininfo": "19KIA",
+    "salary_2026_man": 6500,
+    "war_2026": -0.0,
+    "war_2025": 0.48,
+    "stats_2026": {
+     "g": 2,
+     "gs": 0,
+     "role": "구원",
+     "outs": 5,
+     "ip": "1.2",
+     "era": 5.4,
+     "fip": 10.22,
+     "w": 0,
+     "l": 0,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 140.2,
+     "fb_velo_max": 142.0
+    },
+    "stats_2025": {
+     "g": 24,
+     "gs": 0,
+     "role": "구원",
+     "outs": 83,
+     "ip": "27.2",
+     "era": 3.25,
+     "fip": 3.61,
+     "w": 1,
+     "l": 1,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 142.5,
+     "fb_velo_max": 147.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "주효상",
+    "key": "주효상",
+    "player_id": "66354",
+    "pos": "포수",
+    "age_2027": 30,
+    "draft": null,
+    "joininfo": "16넥센",
+    "salary_2026_man": 5500,
+    "war_2026": -0.02,
+    "war_2025": 0.18,
+    "stats_2026": {
+     "g": 11,
+     "pa": 24,
+     "avg": 0.227,
+     "obp": 0.292,
+     "slg": 0.227,
+     "ops": 0.519,
+     "hr": 0,
+     "rbi": 1,
+     "sb": 0
+    },
+    "stats_2025": {
+     "g": 7,
+     "pa": 17,
+     "avg": 0.333,
+     "obp": 0.412,
+     "slg": 0.467,
+     "ops": 0.878,
+     "hr": 0,
+     "rbi": 1,
+     "sb": 0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "김시훈",
+    "key": "김시훈",
+    "player_id": "68928",
+    "pos": "투수",
+    "age_2027": 28,
+    "draft": null,
+    "joininfo": "18NC",
+    "salary_2026_man": 11000,
+    "war_2026": -0.06,
+    "war_2025": -1.04,
+    "stats_2026": {
+     "g": 3,
+     "gs": 0,
+     "role": "구원",
+     "outs": 12,
+     "ip": "4.0",
+     "era": 6.75,
+     "fip": 4.56,
+     "w": 0,
+     "l": 0,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 139.0,
+     "fb_velo_max": 144.0
+    },
+    "stats_2025": {
+     "g": 24,
+     "gs": 0,
+     "role": "구원",
+     "outs": 77,
+     "ip": "25.2",
+     "era": 8.06,
+     "fip": 6.67,
+     "w": 1,
+     "l": 0,
+     "hld": 1,
+     "sv": 0,
+     "fb_velo": 140.9,
+     "fb_velo_max": 144.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "지현",
+    "key": "지현",
+    "player_id": "56633",
+    "pos": "투수",
+    "age_2027": 20,
+    "draft": "2026 6R 60순위",
+    "joininfo": "26KIA",
+    "salary_2026_man": 3000,
+    "war_2026": -0.16,
+    "war_2025": null,
+    "stats_2026": {
+     "g": 3,
+     "gs": 0,
+     "role": "구원",
+     "outs": 12,
+     "ip": "4.0",
+     "era": 9.0,
+     "fip": 11.81,
+     "w": 0,
+     "l": 0,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 140.9,
+     "fb_velo_max": 143.0
+    },
+    "stats_2025": null,
+    "futures_2026": {
+     "g": 16,
+     "ip": "69",
+     "era": 5.09,
+     "so": 44,
+     "bb": 21
+    }
+   },
+   {
+    "name": "김범수",
+    "key": "김범수",
+    "player_id": "65769",
+    "pos": "투수",
+    "age_2027": 32,
+    "draft": null,
+    "joininfo": "15한화",
+    "salary_2026_man": 40000,
+    "war_2026": -0.2,
+    "war_2025": 1.16,
+    "stats_2026": {
+     "g": 60,
+     "gs": 0,
+     "role": "구원",
+     "outs": 120,
+     "ip": "40.0",
+     "era": 5.63,
+     "fip": 5.39,
+     "w": 1,
+     "l": 3,
+     "hld": 13,
+     "sv": 1,
+     "fb_velo": 146.1,
+     "fb_velo_max": 149.0
+    },
+    "stats_2025": {
+     "g": 73,
+     "gs": 0,
+     "role": "구원",
+     "outs": 144,
+     "ip": "48.0",
+     "era": 2.25,
+     "fip": 3.51,
+     "w": 2,
+     "l": 1,
+     "hld": 6,
+     "sv": 2,
+     "fb_velo": 147.1,
+     "fb_velo_max": 151.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "황대인",
+    "key": "황대인",
+    "player_id": "65610",
+    "pos": "내야수",
+    "age_2027": 31,
+    "draft": null,
+    "joininfo": "15KIA",
+    "salary_2026_man": 5500,
+    "war_2026": -0.2,
+    "war_2025": -0.29,
+    "stats_2026": {
+     "g": 8,
+     "pa": 13,
+     "avg": 0.0,
+     "obp": 0.154,
+     "slg": 0.0,
+     "ops": 0.154,
+     "hr": 0,
+     "rbi": 0,
+     "sb": 0
+    },
+    "stats_2025": {
+     "g": 18,
+     "pa": 57,
+     "avg": 0.189,
+     "obp": 0.228,
+     "slg": 0.302,
+     "ops": 0.53,
+     "hr": 1,
+     "rbi": 8,
+     "sb": 0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "김규성",
+    "key": "김규성",
+    "player_id": "66614",
+    "pos": "내야수",
+    "age_2027": 30,
+    "draft": null,
+    "joininfo": "17KIA",
+    "salary_2026_man": 9000,
+    "war_2026": -0.24,
+    "war_2025": 0.19,
+    "stats_2026": {
+     "g": 77,
+     "pa": 219,
+     "avg": 0.229,
+     "obp": 0.298,
+     "slg": 0.292,
+     "ops": 0.589,
+     "hr": 0,
+     "rbi": 27,
+     "sb": 4
+    },
+    "stats_2025": {
+     "g": 97,
+     "pa": 222,
+     "avg": 0.233,
+     "obp": 0.313,
+     "slg": 0.301,
+     "ops": 0.614,
+     "hr": 3,
+     "rbi": 16,
+     "sb": 5
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "김건국",
+    "key": "김건국",
+    "player_id": "76225",
+    "pos": "투수",
+    "age_2027": 39,
+    "draft": null,
+    "joininfo": "06두산",
+    "salary_2026_man": 6500,
+    "war_2026": -0.26,
+    "war_2025": -1.08,
+    "stats_2026": {
+     "g": 6,
+     "gs": 0,
+     "role": "구원",
+     "outs": 17,
+     "ip": "5.2",
+     "era": 7.94,
+     "fip": 6.33,
+     "w": 0,
+     "l": 0,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 145.0,
+     "fb_velo_max": 147.0
+    },
+    "stats_2025": {
+     "g": 26,
+     "gs": 6,
+     "role": "구원",
+     "outs": 138,
+     "ip": "46.0",
+     "era": 6.85,
+     "fip": 6.62,
+     "w": 0,
+     "l": 3,
+     "hld": 1,
+     "sv": 0,
+     "fb_velo": 146.3,
+     "fb_velo_max": 149.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "변우혁",
+    "key": "변우혁",
+    "player_id": "69727",
+    "pos": "내야수",
+    "age_2027": 27,
+    "draft": null,
+    "joininfo": "19한화",
+    "salary_2026_man": 6500,
+    "war_2026": -0.27,
+    "war_2025": -0.37,
+    "stats_2026": {
+     "g": 41,
+     "pa": 89,
+     "avg": 0.198,
+     "obp": 0.25,
+     "slg": 0.333,
+     "ops": 0.583,
+     "hr": 3,
+     "rbi": 9,
+     "sb": 1
+    },
+    "stats_2025": {
+     "g": 45,
+     "pa": 153,
+     "avg": 0.218,
+     "obp": 0.275,
+     "slg": 0.268,
+     "ops": 0.542,
+     "hr": 0,
+     "rbi": 17,
+     "sb": 0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "정현창",
+    "key": "정현창",
+    "player_id": "55926",
+    "pos": "내야수",
+    "age_2027": 21,
+    "draft": "2025 NC 7R 67순위",
+    "joininfo": "25NC",
+    "salary_2026_man": 5500,
+    "war_2026": -0.41,
+    "war_2025": 0.01,
+    "stats_2026": {
+     "g": 57,
+     "pa": 92,
+     "avg": 0.15,
+     "obp": 0.242,
+     "slg": 0.2,
+     "ops": 0.442,
+     "hr": 0,
+     "rbi": 7,
+     "sb": 0
+    },
+    "stats_2025": {
+     "g": 9,
+     "pa": 21,
+     "avg": 0.263,
+     "obp": 0.333,
+     "slg": 0.263,
+     "ops": 0.596,
+     "hr": 0,
+     "rbi": 0,
+     "sb": 0
+    },
+    "futures_2026": null
+   },
+   {
+    "name": "박민",
+    "key": "박민",
+    "player_id": "50657",
+    "pos": "내야수",
+    "age_2027": 26,
+    "draft": null,
+    "joininfo": "20KIA",
+    "salary_2026_man": 5500,
+    "war_2026": -0.45,
+    "war_2025": -0.16,
+    "stats_2026": {
+     "g": 72,
+     "pa": 206,
+     "avg": 0.192,
+     "obp": 0.261,
+     "slg": 0.275,
+     "ops": 0.536,
+     "hr": 3,
+     "rbi": 22,
+     "sb": 5
+    },
+    "stats_2025": {
+     "g": 47,
+     "pa": 105,
+     "avg": 0.202,
+     "obp": 0.265,
+     "slg": 0.287,
+     "ops": 0.552,
+     "hr": 1,
+     "rbi": 6,
+     "sb": 1
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "홍민규",
+    "key": "홍민규",
+    "player_id": "55267",
+    "pos": "투수",
+    "age_2027": 21,
+    "draft": "2025 두산 3R 26순위",
+    "joininfo": "25두산",
+    "salary_2026_man": 4300,
+    "war_2026": -0.51,
+    "war_2025": -0.08,
+    "stats_2026": {
+     "g": 17,
+     "gs": 0,
+     "role": "구원",
+     "outs": 64,
+     "ip": "21.1",
+     "era": 7.59,
+     "fip": 4.55,
+     "w": 1,
+     "l": 2,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 142.8,
+     "fb_velo_max": 148.0
+    },
+    "stats_2025": {
+     "g": 20,
+     "gs": 2,
+     "role": "구원",
+     "outs": 100,
+     "ip": "33.1",
+     "era": 4.59,
+     "fip": 5.61,
+     "w": 2,
+     "l": 1,
+     "hld": 0,
+     "sv": 1,
+     "fb_velo": 143.5,
+     "fb_velo_max": 149.0
+    },
+    "futures_2026": {
+     "g": 18,
+     "ip": "23",
+     "era": 3.91,
+     "so": 21,
+     "bb": 6
+    }
+   },
+   {
+    "name": "강효종",
+    "key": "강효종",
+    "player_id": "51143",
+    "pos": "투수",
+    "age_2027": 25,
+    "draft": "2021 LG 1차",
+    "joininfo": "21LG",
+    "salary_2026_man": 4300,
+    "war_2026": null,
+    "war_2025": null,
+    "stats_2026": null,
+    "stats_2025": null,
+    "futures_2026": {
+     "g": 4,
+     "ip": "4",
+     "era": 6.75,
+     "so": 3,
+     "bb": 2
+    }
+   },
+   {
+    "name": "권다결",
+    "key": "권다결",
+    "player_id": "51640",
+    "pos": "포수",
+    "age_2027": 25,
+    "draft": null,
+    "joininfo": "21KIA",
+    "salary_2026_man": 3200,
+    "war_2026": null,
+    "war_2025": null,
+    "stats_2026": null,
+    "stats_2025": null,
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "박종혁",
+    "key": "박종혁",
+    "player_id": "56634",
+    "pos": "내야수",
+    "age_2027": 20,
+    "draft": "2026 7R 70순위",
+    "joininfo": "26KIA",
+    "salary_2026_man": 3000,
+    "war_2026": null,
+    "war_2025": null,
+    "stats_2026": null,
+    "stats_2025": null,
+    "futures_2026": {
+     "g": 85,
+     "avg": 0.228,
+     "hr": 6,
+     "obp": 0.299,
+     "slg": 0.368
+    }
+   },
+   {
+    "name": "엄준현",
+    "key": "엄준현",
+    "player_id": "55631",
+    "pos": "내야수",
+    "age_2027": 21,
+    "draft": "2025 9R 85순위",
+    "joininfo": "25KIA",
+    "salary_2026_man": 3000,
+    "war_2026": null,
+    "war_2025": null,
+    "stats_2026": null,
+    "stats_2025": null,
+    "futures_2026": {
+     "g": 80,
+     "avg": 0.275,
+     "hr": 1
+    }
+   },
+   {
+    "name": "유지성",
+    "key": "유지성",
+    "player_id": "50604",
+    "pos": "투수",
+    "age_2027": 27,
+    "draft": null,
+    "joininfo": "20KIA",
+    "salary_2026_man": 3500,
+    "war_2026": null,
+    "war_2025": 0.06,
+    "stats_2026": null,
+    "stats_2025": {
+     "g": 1,
+     "gs": 0,
+     "role": "구원",
+     "outs": 3,
+     "ip": "1.0",
+     "era": 0.0,
+     "fip": 3.91,
+     "w": 0,
+     "l": 0,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 142.3,
+     "fb_velo_max": 143.0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "최정용",
+    "key": "최정용",
+    "player_id": "65464",
+    "pos": "내야수",
+    "age_2027": 31,
+    "draft": null,
+    "joininfo": "15삼성",
+    "salary_2026_man": 4500,
+    "war_2026": null,
+    "war_2025": -0.06,
+    "stats_2026": null,
+    "stats_2025": {
+     "g": 3,
+     "pa": 6,
+     "avg": 0.167,
+     "obp": 0.167,
+     "slg": 0.167,
+     "ops": 0.333,
+     "hr": 0,
+     "rbi": 0,
+     "sb": 0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "이도현",
+    "key": "이도현",
+    "player_id": "53615",
+    "pos": "투수",
+    "age_2027": 22,
+    "draft": "2023 7R 62순위",
+    "joininfo": "25KIA",
+    "salary_2026_man": 5000,
+    "war_2026": null,
+    "war_2025": -0.32,
+    "stats_2026": null,
+    "stats_2025": {
+     "g": 6,
+     "gs": 2,
+     "role": "구원",
+     "outs": 39,
+     "ip": "13.0",
+     "era": 6.92,
+     "fip": 5.32,
+     "w": 1,
+     "l": 1,
+     "hld": 0,
+     "sv": 0,
+     "fb_velo": 143.0,
+     "fb_velo_max": 147.0
+    },
+    "futures_2026": {
+     "g": 8,
+     "ip": "36",
+     "era": 6.75,
+     "so": 23,
+     "bb": 28
+    }
+   },
+   {
+    "name": "이준영",
+    "key": "이준영",
+    "player_id": "65665",
+    "pos": "투수",
+    "age_2027": 35,
+    "draft": "2015 2차 4R 42순위",
+    "joininfo": "15KIA",
+    "salary_2026_man": 20000,
+    "war_2026": null,
+    "war_2025": 0.13,
+    "stats_2026": null,
+    "stats_2025": {
+     "g": 57,
+     "gs": 0,
+     "role": "구원",
+     "outs": 102,
+     "ip": "34.0",
+     "era": 4.76,
+     "fip": 4.66,
+     "w": 3,
+     "l": 1,
+     "hld": 7,
+     "sv": 0,
+     "fb_velo": 142.7,
+     "fb_velo_max": 146.0
+    },
+    "futures_2026": {
+     "g": 10,
+     "ip": "6",
+     "era": 6.0
+    }
+   },
+   {
+    "name": "김석환",
+    "key": "김석환",
+    "player_id": "67610",
+    "pos": "외야수",
+    "age_2027": 28,
+    "draft": null,
+    "joininfo": "17KIA",
+    "salary_2026_man": 5500,
+    "war_2026": null,
+    "war_2025": 0.33,
+    "stats_2026": null,
+    "stats_2025": {
+     "g": 47,
+     "pa": 134,
+     "avg": 0.265,
+     "obp": 0.351,
+     "slg": 0.359,
+     "ops": 0.71,
+     "hr": 2,
+     "rbi": 16,
+     "sb": 0
+    },
+    "futures_2026": "미조회"
+   },
+   {
+    "name": "정찬화",
+    "key": "정찬화",
+    "player_id": "56645",
+    "pos": "투수",
+    "age_2027": 21,
+    "draft": "2026 5R 50순위",
+    "joininfo": "26KIA",
+    "salary_2026_man": 3000,
+    "war_2026": null,
+    "war_2025": null,
+    "stats_2026": null,
+    "stats_2025": null,
+    "futures_2026": {
+     "g": 11,
+     "ip": "24⅔",
+     "era": 6.93,
+     "so": 12,
+     "bb": 22
+    }
+   },
+   {
+    "name": "정해원",
+    "key": "정해원",
+    "player_id": "53659",
+    "pos": "외야수",
+    "age_2027": 23,
+    "draft": null,
+    "joininfo": "23KIA",
+    "salary_2026_man": 5000,
+    "war_2026": null,
+    "war_2025": -0.51,
+    "stats_2026": null,
+    "stats_2025": {
+     "g": 19,
+     "pa": 46,
+     "avg": 0.075,
+     "obp": 0.196,
+     "slg": 0.075,
+     "ops": 0.271,
+     "hr": 0,
+     "rbi": 0,
+     "sb": 0
+    },
+    "futures_2026": "미조회"
+   }
+  ]
+ },
+ "veterans": [
+  {
+   "name": "김범수",
+   "key": "김범수",
+   "player_id": "65769",
+   "pos": "투수",
+   "age_2027": 32,
+   "draft": null,
+   "joininfo": "15한화",
+   "salary_2026_man": 40000,
+   "war_2026": -0.2,
+   "war_2025": 1.16,
+   "stats_2026": {
+    "g": 60,
+    "gs": 0,
+    "role": "구원",
+    "outs": 120,
+    "ip": "40.0",
+    "era": 5.63,
+    "fip": 5.39,
+    "w": 1,
+    "l": 3,
+    "hld": 13,
+    "sv": 1,
+    "fb_velo": 146.1,
+    "fb_velo_max": 149.0
+   },
+   "stats_2025": {
+    "g": 73,
+    "gs": 0,
+    "role": "구원",
+    "outs": 144,
+    "ip": "48.0",
+    "era": 2.25,
+    "fip": 3.51,
+    "w": 2,
+    "l": 1,
+    "hld": 6,
+    "sv": 2,
+    "fb_velo": 147.1,
+    "fb_velo_max": 151.0
+   },
+   "futures_2026": "미조회"
+  },
+  {
+   "name": "이준영",
+   "key": "이준영",
+   "player_id": "65665",
+   "pos": "투수",
+   "age_2027": 35,
+   "draft": "2015 2차 4R 42순위",
+   "joininfo": "15KIA",
+   "salary_2026_man": 20000,
+   "war_2026": null,
+   "war_2025": 0.13,
+   "stats_2026": null,
+   "stats_2025": {
+    "g": 57,
+    "gs": 0,
+    "role": "구원",
+    "outs": 102,
+    "ip": "34.0",
+    "era": 4.76,
+    "fip": 4.66,
+    "w": 3,
+    "l": 1,
+    "hld": 7,
+    "sv": 0,
+    "fb_velo": 142.7,
+    "fb_velo_max": 146.0
+   },
+   "futures_2026": {
+    "g": 10,
+    "ip": "6",
+    "era": 6.0
+   }
+  },
+  {
+   "name": "김건국",
+   "key": "김건국",
+   "player_id": "76225",
+   "pos": "투수",
+   "age_2027": 39,
+   "draft": null,
+   "joininfo": "06두산",
+   "salary_2026_man": 6500,
+   "war_2026": -0.26,
+   "war_2025": -1.08,
+   "stats_2026": {
+    "g": 6,
+    "gs": 0,
+    "role": "구원",
+    "outs": 17,
+    "ip": "5.2",
+    "era": 7.94,
+    "fip": 6.33,
+    "w": 0,
+    "l": 0,
+    "hld": 0,
+    "sv": 0,
+    "fb_velo": 145.0,
+    "fb_velo_max": 147.0
+   },
+   "stats_2025": {
+    "g": 26,
+    "gs": 6,
+    "role": "구원",
+    "outs": 138,
+    "ip": "46.0",
+    "era": 6.85,
+    "fip": 6.62,
+    "w": 0,
+    "l": 3,
+    "hld": 1,
+    "sv": 0,
+    "fb_velo": 146.3,
+    "fb_velo_max": 149.0
+   },
+   "futures_2026": "미조회"
+  }
+ ],
+ "hong_changki_2026": {
+  "pa": 518,
+  "war": 0.9,
+  "avg": 0.239,
+  "obp": 0.375,
+  "ops": 0.66
+ },
+ "team_war_2026": {
+  "pitching": [
+   {
+    "team": "KT",
+    "war": 23.4
+   },
+   {
+    "team": "삼성",
+    "war": 22.4
+   },
+   {
+    "team": "두산",
+    "war": 19.4
+   },
+   {
+    "team": "롯데",
+    "war": 18.3
+   },
+   {
+    "team": "KIA",
+    "war": 16.8
+   },
+   {
+    "team": "NC",
+    "war": 9.1
+   },
+   {
+    "team": "LG",
+    "war": 8.6
+   },
+   {
+    "team": "SSG",
+    "war": 6.6
+   },
+   {
+    "team": "한화",
+    "war": 6.0
+   },
+   {
+    "team": "키움",
+    "war": -3.4
+   }
+  ],
+  "batting": [
+   {
+    "team": "KIA",
+    "war": 23.6
+   },
+   {
+    "team": "KT",
+    "war": 22.7
+   },
+   {
+    "team": "LG",
+    "war": 21.4
+   },
+   {
+    "team": "삼성",
+    "war": 18.8
+   },
+   {
+    "team": "한화",
+    "war": 18.0
+   },
+   {
+    "team": "두산",
+    "war": 17.2
+   },
+   {
+    "team": "NC",
+    "war": 15.6
+   },
+   {
+    "team": "SSG",
+    "war": 13.1
+   },
+   {
+    "team": "키움",
+    "war": 11.8
+   },
+   {
+    "team": "롯데",
+    "war": 6.5
+   }
+  ]
+ },
+ "kia_2026_war_top": {
+  "pitchers": [
+   {
+    "name": "올러",
+    "war": 5.76,
+    "g": 30,
+    "ip": "178.0"
+   },
+   {
+    "name": "네일",
+    "war": 5.42,
+    "g": 31,
+    "ip": "183.0"
+   },
+   {
+    "name": "양현종",
+    "war": 2.1,
+    "g": 26,
+    "ip": "124.2"
+   },
+   {
+    "name": "전상현",
+    "war": 1.54,
+    "g": 46,
+    "ip": "46.1"
+   },
+   {
+    "name": "시라카와",
+    "war": 1.27,
+    "g": 18,
+    "ip": "83.1"
+   },
+   {
+    "name": "이태양",
+    "war": 1.09,
+    "g": 33,
+    "ip": "35.1"
+   },
+   {
+    "name": "조상우",
+    "war": 0.95,
+    "g": 72,
+    "ip": "63.0"
+   },
+   {
+    "name": "곽도규",
+    "war": 0.9,
+    "g": 44,
+    "ip": "32.0"
+   },
+   {
+    "name": "성영탁",
+    "war": 0.6,
+    "g": 60,
+    "ip": "57.0"
+   },
+   {
+    "name": "황동하",
+    "war": 0.46,
+    "g": 27,
+    "ip": "93.0"
+   },
+   {
+    "name": "한재승",
+    "war": 0.31,
+    "g": 45,
+    "ip": "42.0"
+   },
+   {
+    "name": "김현수",
+    "war": 0.12,
+    "g": 1,
+    "ip": "2.0"
+   },
+   {
+    "name": "장재혁",
+    "war": 0.06,
+    "g": 4,
+    "ip": "6.0"
+   },
+   {
+    "name": "김기훈",
+    "war": -0.0,
+    "g": 2,
+    "ip": "1.2"
+   },
+   {
+    "name": "김태형",
+    "war": -0.01,
+    "g": 24,
+    "ip": "79.1"
+   }
+  ],
+  "batters": [
+   {
+    "name": "김도영",
+    "pos": "삼",
+    "war": 7.16,
+    "pa": 586
+   },
+   {
+    "name": "나성범",
+    "pos": "우",
+    "war": 4.2,
+    "pa": 580
+   },
+   {
+    "name": "카스트로",
+    "pos": "일",
+    "war": 3.05,
+    "pa": 429
+   },
+   {
+    "name": "한준수",
+    "pos": "포",
+    "war": 2.89,
+    "pa": 388
+   },
+   {
+    "name": "박재현",
+    "pos": "좌",
+    "war": 2.12,
+    "pa": 556
+   },
+   {
+    "name": "김선빈",
+    "pos": "이",
+    "war": 1.99,
+    "pa": 537
+   },
+   {
+    "name": "김호령",
+    "pos": "중",
+    "war": 1.33,
+    "pa": 581
+   },
+   {
+    "name": "김태군",
+    "pos": "포",
+    "war": 1.07,
+    "pa": 249
+   },
+   {
+    "name": "박정우",
+    "pos": "우",
+    "war": 0.64,
+    "pa": 156
+   },
+   {
+    "name": "아데를린",
+    "pos": "일",
+    "war": 0.56,
+    "pa": 130
+   },
+   {
+    "name": "박상준",
+    "pos": "일",
+    "war": 0.54,
+    "pa": 142
+   },
+   {
+    "name": "하주석",
+    "pos": "유",
+    "war": 0.21,
+    "pa": 248
+   },
+   {
+    "name": "이호연",
+    "pos": "이",
+    "war": 0.2,
+    "pa": 76
+   },
+   {
+    "name": "한승연",
+    "pos": "좌",
+    "war": 0.16,
+    "pa": 36
+   },
+   {
+    "name": "데일",
+    "pos": "유",
+    "war": 0.14,
+    "pa": 134
+   }
+  ]
+ },
+ "lg_2026_war_top": {
+  "pitchers": [
+   {
+    "name": "톨허스트",
+    "war": 3.3,
+    "g": 30,
+    "ip": "163.1"
+   },
+   {
+    "name": "임찬규",
+    "war": 3.03,
+    "g": 31,
+    "ip": "169.2"
+   },
+   {
+    "name": "웰스",
+    "war": 1.61,
+    "g": 19,
+    "ip": "96.1"
+   },
+   {
+    "name": "손주영",
+    "war": 1.15,
+    "g": 47,
+    "ip": "50.1"
+   },
+   {
+    "name": "카라스코",
+    "war": 1.11,
+    "g": 11,
+    "ip": "60.0"
+   },
+   {
+    "name": "고우석",
+    "war": 0.85,
+    "g": 16,
+    "ip": "23.0"
+   },
+   {
+    "name": "장현식",
+    "war": 0.83,
+    "g": 32,
+    "ip": "53.2"
+   },
+   {
+    "name": "박시원",
+    "war": 0.76,
+    "g": 29,
+    "ip": "59.1"
+   },
+   {
+    "name": "유영찬",
+    "war": 0.6,
+    "g": 13,
+    "ip": "12.0"
+   },
+   {
+    "name": "김진수",
+    "war": 0.58,
+    "g": 60,
+    "ip": "61.0"
+   },
+   {
+    "name": "김영우",
+    "war": 0.56,
+    "g": 51,
+    "ip": "45.1"
+   },
+   {
+    "name": "이우찬",
+    "war": 0.5,
+    "g": 32,
+    "ip": "27.1"
+   },
+   {
+    "name": "리오스",
+    "war": 0.32,
+    "g": 14,
+    "ip": "17.1"
+   },
+   {
+    "name": "김강률",
+    "war": 0.29,
+    "g": 10,
+    "ip": "8.1"
+   },
+   {
+    "name": "송승기",
+    "war": 0.2,
+    "g": 16,
+    "ip": "70.0"
+   }
+  ],
+  "batters": [
+   {
+    "name": "오스틴",
+    "pos": "일",
+    "war": 7.09,
+    "pa": 636
+   },
+   {
+    "name": "송찬의",
+    "pos": "좌",
+    "war": 2.57,
+    "pa": 434
+   },
+   {
+    "name": "박해민",
+    "pos": "중",
+    "war": 2.54,
+    "pa": 591
+   },
+   {
+    "name": "박동원",
+    "pos": "포",
+    "war": 2.07,
+    "pa": 419
+   },
+   {
+    "name": "문정빈",
+    "pos": "일",
+    "war": 1.94,
+    "pa": 328
+   },
+   {
+    "name": "오지환",
+    "pos": "유",
+    "war": 1.65,
+    "pa": 452
+   },
+   {
+    "name": "문보경",
+    "pos": "삼",
+    "war": 1.33,
+    "pa": 427
+   },
+   {
+    "name": "구본혁",
+    "pos": "삼",
+    "war": 0.92,
+    "pa": 390
+   },
+   {
+    "name": "홍창기",
+    "pos": "우",
+    "war": 0.9,
+    "pa": 518
+   },
+   {
+    "name": "이재원",
+    "pos": "우",
+    "war": 0.7,
+    "pa": 143
+   },
+   {
+    "name": "천성호",
+    "pos": "삼",
+    "war": 0.66,
+    "pa": 251
+   },
+   {
+    "name": "문성주",
+    "pos": "좌",
+    "war": 0.34,
+    "pa": 243
+   },
+   {
+    "name": "신민재",
+    "pos": "이",
+    "war": 0.19,
+    "pa": 458
+   },
+   {
+    "name": "손용준",
+    "pos": "삼",
+    "war": 0.05,
+    "pa": 13
+   },
+   {
+    "name": "박시원",
+    "pos": null,
+    "war": -0.02,
+    "pa": 1
+   }
+  ]
+ },
+ "lg_roster59": [
+  {
+   "name": "고우석",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 29,
+   "war_2026": 0.85
+  },
+  {
+   "name": "정지헌",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 24,
+   "war_2026": null
+  },
+  {
+   "name": "권우준",
+   "pos": "투수",
+   "note": null,
+   "age_2027": null,
+   "war_2026": null
+  },
+  {
+   "name": "조건희",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 25,
+   "war_2026": -0.08
+  },
+  {
+   "name": "김강률",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 39,
+   "war_2026": 0.29
+  },
+  {
+   "name": "조원태",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 24,
+   "war_2026": -0.51
+  },
+  {
+   "name": "김대현",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 30,
+   "war_2026": -0.48
+  },
+  {
+   "name": "최지명",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 32,
+   "war_2026": null
+  },
+  {
+   "name": "김동현",
+   "pos": "투수",
+   "note": null,
+   "age_2027": null,
+   "war_2026": null
+  },
+  {
+   "name": "케네디",
+   "pos": "투수",
+   "note": "아시아쿼터",
+   "age_2027": 33,
+   "war_2026": 0.09
+  },
+  {
+   "name": "김영우",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 22,
+   "war_2026": 0.56
+  },
+  {
+   "name": "톨허스트",
+   "pos": "투수",
+   "note": "외국인선수",
+   "age_2027": 28,
+   "war_2026": 3.3
+  },
+  {
+   "name": "김유영",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 33,
+   "war_2026": 0.19
+  },
+  {
+   "name": "이주헌",
+   "pos": "포수",
+   "note": null,
+   "age_2027": 24,
+   "war_2026": -0.08
+  },
+  {
+   "name": "김윤식",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 27,
+   "war_2026": -0.39
+  },
+  {
+   "name": "전경원",
+   "pos": "포수",
+   "note": null,
+   "age_2027": 28,
+   "war_2026": null
+  },
+  {
+   "name": "김진성",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 42,
+   "war_2026": 0.17
+  },
+  {
+   "name": "강민균",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": 27,
+   "war_2026": -0.16
+  },
+  {
+   "name": "김진수",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 29,
+   "war_2026": 0.58
+  },
+  {
+   "name": "구본혁",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": 30,
+   "war_2026": 0.92
+  },
+  {
+   "name": "박시원",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 21,
+   "war_2026": 0.76
+  },
+  {
+   "name": "김대원",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": 26,
+   "war_2026": null
+  },
+  {
+   "name": "박준성",
+   "pos": "투수",
+   "note": null,
+   "age_2027": null,
+   "war_2026": null
+  },
+  {
+   "name": "김성진",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": 27,
+   "war_2026": -0.09
+  },
+  {
+   "name": "배재준",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 33,
+   "war_2026": -1.6
+  },
+  {
+   "name": "문보경",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": 27,
+   "war_2026": 1.33
+  },
+  {
+   "name": "백승현",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 32,
+   "war_2026": -0.79
+  },
+  {
+   "name": "문정빈",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": 24,
+   "war_2026": 1.94
+  },
+  {
+   "name": "성동현",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 28,
+   "war_2026": -0.47
+  },
+  {
+   "name": "손용준",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": 27,
+   "war_2026": 0.05
+  },
+  {
+   "name": "손주영",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 29,
+   "war_2026": 1.15
+  },
+  {
+   "name": "신민재",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": 31,
+   "war_2026": 0.19
+  },
+  {
+   "name": "송승기",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 25,
+   "war_2026": 0.2
+  },
+  {
+   "name": "오스틴",
+   "pos": "내야수",
+   "note": "외국인선수",
+   "age_2027": 34,
+   "war_2026": 7.09
+  },
+  {
+   "name": "양우진",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 20,
+   "war_2026": -0.19
+  },
+  {
+   "name": "오지환",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": 37,
+   "war_2026": 1.65
+  },
+  {
+   "name": "우강훈",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 25,
+   "war_2026": -0.42
+  },
+  {
+   "name": "이영빈",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": 25,
+   "war_2026": -0.45
+  },
+  {
+   "name": "우명현",
+   "pos": "투수",
+   "note": null,
+   "age_2027": null,
+   "war_2026": null
+  },
+  {
+   "name": "천성호",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": 30,
+   "war_2026": 0.66
+  },
+  {
+   "name": "유영찬",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 30,
+   "war_2026": 0.6
+  },
+  {
+   "name": "추세현",
+   "pos": "내야수",
+   "note": null,
+   "age_2027": null,
+   "war_2026": null
+  },
+  {
+   "name": "이민호",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 26,
+   "war_2026": 0.06
+  },
+  {
+   "name": "김주성",
+   "pos": "외야수",
+   "note": null,
+   "age_2027": 29,
+   "war_2026": -0.04
+  },
+  {
+   "name": "이상영",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 27,
+   "war_2026": -0.5
+  },
+  {
+   "name": "김현종",
+   "pos": "외야수",
+   "note": null,
+   "age_2027": 23,
+   "war_2026": -0.18
+  },
+  {
+   "name": "이우찬",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 35,
+   "war_2026": 0.5
+  },
+  {
+   "name": "문성주",
+   "pos": "외야수",
+   "note": null,
+   "age_2027": 30,
+   "war_2026": 0.34
+  },
+  {
+   "name": "이정용",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 31,
+   "war_2026": -1.63
+  },
+  {
+   "name": "박해민",
+   "pos": "외야수",
+   "note": null,
+   "age_2027": 37,
+   "war_2026": 2.54
+  },
+  {
+   "name": "이종준",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 26,
+   "war_2026": 0.08
+  },
+  {
+   "name": "송찬의",
+   "pos": "외야수",
+   "note": null,
+   "age_2027": 28,
+   "war_2026": 2.57
+  },
+  {
+   "name": "이지강",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 28,
+   "war_2026": null
+  },
+  {
+   "name": "이재원",
+   "pos": "외야수",
+   "note": null,
+   "age_2027": 28,
+   "war_2026": 0.7
+  },
+  {
+   "name": "임찬규",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 35,
+   "war_2026": 3.03
+  },
+  {
+   "name": "최원영",
+   "pos": "외야수",
+   "note": null,
+   "age_2027": 24,
+   "war_2026": -0.39
+  },
+  {
+   "name": "장현식",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 32,
+   "war_2026": 0.83
+  },
+  {
+   "name": "함창건",
+   "pos": "외야수",
+   "note": null,
+   "age_2027": 26,
+   "war_2026": -0.07
+  },
+  {
+   "name": "정우영",
+   "pos": "투수",
+   "note": null,
+   "age_2027": 28,
+   "war_2026": null
+  }
+ ],
+ "conclusion": {
+  "hong_mingyu": {
+   "2025": {
+    "tbf": 151,
+    "so": 17,
+    "bb": 15,
+    "hr": 4,
+    "era": 4.59,
+    "fip": 5.61,
+    "ip": "33.1",
+    "last_date": "2025-08-31",
+    "changeup_whiff_pct": 36.7,
+    "changeup_swings": 90,
+    "changeup_whiffs": 33
+   },
+   "2026": {
+    "tbf": 102,
+    "so": 18,
+    "bb": 10,
+    "hr": 2,
+    "era": 7.59,
+    "fip": 4.55,
+    "ip": "21.1",
+    "last_date": "2026-07-31",
+    "changeup_whiff_pct": 41.7,
+    "changeup_swings": 72,
+    "changeup_whiffs": 30
+   },
+   "games_2026": 17,
+   "last_game_2026": "2026-07-31"
+  },
+  "park_jeongwoo": {
+   "career_pa": 376,
+   "career_hr": 0,
+   "by_season": [
+    {
+     "season": 2021,
+     "pa": 61,
+     "hr": 0,
+     "obp": 0.35,
+     "slg": 0.208
+    },
+    {
+     "season": 2022,
+     "pa": 3,
+     "hr": 0,
+     "obp": 0.333,
+     "slg": 0.333
+    },
+    {
+     "season": 2023,
+     "pa": 12,
+     "hr": 0,
+     "obp": 0.333,
+     "slg": 0.333
+    },
+    {
+     "season": 2024,
+     "pa": 69,
+     "hr": 0,
+     "obp": 0.348,
+     "slg": 0.385
+    },
+    {
+     "season": 2025,
+     "pa": 75,
+     "hr": 0,
+     "obp": 0.4,
+     "slg": 0.306
+    },
+    {
+     "season": 2026,
+     "pa": 156,
+     "hr": 0,
+     "obp": 0.405,
+     "slg": 0.349
+    }
+   ],
+   "pos_innings_2026": [
+    {
+     "pos": "우익수",
+     "outs": 602,
+     "ip": "200.2"
+    },
+    {
+     "pos": "좌익수",
+     "outs": 352,
+     "ip": "117.1"
+    },
+    {
+     "pos": "중견수",
+     "outs": 146,
+     "ip": "48.2"
+    },
+    {
+     "pos": "지명타자",
+     "outs": 24,
+     "ip": "8.0"
+    }
+   ]
+  },
+  "lee_taeyang": {
+   "outs_2024_25": 62,
+   "ip_2024_25": "20.2",
+   "era_2024": 11.57
+  },
+  "kim_dohyun_2025": {
+   "g": 24,
+   "gs": 24,
+   "role": "선발",
+   "outs": 376,
+   "ip": "125.1",
+   "era": 4.81,
+   "fip": 4.64,
+   "w": 4,
+   "l": 7,
+   "hld": 0,
+   "sv": 0,
+   "fb_velo": 146.0,
+   "fb_velo_max": 151.0
+  }
+ }
+}
