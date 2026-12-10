@@ -57,7 +57,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   const states = new Map<string, Fa>();
   const teams = ['두산','KIA','KT','SSG','삼성','롯데','한화','NC','키움','LG'];
   let rendered = '';
-  let status = 'open', selected = '', tab = 'record', requestNo = 0, submitting = false, voting = false;
+  let status = 'open', selected = '', tab = 'record', requestNo = 0, submitting = false, voting = false, loading = true;
   const el = (tag:string, text:string) => { const e = document.createElement(tag); e.textContent = text; return e; };
   const contract = (p:Player) => states.has(p.id) ? states.get(p.id)!.contract : p.contract;
   const visible = () => players.filter((p) => !!contract(p) === (status === 'signed'));
@@ -90,7 +90,7 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
       const b = button(t, () => vote('move', t)); b.disabled = voting;
       b.setAttribute('aria-pressed', String(fa?.mineTeam === t)); return b;
     }));
-    $('[data-poll-msg]').textContent = signed ? '계약이 끝나 투표를 마감했어요.' : !fa ? '투표를 불러오지 못했어요. 잠시 후 다시 들러 주세요.' : fa.total < 10 ? `${fa.total}표 참여 · 득표는 10표부터 공개됩니다.` : `${fa.total}표 참여 · 선택은 바꿀 수 있어요.`;
+    $('[data-poll-msg]').textContent = signed ? '계약이 끝나 투표를 마감했어요.' : !fa ? (loading ? '투표를 불러오는 중…' : '투표를 불러오지 못했어요. 잠시 후 다시 들러 주세요.') : fa.total < 10 ? `${fa.total}표 참여 · 득표는 10표부터 공개됩니다.` : `${fa.total}표 참여 · 선택은 바꿀 수 있어요.`;
   }
   function render() {
     const list = renderRail(), p = current(); if (!p || !list.length) return;
@@ -164,13 +164,17 @@ const api = (import.meta.env.PUBLIC_KBOT_API ?? '').replace(/\/$/, '');
   root.querySelectorAll<HTMLButtonElement>('[data-vote]').forEach((b) => b.addEventListener('click', () => vote(b.dataset.vote!)));
   render();
   // 기존 API는 선수별 요청이므로 네 명씩 읽는다. JSON 초기값을 기존 계약 응답으로 갱신한다.
+  // 지금 보이는 선수를 먼저 읽고, 다 읽기 전에는 '불러오는 중'으로 둔다(실패 문구는 다 읽은 뒤에만).
   async function refresh() {
-    for (let i = 0; i < players.length; i += 4) {
-      await Promise.allSettled(players.slice(i, i + 4).map(async (p) => {
+    const order = [...players].sort((a, b) => Number(b.id === selected) - Number(a.id === selected));
+    for (let i = 0; i < order.length; i += 4) {
+      await Promise.allSettled(order.slice(i, i + 4).map(async (p) => {
         const r = await fetch(`${api}/fa?player=${p.id}`, { signal:AbortSignal.timeout(6000) });
         if (!r.ok) return; const j = await r.json(); if (j.fa) states.set(p.id, j.fa);
       }));
+      if (i === 0) render();
     }
+    loading = false;
     render();
   }
   refresh();
