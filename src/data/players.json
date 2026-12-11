@@ -182,5 +182,13 @@
   "weight": 68,
   "pitcher": false,
   "left": false
+ },
+ "디아즈": {
+  "team": "삼성",
+  "no": "0",
+  "height": 188,
+  "weight": 105,
+  "pitcher": false,
+  "left": true
  }
 }

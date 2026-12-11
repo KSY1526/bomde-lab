@@ -1,0 +1,154 @@
+---
+title: "디아즈 재계약, 홈런 줄어든 만큼 연봉도 깎일까"
+description: "삼성 디아즈의 2026년 총액은 160만 달러였고, 2027년 재계약은 12월 11일까지 발표되지 않았다."
+date: 2026-12-11T23:30:00+09:00
+category: player
+tags: ["디아즈", "삼성", "외국인 타자", "재계약", "연봉", "2027", "오스틴", "레이예스"]
+related: ["2026-war-owar", "2027-fa-preview", "2026-lotte-foreign-sp"]
+stat: { value: "140만 달러", label: "봄데연구소가 예상한 디아즈 2027년 총액", short: "예상 총액" }
+thumb: { player: "디아즈" }
+dataUntil: "2026 정규시즌(크봇 DB), 재계약 보도 12/11 기준"
+---
+import { url as siteUrl } from '../../lib/site';
+import d from '../../data/posts/2027-diaz-resign.json';
+
+export const f1 = (v) => v.toFixed(1);
+export const f2 = (v) => v.toFixed(2).replace('-', '−');
+export const f3 = (v) => v.toFixed(3).replace(/^(-?)0(?=\.)/, '$1').replace('-', '−');
+export const man = (usd) => `${Math.round(usd / 10000)}만`;
+export const s25 = d.seasons.find((s) => s.season === 2025);
+export const s26 = d.seasons.find((s) => s.season === 2026);
+export const b25 = d.diaz_breakdown.seasons['2025'];
+export const b26 = d.diaz_breakdown.seasons['2026'];
+export const sc = d.diaz_breakdown.slg_components;
+export const sd = d.diaz_breakdown.slg_drop;
+export const v = d.verdict;
+export const dr = v.d_drop_rank.among_resign_cases;
+export const cap = v.e_cap;
+export const SHORT = { '오스틴 딘': '오스틴', '빅터 레이예스': '레이예스', '힐리어드': '힐리어드', '카스트로': '카스트로' };
+export const RC = (name, season) => d.resign_cases.find((c) => c.player === name && c.resign_season === season);
+export const W = v.c_this_winter.cases;
+export const AB = d.abroad;
+export const COMP = AB.cases.filter((c) => c.group === '경쟁').sort((a, b) => a.season - b.season);
+export const D25 = AB.cases.find((c) => c.player === '디아즈' && c.season === 2025);
+export const D26 = AB.cases.find((c) => c.player === '디아즈' && c.season === 2026);
+export const DEST = { 나바로: '지바 롯데, 1억 4000만 엔', 테임즈: '밀워키, 3년 1600만 달러', 로사리오: '한신, 추정 300만 달러', 샌즈: '한신, 추정 110만 달러', 로하스: '한신, 2년 500만 달러' };
+export const MINOR = AB.cases.filter((c) => c.group === '재계약 불발·마이너');
+export const wisdom = AB.cases.find((c) => c.player === '위즈덤');
+export const fr = v.f_ratio;
+export const DEC = fr.declines;
+export const nUp = DEC.filter((c) => c.ratio > 1).length;
+export const nEq = DEC.filter((c) => c.ratio === 1).length;
+export const nDown = DEC.filter((c) => c.ratio < 1).length;
+export const maxUpDrop = Math.min(...DEC.filter((c) => c.ratio > 1).map((c) => c.war_change));
+export const RISE2 = d.resign_cases.filter((c) => c.war_change != null && c.war_change > 2);
+export const nm = (p) => ({ '오스틴 딘': '오스틴' }[p] ?? p.split(' ').slice(-1)[0]);
+export const f2r = (x) => x.toFixed(2);
+export const ratioTd = (r) => { if (r === 1) return <td>{f2r(r)}</td>; const pc = Math.min(48, Math.round(Math.abs(r - 1) * 160)); return <td class={r > 1 ? 'up' : 'down'} style={`--heat:${pc}%`}>{f2r(r)}</td>; };
+export const sgn3 = (x) => (x > 0 ? '+' : '') + f3(x);
+export const sgn2 = (x) => (x > 0 ? '+' : '') + f2(x);
+export const pick = (cs, n) => cs.find((c) => c.player.includes(n));
+export const WD = fr.war_drop_over1;
+export const OD = fr.ops_drop_similar;
+export const belowTd = (val, th, text) => (val < th ? <td class="down" style="--heat:30%">{text}</td> : <td>{text}</td>);
+
+이번 겨울 KIA는 카스트로의 총액을 {man(W[3].prev_total_usd)}에서 {man(W[3].total_usd)} 달러로, 롯데는 레이예스의 총액을 {man(W[1].prev_total_usd)}에서 {man(W[1].total_usd)} 달러로 올려 두 외국인 타자를 붙잡았다. 각각 직전 총액의 {f2r(W[3].total_usd / W[3].prev_total_usd)}배와 {f2r(W[1].total_usd / W[1].prev_total_usd)}배인데, 홈런이 {s25.hr}개에서 {s26.hr}개로 줄어든 삼성 디아즈는 얼마를 받을까.
+
+봄데연구소는 르윈 디아즈가 2027년 총액 {man(v.judged_total_usd)} 달러에 삼성에 남을 것으로 본다. 2026년 총액 {man(v.diaz_2026_total_usd)} 달러에서 {man(v.diaz_2026_total_usd - v.judged_total_usd)} 달러 깎인 금액이다. 성적이 크게 떨어진 뒤 재계약한 외국인 타자들은 직전 총액의 평균 {f2r(WD.mean_ratio)}배를 받았다.
+
+삼성은 11월 디아즈와 재계약한다는 방침을 세웠고([뉴스1](https://www.news1.kr/sports/baseball/6369465)) 2027 보류선수 명단에도 올렸다([엑스포츠뉴스](https://www.xportsnews.com/article/2224529)). 협상은 진행 중이고 12월 11일까지 계약은 발표되지 않았다. 2026년 계약은 계약금 20만, 연봉 130만, 인센티브 10만 달러를 더한 160만 달러였다([스포츠경향](https://sports.khan.co.kr/article/202511251632003)). 이 글의 금액은 모두 이렇게 더한 총액이다.
+
+## 줄어든 장타율은 거의 다 홈런 몫이다
+
+2025년 디아즈는 홈런 {s25.hr}개, 타점 {s25.rbi}개로 두 부문 1위였다. OPS(출루율+장타율) {f3(s25.ops)}는 규정타석 타자 {s25.n_q}명 가운데 가장 높았다. 2026년에도 {s26.g}경기를 모두 뛰며 타율 {f3(s26.avg)}를 쳤고, 타점 {s26.rbi}개는 힐리어드({d.top2026.rbi[0].v}개) 다음으로 많았다. 출루율은 {f3(s25.obp)}에서 .382로 올랐다. 내려간 것은 장타율로, {f3(s25.slg)}에서 {f3(s26.slg)}가 됐다.
+
+장타율은 {f3(-sd.total)} 내려갔다. 홈런이 줄어든 것만으로 {f3(-sd.from_hr)}가 빠졌고, 1루타가 {b25.b1}개에서 {b26.b1}개로 늘어 그중 {f3(sd.from_single)}를 메웠다. 2루타는 {b25.b2}개와 {b26.b2}개로 거의 같았다.
+
+공은 그대로 띄웠는데 담장을 넘는 비율이 줄었다. 타구 가운데 뜬공 비율은 홈런을 포함해 2025년 {f1(b25.fb_incl_hr_pct)}%, 2026년 {f1(b26.fb_incl_hr_pct)}%로 비슷했고, 뜬공이 홈런이 된 비율은 {f1(b25.hr_per_fly_pct)}%에서 {f1(b26.hr_per_fly_pct)}%로 내려갔다. 홈런의 평균 비거리는 {f1(b25.hr_avg_distance_m)}m와 {f1(b26.hr_avg_distance_m)}m로 줄지 않았다.
+
+대체 선수보다 몇 승을 더 보탰는지 잰 <a href={siteUrl('posts/2026-war-owar')}>WAR\*</a>은 {f2(s25.war)}에서 3.18로 {f2(-v.d_drop_rank.diaz_war_change_2025_to_2026)} 내려갔다. 총액이 보도된 외국인 타자 재계약 가운데서는 2026년 NC 데이비슨이 −1.22로 가장 크게 떨어졌고, 디아즈의 하락은 그 두 배에 가깝다.
+
+## 직전 총액에 0.88배를 곱하면 140만 달러
+
+재계약 총액을 직전 총액으로 나눈 배율로 보면 WAR\*이 많이 오른 선수일수록 배율도 높았다. 총액이 보도된 외국인 타자 재계약 가운데 재계약 전 두 시즌의 WAR\*을 비교할 수 있는 것은 {fr.n}건이다. 이 가운데 WAR\*이 2 넘게 오른 {RISE2.length}건은 모두 {f2r(Math.min(...RISE2.map((c) => c.total_ratio)))}배 이상을 받았다. 1년 전 디아즈가 그중 가장 높은 {f2r(Math.max(...RISE2.map((c) => c.total_ratio)))}배였다. WAR\*이 떨어진 뒤 재계약한 경우는 {DEC.length}건이다.
+
+<table>
+  <thead><tr><th>선수(팀)</th><th>재계약</th><th>WAR* 변화</th><th>OPS 변화</th><th>직전 총액</th><th>재계약 총액</th><th>배율</th></tr></thead>
+  <tbody>
+    {DEC.map((c) => (
+      <tr><td>{nm(c.player)}({c.team})</td><td>{c.season}</td><td>{sgn2(c.war_change)}</td><td>{sgn3(c.ops_change)}</td><td>{man(c.prev_total)}</td><td><a href={c.source_url}>{man(c.new_total)}</a></td>{ratioTd(c.ratio)}</tr>
+    ))}
+    <tr><td class="cur">디아즈(삼성)</td><td class="cur">2027</td><td class="cur">{sgn2(fr.diaz_war_change)}</td><td class="cur">{sgn3(fr.diaz_ops_change)}</td><td class="cur">{man(v.diaz_2026_total_usd)}</td><td class="cur">{man(v.judged_total_usd)}(예상)</td><td class="cur">{f2r(WD.mean_ratio)}(예상)</td></tr>
+  </tbody>
+</table>
+
+<p class="table-note">변화는 재계약 직전 시즌에서 그 전 시즌을 뺀 값, 배율은 재계약 총액÷직전 총액이다(1보다 크면 붉은색, 작으면 파란색). 금액은 달러, 재계약 총액 칸에 재계약 보도 링크를 달았다. 데이비슨의 직전 총액 170만은 받은 돈이 아니라 2026년 구단 옵션 금액이다.</p>
+
+WAR\*이 떨어지고도 총액이 오른 재계약은 {DEC.length}건 가운데 {nUp}건이다. {nEq}건은 그대로였고 {nDown}건은 깎였다. 오른 {nUp}건은 모두 WAR\* 하락폭이 {f2(-maxUpDrop)} 이하였고, {f2(-fr.diaz_war_change)} 떨어진 디아즈는 여기에 들지 않는다.
+
+디아즈와 처지가 가까운 사례는 두 기준으로 골랐다. WAR\*이 1 넘게 떨어진 선수, 그리고 타격만 보는 OPS가 디아즈({sgn3(fr.diaz_ops_change)})만큼 떨어진 선수다.
+
+<table>
+  <thead><tr><th>기준</th><th>선수(배율)</th><th>평균 배율</th><th>160만 달러에 곱하면</th></tr></thead>
+  <tbody>
+    <tr><td>WAR* 1 넘게 하락</td><td>데이비슨 {f2r(pick(WD.cases, '데이비슨').ratio)}, 페르난데스 {f2r(pick(WD.cases, '페르난데스').ratio)}</td><td>{f2r(WD.mean_ratio)}</td><td>{man(WD.diaz_total_usd)}</td></tr>
+    <tr><td>OPS 디아즈만큼 하락</td><td>로맥 {f2r(pick(OD.cases, '로맥').ratio)}, 호잉 {f2r(pick(OD.cases, '호잉').ratio)}</td><td>{f2r(OD.mean_ratio)}</td><td>{man(OD.diaz_total_usd)}</td></tr>
+  </tbody>
+</table>
+
+데이비슨은 깎였고 페르난데스는 그대로여서 두 사람의 평균이 {f2r(WD.mean_ratio)}배가 됐다. 160만 달러에 곱한 값은 두 기준 어느 쪽으로 봐도 140만 달러 안팎이어서 봄데연구소는 {man(v.judged_total_usd)} 달러로 판정했다.
+
+디아즈는 데이비슨보다 두 배 가까이 떨어졌는데 왜 같은 배율을 쓰느냐고 물을 수 있다. {fr.n}건을 보면 WAR\*이 많이 떨어질수록 배율도 더 내려갔다. 이 흐름을 디아즈의 하락폭까지 그대로 이으면 {man(fr.trend_total_at_diaz_usd)} 달러가 나온다. 하지만 {fr.n}건 가운데 가장 크게 떨어진 경우가 −1.22라, {f2(fr.diaz_war_change)}에 맞춘 값은 실제 재계약이 한 번도 없던 구간의 숫자다. 그래서 실제로 크게 떨어진 선수들이 받은 배율을 썼다.
+
+## 해외 구단이 나서면 판정이 뒤집힌다
+
+외국인 선수 몸값은 메이저리그나 일본 구단과 경쟁이 붙는지가 관건이다. 2025년 겨울 메이저리그 구단이 디아즈에게 관심을 보였다는 보도가 나왔고([더게이트](https://v.daum.net/v/20251126055003736)), 삼성은 총액을 80만 달러에서 160만 달러로 두 배로 올려 디아즈를 잡았다.
+
+2010년 이후 KBO 외국인 타자 가운데 KBO 구단의 제시액보다 큰돈을 주고 해외 구단이 데려간 선수는 {AB.threshold.n}명이다.
+
+<table>
+  <thead><tr><th>선수(팀)</th><th>시즌</th><th>나이</th><th>WAR*</th><th>OPS</th><th>홈런</th><th>다음 계약(보도)</th></tr></thead>
+  <tbody>
+    {COMP.map((c) => (
+      <tr><td>{c.player}({c.team})</td><td>{c.season}</td><td>{c.age}</td><td>{f2(c.war)}</td><td>{f3(c.ops)}</td><td>{c.hr}</td><td><a href={c.source_url}>{DEST[c.player]}</a></td></tr>
+    ))}
+    <tr><td>디아즈(삼성)</td><td>{D25.season}</td><td>{D25.age}</td><td>{f2(D25.war)}</td><td>{f3(D25.ops)}</td><td>{D25.hr}</td><td><a href={RC('르윈 디아즈', 2026).source_url}>삼성 잔류, 160만 달러</a></td></tr>
+    <tr><td class="cur">디아즈(삼성)</td><td class="cur">{D26.season}</td><td class="cur">{D26.age}</td>{belowTd(D26.war, AB.threshold.min_war, f2(D26.war))}{belowTd(D26.ops, AB.threshold.min_ops, f3(D26.ops))}{belowTd(D26.hr, AB.threshold.min_hr, D26.hr)}<td class="cur">협상 중</td></tr>
+  </tbody>
+</table>
+
+<p class="table-note">시즌은 마지막 KBO 시즌, 나이는 시즌 연도에서 출생 연도를 뺀 값이다. 로사리오와 샌즈의 금액은 현지 언론 추정액이다. 파란 칸은 다섯 명 가운데 가장 낮은 값보다 낮은 값이다.</p>
+
+다섯 명의 마지막 KBO 시즌은 모두 WAR\* {f2(AB.threshold.min_war)} 이상, OPS {f3(AB.threshold.min_ops)} 이상이었다. 디아즈의 2026년은 WAR\* {f2(D26.war)}, OPS .892로 두 기준에 모두 못 미친다. 같은 기간 해외로 간 나머지 {MINOR.length}명은 WAR\* {f2(Math.max(...MINOR.map((c) => c.war)))} 이하였고, 마이너 계약이나 메이저리그에 올라가야 돈이 늘어나는 스플릿 계약을 맺었다. KIA를 떠난 위즈덤도 메이저리그에 오르면 연 100만 달러를 받는 [스플릿 계약](https://www.fangraphs.com/players/patrick-wisdom/13602/contract-history)으로 시애틀에 갔다. WAR\* {f2(AB.threshold.min_war)} 아래 성적으로 해외 구단에서 KBO보다 큰돈을 받은 외국인 타자는 없었다.
+
+이번 겨울 디아즈를 두고 미국이나 일본 구단이 관심을 보였다는 보도는 찾지 못했다. 삼성 선수 가운데 해외 관심은 투수 페덱에게 쏠렸고, 페덱은 12월 5일 일본 지바 롯데와 계약했다. 봄데연구소는 이 판정이 뒤집힐 조건을 해외 구단의 관심 하나로 본다. 관심 보도가 새로 나오면 디아즈의 금액은 배율 계산 대신 삼성이 외국인 선수 총액 상한 안에서 쓸 수 있는 돈에 따라 정해진다.
+
+## 이번 겨울 오른 네 명은 디아즈와 처지가 다르다
+
+이번 겨울 디아즈보다 먼저 재계약한 외국인 타자 네 명은 모두 총액이 올랐다. LG 오스틴은 {man(W[0].total_usd)} 달러를 받았다.
+
+<table>
+  <thead><tr><th>선수(팀)</th><th>2026 WAR*</th><th>2026 OPS</th><th>2026 홈런</th><th>2026 총액</th><th>2027 총액</th></tr></thead>
+  <tbody>
+    {W.map((c) => (
+      <tr><td>{SHORT[c.player]}({c.team})</td><td>{f2(c.war_2026)}</td><td>{f3(c.ops_2026)}</td><td>{c.hr_2026}</td><td>{man(c.prev_total_usd)}</td><td>{man(c.total_usd)}</td></tr>
+    ))}
+    <tr><td class="cur">디아즈(삼성)</td><td class="cur">{f2(v.c_this_winter.diaz.war_2026)}</td><td class="cur">{f3(v.c_this_winter.diaz.ops_2026)}</td><td class="cur">{v.c_this_winter.diaz.hr_2026}</td><td class="cur">{man(v.c_this_winter.diaz.total_2026_usd)}</td><td class="cur">{man(v.judged_total_usd)}(예상)</td></tr>
+  </tbody>
+</table>
+
+<p class="table-note">총액은 계약금, 연봉, 인센티브를 더한 보도 금액이고 단위는 달러다. 출처: <a href="https://sports.khan.co.kr/article/202611121151003/">오스틴</a>, <a href="https://sports.news.nate.com/view/20261126n19082">레이예스</a>, <a href="https://sports.news.nate.com/view/20261204n09679">힐리어드</a>, <a href="https://sports.news.nate.com/view/20261211n18564">카스트로</a>.</p>
+
+네 명 가운데 오스틴과 레이예스는 2026년 WAR\*이 1년 전보다 올랐고, 힐리어드와 카스트로는 새 외국인 선수 상한 100만 달러에 묶였던 첫해를 마치고 재계약했다. 성적이 떨어진 뒤 협상하는 타자는 디아즈뿐이다. 디아즈와 성적이 가장 가까운 카스트로(WAR\* {f2(W[3].war_2026)}, OPS {f3(W[3].ops_2026)})는 {man(W[3].total_usd)} 달러를 받았다.
+
+## 140만 달러를 써도 상한까지 40만 달러가 남는다
+
+KBO 외국인 선수 3명의 총액 상한은 기본 400만 달러이고, 같은 선수와 재계약하면 연차마다 10만 달러씩 늘어난다. 새로 데려오는 외국인 선수는 1명당 100만 달러를 넘을 수 없다([OSEN](https://osen.co.kr/article/G1111968536)). 페덱이 12월 5일 지바 롯데와 계약하면서([뉴스1](https://www.news1.kr/sports/overseas-baseball/6377149)) 페덱의 연차 몫이 빠졌다. 삼성의 2027년 상한은 기본 400만 달러에 투수 후라도 몫 {man(cap.reported.hurado_add_usd)}, 디아즈 몫 {man(cap.reported.diaz_add_usd)} 달러를 더한 {man(cap.computed.cap_2027_without_pedek_usd)} 달러가 된다([뉴스1](https://www.news1.kr/sports/baseball/6369465) 보도 숫자로 계산).
+
+페덱 자리에 올 새 투수는 신규 외국인이라 100만 달러를 넘을 수 없어 상한은 디아즈 재계약의 걸림돌이 되지 않는다. 상한 {man(cap.computed.cap_2027_without_pedek_usd)} 달러에서 새 투수 100만 달러와 후라도 {man(cap.reported.hurado_2026_total_usd)} 달러(2026년과 같은 금액으로 가정)를 빼면 디아즈에게 쓸 수 있는 돈은 {man(cap.computed.diaz_max_by_hurado['1700000'])} 달러까지다. 140만 달러에 계약하면 {man(cap.computed.room_if_diaz_140_hurado_170)} 달러가 남는다. 후라도가 190만 달러로 올라도 디아즈에게 {man(cap.computed.diaz_max_by_hurado['1900000'])} 달러까지 쓸 수 있다. 이 계산은 봄데연구소가 보도 숫자로 한 것이고, 구단이 밝힌 금액은 아니다.
+
+인센티브는 실제로 준 금액만 상한에 들어간다([OSEN](https://osen.co.kr/article/G1111968536)). 총액을 깎을 때 보장 금액을 줄이고 인센티브를 늘린 재계약도 있었다. 2020년 로하스는 보장 금액이 {man(Number(RC('멜 로하스 주니어', 2019).guaranteed))}에서 {man(Number(RC('멜 로하스 주니어', 2020).guaranteed))} 달러로([MK스포츠](https://www.mksports.co.kr/news/sports/9127362)), 로맥은 {man(Number(RC('제이미 로맥', 2019).guaranteed))}에서 {man(Number(RC('제이미 로맥', 2020).guaranteed))} 달러로 줄었다([SPOTV](https://www.spotvnews.co.kr/news/articleView.html?idxno=327727)). 디아즈의 140만 달러도 이렇게 나뉠 수 있다.
+
+봄데연구소의 판정은 140만 달러 잔류다. WAR\*이 크게 떨어진 뒤 재계약한 타자들이 평균 {f2r(WD.mean_ratio)}배를 받았고, 해외 구단의 관심 보도가 나오지 않는 한 이 금액을 올릴 이유는 보이지 않는다.
+
+재계약이 발표되면 이 판정과 실제 금액을 맞춰 본다.
