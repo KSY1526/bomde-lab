@@ -19,7 +19,7 @@ const compHtml = (p: (typeof all)[number]) => p.comp.withPlayer != null
   : `<b>${won(p.comp.only)}</b><small>선수 없음</small>`;
 const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><small>${p.signed!.team === p.team ? '잔류' : `${p.signed!.team} 이적`} · ${yrs(p.signed!)}</small>`;
 ---
-<div class="fa-hub" data-fa-hub data-api={api}>
+<div class="fa-hub" data-fa-hub data-api={api} data-colors={JSON.stringify(Object.fromEntries(['두산', 'KIA', 'KT', 'SSG', '삼성', '롯데', '한화', 'NC', '키움', 'LG'].map((t) => [t, teamColor(t).c])))}>
   <h2 class="tt">계약 확정 <span class="cnt" data-n-signed>{signed.length}</span><small>최근 순</small></h2>
   <table class="t-signed">
     <colgroup><col /><col class="c-real" /><col class="c-est" /><col class="c-comp" /></colgroup>
@@ -57,11 +57,8 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
           </tr>
           <tr class="detail" id={`fa-d-${p.id}`} hidden><td colspan="4">
             <div class="vote" data-vote={p.id}>
-              <div class="btns" role="group" aria-label={`${p.name} 잔류 또는 이적`}>
-                <button type="button" data-choice="stay">{p.team} 잔류</button>
-                <button type="button" data-choice="move">이적</button>
-              </div>
-              <div class="btns teams" role="group" aria-label="이적할 팀" data-teams hidden></div>
+              {/* 잔류·이적은 표 줄 단추로만(2026-12-11 사용자: 펼친 줄의 큰 단추 중복이 별로). 이적이면 여기서 팀만 고른다 */}
+              <div class="pick" data-pick hidden><span class="pick-q">어느 팀으로?</span><div class="teams" role="group" aria-label="이적할 팀" data-teams></div></div>
               <p class="msg" data-msg role="status"></p>
             </div>
             <p class="links"><a href={p.href}>FA 분석 글</a><a href={`${p.playerHref}#talk`}>선수 기록·의견</a>{p.videos.slice(0, 1).map((id) => <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener">영상</a>)}</p>
@@ -81,6 +78,7 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
   const root = document.querySelector<HTMLElement>('[data-fa-hub]');
   if (root) {
     const api = root.dataset.api ?? '';
+    const COLORS = JSON.parse(root.dataset.colors ?? '{}') as Record<string, string>;
     const states = new Map<string, Fa>();
     const rowOf = (id: string) => root.querySelector<HTMLElement>(`[data-row="${id}"]`)!;
     const boxOf = (id: string) => root.querySelector<HTMLElement>(`[data-vote="${id}"]`)!;
@@ -98,11 +96,14 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
         if (b.closest('[data-fan]')) { b.textContent = c === 'stay' ? '잔류' : '이적'; return; }
         b.textContent = (c === 'stay' ? `${team} 잔류` : '이적') + (fa && n != null && fa.total ? ` ${Math.round(n / fa.total * 100)}%` : '');
       });
-      const teams = box.querySelector<HTMLElement>('[data-teams]');
-      if (teams) {
-        teams.hidden = closed || fa?.mine !== 'move';
-        if (!teams.hidden) teams.replaceChildren(...TEAMS.filter((t) => t !== team).map((t) => {
-          const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.disabled = busy;
+      const pick = box.querySelector<HTMLElement>('[data-pick]'), teams = box.querySelector<HTMLElement>('[data-teams]');
+      if (pick && teams) {
+        pick.hidden = closed || fa?.mine !== 'move';
+        if (!pick.hidden) teams.replaceChildren(...TEAMS.filter((t) => t !== team).map((t) => {
+          const b = document.createElement('button'); b.type = 'button'; b.disabled = busy;
+          b.style.setProperty('--tc', COLORS[t] ?? 'var(--muted)');
+          const dot = document.createElement('i'); dot.className = 'tdot';
+          b.append(dot, t);
           b.setAttribute('aria-pressed', String(fa?.mineTeam === t)); b.addEventListener('click', () => vote(id, 'move', t)); return b;
         }));
       }
@@ -111,7 +112,7 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
       const fp = row.querySelector<HTMLElement>('[data-fpct]');
       if (fp) fp.textContent = share ? `잔류 ${Math.round(fa!.stay! / fa!.total * 100)}%` : '';
       box.querySelector<HTMLElement>('[data-msg]')!.textContent = closed ? (share ? `팬 투표${share} · 마감` : '계약 완료로 마감')
-        : fa?.mine === 'move' ? '갈 팀도 고를 수 있어요.' : '';
+        : '';
     }
     async function vote(id: string, choice: string, team?: string) {
       showVote(id, true);
@@ -154,7 +155,7 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
         + `<td class="n real" data-real><b>${won(s.total)}</b><small>${move ? s.team + ' 이적' : '잔류'} · ${y}</small></td>` + est
         + `<td class="n comp">${move ? row.dataset.comp : '<span class="muted">잔류</span>'}</td>`;
       root!.querySelector('[data-signed-body]')!.append(row, detail);
-      detail.querySelector('.btns:not(.teams)')?.remove(); detail.querySelector('[data-teams]')?.remove();
+      detail.querySelector('[data-pick]')?.remove();
     }
     (async () => {
       try {
@@ -212,13 +213,15 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
   .fa-hub .row.on td { border-bottom-color: transparent; }
 
   .fa-hub .detail td { padding: 4px 6px 14px; background: var(--surface); }
-  .fa-hub .btns { display: flex; flex-wrap: wrap; gap: 8px; }
-  .fa-hub .btns button { min-height: 40px; padding: 6px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; font-variant-numeric: tabular-nums; }
-  .fa-hub .teams { margin-top: 8px; }
-  .fa-hub .teams button { min-height: 36px; padding: 4px 10px; font-size: 14px; }
-  .fa-hub .btns button[aria-pressed='true'] { border-color: var(--accent); outline: 1px solid var(--accent); color: var(--accent); font-weight: 700; }
-  .fa-hub .btns button:disabled { color: var(--muted); cursor: default; }
-  .fa-hub .btns button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* 이적 팀 고르기: 작은 칸 한 줄(넘치면 줄바꿈), 칸마다 구단 색 점. 고른 팀은 구단 색 테두리 + 옅은 구단 색 면 */
+  .fa-hub .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .fa-hub .pick-q { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+  .fa-hub .teams { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fa-hub .teams button { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 9px; background: none; border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font: inherit; font-size: 13.5px; cursor: pointer; white-space: nowrap; }
+  .fa-hub .teams .tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--tc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent); }
+  .fa-hub .teams button[aria-pressed='true'] { border-color: var(--tc); background: color-mix(in srgb, var(--tc) 22%, transparent); font-weight: 700; }
+  .fa-hub .teams button:disabled { color: var(--muted); cursor: default; }
+  .fa-hub .teams button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   /* 표 칸 투표 단추(휴대폰은 위아래 두 줄) */
   /* 투표: 붙은 두 칸 한 줄(2026-12-11 사용자: 큰 네모 두 개는 배치가 안 맞고 AI 같음). 고른 칸만 강조색 글자 + 옅은 면 */
   .fa-hub .fv { display: flex; justify-content: flex-end; }
@@ -231,6 +234,8 @@ const realHtml = (p: (typeof all)[number]) => `<b>${won(p.signed!.total)}</b><sm
   .fa-hub .fv button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .fa-hub .fpct { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .fa-hub .msg { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+  .fa-hub .msg:empty { display: none; }
+  .fa-hub .pick:not([hidden]) + .msg { margin-top: 8px; }
   .fa-hub .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 15px; }
   .fa-hub .note { margin: 0 0 8px; font-size: 14px; color: var(--muted); line-height: 1.6; }
   .fa-hub .note b { color: var(--text); }
