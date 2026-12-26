@@ -209,7 +209,9 @@ img, svg { max-width: 100%; }
 .prose tr.total td { font-weight: 700; border-top: 2px solid var(--muted); border-bottom: 2px solid var(--muted); }
 .prose tr.total td:not(.up):not(.down) { background: color-mix(in srgb, var(--text) 13%, transparent); }
 .prose .table-note { margin-top: -0.6em; font-size: 13px; color: var(--muted); }
-.prose table.text td { white-space: normal; text-align: left; }
+.prose table.text td { white-space: normal; text-align: left; word-break: keep-all; }
+.prose table.text th { white-space: normal; text-align: left; word-break: keep-all; overflow-wrap: normal; }
+.prose table.text:not(.pitch) :is(th, td):first-child { white-space: nowrap; } /* 휴대폰에서 이름이 한 글자씩 꺾이지 않게 */
 .prose table.pitch { display: table; margin: 0.6em 0; }
 .prose table.pitch th { font-size: 15px; text-align: left; border-bottom: 2px solid var(--accent); }
 .prose table.pitch td:first-child { width: 6.5em; min-width: 6.5em; color: var(--muted); }
