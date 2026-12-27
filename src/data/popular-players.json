@@ -1,53 +1,53 @@
 {
- "asOf": "2026-12-21",
+ "asOf": "2026-12-28",
  "days": 14,
  "players": [
   {
-   "id": "53375",
-   "name": "후라도",
+   "id": "52154",
+   "name": "이주헌",
+   "team": "LG",
+   "visitors": 4
+  },
+  {
+   "id": "79365",
+   "name": "박동원",
+   "team": "LG",
+   "visitors": 4
+  },
+  {
+   "id": "54400",
+   "name": "디아즈",
    "team": "삼성",
    "visitors": 3
   },
   {
-   "id": "62404",
-   "name": "구자욱",
+   "id": "50204",
+   "name": "박지훈",
+   "team": "두산",
+   "visitors": 2
+  },
+  {
+   "id": "50458",
+   "name": "김지찬",
    "team": "삼성",
-   "visitors": 3
+   "visitors": 2
+  },
+  {
+   "id": "53312",
+   "name": "김건희",
+   "team": "키움",
+   "visitors": 2
+  },
+  {
+   "id": "61102",
+   "name": "유강남",
+   "team": "롯데",
+   "visitors": 2
   },
   {
    "id": "65653",
    "name": "김호령",
    "team": "KIA",
-   "visitors": 3
-  },
-  {
-   "id": "69446",
-   "name": "원태인",
-   "team": "삼성",
-   "visitors": 3
-  },
-  {
-   "id": "75847",
-   "name": "최정",
-   "team": "SSG",
-   "visitors": 3
-  },
-  {
-   "id": "50464",
-   "name": "이승민",
-   "team": "삼성",
-   "visitors": 2
-  },
-  {
-   "id": "50854",
-   "name": "최지훈",
-   "team": "SSG",
-   "visitors": 2
-  },
-  {
-   "id": "51868",
-   "name": "고명준",
-   "team": "SSG",
    "visitors": 2
   }
  ]
